@@ -18,15 +18,16 @@ BACKFILL_FROM = date(2025, 7, 1)  # 최초 DB 구축의 조사 대상 시작일
 
 def load_env() -> None:
     """PC 에서는 .env 를 읽는다. Actions 에서는 Secrets 가 이미 환경 변수로 들어온다."""
-    env_file = ROOT / ".env"
-    if not env_file.exists():
-        return
-    for line in env_file.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if not line or line.startswith("#") or "=" not in line:
+    for name in (".env.local", ".env"):
+        env_file = ROOT / name
+        if not env_file.exists():
             continue
-        key, _, value = line.partition("=")
-        os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
+        for line in env_file.read_text(encoding="utf-8-sig").splitlines():
+            line = line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            key, _, value = line.partition("=")
+            os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
 
 
 def require(name: str) -> str:
@@ -39,6 +40,15 @@ def require(name: str) -> str:
 
 def optional(name: str, default: str = "") -> str:
     return os.environ.get(name, "").strip() or default
+
+
+def supabase_url() -> str:
+    return optional("SUPABASE_URL") or require("NEXT_PUBLIC_SUPABASE_URL")
+
+
+def supabase_secret_key() -> str:
+    """수집·처리 전용 비밀 키. 웹 코드에서는 절대 쓰지 않는다."""
+    return optional("SUPABASE_SECRET_KEY") or require("SUPABASE_SERVICE_ROLE_KEY")
 
 
 def run_env() -> str:
