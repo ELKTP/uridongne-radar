@@ -1,26 +1,66 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-paper: #f7f6f2;
+  --color-surface: #ffffff;
+  --color-ink: #1b232c;
+  --color-muted: #5d6873;
+  --color-line: #dedbd2;
+  --color-public: #0f5c55;
+  --color-public-soft: #e2efec;
+  --color-private: #a3481f;
+  --color-private-soft: #f6e7dc;
+  --color-warn: #8a5a00;
+  --color-warn-soft: #fbf1d6;
+  --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-public);
+  outline-offset: 2px;
+}
+
+/* 지도 위 아이콘. 공공은 원, 민간은 네모. '공지 확인불가'는 점선 테두리 (색만으로 구별하지 않는다). */
+.pin {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  color: #fff;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+  cursor: pointer;
+}
+.pin-public {
+  background: var(--color-public);
+  border-radius: 999px;
+}
+.pin-private {
+  background: var(--color-private);
+  border-radius: 6px;
+}
+.pin-unconfirmed {
+  border-style: dashed;
+  border-color: var(--color-ink);
+}
+.pin-active {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 1px;
 }

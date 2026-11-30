@@ -1,0 +1,42 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const NAV = [
+  { href: "/", label: "지도" },
+  { href: "/benefits", label: "혜택" },
+  { href: "/past", label: "지난 행사" },
+  { href: "/about", label: "서비스 안내" },
+];
+
+export default function Header() {
+  const path = usePathname();
+  return (
+    <header className="z-30 flex shrink-0 items-center gap-3 border-b border-line bg-surface px-3 py-2 sm:px-5">
+      <Link href="/" className="shrink-0 text-base font-bold tracking-tight sm:text-lg">
+        우리동네레이다
+        <span className="ml-2 hidden text-xs font-normal text-muted sm:inline">
+          서울 종로구 시범
+        </span>
+      </Link>
+      <nav className="ml-auto flex items-center gap-1 text-sm" aria-label="주 메뉴">
+        {NAV.map((n) => {
+          const on = n.href === "/" ? path === "/" : path.startsWith(n.href);
+          return (
+            <Link
+              key={n.href}
+              href={n.href}
+              aria-current={on ? "page" : undefined}
+              className={`rounded-md px-2.5 py-1.5 ${
+                on ? "bg-ink font-semibold text-white" : "text-ink hover:bg-paper"
+              }`}
+            >
+              {n.label}
+            </Link>
+          );
+        })}
+      </nav>
+    </header>
+  );
+}
