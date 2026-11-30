@@ -92,7 +92,8 @@
 Python은 프로젝트 폴더의 가상 환경(`.venv`)을 쓴다. 처음 한 번: `python -m venv .venv` 후 `.venv\Scripts\pip install -r requirements.txt`.
 
 - 웹 실행: `cd web` 후 `npm run dev` (빌드 확인은 `npm run build`)
-- 수집기 실행: (미정. 공공 API 수집기를 만들면 채운다)
+- 감시 목록·spot 적재: `.venv\Scripts\python -m collector.jobs.load_seed`
+- 수집기 실행: `.venv\Scripts\python -m collector.jobs.collect_apis` (공공 API 3종, 요청 약 45건·3분. `--dry-run`은 DB에 쓰지 않음, `--cache`는 받아 둔 응답 사용)
 - 감시 목록 점검: `.venv\Scripts\python -m collector.jobs.check_registry`
 - 시험 실행: `.venv\Scripts\python -m pytest`
 - 판정 시험: `.venv\Scripts\python -m pytest tests/rules`

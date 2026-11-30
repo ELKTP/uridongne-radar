@@ -4,12 +4,12 @@
 
 ## 현재 상태
 
-- 구간: 준비 (0) — 6일 일정, 제출 마감 12-06(일) 자정
-- 진행 중: 없음 (키 준비됨. Supabase에 데이터 구조 적용을 기다리는 중)
+- 구간: 1 (최소 작동선) — 6일 일정, 제출 마감 12-06(일) 자정
+- 진행 중: 수집기와 화면은 작성 완료. DB 권한(0002)과 지도 도메인 등록을 기다리는 중
 - 다음에 할 일:
-  1. (사람) Supabase SQL Editor에서 `supabase/migrations/0001_init.sql` 실행. GitHub 공개 저장소 주소 알려 주기
-  2. 감시 목록·spot 적재 → 공공 API 수집기 3종(표본: `tests/fixtures/api/`) → 과거분 적재
-  3. 자동 수집 후보 게시판 6곳 실사(목록 구조, 고유 주소, 첨부 유형) → 1곳 확정
+  1. (사람) Supabase SQL Editor에서 `supabase/migrations/0002_grants.sql` 실행. 카카오 개발자 콘솔에 웹 도메인 `http://localhost:3000` 등록. Vercel 연결(Root Directory는 `web`)
+  2. `python -m collector.jobs.load_seed` → `python -m collector.jobs.collect_apis --cache`(받아 둔 응답으로 적재) → 두 번 실행해 중복 0건 확인 → 화면에서 지도·목록·카드 확인
+  3. GitHub Secrets 등록 → Actions 수동 실행 1회 → 배포. 그 뒤 게시판 6곳 실사 → 1곳 확정
 
 ## 완료 기준
 
@@ -66,5 +66,9 @@
 - 정한 것: 지표(`metric_daily`)는 화면에 공개하므로 누구나 읽을 수 있게 함. 집회 성격의 후보는 공지가 있어도 사람 확인으로 보냄.
 - 키 준비 후: 요청 도구(`collector/common/http.py`)를 만들고 공공 API 3종을 실제 호출해 표본을 저장함(요청 4건). 키는 `.env.local`에 있고 git에서 제외됨. 변수 이름은 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`.
 - 확인한 것: 서울시 문화행사 API의 좌표는 이 응답에서 LAT이 위도, LOT이 경도로 맞게 들어 있음(뒤바뀌지 않음). 공공서비스예약의 서비스 이름은 `tvYeyakCOllect`(종합), 좌표는 X가 경도, Y가 위도. 게시판 후보 6곳의 robots.txt는 모두 해당 주소를 허용(요청 6건).
+- 밤 작업: 공공 API 수집기 3종(`collector/sources/`), 저장과 만료(`collector/pipeline/store.py`), 적재 작업, Actions 정의(매일 06:17 KST), 화면 5개(지도·혜택·지난 행사·제보·신고·서비스 안내)를 만들고 GitHub(`ELKTP/uridongne-radar`, 공개)에 올림.
+- 실행해 확인한 것: 시험 25개 통과. 받아 둔 전체 응답으로 모의 실행 → 종로구 문화행사 1,411건(진행·예정 53), 공공서비스예약 71건(진행·예정 52), 혜택 1,807건(종로구·서울시·전국). 웹 빌드와 문법 검사 통과. 로컬에서 화면 틀이 뜨는 것 확인.
+- 알려진 문제: (1) 새 Supabase 프로젝트는 SQL로 만든 테이블에 권한을 자동으로 주지 않아 비밀 키로도 접근이 거부됨(42501) → `0002_grants.sql` 실행 필요. DB 적재는 아직 못 함. (2) 카카오 지도 키는 유효하나 `localhost:3000`이 등록되지 않아 지도가 뜨지 않음(domain mismatched).
+- 정한 것: 혜택의 범위(종로구·서울시·전국)는 항목의 `region_id`(`seoul-jongno`·`seoul`·`kr`)로 구분. 문화행사 API에서 기관명이 '기타'인 행은 민간 행사(사유 공간)로 분류(정확하지 않을 수 있음. 제출 후 점검). 공공서비스예약은 문화행사·교육만 넣고 체육시설·시설대관은 행사가 아니므로 제외. 화면은 오늘 날짜를 읽으므로 브라우저에서만 그림(`web/components/client.tsx`).
 - 확인하지 못한 것: 지도 SDK의 사용 신청 절차와 약관, 보고서 양식(첨부 파일을 받지 못함).
 - 유료 호출 사용량: 없음
