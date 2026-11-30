@@ -26,10 +26,8 @@ BOILERPLATE = "공공시설 예약서비스 이용시 필수 준수사항"
 
 
 def _without_boilerplate(text) -> str | None:
-    lines = [ln for ln in (n.clean(text) or "").split("
-") if BOILERPLATE not in ln]
-    return "
-".join(lines) or None
+    lines = [ln for ln in (n.clean(text) or "").split("\n") if BOILERPLATE not in ln]
+    return "\n".join(lines) or None
 
 
 def fetch(fetcher: Fetcher) -> list[dict]:
