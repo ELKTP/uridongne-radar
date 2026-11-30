@@ -13,14 +13,14 @@ const NAV = [
 export default function Header() {
   const path = usePathname();
   return (
-    <header className="z-30 flex shrink-0 items-center gap-3 border-b border-line bg-surface px-3 py-2 sm:px-5">
-      <Link href="/" className="shrink-0 text-base font-bold tracking-tight sm:text-lg">
+    <header className="z-30 flex shrink-0 items-center gap-2 border-b border-line bg-surface px-2.5 py-2 sm:gap-3 sm:px-5">
+      <Link href="/" className="shrink-0 text-[15px] font-bold tracking-tight sm:text-lg">
         우리동네레이다
         <span className="ml-2 hidden text-xs font-normal text-muted sm:inline">
           서울 종로구 시범
         </span>
       </Link>
-      <nav className="ml-auto flex items-center gap-1 text-sm" aria-label="주 메뉴">
+      <nav className="ml-auto flex items-center gap-0.5 text-[13px] sm:gap-1 sm:text-sm" aria-label="주 메뉴">
         {NAV.map((n) => {
           const on = n.href === "/" ? path === "/" : path.startsWith(n.href);
           return (
@@ -28,7 +28,7 @@ export default function Header() {
               key={n.href}
               href={n.href}
               aria-current={on ? "page" : undefined}
-              className={`rounded-md px-2.5 py-1.5 ${
+              className={`whitespace-nowrap rounded-md px-2 py-1.5 sm:px-2.5 ${
                 on ? "bg-ink font-semibold text-white" : "text-ink hover:bg-paper"
               }`}
             >

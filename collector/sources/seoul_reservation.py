@@ -21,6 +21,17 @@ DISTRICT = "종로구"
 EVENT_DIVS = {"문화행사": "문화", "교육": "교육"}
 
 
+# 모든 예약 글의 앞에 똑같이 붙는 이용 약관 문단. 행사 소개가 아니므로 상세 내용에서 뺀다.
+BOILERPLATE = "공공시설 예약서비스 이용시 필수 준수사항"
+
+
+def _without_boilerplate(text) -> str | None:
+    lines = [ln for ln in (n.clean(text) or "").split("
+") if BOILERPLATE not in ln]
+    return "
+".join(lines) or None
+
+
 def fetch(fetcher: Fetcher) -> list[dict]:
     return seoul_rows(fetcher, SERVICE)
 
@@ -66,7 +77,7 @@ def normalize(row: dict, *, today: date) -> dict | None:
         "_link": link,
         "_place": n.place_draft(config.REGION_ID, row.get("PLACENM"), row.get("Y"),
                                 row.get("X"), "seoul_api"),
-        "_details": n.detail_lines([("content", row.get("DTLCONT"))]),
+        "_details": n.detail_lines([("content", _without_boilerplate(row.get("DTLCONT")))]),
         "_raw": row,
     }
     return n.finish(draft, today=today)
