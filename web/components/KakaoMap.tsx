@@ -10,7 +10,7 @@ declare global {
 }
 
 export type Pin = {
-  placeId: string;
+  key: string;
   name: string;
   lat: number;
   lng: number;
@@ -19,7 +19,12 @@ export type Pin = {
   allUnconfirmed: boolean;
 };
 
+export type PinGroup = { keys: string[]; name: string };
+
+type Cluster = Pin & { keys: string[]; x: number; y: number; places: number };
+
 const KEY = process.env.NEXT_PUBLIC_MAP_KEY;
+const MERGE_PX = 40; // 화면에서 이보다 가까운 아이콘은 하나로 묶는다
 let sdk: Promise<void> | null = null;
 
 function loadSdk(): Promise<void> {
@@ -38,25 +43,80 @@ function loadSdk(): Promise<void> {
   return sdk;
 }
 
-/** 지도. 장소마다 아이콘 하나, 그 장소의 항목 수를 숫자로 보인다. */
+/** 지도. 장소마다 아이콘 하나, 항목 수를 숫자로 보인다. 화면에서 겹치는 아이콘은 묶는다. */
 export default function KakaoMap({
   pins,
   selected,
   onSelect,
 }: {
   pins: Pin[];
-  selected: string | null;
-  onSelect: (placeId: string) => void;
+  selected: string[];
+  onSelect: (group: PinGroup) => void;
 }) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<any>(null);
   const overlays = useRef<any[]>([]);
   const fitted = useRef(false);
+  const latest = useRef({ pins, selected, onSelect });
   const [ready, setReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    latest.current = { pins, selected, onSelect };
+  });
+
+  useEffect(() => {
     let alive = true;
+
+    const draw = () => {
+      const { kakao } = window;
+      const { pins, selected, onSelect } = latest.current;
+      const proj = map.current.getProjection();
+      overlays.current.forEach((o) => o.setMap(null));
+
+      // 항목이 많은 곳부터 자리를 잡고, 가까운 아이콘을 그쪽으로 묶는다.
+      const clusters: Cluster[] = [];
+      for (const p of [...pins].sort((a, b) => b.count - a.count)) {
+        const pt = proj.containerPointFromCoords(new kakao.maps.LatLng(p.lat, p.lng));
+        const near = clusters.find((c) => Math.hypot(c.x - pt.x, c.y - pt.y) < MERGE_PX);
+        if (near) {
+          near.keys.push(p.key);
+          near.count += p.count;
+          near.places += 1;
+          near.allPrivate &&= p.allPrivate;
+          near.allUnconfirmed &&= p.allUnconfirmed;
+        } else {
+          clusters.push({ ...p, keys: [p.key], x: pt.x, y: pt.y, places: 1 });
+        }
+      }
+
+      overlays.current = clusters.map((c) => {
+        const name = c.places > 1 ? `${c.name} 외 ${c.places - 1}곳` : c.name;
+        const active = c.keys.some((k) => selected.includes(k));
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className = [
+          "pin",
+          c.allPrivate ? "pin-private" : "pin-public",
+          c.allUnconfirmed ? "pin-unconfirmed" : "",
+          active ? "pin-active" : "",
+        ].join(" ");
+        el.textContent = String(c.count);
+        el.title = `${name} ${c.count}건`;
+        el.setAttribute("aria-label", `${name}, 항목 ${c.count}건`);
+        el.addEventListener("click", () => onSelect({ keys: c.keys, name }));
+        const overlay = new kakao.maps.CustomOverlay({
+          position: new kakao.maps.LatLng(c.lat, c.lng),
+          content: el,
+          yAnchor: 0.5,
+          clickable: true,
+          zIndex: active ? 10 : 1,
+        });
+        overlay.setMap(map.current);
+        return overlay;
+      });
+    };
+
     loadSdk()
       .then(() => {
         if (!alive || !box.current) return;
@@ -66,10 +126,10 @@ export default function KakaoMap({
           center: new kakao.maps.LatLng(37.5759, 126.9769),
           level: 5,
         });
-        map.current.addControl(
-          new kakao.maps.ZoomControl(),
-          kakao.maps.ControlPosition.RIGHT,
-        );
+        map.current.addControl(new kakao.maps.ZoomControl(), kakao.maps.ControlPosition.RIGHT);
+        // 확대·이동이 끝날 때마다 묶음을 다시 계산한다.
+        kakao.maps.event.addListener(map.current, "idle", draw);
+        (map.current as any).__draw = draw;
         setReady(true);
       })
       .catch((e: Error) => alive && setError(e.message));
@@ -81,37 +141,14 @@ export default function KakaoMap({
   useEffect(() => {
     if (!ready) return;
     const { kakao } = window;
-    overlays.current.forEach((o) => o.setMap(null));
-    overlays.current = pins.map((p) => {
-      const el = document.createElement("button");
-      el.type = "button";
-      el.className = [
-        "pin",
-        p.allPrivate ? "pin-private" : "pin-public",
-        p.allUnconfirmed ? "pin-unconfirmed" : "",
-        p.placeId === selected ? "pin-active" : "",
-      ].join(" ");
-      el.textContent = String(p.count);
-      el.title = `${p.name} ${p.count}건`;
-      el.setAttribute("aria-label", `${p.name}, 항목 ${p.count}건`);
-      el.addEventListener("click", () => onSelect(p.placeId));
-      const overlay = new kakao.maps.CustomOverlay({
-        position: new kakao.maps.LatLng(p.lat, p.lng),
-        content: el,
-        yAnchor: 0.5,
-        clickable: true,
-        zIndex: p.placeId === selected ? 10 : 1,
-      });
-      overlay.setMap(map.current);
-      return overlay;
-    });
-
     if (!fitted.current && pins.length) {
       const bounds = new kakao.maps.LatLngBounds();
       pins.forEach((p) => bounds.extend(new kakao.maps.LatLng(p.lat, p.lng)));
-      map.current.setBounds(bounds, 60, 60, 60, 60);
+      map.current.setBounds(bounds, 90, 40, 90, 40);
       fitted.current = true;
     }
+    latest.current = { pins, selected, onSelect };
+    map.current.__draw();
   }, [ready, pins, selected, onSelect]);
 
   return (

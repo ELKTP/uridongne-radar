@@ -7,7 +7,7 @@ import { REGION_ID, supabase } from "@/lib/supabase";
 import { ITEM_COLUMNS, type Item } from "@/lib/types";
 import ItemCard from "./ItemCard";
 import ItemRow from "./ItemRow";
-import KakaoMap, { type Pin } from "./KakaoMap";
+import KakaoMap, { type Pin, type PinGroup } from "./KakaoMap";
 
 const PERIODS: { key: Period; label: string }[] = [
   { key: "today", label: "오늘" },
@@ -26,8 +26,8 @@ type Kind = (typeof KINDS)[number]["key"];
 const spotKey = (it: Item) =>
   it.place ? `${it.place.lat.toFixed(4)},${it.place.lng.toFixed(4)}` : null;
 
-const NO_PLACE = "__no_place__";
-const ALL = "__all__";
+type Panel = { kind: "all" } | { kind: "noplace" } | ({ kind: "spots" } & PinGroup);
+const NONE: string[] = [];
 
 function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
   return (
@@ -51,7 +51,7 @@ export default function MapHome() {
   const [period, setPeriod] = useState<Period>("week");
   const [picked, setPicked] = useState(todayKST());
   const [kind, setKind] = useState<Kind>("all");
-  const [panel, setPanel] = useState<string | null>(null); // 장소 id, NO_PLACE, ALL
+  const [panel, setPanel] = useState<Panel | null>(null);
   const [open, setOpen] = useState<Item | null>(null);
 
   useEffect(() => {
@@ -92,13 +92,11 @@ export default function MapHome() {
 
   const pins = useMemo<Pin[]>(() => {
     const by = new Map<string, Pin>();
-    const names = new Map<string, Set<string>>();
     for (const it of shown) {
       const key = spotKey(it);
       if (!it.place || !key) continue;
-      names.set(key, (names.get(key) ?? new Set()).add(it.place.name));
       const p = by.get(key) ?? {
-        placeId: key,
+        key,
         name: it.place.name,
         lat: it.place.lat,
         lng: it.place.lng,
@@ -111,10 +109,6 @@ export default function MapHome() {
       p.allUnconfirmed &&= it.verify_level === "unconfirmed";
       by.set(key, p);
     }
-    for (const [key, p] of by) {
-      const extra = (names.get(key)?.size ?? 1) - 1;
-      if (extra > 0) p.name = `${p.name} 외 ${extra}곳`;
-    }
     return [...by.values()];
   }, [shown]);
 
@@ -123,7 +117,11 @@ export default function MapHome() {
   const listed = useMemo(() => {
     if (!panel) return [];
     const rows =
-      panel === ALL ? shown : panel === NO_PLACE ? noPlace : shown.filter((it) => spotKey(it) === panel);
+      panel.kind === "all"
+        ? shown
+        : panel.kind === "noplace"
+          ? noPlace
+          : shown.filter((it) => panel.keys.includes(spotKey(it) ?? ""));
     const today = todayKST();
     // 진행 중 → 예정 순
     return [...rows].sort((a, b) => {
@@ -133,16 +131,17 @@ export default function MapHome() {
     });
   }, [panel, shown, noPlace]);
 
-  const panelTitle =
-    panel === ALL
+  const panelTitle = !panel
+    ? ""
+    : panel.kind === "all"
       ? "전체 목록"
-      : panel === NO_PLACE
+      : panel.kind === "noplace"
         ? "지도에 없는 항목"
-        : pins.find((p) => p.placeId === panel)?.name ?? "";
+        : panel.name;
 
-  const selectPlace = useCallback((placeId: string) => {
+  const selectPlace = useCallback((group: PinGroup) => {
     setOpen(null);
-    setPanel(placeId);
+    setPanel({ kind: "spots", ...group });
   }, []);
 
   const closePanel = () => {
@@ -156,7 +155,7 @@ export default function MapHome() {
     <div className="relative h-full overflow-hidden">
       <KakaoMap
         pins={pins}
-        selected={panel && panel !== ALL && panel !== NO_PLACE ? panel : null}
+        selected={panel?.kind === "spots" ? panel.keys : NONE}
         onSelect={selectPlace}
       />
 
@@ -217,7 +216,7 @@ export default function MapHome() {
           type="button"
           onClick={() => {
             setOpen(null);
-            setPanel(ALL);
+            setPanel({ kind: "all" });
           }}
           className="shrink-0 rounded-md bg-ink px-3 py-1.5 font-semibold text-white"
         >
@@ -228,7 +227,7 @@ export default function MapHome() {
             type="button"
             onClick={() => {
               setOpen(null);
-              setPanel(NO_PLACE);
+              setPanel({ kind: "noplace" });
             }}
             className="shrink-0 rounded-md border border-line bg-surface px-3 py-1.5"
           >
@@ -278,7 +277,7 @@ export default function MapHome() {
                     이 기간에는 조건에 맞는 소식이 없습니다. 시기나 구분을 바꿔 보세요.
                   </p>
                 )}
-                {panel === NO_PLACE && (
+                {panel.kind === "noplace" && (
                   <p className="mt-3 px-1 text-xs text-muted">
                     장소 사전에 좌표가 없는 장소의 항목입니다. 지도에는 표시하지 않고 목록으로만
                     보여 드립니다.
