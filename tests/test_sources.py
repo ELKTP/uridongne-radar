@@ -1,0 +1,88 @@
+"""공공 API 수집기 시험. 저장해 둔 표본(tests/fixtures/api)으로만 시험한다. 실제 요청 없음."""
+
+import json
+from datetime import date
+from pathlib import Path
+
+from collector.sources import _normalize as n
+from collector.sources import gov_benefit, seoul_culture, seoul_reservation
+
+FIX = Path(__file__).parent / "fixtures" / "api"
+TODAY = date(2026, 11, 30)
+
+
+def rows(name, service=None):
+    data = json.loads((FIX / name).read_text(encoding="utf-8"))
+    return data[service]["row"] if service else data["data"]
+
+
+def test_문화행사_종로구만_항목이_되고_좌표는_위도_경도_순서가_맞다():
+    rs = rows("seoul-culture-event.culturalEventInfo.json", "culturalEventInfo")
+    drafts = [d for d in (seoul_culture.normalize(r, today=TODAY) for r in rs) if d]
+    assert drafts and len(drafts) == sum(1 for r in rs if r["GUNAME"] == "종로구")
+    d = drafts[0]
+    assert d["verify_level"] == "confirmed"
+    assert d["start_date"] <= d["end_date"]
+    assert d["_link"].startswith("http")
+    assert d["external_id"].isdigit()
+    if d["_place"]:
+        assert 37 < d["_place"]["lat"] < 38 and 126 < d["_place"]["lng"] < 128
+
+
+def test_문화행사_다른_구와_조사_기간_이전은_넣지_않는다():
+    r = dict(rows("seoul-culture-event.culturalEventInfo.json", "culturalEventInfo")[0])
+    r["GUNAME"] = "강남구"
+    assert seoul_culture.normalize(r, today=TODAY) is None
+    r.update(GUNAME="종로구", STRTDATE="2025-01-01 00:00:00.0", END_DATE="2025-06-30 00:00:00.0")
+    assert seoul_culture.normalize(r, today=TODAY) is None
+
+
+def test_문화행사_종료일이_지나면_만료():
+    r = dict(rows("seoul-culture-event.culturalEventInfo.json", "culturalEventInfo")[0])
+    r.update(GUNAME="종로구", STRTDATE="2025-08-01 00:00:00.0", END_DATE="2025-08-02 00:00:00.0")
+    assert seoul_culture.normalize(r, today=TODAY)["state"] == "expired"
+    r.update(END_DATE="2026-11-30 00:00:00.0")
+    assert seoul_culture.normalize(r, today=TODAY)["state"] == "active"
+
+
+def test_공공서비스예약_행사만_넣고_대관과_체육시설은_넣지_않는다():
+    rs = rows("seoul-reservation.tvYeyakCOllect.json", "tvYeyakCOllect")
+    r = dict(next(x for x in rs if x["AREANM"] == "종로구" and x["DIV"] == "문화행사"))
+    d = seoul_reservation.normalize(r, today=TODAY)
+    assert d and d["external_id"] == r["SVCID"]
+    assert d["_place"] is None or 37 < d["_place"]["lat"] < 38
+    for div in ("시설대관", "체육시설"):
+        r["DIV"] = div
+        assert seoul_reservation.normalize(r, today=TODAY) is None
+
+
+def test_혜택_범위_구분():
+    assert gov_benefit.scope({"소관기관명": "서울특별시 종로구", "소관기관유형": "시군구"}) == "seoul-jongno"
+    assert gov_benefit.scope({"소관기관명": "서울특별시", "소관기관유형": "광역시도"}) == "seoul"
+    assert gov_benefit.scope({"소관기관명": "서울시설공단", "소관기관유형": "지방공기업"}) == "seoul"
+    assert gov_benefit.scope({"소관기관명": "국세청", "소관기관유형": "중앙행정기관"}) == "kr"
+    assert gov_benefit.scope({"소관기관명": "서울특별시 강남구", "소관기관유형": "시군구"}) is None
+    assert gov_benefit.scope({"소관기관명": "서울특별시금천구시설관리공단", "소관기관유형": "지방공기업"}) is None
+    assert gov_benefit.scope({"소관기관명": "부산광역시", "소관기관유형": "광역시도"}) is None
+
+
+def test_혜택_대상_요건은_원문_그대로이고_연도_없는_마감일은_추정하지_않는다():
+    r = rows("gov-benefit.serviceList.json")[0]
+    d = gov_benefit.normalize(r, today=TODAY)
+    assert d["category"] == "benefit" and d["_place"] is None
+    assert n.clean(r["지원대상"]) in d["target_text"]
+    assert d["apply_end"] is None            # '5.1.~5.31.' 처럼 연도가 없는 표기
+    assert d["time_text"] == n.clean(r["신청기한"])
+
+
+def test_도구():
+    assert n.parse_date("2026-12-01 00:00:00.0") == date(2026, 12, 1)
+    assert n.parse_date("12월 1일") is None
+    assert n.last_date("2026.03.01 ~ 2026.03.31") == date(2026, 3, 31)
+    assert n.org_phone("02-123-4567") == "02-123-4567"
+    assert n.org_phone("담당 010-1234-5678") is None
+    assert n.coords("37.57", "126.98") == (37.57, 126.98)
+    assert n.coords("126.98", "37.57") is None      # 위도·경도가 뒤바뀐 값은 받지 않는다
+    assert n.coords("", "") is None
+    assert n.clean("<p>가&amp;나</p><br/> 다 ") == "가&나\n다"
+    assert len(n.detail_lines([("content", "\n".join(f"줄 {i}" for i in range(20)))])) == 7

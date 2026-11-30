@@ -1,0 +1,125 @@
+"""공공 API 행을 항목 초안으로 바꿀 때 함께 쓰는 도구.
+
+공공 API 데이터는 이미 구조화돼 있으므로 LLM 을 거치지 않는다 (docs/04 4.2).
+값을 지어내지 않는다. 비어 있으면 None 으로 두고 unknown_fields 에 적는다.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import html
+import json
+import re
+from datetime import date
+
+MAX_DETAIL_LINES = 7
+MAX_LINE_CHARS = 300
+
+# 시범 지역 주변의 좌표 범위 (서울). 벗어나면 좌표가 없는 것으로 본다.
+LAT_RANGE = (37.40, 37.72)
+LNG_RANGE = (126.75, 127.20)
+
+_TAG = re.compile(r"<[^>]+>")
+_SPACE = re.compile(r"[ \t 　]+")
+_MOBILE = re.compile(r"01[016789][-.\s]?\d{3,4}[-.\s]?\d{4}")
+_DATE = re.compile(r"(20\d{2})[-.](\d{1,2})[-.](\d{1,2})")
+
+# "확인되지 않음"으로 표시할 수 있는 필드
+CHECK_UNKNOWN = ("time_text", "place_text", "organizer", "target_text", "cost_text",
+                 "apply_method", "contact")
+
+
+def clean(value) -> str | None:
+    """앞뒤 공백과 HTML 꼬리표를 걷어 낸다. 비면 None."""
+    if value is None:
+        return None
+    text = html.unescape(str(value))
+    text = re.sub(r"<\s*(br|/p|/div|/li|/tr)\s*/?>", "\n", text, flags=re.I)
+    text = html.unescape(_TAG.sub("", text))
+    lines = [_SPACE.sub(" ", ln).strip() for ln in text.replace("\r", "\n").split("\n")]
+    text = "\n".join(ln for ln in lines if ln)
+    return text or None
+
+
+def parse_date(value) -> date | None:
+    """'2026-12-01 00:00:00.0', '2026.12.1' 같은 표기에서 날짜만 읽는다."""
+    if not value:
+        return None
+    m = _DATE.search(str(value))
+    if not m:
+        return None
+    try:
+        return date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    except ValueError:
+        return None
+
+
+def last_date(value) -> date | None:
+    """글 안에 연도가 있는 날짜가 여러 개면 마지막 것을 읽는다. 연도가 없으면 추정하지 않는다."""
+    found = None
+    for m in _DATE.finditer(str(value or "")):
+        try:
+            found = date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        except ValueError:
+            continue
+    return found
+
+
+def org_phone(value) -> str | None:
+    """문의처는 기관·부서 전화만 싣는다. 휴대전화가 섞여 있으면 싣지 않는다."""
+    text = clean(value)
+    if not text or _MOBILE.search(text):
+        return None
+    return text
+
+
+def coords(lat, lng) -> tuple[float, float] | None:
+    try:
+        la, ln = float(lat), float(lng)
+    except (TypeError, ValueError):
+        return None
+    if LAT_RANGE[0] <= la <= LAT_RANGE[1] and LNG_RANGE[0] <= ln <= LNG_RANGE[1]:
+        return la, ln
+    return None
+
+
+def place_draft(region_id: str, name: str | None, lat, lng, coord_source: str) -> dict | None:
+    """공공 API 가 준 좌표로 장소 사전의 한 행을 만든다. 좌표가 없으면 만들지 않는다."""
+    name = clean(name)
+    xy = coords(lat, lng)
+    if not name or not xy:
+        return None
+    la, ln = round(xy[0], 6), round(xy[1], 6)
+    digest = hashlib.sha1(f"{name}|{la:.5f}|{ln:.5f}".encode()).hexdigest()[:12]
+    return {"id": f"p-{digest}", "region_id": region_id, "name": name,
+            "lat": la, "lng": ln, "coord_source": coord_source}
+
+
+def detail_lines(parts: list[tuple[str, str | None]]) -> list[dict]:
+    """API 가 준 소개 문구를 그대로 나누어 싣는다. 최대 7줄. 고쳐 쓰지 않는다."""
+    out: list[dict] = []
+    for kind, text in parts:
+        for line in (clean(text) or "").split("\n"):
+            line = line.strip()
+            if len(line) < 2 or len(out) >= MAX_DETAIL_LINES:
+                continue
+            if len(line) > MAX_LINE_CHARS:
+                line = line[:MAX_LINE_CHARS].rstrip() + "…"
+            out.append({"ord": len(out) + 1, "kind": kind, "sentence": line, "quote": line})
+    return out
+
+
+def body_hash(row: dict) -> tuple[str, str]:
+    """행의 정규 표기와 그 해시."""
+    text = json.dumps(row, ensure_ascii=False, sort_keys=True)
+    return text, hashlib.sha256(text.encode()).hexdigest()
+
+
+def finish(draft: dict, *, today: date) -> dict:
+    """빈 값 표시, 만료 여부를 채워 초안을 마무리한다."""
+    draft["unknown_fields"] = [f for f in CHECK_UNKNOWN if not draft.get(f)]
+    ended = draft.get("end_date") and draft["end_date"] < today
+    closed = (draft.get("category") == "benefit" and draft.get("apply_end")
+              and draft["apply_end"] < today)
+    draft["state"] = "expired" if (ended or closed) else "active"
+    return draft

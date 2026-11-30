@@ -1,0 +1,103 @@
+"""항목 초안을 DB 에 넣는다.
+
+- 같은 글을 다시 처리해도 중복이 생기지 않는다 (출처와 고유 번호, 주소와 본문 해시로 판별).
+- 항목은 삭제하지 않는다. 종료되면 만료로 바꾼다.
+- '내림(hidden)'과 '취소(cancelled)' 상태는 수집이 덮어쓰지 않는다.
+"""
+
+from __future__ import annotations
+
+import uuid
+from datetime import date
+
+from collector.common import config, db
+
+KEEP_STATES = {"hidden", "cancelled"}
+
+
+def _jsonable(row: dict) -> dict:
+    return {k: (v.isoformat() if isinstance(v, date) else v) for k, v in row.items()}
+
+
+def save_drafts(source_id: str, drafts: list[dict]) -> dict:
+    """한 출처의 항목 초안 전체를 저장하고 건수를 돌려준다."""
+    now = config.now_kst().isoformat(timespec="seconds")
+    today = config.today_kst()
+
+    # 한 번의 수집 안에서 고유 번호가 겹치면 뒤의 것을 쓴다.
+    by_ext = {d["external_id"]: d for d in drafts}
+    drafts = list(by_ext.values())
+
+    existing = {r["external_id"]: r for r in
+                db.select_all("item", "id,external_id,state", source_id=source_id)}
+
+    places = {d["_place"]["id"]: d["_place"] for d in drafts if d["_place"]}
+    db.upsert("place", places.values(), "id")
+
+    items, links, details, raws = [], [], [], []
+    new_count = kept = 0
+    for d in drafts:
+        old = existing.get(d["external_id"])
+        if old and old["state"] in KEEP_STATES:
+            kept += 1
+            continue
+        item_id = old["id"] if old else str(uuid.uuid4())
+        new_count += 0 if old else 1
+        row = {k: v for k, v in d.items() if not k.startswith("_")}
+        row.update(id=item_id, place_id=d["_place"]["id"] if d["_place"] else None,
+                   last_verified_at=now, updated_at=now)
+        if not old:
+            # 처음 들어올 때 이미 끝난 항목은 최초 구축분으로 표시한다.
+            row["from_backfill"] = bool(d.get("end_date") and d["end_date"] < today)
+        items.append(_jsonable(row))
+        links.append({"item_id": item_id, "url": d["_link"], "role": "latest", "checked_at": now})
+        details.extend({"item_id": item_id, **line} for line in d["_details"])
+        text, digest = _raw_hash(d["_raw"])
+        raws.append({"source_id": source_id, "url": d["_link"], "external_id": d["external_id"],
+                     "title": d["title"], "body_text": text, "body_hash": digest,
+                     "kind": "api_record"})
+
+    # 새 항목과 기존 항목은 열 구성이 달라(from_backfill) 따로 보낸다.
+    db.upsert("item", [r for r in items if "from_backfill" in r], "id")
+    db.upsert("item", [r for r in items if "from_backfill" not in r], "id")
+    db.upsert("item_link", links, "item_id,url")
+
+    # 상세 내용은 항목 단위로 갈아 끼운다 (줄 수가 줄어든 경우를 위해).
+    ids = [r["id"] for r in items if r["id"] in {o["id"] for o in existing.values()}]
+    for part in db.chunks(ids, 100):
+        db.client().table("detail_line").delete().in_("item_id", part).execute()
+    db.upsert("detail_line", details, "item_id,ord")
+
+    seen = set()
+    unique_raws = [r for r in raws if (key := (r["url"], r["body_hash"])) not in seen
+                   and not seen.add(key)]
+    db.upsert("raw_document", unique_raws, "url,body_hash", ignore_duplicates=True)
+
+    db.client().table("source").update(
+        {"last_success_at": now, "last_checked_at": now}).eq("id", source_id).execute()
+
+    return {"source": source_id, "drafts": len(drafts), "new": new_count,
+            "updated": len(items) - new_count, "kept": kept, "places": len(places)}
+
+
+def _raw_hash(row: dict) -> tuple[str, str]:
+    from collector.sources._normalize import body_hash
+    return body_hash(row)
+
+
+def expire(today: date | None = None) -> int:
+    """종료일이 지난 항목을 만료로 바꾼다. 삭제하지 않는다."""
+    today = today or config.today_kst()
+    now = config.now_kst().isoformat(timespec="seconds")
+    changed: list[dict] = []
+    for column in ("end_date", "apply_end"):
+        q = (db.client().table("item").update({"state": "expired", "updated_at": now})
+             .in_("state", ["active", "changed"]).lt(column, today.isoformat()))
+        if column == "apply_end":
+            q = q.eq("category", "benefit")
+        changed.extend(q.execute().data)
+    logs = [{"target_type": "item", "target_id": r["id"], "from_state": "active",
+             "to_state": "expired", "basis": "종료일 경과", "decided_by": "rule"} for r in changed]
+    for part in db.chunks(logs):
+        db.client().table("status_log").insert(part, returning="minimal").execute()
+    return len(changed)

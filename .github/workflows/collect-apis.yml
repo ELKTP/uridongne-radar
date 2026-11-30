@@ -1,0 +1,39 @@
+name: 공공 API 수집과 만료 처리
+
+# 기관 누리집에 접속하지 않는 작업만 여기서 돈다 (docs/02 3장).
+# 정각을 피한다. 21:17 UTC = 한국 시간 06:17.
+on:
+  schedule:
+    - cron: "17 21 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: collect-apis
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      RUN_ENV: actions
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      SEOUL_OPENDATA_KEY: ${{ secrets.SEOUL_OPENDATA_KEY }}
+      DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+      COLLECTOR_NAME: ${{ secrets.COLLECTOR_NAME }}
+      COLLECTOR_CONTACT: ${{ secrets.COLLECTOR_CONTACT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: 판정 시험과 수집기 시험
+        run: python -m pytest -q
+      - name: 공공 API 수집
+        run: python -m collector.jobs.collect_apis
