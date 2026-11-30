@@ -1,0 +1,6 @@
+# 수집·처리 (Python). 설치: python -m venv .venv 후 .venv\Scripts\pip install -r requirements.txt
+PyYAML>=6.0
+httpx>=0.27
+supabase>=2.0
+pytest>=8.0
+tzdata>=2024.1

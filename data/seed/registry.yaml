@@ -1,0 +1,660 @@
+# 감시 목록 (초기 시드) — 시범 지역: 서울 종로구
+#
+# 읽는 법
+#   path        수집 경로. api | feed | crawl | inbox | manual | request  (여러 개면 앞의 것이 목표, 뒤의 것이 대체)
+#   path_now    지금 운영하는 경로. 자동화 전에는 manual
+#   cadence     점검·수집 주기
+#   env         실행 환경. pc(본인 PC) | actions(GitHub Actions) | human(사람)
+#   automate_at 자동화 시점. w1 | w2 | w3 | later | never
+#   robots_status allowed | disallowed | unknown  (unknown 은 착수 전에 확인)
+#   url_checked true 면 2026-11 조사에서 주소를 실제로 확인. false 면 착수할 때 확인
+#
+# 규칙
+#   - 모든 채널에 path 가 하나 이상 있어야 한다 (경로 지정률 100%).
+#   - 주소가 null 인 채널은 지어내지 말고, 사람이 확인해 채운다.
+#   - 기관 누리집에 접속하는 채널의 env 는 pc 다. actions 로 옮기지 않는다.
+#   - 일정이 밀려도 채널을 지우지 않는다. path_now 를 manual 로 둔다.
+
+region: seoul-jongno
+
+sources:
+
+  # ── 1. 공공 API: 1주차 ─────────────────────────────────────────────
+  - id: api-seoul-culture-event
+    group: 공공 API
+    org: "서울특별시"
+    name: "서울시 문화행사 정보"
+    url: https://data.seoul.go.kr/dataList/OA-15486/S/1/datasetView.do
+    url_checked: true
+    path: [api]
+    path_now: api
+    cadence: "매일 1회"
+    env: actions
+    automate_at: w1
+    notes: "서울 열린데이터광장 OA-15486. 좌표 필드의 위도·경도 이름이 뒤바뀌어 있다는 메모가 있음(미검증). 첫 호출에서 확인."
+
+  - id: api-seoul-reservation
+    group: 공공 API
+    org: "서울특별시"
+    name: "서울시 공공서비스예약 (종합)"
+    url: null
+    url_checked: false
+    path: [api]
+    path_now: api
+    cadence: "매일 1회"
+    env: actions
+    automate_at: w1
+    notes: "서울 열린데이터광장 OA-20497. 종로구 문화행사 분할본(OA-12159)은 대조용."
+
+  - id: api-gov-benefit
+    group: 공공 API
+    org: "행정안전부"
+    name: "대한민국 공공서비스(혜택) 정보"
+    url: https://www.data.go.kr/data/15113968/openapi.do
+    url_checked: true
+    path: [api]
+    path_now: api
+    cadence: "매일 1회"
+    env: actions
+    automate_at: w1
+    notes: "정부24·보조금24 계열. 오퍼레이션 serviceList, serviceDetail, supportConditions. 종로구·서울시·전국 대상 사업을 구분해 넣는다."
+
+  # ── 2. 공공 API: 2주차부터 순차 ────────────────────────────────────
+  - id: api-local-welfare
+    group: 공공 API
+    org: "한국사회보장정보원"
+    name: "지자체복지서비스 (복지로 원천)"
+    url: https://www.data.go.kr/data/15108347/openapi.do
+    url_checked: true
+    path: [api]
+    path_now: manual
+    cadence: "매일 1회"
+    env: actions
+    automate_at: w2
+    notes: "개발계정 1일 1,000건, XML."
+
+  - id: api-central-welfare
+    group: 공공 API
+    org: "한국사회보장정보원"
+    name: "중앙부처복지서비스 (복지로 원천)"
+    url: null
+    url_checked: false
+    path: [api]
+    path_now: manual
+    cadence: "주 1회"
+    env: actions
+    automate_at: w2
+    notes: "공공데이터포털에서 데이터셋 번호를 확인할 것(15090532 로 기억하나 미확인)."
+
+  - id: api-seoul-welfare
+    group: 공공 API
+    org: "한국사회보장정보원 (서울 열린데이터광장 게시)"
+    name: "서울시 복지서비스 목록·상세"
+    url: null
+    url_checked: false
+    path: [api]
+    path_now: manual
+    cadence: "주 1회"
+    env: actions
+    automate_at: w2
+    notes: "서울 열린데이터광장에서 데이터셋 번호를 확인할 것. 지자체복지서비스와 내용이 겹치므로 중복 제거 필요."
+
+  - id: api-youth-policy
+    group: 공공 API
+    org: "한국고용정보원"
+    name: "온통청년 청년정책"
+    url: null
+    url_checked: false
+    path: [api]
+    path_now: manual
+    cadence: "주 1회"
+    env: actions
+    automate_at: later
+    notes: "청년 대상만."
+
+  - id: api-1365-volunteer
+    group: 공공 API
+    org: "행정안전부"
+    name: "1365 봉사참여정보서비스"
+    url: null
+    url_checked: false
+    path: [api]
+    path_now: manual
+    cadence: "주 1회"
+    env: actions
+    automate_at: later
+    notes: "자원봉사 모집. 구분은 benefit 의 세부 유형 '모집'."
+
+  - id: api-culture-portal
+    group: 공공 API
+    org: "문화체육관광부"
+    name: "문화포털 공연·전시·행사"
+    url: null
+    url_checked: false
+    path: [api]
+    path_now: manual
+    cadence: "매일 1회"
+    env: actions
+    automate_at: later
+
+  - id: api-tourapi
+    group: 공공 API
+    org: "한국관광공사"
+    name: "TourAPI 국문 관광정보 (행사정보 조회)"
+    url: null
+    url_checked: false
+    path: [api]
+    path_now: manual
+    cadence: "주 1회"
+    env: actions
+    automate_at: later
+    notes: "개발계정 1일 1,000건으로 확인됨(영문 서비스 페이지 기준). 국문 서비스 페이지는 미열람."
+
+  - id: api-kopis
+    group: 공공 API
+    org: "예술경영지원센터"
+    name: "KOPIS 공연예술통합전산망 Open API"
+    url: null
+    url_checked: false
+    path: [api]
+    path_now: manual
+    cadence: "주 1회"
+    env: actions
+    automate_at: later
+    notes: "kopis.or.kr 에서 키 발급. 공공데이터포털의 15097812 는 예매통계 API 이므로 쓰지 않는다. 무료·비예매 공연은 빠진다."
+
+  # ── 3. 대조용 표준데이터 (분기 1회) ────────────────────────────────
+  - id: std-festival
+    group: 대조용 표준데이터
+    org: "문화체육관광부"
+    name: "전국문화축제표준데이터"
+    url: https://www.data.go.kr/data/15013104/standard.do
+    url_checked: true
+    path: [api]
+    path_now: manual
+    cadence: "분기 1회"
+    env: actions
+    automate_at: later
+    notes: "누락 대조용. 항목을 직접 만들지 않고, 빠진 축제가 있는지 비교하는 데 쓴다."
+
+  - id: std-performance
+    group: 대조용 표준데이터
+    org: "미확인"
+    name: "공연행사정보 표준데이터"
+    url: null
+    url_checked: false
+    path: [api]
+    path_now: manual
+    cadence: "분기 1회"
+    env: actions
+    automate_at: later
+
+  - id: std-lifelong-learning
+    group: 대조용 표준데이터
+    org: "미확인"
+    name: "평생학습강좌 표준데이터"
+    url: null
+    url_checked: false
+    path: [api]
+    path_now: manual
+    cadence: "분기 1회"
+    env: actions
+    automate_at: later
+
+  # ── 4. 서울시 ──────────────────────────────────────────────────────
+  - id: seoul-notice
+    group: 서울시
+    org: "서울특별시"
+    name: "고시·공고"
+    url: https://www.seoul.go.kr/news/news_notice.do
+    url_checked: true
+    path: [feed, crawl]
+    path_now: manual
+    cadence: "하루 2회"
+    env: pc
+    automate_at: w2
+    robots_status: unknown
+    notes: "피드 게시판 번호 bbsNo=277. 피드가 실제로 작동하는지 먼저 확인. 열린데이터광장의 '서울시 고시공고 정보' 데이터셋은 종료 예정이므로 쓰지 않는다."
+
+  - id: seoul-press
+    group: 서울시
+    org: "서울특별시"
+    name: "보도자료"
+    url: https://www.seoul.go.kr/news/news_report.do
+    url_checked: true
+    path: [feed, crawl]
+    path_now: manual
+    cadence: "하루 2회"
+    env: pc
+    automate_at: w2
+    robots_status: unknown
+    notes: "피드 게시판 번호 bbsNo=158."
+
+  - id: seoul-district-news
+    group: 서울시
+    org: "서울특별시"
+    name: "자치구 주요뉴스"
+    url: https://www.seoul.go.kr/news/rssboard/list.do
+    url_checked: true
+    path: [feed, crawl]
+    path_now: manual
+    cadence: "매일 1회"
+    env: pc
+    automate_at: w2
+    robots_status: unknown
+    notes: "종로구 건만 거른다."
+
+  - id: seoul-culture-calendar
+    group: 서울시
+    org: "서울특별시"
+    name: "문화참여 달력"
+    url: https://www.seoul.go.kr/realmnews/culture/calendar.do
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: unknown
+
+  - id: seoul-realm-news
+    group: 서울시
+    org: "서울특별시"
+    name: "분야별 누리집 새소식 (문화, 복지, 경제 등)"
+    url: null
+    url_checked: false
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: unknown
+    notes: "분야별 주소를 실사에서 확정한다."
+
+  - id: seoul-seoulon
+    group: 서울시
+    org: "서울특별시"
+    name: "서울온"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: human
+    automate_at: never
+    notes: "기획서의 채널 목록에는 있으나 조사된 수집 경로가 없어 사람 확인으로 지정."
+
+  - id: seoul-kakao-channel
+    group: 서울시
+    org: "서울특별시"
+    name: "서울시 카카오톡 채널"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: never
+
+  # ── 5. 종로구 하위·산하 (실사 후 3곳부터 자동화) ───────────────────
+  - id: jongno-jachi
+    group: 종로구 하위·산하
+    org: "종로구"
+    name: "자치회관 프로그램"
+    url: https://jachi.jongno.go.kr/Program/Default.aspx
+    url_checked: true
+    path: [crawl]
+    path_now: manual
+    cadence: "매일 1회"
+    env: pc
+    automate_at: w2
+    robots_status: unknown
+    survey: pending
+
+  - id: jongno-edu-portal
+    group: 종로구 하위·산하
+    org: "종로구"
+    name: "종로교육포털"
+    url: https://lle.jongno.go.kr/site/main/program/list
+    url_checked: true
+    path: [crawl]
+    path_now: manual
+    cadence: "매일 1회"
+    env: pc
+    automate_at: w2
+    robots_status: unknown
+    survey: pending
+
+  - id: jongno-culture-platform
+    group: 종로구 하위·산하
+    org: "종로구"
+    name: "종로문화플랫폼"
+    url: https://culture.jongno.go.kr/media/ko/bbs/43/list.do?searchCl1=3
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "매일 1회"
+    env: pc
+    automate_at: w2
+    robots_status: unknown
+    survey: pending
+    notes: "robots.txt 재확인 필요."
+
+  - id: jongno-library
+    group: 종로구 하위·산하
+    org: "종로구"
+    name: "종로구립도서관 독서·문화 프로그램"
+    url: https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm
+    url_checked: true
+    path: [crawl]
+    path_now: manual
+    cadence: "매일 1회"
+    env: pc
+    automate_at: w2
+    robots_status: unknown
+    survey: pending
+
+  - id: jongno-jfac
+    group: 종로구 하위·산하
+    org: "종로문화재단"
+    name: "종로문화재단 공지·프로그램"
+    url: https://www.jfac.or.kr
+    url_checked: true
+    path: [crawl, inbox]
+    path_now: manual
+    cadence: "매일 1회"
+    env: pc
+    automate_at: w2
+    robots_status: unknown
+    survey: pending
+    notes: "뉴스레터가 있으면 수신함 구독을 함께 건다."
+
+  - id: jongno-ijongno
+    group: 종로구 하위·산하
+    org: "종로구시설관리공단"
+    name: "종로구시설관리공단 공지·강좌"
+    url: https://www.ijongno.co.kr
+    url_checked: true
+    path: [crawl, inbox]
+    path_now: manual
+    cadence: "매일 1회"
+    env: pc
+    automate_at: w2
+    robots_status: unknown
+    survey: pending
+
+  # ── 6. 종로구청 본 누리집·구의회 ───────────────────────────────────
+  - id: jongno-main
+    group: 종로구청
+    org: "종로구"
+    name: "종로구청 누리집 (고시공고, 새소식, 보도자료, 행사, 소식지)"
+    url: https://www.jongno.go.kr/portalMain.do
+    url_checked: true
+    path: [manual, request]
+    path_now: manual
+    cadence: "매일 1회 (평일)"
+    env: human
+    automate_at: never
+    robots_status: disallowed
+    notes: "자동 열람 거부가 관측됨. 자동 수집하지 않는다. 공공데이터 제공신청 결과에 따라 request 로 받는다."
+
+  - id: jongno-council
+    group: 종로구청
+    org: "종로구의회"
+    name: "구의회 공지·보도자료"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+
+  # ── 7. 광장·궁궐, 광역·국립 시설 ───────────────────────────────────
+  - id: gwanghwamun-square
+    group: 광장·시설
+    org: "서울특별시"
+    name: "광화문광장 누리집"
+    url: https://gwanghwamun.seoul.go.kr/ghm/main.do
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "매일 1회"
+    env: pc
+    automate_at: later
+    robots_status: unknown
+    notes: "광장 사용 일정이 있으면 민간 행사(공공 공간)의 1차 출처가 된다."
+
+  - id: royal-palaces
+    group: 광장·시설
+    org: "국가유산청 궁능유적본부"
+    name: "궁능유적본부 (경복궁 등) 공지·행사"
+    url: null
+    url_checked: false
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: unknown
+    notes: "행사용 Open API 는 찾지 못함."
+
+  - id: sejong-center
+    group: 광장·시설
+    org: "세종문화회관"
+    name: "세종문화회관 공연·전시"
+    url: null
+    url_checked: false
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: unknown
+
+  - id: museums
+    group: 광장·시설
+    org: "관내 박물관·미술관"
+    name: "국립민속박물관, 국립현대미술관, 대한민국역사박물관, 국립고궁박물관, 서울역사박물관, 서울공예박물관"
+    url: null
+    url_checked: false
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: unknown
+    notes: "실사할 때 기관마다 행을 나눈다."
+
+  # ── 8. 교육청 계열·복지 시설 ───────────────────────────────────────
+  - id: edu-libraries
+    group: 교육·복지 시설
+    org: "서울특별시교육청"
+    name: "종로도서관, 정독도서관, 교육지원청"
+    url: null
+    url_checked: false
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: unknown
+
+  - id: welfare-centers
+    group: 교육·복지 시설
+    org: "관내 복지·돌봄 시설"
+    name: "종합사회복지관, 노인·장애인복지관, 가족센터, 청소년시설, 육아종합지원센터"
+    url: null
+    url_checked: false
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: unknown
+    notes: "시설 목록은 사회복지시설정보 API 로 뽑고, 실사할 때 기관마다 행을 나눈다."
+
+  # ── 9. 공원·광장 관리 기관 ─────────────────────────────────────────
+  - id: space-permits
+    group: 공원·광장 관리 기관
+    org: "서울시·종로구 공원·광장 관리 부서"
+    name: "장소 사용 모집 공고, 사용 승인 내역"
+    url: null
+    url_checked: false
+    path: [request, crawl]
+    path_now: request
+    cadence: "월 1회"
+    env: human
+    automate_at: never
+    notes: "착수 전에 공공데이터 제공신청 또는 정보공개청구. 받으면 입력한다. 민간 행사(공공 공간)의 누락을 줄이는 핵심 경로."
+
+  # ── 10. 민간 주체의 공식 채널 ──────────────────────────────────────
+  - id: private-official-sites
+    group: 민간 주체
+    org: "대학, 상인회, 팝업 전용 공간, 갤러리"
+    name: "민간 주체의 공식 누리집"
+    url: null
+    url_checked: false
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: unknown
+    notes: "역추적으로 찾은 공식 채널을 여기에 행으로 추가한다(추가 경위: 역추적)."
+
+  - id: private-official-sns
+    group: 민간 주체
+    org: "주최 측·공간 운영사"
+    name: "주최 측·공간 운영사의 공식 SNS 계정"
+    url: null
+    url_checked: false
+    path: [api, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: actions
+    automate_at: later
+    notes: "인스타그램 공식 API 로 비즈니스·크리에이터 계정을 조회. 승인 전에는 사람이 점검."
+
+  # ── 11. 구청·시의 SNS ──────────────────────────────────────────────
+  - id: jongno-youtube
+    group: 기관 SNS
+    org: "종로구"
+    name: "종로구 유튜브 (종로TV)"
+    url: null
+    url_checked: false
+    path: [api]
+    path_now: manual
+    cadence: "매일 1회"
+    env: actions
+    automate_at: w3
+    notes: "공식 채널의 업로드 목록 조회. search.list 는 쓰지 않는다(1일 100회 한도)."
+
+  - id: jongno-blog
+    group: 기관 SNS
+    org: "종로구"
+    name: "종로구 블로그"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: never
+    notes: "네이버 블로그라면 자동 수집하지 않는다."
+
+  - id: jongno-instagram
+    group: 기관 SNS
+    org: "종로구"
+    name: "종로구 인스타그램"
+    url: null
+    url_checked: false
+    path: [api, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: actions
+    automate_at: later
+    notes: "공식 API 의 계정 조회가 되면 자동화, 안 되면 사람 점검."
+
+  - id: jongno-kakao-channel
+    group: 기관 SNS
+    org: "종로구"
+    name: "종로구 카카오톡 채널"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: never
+
+  # ── 12. 오프라인 ───────────────────────────────────────────────────
+  - id: offline-community-boards
+    group: 오프라인
+    org: "동 주민센터"
+    name: "주민센터 게시판"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "월 2회"
+    env: human
+    automate_at: never
+    notes: "사진 접수와 사용자 제보."
+
+  - id: offline-banners
+    group: 오프라인
+    org: "현장"
+    name: "현수막, 전단"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "수시"
+    env: human
+    automate_at: never
+    notes: "사진 접수와 사용자 제보."
+
+# ── 2단계 탐색 채널 (spot 별로 실행) ─────────────────────────────────
+discover_channels:
+  - id: web-search
+    name: "웹 검색"
+    status: on
+    automate_at: w2
+    cap: "월 3,000회"
+    notes: "검색 도구는 사람이 정한다(docs/07). 네이버·카카오 검색 API 는 약관 확인 전까지 자동으로 쓰지 않는다."
+  - id: press-feed
+    name: "뉴스·보도자료 피드"
+    status: on
+    automate_at: w2
+    notes: "기사 본문은 저장하지 않는다."
+  - id: naver-manual
+    name: "네이버 직접 검색 (사람)"
+    status: manual
+    automate_at: never
+    notes: "주 2~3회, 주요 spot."
+  - id: user-report
+    name: "사용자 제보"
+    status: on
+    automate_at: w3
+    notes: "한 항목에 1건까지만 센다."
+  - id: instagram-hashtag
+    name: "인스타그램 해시태그"
+    status: off
+    automate_at: later
+    cap: "7일간 해시태그 30개, 최근 24시간 게시물"
+    notes: "앱 검수 승인 후. 그 전에는 사람이 주요 해시태그를 점검. 몇 건이든 합쳐 1건."
+  - id: x-search
+    name: "X 검색"
+    status: off
+    automate_at: later
+    cap: "월 2,000건 (약 10달러)으로 시작, 50달러 이내"
+    notes: "개발자 계정 등록 후."
+
+# ── 수집하지 않는 것 (누락 대조에만 참고) ────────────────────────────
+not_collected:
+  - 당근 공공프로필, 당근 동네행사
+  - 팝업 정보 앱 등 민간 서비스의 데이터베이스
+  - 지역 커뮤니티, 단체 대화방
+  - 로그인해야 보이는 화면

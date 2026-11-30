@@ -1,0 +1,41 @@
+# 언론사 누리집 목록 (초안)
+#
+# 여기에 있는 호스트의 기사만 '언론 기사'로 센다(독립 출처 2건으로 충족하는 조건).
+# 한 줄에 호스트 하나. 하위 주소(news.example.co.kr)는 상위 호스트로 함께 인정한다.
+#
+# 이 목록은 초안이다. 운영자가 확인해 더하거나 뺀다.
+# 넣는 기준: 언론사로 등록된 매체이고, 기자 이름과 게재일이 기사에 표시된다.
+# 넣지 않는 것: 보도자료 배포 서비스, 기관 누리집, 블로그, 커뮤니티, 포털의 기사 묶음 화면.
+# 같은 보도자료를 옮긴 기사는 몇 건이든 1건으로 센다(판정 규칙).
+
+# 통신사
+yna.co.kr
+newsis.com
+news1.kr
+
+# 종합 일간지
+chosun.com
+joongang.co.kr
+donga.com
+hani.co.kr
+khan.co.kr
+hankookilbo.com
+seoul.co.kr
+kmib.co.kr
+segye.com
+munhwa.com
+
+# 방송
+kbs.co.kr
+imbc.com
+sbs.co.kr
+jtbc.co.kr
+ytn.co.kr
+
+# 경제지
+mk.co.kr
+hankyung.com
+mt.co.kr
+edaily.co.kr
+
+# 지역·구 단위 매체는 운영자가 추가한다

@@ -1,0 +1,139 @@
+# spot 사전 (초기 시드) — 시범 지역: 서울 종로구
+#
+# spot 은 2단계 탐색의 기준이 되는 공개 장소다. 개인의 집이나 사업장은 넣지 않는다.
+#
+#   grade            상(매일) | 중(주 3회) | 하(주 1회). 광장·상권은 상, 공원은 중으로 시작
+#   status           active(운영) | pending(확인 대기)
+#   aliases          확정한 별칭. 검색어에 쓴다
+#   alias_candidates 후보. 운영자가 확인해 aliases 로 옮기거나 지운다
+#   hashtags         확정한 해시태그 (# 없이)
+#   site             장소 운영 기관의 누리집. 모르면 null (지어내지 않는다)
+#   dong             행정동. 모르면 null. 운영자가 채운다
+#
+# 좌표는 여기에 두지 않는다. 좌표는 장소 사전(places.yaml)에 서울시 API·공공데이터의 값이나
+# 운영자가 입력한 값으로 넣는다. 지도 서비스의 주소→좌표 변환 결과는 저장하지 않는다.
+
+region: seoul-jongno
+
+spots:
+  - id: gwanghwamun-square
+    name: 광화문광장
+    type: 광장
+    grade: 상
+    status: active
+    aliases: []
+    alias_candidates: [광화문 광장, 세종대로 광장]
+    hashtags: [광화문광장]
+    site: https://gwanghwamun.seoul.go.kr/ghm/main.do
+    dong: null
+
+  - id: cheonggye-plaza
+    name: 청계광장
+    type: 광장
+    grade: 상
+    status: active
+    aliases: []
+    alias_candidates: [청계 광장]
+    hashtags: [청계광장]
+    site: null
+    dong: null
+    notes: "행정구역을 확인할 것. 종로구와 중구의 경계에 있다. 시범 지역에 넣을지는 운영자가 정한다."
+
+  - id: songhyeon-green-plaza
+    name: 열린송현녹지광장
+    type: 광장
+    grade: 상
+    status: active
+    aliases: []
+    alias_candidates: [열린송현, 송현광장, 송현동 부지, 송현녹지광장]
+    hashtags: [열린송현녹지광장]
+    site: null
+    dong: null
+
+  - id: gyeongbokgung-area
+    name: 경복궁 일대
+    type: 문화시설
+    grade: 상
+    status: active
+    aliases: []
+    alias_candidates: [경복궁]
+    hashtags: [경복궁]
+    site: null
+    dong: null
+
+  - id: marronnier-park
+    name: 마로니에공원
+    type: 공원
+    grade: 중
+    status: active
+    aliases: []
+    alias_candidates: [마로니에 공원, 대학로 마로니에공원]
+    hashtags: [마로니에공원]
+    site: null
+    dong: null
+
+  - id: naksan-park
+    name: 낙산공원
+    type: 공원
+    grade: 중
+    status: active
+    aliases: []
+    alias_candidates: [낙산 공원]
+    hashtags: [낙산공원]
+    site: null
+    dong: null
+
+  - id: insadong
+    name: 인사동
+    type: 상권
+    grade: 상
+    status: active
+    aliases: []
+    alias_candidates: [인사동길, 인사동 문화의거리]
+    hashtags: [인사동]
+    site: null
+    dong: null
+
+  - id: ikseondong
+    name: 익선동
+    type: 상권
+    grade: 상
+    status: active
+    aliases: []
+    alias_candidates: [익선동 한옥거리, 익선동 한옥마을]
+    hashtags: [익선동]
+    site: null
+    dong: null
+
+  - id: samcheong-bukchon
+    name: 삼청동·북촌
+    type: 상권
+    grade: 상
+    status: active
+    aliases: []
+    alias_candidates: [삼청동, 북촌, 북촌한옥마을]
+    hashtags: [삼청동, 북촌]
+    site: null
+    dong: null
+
+  - id: seochon
+    name: 서촌
+    type: 상권
+    grade: 상
+    status: active
+    aliases: []
+    alias_candidates: [서촌마을, 세종마을, 통인동, 누하동]
+    hashtags: [서촌]
+    site: null
+    dong: null
+
+  - id: gwangjang-market
+    name: 광장시장
+    type: 시장
+    grade: 상
+    status: active
+    aliases: []
+    alias_candidates: [광장 시장, 종로 광장시장]
+    hashtags: [광장시장]
+    site: null
+    dong: null
