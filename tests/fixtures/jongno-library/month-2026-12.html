@@ -1,0 +1,989 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=0,maximum-scale=10,user-scalable=yes">
+<meta http-equiv="imagetoolbar" content="no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>도서관 프로그램  페이지 | 종로구립도서관</title>
+<link rel="stylesheet" href="https://lib.jongno.go.kr/theme/basic/css/default.css?ver=210618">
+<link rel="stylesheet" href="https://lib.jongno.go.kr/js/font-awesome/css/font-awesome.min.css?ver=210618">
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css?ver=210618">
+<link rel="stylesheet" href="https://lib.jongno.go.kr/theme/basic/skin/outlogin/basic/style.css?ver=210618">
+<link rel="stylesheet" href="https://lib.jongno.go.kr/theme/basic/skin/board/culturelecture/style.css?ver=210618">
+<link rel="stylesheet" href="https://lib.jongno.go.kr/theme/basic/css/mobile.css?ver=210618">
+<!--[if lte IE 8]>
+<script src="https://lib.jongno.go.kr/js/html5.js"></script>
+<![endif]-->
+<script>
+// 자바스크립트에서 사용하는 전역변수 선언
+var g5_url       = "https://lib.jongno.go.kr";
+var g5_bbs_url   = "https://lib.jongno.go.kr/bbs";
+var g5_is_member = "";
+var g5_is_admin  = "";
+var g5_is_mobile = "";
+var g5_bo_table  = "ReadingPgm";
+var g5_sca       = "";
+var g5_editor    = "smarteditor2";
+var g5_cookie_domain = "";
+
+
+if(g5_is_member == 1){
+	var tid;
+	var timer = 1800;
+	var cnt = parseInt(timer);//초기값(초단위)
+	function counter_init() {
+		tid = setInterval("counter_run()", 1000);
+	}
+
+
+	function counter_run() {
+		cnt--;
+       // console.log(cnt);
+		if(cnt < 0) {
+			alert('개인정보를 위해 자동 로그아웃 되었습니다. 다시 한 번 로그인해 주시기 바랍니다.');
+			clearInterval(tid);
+			self.location = "/bbs/logout.php";
+		}
+	}
+	function time_format(s) {
+		var nHour=0;
+		var nMin=0;
+		var nSec=0;
+		if(s>0) {
+			nMin = parseInt(s/60);
+			nSec = s%60;
+
+			if(nMin>60) {
+				nHour = parseInt(nMin/60);
+				nMin = nMin%60;
+			}
+		} 
+		if(nSec<10) nSec = "0"+nSec;
+		if(nMin<10) nMin = "0"+nMin;
+
+		return ""+nHour+":"+nMin+":"+nSec;
+	}
+
+	function counter_reset(t) {
+		clearInterval(tid);
+		cnt = parseInt(t);
+		counter_init();
+	}
+	counter_init();
+
+	document.addEventListener('click', function(){
+		counter_reset(timer);
+	});
+
+	document.addEventListener('keydown', function(){
+		counter_reset(timer);
+	});
+
+}
+
+</script>
+
+<script src="https://lib.jongno.go.kr/js/jquery-1.12.4.min.js?ver=210618"></script>
+<script src="https://lib.jongno.go.kr/js/jquery-migrate-1.4.1.min.js?ver=210618"></script>
+<script src="https://lib.jongno.go.kr/js/jquery.menu.js?ver=210618"></script>
+<script src="https://lib.jongno.go.kr/js/common.js?ver=210618"></script>
+<script src="https://lib.jongno.go.kr/js/wrest.js?ver=210618"></script>
+<script src="https://lib.jongno.go.kr/js/placeholders.min.js?ver=210618"></script>
+<script src="//code.jquery.com/ui/1.12.1/jquery-ui.min.js" integrity="sha256-VazP97ZCwtekAsvgPBSUwPFKdrwD3unUfSGVYrahUqU=" crossorigin="anonymous"></script>
+<script src="https://lib.jongno.go.kr/theme/basic/js/menu.js?ver=210618"></script>
+</head>
+<body>
+
+<!-- 상단 시작 { -->
+<div id="hd">
+    <h1 id="hd_h1">도서관 프로그램  페이지</h1>
+    <div id="skip_to_container"><a href="#container">본문 바로가기</a></div>
+
+        <div class="header_top">
+        <div id="hd_wrapper">
+            <!-- <div id="logo">
+                <a href="https://lib.jongno.go.kr"><img src="https://lib.jongno.go.kr/img/logo.gif" alt="종로구립도서관"></a>
+            </div> -->
+        
+            <ul class="hd_login">        
+                                <li><a href="https://lib.jongno.go.kr/bbs/login.php">로그인</a></li>
+                <li><a href="https://lib.jongno.go.kr/menu/member/join01.php">회원가입</a></li>
+                
+            </ul>
+        </div>
+    </div>
+    <div class="header_search">
+        <div id="search_wrapper">
+            <div id="logo">
+                <a href="https://lib.jongno.go.kr"><img src="https://lib.jongno.go.kr/img/logo2.gif" alt="종로구립도서관"></a>
+            </div>
+            <div class="booksearch">
+                <form action="https://lib.jongno.go.kr/menu/subpage/subpage_02/sub01.php" type="get" >
+                    <input type="hidden" name="library" value="ALL">
+                    <input type="hidden" name="search_type" value="normal">
+                    <!-- <div class="booksearch_text">통합검색</div> -->
+                    <input type="text" name="search_value" id="booksearch_txt" />
+                    <input type="image" id="bookserch_img" src="https://lib.jongno.go.kr/img/main/find.gif" alt="검색" />
+                </form>
+            </div>
+        </div>
+        
+    </div>
+        <div class="header_middle sub_m">
+    
+        <button type="button" id="gnb_open" class="hd_opener navToggle" ><img src="https://lib.jongno.go.kr/img/m_menu.gif" alt="메뉴열기"><span class="sound_only"> 메뉴열기</span></button>
+		<div class="navClose" style="display: none;"></div>
+        <div class="navigation transform">
+            <div class="navigationMenu">
+                <div class="user"></div>
+                <div class="icons">
+                                            <a href="https://lib.jongno.go.kr/bbs/login.php"><!-- <img src="https://lib.jongno.go.kr/img/mobile/menu/logout.png" /> --><span>로그인</span></a>
+                                    </div>
+            </div>
+            <ul>
+                                    <li>
+                        <strong><!-- <img src="https://lib.jongno.go.kr/img/mobile/menu/mobile_card.png" /> -->도서관 안내</strong>
+                        <ul>
+                            									<li><a href="/menu/subpage/subpage_01/sub01.php" target="_self" >연혁</a></li>
+																	<li><a href="/menu/subpage/subpage_01/sub02.php" target="_self" >종로구 도서관 한눈에 보기</a></li>
+																	<li><a href="/menu/subpage/subpage_01/sub02_1_2.php" target="_self" >구립도서관 안내</a></li>
+																	<li><a href="/menu/subpage/subpage_01/sub03.php" target="_self" >회원가입</a></li>
+																	<li><a href="/menu/subpage/subpage_01/sub04.php" target="_self" >도서이용규정</a></li>
+								                            <li></li>
+                        </ul>
+                    </li>
+                                    <li>
+                        <strong><!-- <img src="https://lib.jongno.go.kr/img/mobile/menu/mobile_card.png" /> -->자료검색</strong>
+                        <ul>
+                            									<li><a href="/menu/subpage/subpage_02/sub01.php" target="_self" >통합검색</a></li>
+																	<li><a href="/menu/subpage/subpage_02/sub02.php" target="_self" >신착자료</a></li>
+																	<li><a href="/menu/subpage/subpage_02/sub06.php" target="_self" >인기도서</a></li>
+																	<li><a href="/menu/subpage/subpage_02/sub05.php" target="_self" >우리소리 음원 검색</a></li>
+																	<li><a href="/menu/subpage/subpage_02/sub07.php" target="_self" >희망도서 신청</a></li>
+								                            <li></li>
+                        </ul>
+                    </li>
+                                    <li>
+                        <strong><!-- <img src="https://lib.jongno.go.kr/img/mobile/menu/mobile_card.png" /> -->도서관 서비스</strong>
+                        <ul>
+                            									<li><a href="/menu/subpage/subpage_05/sub08.php" target="_self" >전자도서관</a></li>
+																	<li><a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm" target="_self" >도서관 프로그램</a></li>
+																	<li><a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=bookstart" target="_self" >북스타트</a></li>
+																	<li><a href="/menu/subpage/subpage_05/sub09.php" target="_self" >상호대차</a></li>
+																	<li><a href="/menu/subpage/subpage_05/sub07.php" target="_self" >책나래</a></li>
+																	<li><a href="/menu/subpage/subpage_05/sub01.php" target="_self" >책이음</a></li>
+																	<li><a href="https://lib.jongno.go.kr/menu/subpage/subpage_05/sub04.php" target="_self" >모바일회원증</a></li>
+								                            <li></li>
+                        </ul>
+                    </li>
+                                    <li>
+                        <strong><!-- <img src="https://lib.jongno.go.kr/img/mobile/menu/mobile_card.png" /> -->내서재</strong>
+                        <ul>
+                            									<li><a href="/menu/subpage/subpage_03/sub01.php" target="_self" >대출현황</a></li>
+																	<li><a href="/menu/subpage/subpage_03/sub13.php" target="_self" >상호대차현황</a></li>
+																	<li><a href="/menu/subpage/subpage_03/sub011.php" target="_self" >대출이력</a></li>
+																	<li><a href="/menu/subpage/subpage_03/sub07.php" target="_self" >예약현황</a></li>
+																	<li><a href="/menu/subpage/subpage_03/sub09.php" target="_self" >관심자료</a></li>
+																	<li><a href="/menu/subpage/subpage_03/sub02.php" target="_self" >나의신청정보</a></li>
+																	<li><a href="/menu/subpage/subpage_03/sub12.php" target="_self" >도서추천서비스</a></li>
+								                            <li></li>
+                        </ul>
+                    </li>
+                                    <li>
+                        <strong><!-- <img src="https://lib.jongno.go.kr/img/mobile/menu/mobile_card.png" /> -->참여공간</strong>
+                        <ul>
+                            									<li><a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=Notice" target="_self" >공지사항</a></li>
+																	<li><a href="https://lib.jongno.go.kr/menu/subpage/subpage_06/faq.php" target="_self" >자주하는질문</a></li>
+																	<li><a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=QnA" target="_self" >묻고답하기</a></li>
+								                            <li></li>
+                        </ul>
+                    </li>
+                				            </ul>
+        </div>
+        <nav id="gnb" class="hd_div">
+            <!-- <button type="button" id="gnb_close" class="hd_closer"><span class="sound_only">메뉴 닫기</span><i class="fa fa-times" aria-hidden="true"></i></button> -->
+			
+<aside id="ol_before" class="ol">
+    <h2>회원로그인</h2>
+    <a href="https://lib.jongno.go.kr/bbs/login.php" class="btn_b01">로그인</a>
+	<a href="https://lib.jongno.go.kr/bbs/register.php" class="btn_b02">회원가입</a>
+</aside>
+
+<!-- 로그인 전 외부로그인 끝 -->
+
+            <div class="gnb_wrap">
+                <ul id="gnb_1dul">
+                    <!-- <li class="gnb_1dli gnb_mnal"><button type="button" class="gnb_menu_btn" title="전체메뉴"><i class="fa fa-bars" aria-hidden="true"></i><span class="sound_only">전체메뉴열기</span></button></li> -->
+                                        <li class="gnb_1dli gnb_al_li_plus" style="z-index:999">
+                        <div class="gnb_form">
+                            <a onclick="go_href('/menu/subpage/subpage_01/sub01.php','1');" target="_self" class="gnb_1da">도서관 안내</a>
+                        </div>
+                      
+                    </li>
+                                        <li class="gnb_1dli gnb_al_li_plus" style="z-index:998">
+                        <div class="gnb_form">
+                            <a onclick="go_href('/menu/subpage/subpage_02/sub01.php','2');" target="_self" class="gnb_1da">자료검색</a>
+                        </div>
+                      
+                    </li>
+                                        <li class="gnb_1dli gnb_al_li_plus" style="z-index:997">
+                        <div class="gnb_form">
+                            <a onclick="go_href('/menu/subpage/subpage_05/sub08.php','3');" target="_self" class="gnb_1da">도서관 서비스</a>
+                        </div>
+                      
+                    </li>
+                                        <li class="gnb_1dli gnb_al_li_plus" style="z-index:996">
+                        <div class="gnb_form">
+                            <a onclick="go_href('/menu/subpage/subpage_03/sub01.php','4');" target="_self" class="gnb_1da">내서재</a>
+                        </div>
+                      
+                    </li>
+                                        <li class="gnb_1dli gnb_al_li_plus" style="z-index:995">
+                        <div class="gnb_form">
+                            <a onclick="go_href('https://lib.jongno.go.kr/bbs/board.php?bo_table=Notice','5');" target="_self" class="gnb_1da">참여공간</a>
+                        </div>
+                      
+                    </li>
+                                    </ul>
+                <div id="gnb_all">
+                    <!-- <h2>전체메뉴</h2> -->
+                    <ul class="gnb_al_ul">
+                                                <li class="gnb_al_li">
+                            <!-- <a href="/menu/subpage/subpage_01/sub01.php" target="_self" class="gnb_al_a">도서관 안내</a> -->
+                            <ul>
+									<li><a href="/menu/subpage/subpage_01/sub01.php" target="_self">연혁</a></li>
+																	<li><a href="/menu/subpage/subpage_01/sub02.php" target="_self">종로구 도서관 현황</a></li>
+																	<li><a href="/menu/subpage/subpage_01/sub03.php" target="_self">이용안내</a></li>
+								</ul>
+                        </li>
+                                                <li class="gnb_al_li">
+                            <!-- <a href="/menu/subpage/subpage_02/sub01.php" target="_self" class="gnb_al_a">자료검색</a> -->
+                            <ul>
+									<li><a href="/menu/subpage/subpage_02/sub01.php" target="_self">통합검색</a></li>
+																	<li><a href="/menu/subpage/subpage_02/sub02.php" target="_self">신착자료</a></li>
+																	<li><a href="/menu/subpage/subpage_02/sub06.php" target="_self">인기도서</a></li>
+																	<li><a href="/menu/subpage/subpage_02/sub05.php" target="_self">우리소리 음원 검색</a></li>
+																	<li><a href="/menu/subpage/subpage_02/sub07.php" target="_self">희망도서 신청</a></li>
+								</ul>
+                        </li>
+                                                <li class="gnb_al_li">
+                            <!-- <a href="/menu/subpage/subpage_05/sub08.php" target="_self" class="gnb_al_a">도서관 서비스</a> -->
+                            <ul>
+									<li><a href="/menu/subpage/subpage_05/sub08.php" target="_self">전자도서관</a></li>
+																	<li><a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm" target="_self">도서관 프로그램</a></li>
+																	<li><a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=bookstart" target="_self">북스타트</a></li>
+																	<li><a href="/menu/subpage/subpage_05/sub09.php" target="_self">상호대차</a></li>
+																	<li><a href="/menu/subpage/subpage_05/sub07.php" target="_self">책나래</a></li>
+																	<li><a href="/menu/subpage/subpage_05/sub01.php" target="_self">책이음</a></li>
+																	<li><a href="https://lib.jongno.go.kr/menu/subpage/subpage_05/sub04.php" target="_self">모바일회원증</a></li>
+								</ul>
+                        </li>
+                                                <li class="gnb_al_li">
+                            <!-- <a href="/menu/subpage/subpage_03/sub01.php" target="_self" class="gnb_al_a">내서재</a> -->
+                            <ul>
+									<li><a href="/menu/subpage/subpage_03/sub01.php" target="_self">도서이용정보</a></li>
+																	<li><a href="/menu/subpage/subpage_03/sub011.php" target="_self">대출이력</a></li>
+																	<li><a href="/menu/subpage/subpage_03/sub07.php" target="_self">예약현황</a></li>
+																	<li><a href="/menu/subpage/subpage_03/sub09.php" target="_self">관심자료</a></li>
+																	<li><a href="/menu/subpage/subpage_03/sub02.php" target="_self">나의신청정보</a></li>
+																	<li><a href="/menu/subpage/subpage_03/sub12.php" target="_self">도서추천서비스</a></li>
+								</ul>
+                        </li>
+                                                <li class="gnb_al_li">
+                            <!-- <a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=Notice" target="_self" class="gnb_al_a">참여공간</a> -->
+                            <ul>
+									<li><a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=Notice" target="_self">공지사항</a></li>
+																	<li><a href="https://lib.jongno.go.kr/menu/subpage/subpage_06/faq.php" target="_self">자주하는질문</a></li>
+																	<li><a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=QnA" target="_self">묻고답하기</a></li>
+								</ul>
+                        </li>
+                                            </ul>
+                    <!-- <button type="button" class="gnb_close_btn"><i class="fa fa-times" aria-hidden="true"></i></button> -->
+                </div>
+                <div id="gnb_all_bg"></div>
+            </div>
+        </nav>
+    </div>
+    
+    <script>
+    function go_href(href,code){
+        if (window.outerWidth >= 820) {
+            location.href = href;
+        }else{
+            $(".gnb_al_li").removeClass("active");
+            $(".gnb_al_li").eq(code-1).addClass("active");
+        }
+    }
+    
+    $(function () {
+        //폰트 크기 조정 위치 지정
+        var font_resize_class = get_cookie("ck_font_resize_add_class");
+        if( font_resize_class == 'ts_up' ){
+            $("#text_size button").removeClass("select");
+            $("#size_def").addClass("select");
+        } else if (font_resize_class == 'ts_up2') {
+            $("#text_size button").removeClass("select");
+            $("#size_up").addClass("select");
+        }
+
+        $(".hd_opener").on("click", function() {
+            var $this = $(this);
+            var $hd_layer = $this.next(".hd_div");
+
+            if($hd_layer.is(":visible")) {
+                $hd_layer.hide();
+                $this.find("span").text("열기");
+            } else {
+                var $hd_layer2 = $(".hd_div:visible");
+                $hd_layer2.prev(".hd_opener").find("span").text("열기");
+                $hd_layer2.hide();
+
+                $hd_layer.show();
+                $this.find("span").text("닫기");
+            }
+        });
+
+
+        $(".btn_gnb_op").click(function(){
+            $(this).toggleClass("btn_gnb_cl").next(".gnb_2dul").slideToggle(300);
+            
+        });
+
+        $(".hd_closer").on("click", function() {
+            var idx = $(".hd_closer").index($(this));
+            $(".hd_div:visible").hide();
+            $(".hd_opener:eq("+idx+")").find("span").text("열기");
+        });
+    });
+    if (window.outerWidth >= 820) {
+        
+    }else{
+        $(function(){
+            $(".gnb_menu_btn").click(function(){
+                $("#gnb_all, #gnb_all_bg").show();
+            });
+            $(".gnb_close_btn, #gnb_all_bg").click(function(){
+                $("#gnb_all, #gnb_all_bg").hide();
+            });
+        });
+        $("#container").on("click", function() {
+            $(".hd_div").hide();
+
+        });
+    }
+
+    </script>
+</div>
+<!-- } 상단 끝 -->
+
+
+
+<!-- 콘텐츠 시작 { -->
+<div id="wrapper">
+    <div id="container_wr">
+   
+    <div id="container">
+<style>
+	.align_left{
+		text-align: left !important;
+	}
+</style>
+<div id="subWrapper">
+	<div id="container">
+	
+
+<div id="left_menu">
+	<h3>도서관 서비스</h3>
+	<ul>
+                        <li ><a href="/menu/subpage/subpage_05/sub08.php" target="_self">전자도서관</a></li>
+                            <li class="active"><a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm" target="_self">도서관 프로그램</a></li>
+                            <li ><a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=bookstart" target="_self">북스타트</a></li>
+                            <li ><a href="/menu/subpage/subpage_05/sub09.php" target="_self">상호대차</a></li>
+                            <li ><a href="/menu/subpage/subpage_05/sub07.php" target="_self">책나래</a></li>
+                            <li ><a href="/menu/subpage/subpage_05/sub01.php" target="_self">책이음</a></li>
+                            <li ><a href="https://lib.jongno.go.kr/menu/subpage/subpage_05/sub04.php" target="_self">모바일회원증</a></li>
+            	</ul>
+</div>	<div id="subContent">
+        <div id="location">
+            <div class="location_title">
+                <h3>도서관 프로그램 </h3>
+            </div>
+            <div class="location_history">
+                홈  <span class="first_loc"> 도서관 서비스 </span>  <strong class="last_loc">도서관 프로그램 </strong>
+            </div>
+        </div>
+        <div class="main_con">
+                        <style>
+#calender{
+    margin-top: 35px;
+}
+#calender table {
+    border-collapse: collapse;
+    border-top:1px solid #777;
+}
+#calender tbody tr {
+    vertical-align: top;
+    text-align: left;
+}
+#calender th {
+    height: 50px;
+	color: #000;
+	border-left: 1px solid #ebebeb;
+	border-right: 1px solid #ebebeb;
+	border-bottom: 1px solid #ebebeb;
+	background: #f5f5f5;
+    font-weight: 400;
+}
+#calender th:first-child {
+	color: red;
+}
+#calender th:last-child {
+	color: blue;
+}
+#calender td {
+    min-height: 90px;
+    background-color: #fff;
+    border: 1px solid #ebebeb;
+	padding-bottom: 10px;
+}
+#calender td div {
+    padding-left: 7px;
+    padding-top: 3px;
+	font-size:14px;
+}
+#calender td div a{
+	
+}
+#calender .day {
+	padding-left: 5px;
+	/*font-weight: bold;*/
+}
+#calender .sat {
+	color: blue;
+}
+#calender .sun {
+	color: red;
+}
+#calender .gray {
+	background-color: #f5f5f5;
+}
+#calender .today {
+	background-color: #dbf1f9;
+}
+#datebar_wrap {
+	height: 80px;
+	position: relative;
+    margin-bottom: 20px;
+    border:3px solid #eee;
+    padding: 20px;
+}
+#datebar {
+	width: 200px;
+	height: 100%;
+	margin: 0 auto;
+	text-align: center;
+	font-weight: 500;
+    font-size: 26px;
+}
+#datebar {
+}
+#prev {
+	position: absolute;
+    top: 21px;
+    left: 327px;
+    font-size: 15px;
+    font-weight: bold;
+}
+#next {
+	position: absolute;
+    top: 21px;
+    right: 327px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+@media (max-width: 950px) {
+    #prev {
+        left: 20%;
+    }
+    #next{
+        right: 20%;
+    }
+}
+</style>
+<script>
+
+</script>
+ 
+
+
+
+<div id="calender">
+	<div id="datebar_wrap">
+		<div id="prev">
+			<!-- <a href="/bbs/board.php?bo_table=ReadingPgm&month=2025-12"><<</a> -->
+			<a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-11">
+                <img src="https://lib.jongno.go.kr/img/sub/calendar_left.gif" class="month_btn"  alt="이전달">
+            </a>
+		</div>
+		<div id="datebar">
+			<span id="year">2026년</span>
+			<span id="month">12월</span>
+		</div>
+		<div id="next">
+			<a href="/bbs/board.php?bo_table=ReadingPgm&month=2027-01">
+                <!-- <input type="button" value=">" class="month_btn"> -->
+                <img src="https://lib.jongno.go.kr/img/sub/calendar_rihgt.gif"  class="month_btn" alt="다음달">
+            </a>
+			<!-- <a href="/bbs/board.php?bo_table=ReadingPgm&month=2027-12">>></a> -->
+		</div>
+	</div>
+	<table width='100%' cellpadding='0' cellspacing='1'>
+		<colgroup>
+			<col width="14%"/>
+			<col width="14%"/>
+			<col width="14%"/>
+			<col width="14%"/>
+			<col width="14%"/>
+			<col width="14%"/>
+			<col width="14%"/>
+		</colgroup>
+		<thead>
+			<tr> 
+				<th>일</th> 
+				<th>월</th> 
+				<th>화</th> 
+				<th>수</th> 
+				<th>목</th> 
+				<th>금</th> 
+				<th>토</th> 
+			</tr> 
+		</thead>
+		<tr><td ></td><td ></td><td class="today"><span class="day ">1</span><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5733" class="schedule_subject">동아리모집</a></div><div><div class="ca_name lib_ar" style="background-color:#00a99d;color:white;">아름꿈</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5736" class="schedule_subject">독서동아리</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6212" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#54a6bd;color:white;">지혜</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6215" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6231" class="schedule_subject">영어그림책 Quiz</a></div><div><div class="ca_name " style="background-color:#c7b299;color:white;">평창</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6240" class="schedule_subject">독서활동-고양이카노</a></div><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6247" class="schedule_subject">종로역사탐험대</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6251" class="schedule_subject">[원화전시] 나나 올리브에게</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6252" class="schedule_subject">반짝이는 나의 추천책</a></div></td><td><span class="day ">2</span><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5733" class="schedule_subject">동아리모집</a></div><div><div class="ca_name lib_ar" style="background-color:#00a99d;color:white;">아름꿈</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5736" class="schedule_subject">독서동아리</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5916" class="schedule_subject">시낭독 필사 동아리</a></div><div><div class="ca_name " style="background-color:#54a6bd;color:white;">지혜</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5943" class="schedule_subject">고전 함께 읽기(초등 5,6학년)</a></div><div><div class="ca_name lib_ar" style="background-color:#be9272;color:white;">홍파랑</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6154" class="schedule_subject">토지</a></div><div><div class="ca_name " style="background-color:#f49ac1;color:white;">청운</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6201" class="schedule_subject">'2026 청운인문학당' <퇴근길...</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6212" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#54a6bd;color:white;">지혜</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6215" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6231" class="schedule_subject">영어그림책 Quiz</a></div><div><div class="ca_name " style="background-color:#c7b299;color:white;">평창</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6240" class="schedule_subject">독서활동-고양이카노</a></div><div><div class="ca_name " style="background-color:#54a6bd;color:white;">지혜</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6243" class="schedule_subject">노래로펴는마음</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6251" class="schedule_subject">[원화전시] 나나 올리브에게</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6252" class="schedule_subject">반짝이는 나의 추천책</a></div></td><td><span class="day ">3</span><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5733" class="schedule_subject">동아리모집</a></div><div><div class="ca_name lib_ar" style="background-color:#00a99d;color:white;">아름꿈</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5736" class="schedule_subject">독서동아리</a></div><div><div class="ca_name " style="background-color:#d98695;color:white;">도담</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6139" class="schedule_subject">꿈마루</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6212" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#54a6bd;color:white;">지혜</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6215" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#fdc689;color:white;">삼청</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6219" class="schedule_subject">깊이와 여백</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6231" class="schedule_subject">영어그림책 Quiz</a></div><div><div class="ca_name " style="background-color:#c7b299;color:white;">평창</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6240" class="schedule_subject">독서활동-고양이카노</a></div><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6247" class="schedule_subject">종로역사탐험대</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6251" class="schedule_subject">[원화전시] 나나 올리브에게</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6252" class="schedule_subject">반짝이는 나의 추천책</a></div></td><td><span class="day ">4</span><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5733" class="schedule_subject">동아리모집</a></div><div><div class="ca_name lib_ar" style="background-color:#00a99d;color:white;">아름꿈</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5736" class="schedule_subject">독서동아리</a></div><div><div class="ca_name " style="background-color:#d98695;color:white;">도담</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6142" class="schedule_subject">도담서당</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6212" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#54a6bd;color:white;">지혜</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6215" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6231" class="schedule_subject">영어그림책 Quiz</a></div><div><div class="ca_name " style="background-color:#c7b299;color:white;">평창</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6240" class="schedule_subject">독서활동-고양이카노</a></div><div><div class="ca_name " style="background-color:#c9cf61;color:white;">우리</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6241" class="schedule_subject">성인 겨울특강 <국악으로 얼쑤절쑤...</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6251" class="schedule_subject">[원화전시] 나나 올리브에게</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6252" class="schedule_subject">반짝이는 나의 추천책</a></div><div><div class="ca_name " style="background-color:#eb5b05;color:white;">창신</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6253" class="schedule_subject">개관 1주년 기념 행사</a></div></td><td><span class="day sat">5</span><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5733" class="schedule_subject">동아리모집</a></div><div><div class="ca_name lib_ar" style="background-color:#00a99d;color:white;">아름꿈</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5736" class="schedule_subject">독서동아리</a></div><div><div class="ca_name " style="background-color:#c9cf61;color:white;">우리</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6242" class="schedule_subject">어린이 겨울특강 <국악으로 얼쑤절...</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6251" class="schedule_subject">[원화전시] 나나 올리브에게</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6252" class="schedule_subject">반짝이는 나의 추천책</a></div></td></tr><tr><td><span class="day sun">6</span><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5733" class="schedule_subject">동아리모집</a></div><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6213" class="schedule_subject">AI크리에이터</a></div></td><td><span class="day ">7</span><div><div class="ca_name lib_ar" style="background-color:#00a99d;color:white;">아름꿈</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5736" class="schedule_subject">독서동아리</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5747" class="schedule_subject">일본그림책 동아리</a></div><div><div class="ca_name " style="background-color:#779159;color:white;">효자</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6209" class="schedule_subject">(재능기부)숫자 속에 사람이 있어...</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6212" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#54a6bd;color:white;">지혜</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6215" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6222" class="schedule_subject">'힐링 민화' 회원 모집</a></div><div><div class="ca_name " style="background-color:#c7b299;color:white;">평창</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6240" class="schedule_subject">독서활동-고양이카노</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6249" class="schedule_subject">크리스마스 나무오두막 무드등 만들...</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6251" class="schedule_subject">[원화전시] 나나 올리브에게</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6252" class="schedule_subject">반짝이는 나의 추천책</a></div></td><td><span class="day ">8</span><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5733" class="schedule_subject">동아리모집</a></div><div><div class="ca_name lib_ar" style="background-color:#00a99d;color:white;">아름꿈</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5736" class="schedule_subject">독서동아리</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6212" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#54a6bd;color:white;">지혜</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6215" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#c7b299;color:white;">평창</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6240" class="schedule_subject">독서활동-고양이카노</a></div><div><div class="ca_name " style="background-color:#779159;color:white;">효자</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6245" class="schedule_subject">(도서관 공작소)펜갈피 만들기</a></div><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6247" class="schedule_subject">종로역사탐험대</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6251" class="schedule_subject">[원화전시] 나나 올리브에게</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6252" class="schedule_subject">반짝이는 나의 추천책</a></div></td><td><span class="day ">9</span><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5733" class="schedule_subject">동아리모집</a></div><div><div class="ca_name lib_ar" style="background-color:#00a99d;color:white;">아름꿈</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5736" class="schedule_subject">독서동아리</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5916" class="schedule_subject">시낭독 필사 동아리</a></div><div><div class="ca_name " style="background-color:#54a6bd;color:white;">지혜</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5943" class="schedule_subject">고전 함께 읽기(초등 5,6학년)</a></div><div><div class="ca_name lib_ar" style="background-color:#be9272;color:white;">홍파랑</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6154" class="schedule_subject">토지</a></div><div><div class="ca_name " style="background-color:#f49ac1;color:white;">청운</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6201" class="schedule_subject">'2026 청운인문학당' <퇴근길...</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6212" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#54a6bd;color:white;">지혜</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6215" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#c7b299;color:white;">평창</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6240" class="schedule_subject">독서활동-고양이카노</a></div><div><div class="ca_name " style="background-color:#54a6bd;color:white;">지혜</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6243" class="schedule_subject">노래로펴는마음</a></div><div><div class="ca_name " style="background-color:#779159;color:white;">효자</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6245" class="schedule_subject">(도서관 공작소)펜갈피 만들기</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6251" class="schedule_subject">[원화전시] 나나 올리브에게</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6252" class="schedule_subject">반짝이는 나의 추천책</a></div></td><td><span class="day ">10</span><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5733" class="schedule_subject">동아리모집</a></div><div><div class="ca_name lib_ar" style="background-color:#00a99d;color:white;">아름꿈</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5736" class="schedule_subject">독서동아리</a></div><div><div class="ca_name " style="background-color:#d98695;color:white;">도담</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6139" class="schedule_subject">꿈마루</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6212" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#54a6bd;color:white;">지혜</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6215" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#fdc689;color:white;">삼청</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6219" class="schedule_subject">깊이와 여백</a></div><div><div class="ca_name " style="background-color:#c7b299;color:white;">평창</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6240" class="schedule_subject">독서활동-고양이카노</a></div><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6247" class="schedule_subject">종로역사탐험대</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6251" class="schedule_subject">[원화전시] 나나 올리브에게</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6252" class="schedule_subject">반짝이는 나의 추천책</a></div></td><td><span class="day ">11</span><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5733" class="schedule_subject">동아리모집</a></div><div><div class="ca_name lib_ar" style="background-color:#00a99d;color:white;">아름꿈</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5736" class="schedule_subject">독서동아리</a></div><div><div class="ca_name " style="background-color:#d98695;color:white;">도담</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6142" class="schedule_subject">도담서당</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6212" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#54a6bd;color:white;">지혜</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6215" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#c7b299;color:white;">평창</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6240" class="schedule_subject">독서활동-고양이카노</a></div><div><div class="ca_name " style="background-color:#c9cf61;color:white;">우리</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6241" class="schedule_subject">성인 겨울특강 <국악으로 얼쑤절쑤...</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6251" class="schedule_subject">[원화전시] 나나 올리브에게</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6252" class="schedule_subject">반짝이는 나의 추천책</a></div></td><td><span class="day sat">12</span><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5733" class="schedule_subject">동아리모집</a></div><div><div class="ca_name lib_ar" style="background-color:#00a99d;color:white;">아름꿈</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5736" class="schedule_subject">독서동아리</a></div><div><div class="ca_name lib_ar" style="background-color:#00a99d;color:white;">아름꿈</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6237" class="schedule_subject">토요시네마</a></div><div><div class="ca_name " style="background-color:#c9cf61;color:white;">우리</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6242" class="schedule_subject">어린이 겨울특강 <국악으로 얼쑤절...</a></div><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6246" class="schedule_subject">문학, 재즈를 만나다</a></div><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6248" class="schedule_subject">겨울 빛 공방</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6251" class="schedule_subject">[원화전시] 나나 올리브에게</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6252" class="schedule_subject">반짝이는 나의 추천책</a></div></td></tr><tr><td><span class="day sun">13</span><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5733" class="schedule_subject">동아리모집</a></div></td><td><span class="day ">14</span><div><div class="ca_name lib_ar" style="background-color:#00a99d;color:white;">아름꿈</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5736" class="schedule_subject">독서동아리</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5747" class="schedule_subject">일본그림책 동아리</a></div><div><div class="ca_name " style="background-color:#779159;color:white;">효자</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6209" class="schedule_subject">(재능기부)숫자 속에 사람이 있어...</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6212" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#54a6bd;color:white;">지혜</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6215" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6222" class="schedule_subject">'힐링 민화' 회원 모집</a></div><div><div class="ca_name " style="background-color:#c7b299;color:white;">평창</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6240" class="schedule_subject">독서활동-고양이카노</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6251" class="schedule_subject">[원화전시] 나나 올리브에게</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6252" class="schedule_subject">반짝이는 나의 추천책</a></div></td><td><span class="day ">15</span><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5733" class="schedule_subject">동아리모집</a></div><div><div class="ca_name lib_ar" style="background-color:#00a99d;color:white;">아름꿈</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5736" class="schedule_subject">독서동아리</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6212" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#54a6bd;color:white;">지혜</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6215" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#c7b299;color:white;">평창</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6240" class="schedule_subject">독서활동-고양이카노</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6251" class="schedule_subject">[원화전시] 나나 올리브에게</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6252" class="schedule_subject">반짝이는 나의 추천책</a></div></td><td><span class="day ">16</span><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5733" class="schedule_subject">동아리모집</a></div><div><div class="ca_name lib_ar" style="background-color:#00a99d;color:white;">아름꿈</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5736" class="schedule_subject">독서동아리</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5916" class="schedule_subject">시낭독 필사 동아리</a></div><div><div class="ca_name " style="background-color:#54a6bd;color:white;">지혜</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5943" class="schedule_subject">고전 함께 읽기(초등 5,6학년)</a></div><div><div class="ca_name lib_ar" style="background-color:#be9272;color:white;">홍파랑</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6154" class="schedule_subject">토지</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6212" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#54a6bd;color:white;">지혜</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6215" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6251" class="schedule_subject">[원화전시] 나나 올리브에게</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6252" class="schedule_subject">반짝이는 나의 추천책</a></div></td><td><span class="day ">17</span><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5733" class="schedule_subject">동아리모집</a></div><div><div class="ca_name lib_ar" style="background-color:#00a99d;color:white;">아름꿈</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5736" class="schedule_subject">독서동아리</a></div><div><div class="ca_name " style="background-color:#d98695;color:white;">도담</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6139" class="schedule_subject">꿈마루</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6212" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#54a6bd;color:white;">지혜</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6215" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6251" class="schedule_subject">[원화전시] 나나 올리브에게</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6252" class="schedule_subject">반짝이는 나의 추천책</a></div></td><td><span class="day ">18</span><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5733" class="schedule_subject">동아리모집</a></div><div><div class="ca_name lib_ar" style="background-color:#00a99d;color:white;">아름꿈</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5736" class="schedule_subject">독서동아리</a></div><div><div class="ca_name " style="background-color:#d98695;color:white;">도담</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6142" class="schedule_subject">도담서당</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6212" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#54a6bd;color:white;">지혜</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6215" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#c9cf61;color:white;">우리</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6241" class="schedule_subject">성인 겨울특강 <국악으로 얼쑤절쑤...</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6251" class="schedule_subject">[원화전시] 나나 올리브에게</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6252" class="schedule_subject">반짝이는 나의 추천책</a></div></td><td><span class="day sat">19</span><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5733" class="schedule_subject">동아리모집</a></div><div><div class="ca_name lib_ar" style="background-color:#00a99d;color:white;">아름꿈</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5736" class="schedule_subject">독서동아리</a></div><div><div class="ca_name " style="background-color:#c9cf61;color:white;">우리</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6242" class="schedule_subject">어린이 겨울특강 <국악으로 얼쑤절...</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6250" class="schedule_subject">마음을 담은 병 </a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6251" class="schedule_subject">[원화전시] 나나 올리브에게</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6252" class="schedule_subject">반짝이는 나의 추천책</a></div></td></tr><tr><td><span class="day sun">20</span><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5733" class="schedule_subject">동아리모집</a></div></td><td><span class="day ">21</span><div><div class="ca_name lib_ar" style="background-color:#00a99d;color:white;">아름꿈</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5736" class="schedule_subject">독서동아리</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5747" class="schedule_subject">일본그림책 동아리</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6212" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#54a6bd;color:white;">지혜</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6215" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6222" class="schedule_subject">'힐링 민화' 회원 모집</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6251" class="schedule_subject">[원화전시] 나나 올리브에게</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6252" class="schedule_subject">반짝이는 나의 추천책</a></div></td><td><span class="day ">22</span><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5733" class="schedule_subject">동아리모집</a></div><div><div class="ca_name lib_ar" style="background-color:#00a99d;color:white;">아름꿈</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5736" class="schedule_subject">독서동아리</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6212" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#54a6bd;color:white;">지혜</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6215" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6251" class="schedule_subject">[원화전시] 나나 올리브에게</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6252" class="schedule_subject">반짝이는 나의 추천책</a></div></td><td><span class="day ">23</span><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5733" class="schedule_subject">동아리모집</a></div><div><div class="ca_name lib_ar" style="background-color:#00a99d;color:white;">아름꿈</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5736" class="schedule_subject">독서동아리</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5916" class="schedule_subject">시낭독 필사 동아리</a></div><div><div class="ca_name " style="background-color:#54a6bd;color:white;">지혜</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5943" class="schedule_subject">고전 함께 읽기(초등 5,6학년)</a></div><div><div class="ca_name lib_ar" style="background-color:#be9272;color:white;">홍파랑</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6154" class="schedule_subject">토지</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6212" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#54a6bd;color:white;">지혜</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6215" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6251" class="schedule_subject">[원화전시] 나나 올리브에게</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6252" class="schedule_subject">반짝이는 나의 추천책</a></div></td><td><span class="day ">24</span><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5733" class="schedule_subject">동아리모집</a></div><div><div class="ca_name lib_ar" style="background-color:#00a99d;color:white;">아름꿈</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5736" class="schedule_subject">독서동아리</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6212" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#54a6bd;color:white;">지혜</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6215" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6251" class="schedule_subject">[원화전시] 나나 올리브에게</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6252" class="schedule_subject">반짝이는 나의 추천책</a></div></td><td><span class="day ">25</span><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5733" class="schedule_subject">동아리모집</a></div><div><div class="ca_name lib_ar" style="background-color:#00a99d;color:white;">아름꿈</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5736" class="schedule_subject">독서동아리</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6212" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#54a6bd;color:white;">지혜</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6215" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6251" class="schedule_subject">[원화전시] 나나 올리브에게</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6252" class="schedule_subject">반짝이는 나의 추천책</a></div></td><td><span class="day sat">26</span><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5733" class="schedule_subject">동아리모집</a></div><div><div class="ca_name lib_ar" style="background-color:#00a99d;color:white;">아름꿈</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5736" class="schedule_subject">독서동아리</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6251" class="schedule_subject">[원화전시] 나나 올리브에게</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6252" class="schedule_subject">반짝이는 나의 추천책</a></div></td></tr><tr><td><span class="day sun">27</span><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5733" class="schedule_subject">동아리모집</a></div></td><td><span class="day ">28</span><div><div class="ca_name lib_ar" style="background-color:#00a99d;color:white;">아름꿈</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5736" class="schedule_subject">독서동아리</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5747" class="schedule_subject">일본그림책 동아리</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6212" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#54a6bd;color:white;">지혜</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6215" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6222" class="schedule_subject">'힐링 민화' 회원 모집</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6251" class="schedule_subject">[원화전시] 나나 올리브에게</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6252" class="schedule_subject">반짝이는 나의 추천책</a></div></td><td><span class="day ">29</span><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5733" class="schedule_subject">동아리모집</a></div><div><div class="ca_name lib_ar" style="background-color:#00a99d;color:white;">아름꿈</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5736" class="schedule_subject">독서동아리</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6212" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#54a6bd;color:white;">지혜</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6215" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6251" class="schedule_subject">[원화전시] 나나 올리브에게</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6252" class="schedule_subject">반짝이는 나의 추천책</a></div></td><td><span class="day ">30</span><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5733" class="schedule_subject">동아리모집</a></div><div><div class="ca_name lib_ar" style="background-color:#00a99d;color:white;">아름꿈</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5736" class="schedule_subject">독서동아리</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5916" class="schedule_subject">시낭독 필사 동아리</a></div><div><div class="ca_name " style="background-color:#54a6bd;color:white;">지혜</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5943" class="schedule_subject">고전 함께 읽기(초등 5,6학년)</a></div><div><div class="ca_name lib_ar" style="background-color:#be9272;color:white;">홍파랑</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6154" class="schedule_subject">토지</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6212" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#54a6bd;color:white;">지혜</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6215" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6251" class="schedule_subject">[원화전시] 나나 올리브에게</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6252" class="schedule_subject">반짝이는 나의 추천책</a></div></td><td><span class="day ">31</span><div><div class="ca_name " style="background-color:#6dcff6;color:white;">국학</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5733" class="schedule_subject">동아리모집</a></div><div><div class="ca_name lib_ar" style="background-color:#00a99d;color:white;">아름꿈</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=5736" class="schedule_subject">독서동아리</a></div><div><div class="ca_name " style="background-color:#7accc8;color:white;">혜화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6212" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#54a6bd;color:white;">지혜</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6215" class="schedule_subject">원화전시</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6251" class="schedule_subject">[원화전시] 나나 올리브에게</a></div><div><div class="ca_name " style="background-color:#a3d39c;color:white;">이화</div><a href="/bbs/board.php?bo_table=ReadingPgm&month=2026-12&wr_id=6252" class="schedule_subject">반짝이는 나의 추천책</a></div></td><td ></td><td ></td></tr>	</table>
+</div>
+
+
+
+
+
+<!-- 게시판 목록 시작 { -->
+<div id="bo_list" style="width:100%">
+
+    <!-- 게시판 카테고리 시작 { -->
+        <nav id="bo_cate">
+        <h2>도서관 프로그램 카테고리</h2>
+        <ul id="bo_cate_ul">
+                    </ul>
+    </nav>
+        <!-- } 게시판 카테고리 끝 -->
+    
+    <form name="fboardsearch" id="fboardsearch" method="get" action="/bbs/board.php" >
+    
+    <input type="hidden" name="bo_table" value="ReadingPgm">
+    <input type="hidden" name="sfl" value="">
+    <input type="hidden" name="stx" value="">
+    <input type="hidden" name="spt" value="">
+    <input type="hidden" name="sca" value="">
+    <input type="hidden" name="sst" value="wr_num, wr_reply">
+    <input type="hidden" name="sod" value="">
+    <input type="hidden" name="page" value="1">
+	<input type="hidden" name="typepage" value="">
+	<input type="hidden" name="type" value="">
+
+    <input type="hidden" name="sw" value="">
+<!-- 게시판 검색 시작 { -->
+<div class="btn_area">
+    <span style="cursor:pointer;" ><input type="button" onclick="change_form('thumbnail');" value="열거형" class="btn_culture active"></span>
+    <span style="cursor:pointer;" ><input type="button" value="테이블형" onclick="change_form('table');" class="btn_culture " ></span>
+</div>
+<div id="bo_list_total">
+    <span> 총 <strong>1,770</strong>건</span>
+     (<strong>1</strong> /354  페이지)
+</div>
+<div id="bo_btn_top">
+        <input type="hidden" name="bo_table" value="ReadingPgm">
+    <div class="select_search">
+		<select name="sca" class="sts01 m_lib">
+			<option value=''>전체</option>
+			<option value="청운문학도서관">청운문학도서관</option>
+<option value="어린이청소년 국학도서관">어린이청소년 국학도서관</option>
+<option value="창신소담도서관">창신소담도서관</option>
+<option value="아름꿈 도서관">아름꿈 도서관</option>
+<option value="삼청공원 숲속도서관">삼청공원 숲속도서관</option>
+<option value="우리소리도서관">우리소리도서관</option>
+<option value="통인 어린이 작은도서관">통인 어린이 작은도서관</option>
+<option value="도담도담 한옥도서관">도담도담 한옥도서관</option>
+<option value="청운효자동 북카페">청운효자동 북카페</option>
+<option value="꿈꾸는 평창동 작은도서관">꿈꾸는 평창동 작은도서관</option>
+<option value="무악다솜방">무악다솜방</option>
+<option value="홍파랑 북카페">홍파랑 북카페</option>
+<option value="지혜만들기 작은도서관">지혜만들기 작은도서관</option>
+<option value="이화마을 작은도서관">이화마을 작은도서관</option>
+<option value="혜화마을 북카페">혜화마을 북카페</option>
+<option value="창이 작은도서관">창이 작은도서관</option>
+<option value="숭인마루 작은도서관">숭인마루 작은도서관</option>
+<option value="작은도서관 삼봉서랑">작은도서관 삼봉서랑</option>
+		</select>
+
+		<label for="sfl" class="sound_only">검색대상</label>
+		<select name="sfl" id="sfl" class="sts01 m_slf">
+			<option value="wr_subject"> 제목</option>
+			<option value="wr_content">내용</option>
+			<option value="wr_subject||wr_content">제목+내용</option>
+
+		</select>
+	</div>
+	<div class="input_search">
+		<label for="stx" class="sound_only">검색어<strong class="sound_only"> 필수</strong></label>
+		<input type="text" name="stx" value=""  id="stx" class="frm_input m_txt" size="15" maxlength="20">
+			<input type="submit" class="board_search" value="검색" title="검색">
+	</div>
+    </form>
+</div>
+<!-- } 게시판 검색 끝 -->
+
+        <article id="bo_v" style="width:100%">
+            <section id="bo_v_info">
+                <h2>페이지 정보</h2>
+                <div class="thumbnail">
+                    <a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&amp;wr_id=6253"><img src='https://lib.jongno.go.kr/data/editor/2611/thumb-2d56bb971163b9943f569a9517875c2a_1795847677_0388_230x310.png' alt='개관 1주년 기념 행사' onerror='this.src="https://lib.jongno.go.kr/img/main/no_image.png"' ></a>
+                </div>
+                <div class="culturelecture_view">
+                    <h3 class="culturelecture_subject"><a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&amp;wr_id=6253"> <span>[ 창신소담도서관 ]</span> 개관 1주년 기념 행사</a></h3>
+                    <h3><strong>신청기간</strong>:&nbsp;&nbsp; 2026-11-28 ~ 2026-12-03</h3>
+                    <h3><strong>강좌장소</strong>:&nbsp;&nbsp; 창신소담도서관</h3>
+                    <h3><strong>강좌기간</strong>:&nbsp;&nbsp; 2026-12-04 ~ 2026-12-04</h3>
+                    <h3><strong>강좌시간</strong>:&nbsp;&nbsp; 00:00 ~ 00:00</h3>
+                    <h3>
+                        <strong>강좌요일</strong>:&nbsp;&nbsp; 
+                    
+                        금요일                    </h3>
+                    <h3><strong>정 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 원</strong>:&nbsp;&nbsp; 100명</h3>
+                </div>
+            </section>
+
+
+
+        </article>
+    
+        <article id="bo_v" style="width:100%">
+            <section id="bo_v_info">
+                <h2>페이지 정보</h2>
+                <div class="thumbnail">
+                    <a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&amp;wr_id=6252"><img src='https://lib.jongno.go.kr/data/file/ReadingPgm/thumb-3389938342_ZEAks2Mi_9f7edbcb28326dee48a7eb879838e10c5663b591_230x310.jpg' alt='반짝이는 나의 추천책' onerror='this.src="https://lib.jongno.go.kr/img/main/no_image.png"' ></a>
+                </div>
+                <div class="culturelecture_view">
+                    <h3 class="culturelecture_subject"><a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&amp;wr_id=6252"> <span>[ 이화마을 작은도서관 ]</span> 반짝이는 나의 추천책</a></h3>
+                    <h3><strong>신청기간</strong>:&nbsp;&nbsp; 2026-11-27 ~ 2026-12-31</h3>
+                    <h3><strong>강좌장소</strong>:&nbsp;&nbsp; 어린이열람실</h3>
+                    <h3><strong>강좌기간</strong>:&nbsp;&nbsp; 2026-11-27 ~ 2026-12-31</h3>
+                    <h3><strong>강좌시간</strong>:&nbsp;&nbsp; 상시</h3>
+                    <h3>
+                        <strong>강좌요일</strong>:&nbsp;&nbsp; 
+                    
+                        월요일,화요일,수요일,목요일,금요일,토요일                    </h3>
+                    <h3><strong>정 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 원</strong>:&nbsp;&nbsp; 00명</h3>
+                </div>
+            </section>
+
+
+
+        </article>
+    
+        <article id="bo_v" style="width:100%">
+            <section id="bo_v_info">
+                <h2>페이지 정보</h2>
+                <div class="thumbnail">
+                    <a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&amp;wr_id=6251"><img src='https://lib.jongno.go.kr/data/file/ReadingPgm/thumb-3389938342_PxCGtDBm_9dfbd7d106d8581de284037c27dad5953969a60c_230x310.jpg' alt='[원화전시] 나나 올리브에게' onerror='this.src="https://lib.jongno.go.kr/img/main/no_image.png"' ></a>
+                </div>
+                <div class="culturelecture_view">
+                    <h3 class="culturelecture_subject"><a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&amp;wr_id=6251"> <span>[ 이화마을 작은도서관 ]</span> [원화전시] 나나 올리브에게</a></h3>
+                    <h3><strong>신청기간</strong>:&nbsp;&nbsp; 2026-11-27 ~ 2026-12-31</h3>
+                    <h3><strong>강좌장소</strong>:&nbsp;&nbsp; 이화마을작은도서관</h3>
+                    <h3><strong>강좌기간</strong>:&nbsp;&nbsp; 2026-11-27 ~ 2026-12-31</h3>
+                    <h3><strong>강좌시간</strong>:&nbsp;&nbsp; 상시</h3>
+                    <h3>
+                        <strong>강좌요일</strong>:&nbsp;&nbsp; 
+                    
+                        월요일,화요일,수요일,목요일,금요일,토요일                    </h3>
+                    <h3><strong>정 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 원</strong>:&nbsp;&nbsp; 00명</h3>
+                </div>
+            </section>
+
+
+
+        </article>
+    
+        <article id="bo_v" style="width:100%">
+            <section id="bo_v_info">
+                <h2>페이지 정보</h2>
+                <div class="thumbnail">
+                    <a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&amp;wr_id=6250"><img src='https://lib.jongno.go.kr/data/file/ReadingPgm/thumb-3389938342_aR5fy0ML_a8a91b19ef57c1f339eae644b63fbed4be5d6e9f_230x310.jpg' alt='가족체험프로그램: 마음을 담은 병' onerror='this.src="https://lib.jongno.go.kr/img/main/no_image.png"' ></a>
+                </div>
+                <div class="culturelecture_view">
+                    <h3 class="culturelecture_subject"><a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&amp;wr_id=6250"> <span>[ 이화마을 작은도서관 ]</span> 가족체험프로그램: 마음을 담은 병</a></h3>
+                    <h3><strong>신청기간</strong>:&nbsp;&nbsp; 2026-11-27 ~ 2026-12-18</h3>
+                    <h3><strong>강좌장소</strong>:&nbsp;&nbsp; 이화마을작은도서관</h3>
+                    <h3><strong>강좌기간</strong>:&nbsp;&nbsp; 2026-12-19 ~ 2026-12-19</h3>
+                    <h3><strong>강좌시간</strong>:&nbsp;&nbsp; 15:00 ~ 17:00</h3>
+                    <h3>
+                        <strong>강좌요일</strong>:&nbsp;&nbsp; 
+                    
+                        토요일                    </h3>
+                    <h3><strong>정 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 원</strong>:&nbsp;&nbsp; 8명</h3>
+                </div>
+            </section>
+
+
+
+        </article>
+    
+        <article id="bo_v" style="width:100%">
+            <section id="bo_v_info">
+                <h2>페이지 정보</h2>
+                <div class="thumbnail">
+                    <a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&amp;wr_id=6249"><img src='https://lib.jongno.go.kr/data/file/ReadingPgm/thumb-2948659529_ijfz4HNP_bcc466044b3667e11eccd8e2d15b18ae758cda93_230x310.jpg' alt='나무오두막 무드등 만들기' onerror='this.src="https://lib.jongno.go.kr/img/main/no_image.png"' ></a>
+                </div>
+                <div class="culturelecture_view">
+                    <h3 class="culturelecture_subject"><a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&amp;wr_id=6249"> <span>[ 혜화마을 북카페 ]</span> 나무오두막 무드등 만들기</a></h3>
+                    <h3><strong>신청기간</strong>:&nbsp;&nbsp; 2026-11-27 ~ 2026-12-07</h3>
+                    <h3><strong>강좌장소</strong>:&nbsp;&nbsp; 혜화마을 북카페</h3>
+                    <h3><strong>강좌기간</strong>:&nbsp;&nbsp; 2026-12-07 ~ 2026-12-07</h3>
+                    <h3><strong>강좌시간</strong>:&nbsp;&nbsp; 15:00 ~ 17:30</h3>
+                    <h3>
+                        <strong>강좌요일</strong>:&nbsp;&nbsp; 
+                    
+                        월요일                    </h3>
+                    <h3><strong>정 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 원</strong>:&nbsp;&nbsp; 8명</h3>
+                </div>
+            </section>
+
+
+
+        </article>
+    
+<script>
+    
+function change_form(s_type){
+    document.fboardsearch.type.value = s_type;
+    document.fboardsearch.typepage.value = '1';
+    document.fboardsearch.submit();
+}
+
+</script>
+
+
+<!-- 페이지 -->
+<nav class="pg_wrap"><span class="pg"><span class="sound_only">열린</span><strong class="pg_current">1</strong><span class="sound_only">페이지</span>
+<a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&amp;page=2" class="pg_page">2<span class="sound_only">페이지</span></a>
+<a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&amp;page=3" class="pg_page">3<span class="sound_only">페이지</span></a>
+<a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&amp;page=4" class="pg_page">4<span class="sound_only">페이지</span></a>
+<a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&amp;page=5" class="pg_page">5<span class="sound_only">페이지</span></a>
+<a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&amp;page=6" class="pg_page">6<span class="sound_only">페이지</span></a>
+<a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&amp;page=7" class="pg_page">7<span class="sound_only">페이지</span></a>
+<a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&amp;page=8" class="pg_page">8<span class="sound_only">페이지</span></a>
+<a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&amp;page=9" class="pg_page">9<span class="sound_only">페이지</span></a>
+<a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&amp;page=10" class="pg_page">10<span class="sound_only">페이지</span></a>
+<a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&amp;page=11" class="pg_page pg_next">다음</a>
+<a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&amp;page=354" class="pg_page pg_end">맨끝</a>
+</span></nav>    <ul class="btn_bo_user">
+                    </ul>
+
+<!-- } 게시판 목록 끝 -->
+		    </div>
+		</div>
+	</div>
+</div>
+
+
+    </div>
+</div>
+
+</div>
+<!-- } 콘텐츠 끝 -->
+
+<hr>
+
+<!-- 하단 시작 { -->
+<div id="ft">
+
+   
+    <div id="ft_lib_info">
+        <ul>
+           <li>
+                <dl>
+                    <dt>청운문학도서관</dt>
+                    <dd>070-4680-4032</dd>
+                    <dd>자하문로36길 40</dd>
+                </dl>
+                <dl>
+                    <dt>어린이청소년 국학도서관</dt>
+                    <dd>02-747-8335</dd>
+                    <dd>명륜길 26</dd>
+                </dl>
+                <dl>
+                    <dt>창신소담도서관</dt>
+                    <dd>02-3672-0234</dd>
+                    <dd>창신길 83</dd>
+                </dl>
+                <dl>
+                    <dt>아름꿈 도서관</dt>
+                    <dd>02-2237-6644</dd>
+                    <dd>종로58가길 19</dd>
+                </dl>
+				 <dl>
+                    <dt>삼청공원 숲속도서관</dt>
+				    <dd>02-734-3900</dd>
+					<dd>북촌로 134-3 삼청공원 내</dd>
+                </dl>
+                <dl>
+                    <dt>우리소리도서관</dt>
+                    <dd>070-4550-5015</dd>
+                    <dd> 삼일대로30길 47 (종로1.2.3.4가동주민센터 4,5층)</dd>
+                </dl>
+                <dl>
+                    <dt>통인 어린이 작은도서관</dt>
+                    <dd>02-739-8444</dd>
+                    <dd>자하문로13길 20</dd>
+                </dl>
+				 <dl>
+                    <dt>도담도담 한옥도서관</dt>
+                    <dd>02-928-1133</dd>
+                    <dd> 숭인동길 43</dd>
+                </dl>
+				 <dl>
+                    <dt>청운효자동 북카페</dt>
+                    <dd>02-2148-5020</dd>
+                    <dd>자하문로 92 (청운효자동주민센터 2층)</dd>
+                </dl>
+			    </li>
+
+
+            <li>
+				<dl>
+                    <dt>꿈꾸는 평창동 작은도서관</dt>
+                    <dd>02-2148-5140</dd>
+                    <dd>평창문화로 65 (평창동주민센터 2층)</dd>
+                </dl>
+			 <dl>
+                    <dt>무악다솜방</dt>
+                    <dd>02-2148-5164</dd>
+                    <dd> 통일로14길 36 (무악동주민센터 2층)</dd>
+                </dl>
+				 <dl>
+                    <dt>홍파랑 북카페</dt>
+                    <dd>02-2148-5197</dd>
+                    <dd>송월길 154 (교남동주민센터 2층)</dd>
+                </dl>
+				<dl>
+                    <dt>지혜만들기 작은도서관</dt>
+                    <dd>02-2148-5285</dd>
+                    <dd>종로35가길 19 (종로5.6가동주민센터 3층)</dd>
+                </dl>
+                <dl>
+                    <dt>이화마을 작은도서관</dt>
+                    <dd>02-2148-5309</dd>
+                    <dd>이화장길 33 (이화동주민센터 2층)</dd>
+                </dl>
+                <dl>
+                    <dt>혜화마을 북카페</dt>
+                    <dd>02-2148-5339</dd>
+                    <dd>혜화로 12 (혜화동자치회관 4층)</dd>
+                </dl>
+                <!-- <dl>
+                    <dt>창이 작은도서관</dt>
+                    <dd>02-2148-5439</dd>
+                    <dd>창신길 62 (창신2동주민센터 2층)</dd>
+                </dl> -->
+                <dl>
+                    <dt>숭인마루 작은도서관</dt>
+					<dd>02-2148-5496</dd>
+                    <dd>지봉로 86 (숭인1동주민센터 2층)</dd>
+                </dl>
+                <dl>
+                    <dt>작은도서관 삼봉서랑</dt>
+                    <dd>(휴관 중)</dd>
+                    <dd></dd>
+                </dl>
+            </li>
+        </ul>
+    </div>
+	 <div id="ft_wr">
+        <div id="ft_company" class="ft_left_cnt">
+        	<dl>
+                <dd>종로구청 평생교육과</dd>
+                <dd>서울특별시 종로구 종로1길 36</dd>
+                <dd>문의전화 : <font color="white"><strong>02-2148-2082~2085</strong></font></dd>
+                <dd>팩스 : 2148-5877</dd>
+            </dl>
+	    </div>
+        <div id="ft_link" class="ft_right_cnt">
+            <ul>
+                <li><a href="https://lib.jongno.go.kr/menu/member/privacy.php">개인정보처리방침</a></li>
+                <li>
+                    <select name="" id="" onchange="window.open(value,'_blank');">
+						<option value="/">관련사이트 바로가기</option>
+						<option value="http://www.jongno.go.kr/portalMain.do" title="종로구자치회관">종로구청</option>
+						<option value="http://jdlib.sen.go.kr" title="정독도서관">서울시교육청 정독도서관</option>
+						<option value="http://jnlib.sen.go.kr/jnlib_index.jsp" title="종로도서관">서울시교육청 종로도서관</option>
+						<option value="http://childlib.sen.go.kr/" title="서울시립어린이도서관">서울시교육청 어린이도서관</option>
+						<option value="http://lib.seoul.go.kr/" title="서울도서관">서울도서관</option>
+						<option value="https://www.nld.go.kr/ableFront/index.jsp" title="국립장애인도서관">국립장애인도서관</option>
+                    </select>
+                </li>
+            </ul>
+            
+        </div>
+    </div>      
+        <!-- <div id="ft_catch"><img src="https://lib.jongno.go.kr/img/ft_logo.png" alt="그누보드5"></div> -->
+    <div id="ft_copy">Copyright &copy; 종로구립도서관. All Rights Reserved.</div>
+    
+    
+    <button type="button" id="top_btn">
+    	<i class="fa fa-arrow-up" aria-hidden="true"></i><span class="sound_only">상단으로</span>
+    </button>
+    <script>
+    $(function() {
+        $("#top_btn").on("click", function() {
+            $("html, body").animate({scrollTop:0}, '500');
+            return false;
+        });
+    });
+    </script>
+</div>
+<div class="background_dark"></div>
+
+<!-- } 하단 끝 -->
+
+<script>
+$(function() {
+    // 폰트 리사이즈 쿠키있으면 실행
+    font_resize("container", get_cookie("ck_font_resize_rmv_class"), get_cookie("ck_font_resize_add_class"));
+});
+</script>
+
+
+
+<!-- ie6,7에서 사이드뷰가 게시판 목록에서 아래 사이드뷰에 가려지는 현상 수정 -->
+<!--[if lte IE 7]>
+<script>
+$(function() {
+    var $sv_use = $(".sv_use");
+    var count = $sv_use.length;
+
+    $sv_use.each(function() {
+        $(this).css("z-index", count);
+        $(this).css("position", "relative");
+        count = count - 1;
+    });
+});
+</script>
+<![endif]-->
+
+
+
+</body>
+</html>
+
+<!-- 사용스킨 : theme/culturelecture -->

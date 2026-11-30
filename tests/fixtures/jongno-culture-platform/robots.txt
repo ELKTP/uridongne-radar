@@ -1,0 +1,28 @@
+User-agent: *
+
+# 1. API 및 관리자 페이지 차단 (/media/ 접두사 필수)
+Disallow: /neibis/
+Disallow: /media/neibis/
+Disallow: /media/neibis-api/
+Disallow: /media/proj-api/
+Disallow: /ido/intc/
+
+# 2. 파일 다운로드 및 공통 자원 차단
+Disallow: /bbs/material/
+Disallow: /media/bbs/material/
+Disallow: /common/fileDown.do
+Disallow: /media/common/
+
+# 3. 에러 페이지 및 도움말 경로 차단
+Disallow: /error.jsp
+Disallow: /code404.jsp
+Disallow: /code500.jsp
+Disallow: /help/
+Disallow: /media/help/
+
+# 4. 수집 간격 제한 (네이버 Yeti 등 호환 봇 대상)
+Crawl-delay: 10
+
+# 5. 크롤링 허용 경로
+Allow: /media/ko/
+Allow: /media/

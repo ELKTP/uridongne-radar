@@ -10,6 +10,7 @@
 
 from __future__ import annotations
 
+import re
 import json
 import time
 from urllib.parse import urlsplit
@@ -102,7 +103,11 @@ class Fetcher:
             parser: RobotFileParser | None = None
             try:
                 resp = self._send(origin + "/robots.txt", None)
-                if resp.status_code == 200:
+                if resp.status_code == 200 and re.search(r"<\s*(html|div|br|p)\b", resp.text, re.I):
+                    # 규칙 파일 대신 화면이 오거나 규칙이 HTML 로 깨져 있다.
+                    # 읽을 수 없으니 '확인하지 못함'으로 두고 요청하지 않는다.
+                    parser = None
+                elif resp.status_code == 200:
                     parser = RobotFileParser()
                     parser.parse(resp.text.splitlines())
                 elif resp.status_code in (404, 410):

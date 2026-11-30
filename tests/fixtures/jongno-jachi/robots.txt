@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>종로구 자치회관</title>
+    <link rel="stylesheet" type="text/css" href="Css/style.css" />
+    <script type="text/javascript" src="../Js/jquery.min.js"></script>
+    <script type="text/javascript" src="../Js/Common.js"></script>
+    <script type="text/javascript" src="../Js/GNB.js?v=2017"></script>
+    <script type="text/javascript" src="../Js/jquery.placeholder.js"></script>
+    <script type="text/javascript">
+        function MM_preloadImages() { //v3.0
+            var d = document; if (d.images) {
+                if (!d.MM_p) d.MM_p = new Array();
+                var i, j = d.MM_p.length, a = MM_preloadImages.arguments; for (i = 0; i < a.length; i++)
+                    if (a[i].indexOf("#") != 0) { d.MM_p[j] = new Image; d.MM_p[j++].src = a[i]; }
+            }
+        }
+
+        function MM_swapImgRestore() { //v3.0
+            var i, x, a = document.MM_sr; for (i = 0; a && i < a.length && (x = a[i]) && x.oSrc; i++) x.src = x.oSrc;
+        }
+
+        function MM_findObj(n, d) { //v4.01
+            var p, i, x; if (!d) d = document; if ((p = n.indexOf("?")) > 0 && parent.frames.length) {
+                d = parent.frames[n.substring(p + 1)].document; n = n.substring(0, p);
+            }
+            if (!(x = d[n]) && d.all) x = d.all[n]; for (i = 0; !x && i < d.forms.length; i++) x = d.forms[i][n];
+            for (i = 0; !x && d.layers && i < d.layers.length; i++) x = MM_findObj(n, d.layers[i].document);
+            if (!x && d.getElementById) x = d.getElementById(n); return x;
+        }
+
+        function MM_swapImage() { //v3.0
+            var i, j = 0, x, a = MM_swapImage.arguments; document.MM_sr = new Array; for (i = 0; i < (a.length - 2) ; i += 3)
+                if ((x = MM_findObj(a[i])) != null) { document.MM_sr[j++] = x; if (!x.oSrc) x.oSrc = x.src; x.src = a[i + 2]; }
+        }
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('input, textarea').placeholder();
+        });
+    </script>
+</head>
+
+<body onload="MM_preloadImages('images/main_01_on.gif','images/main_02_on.gif','images/main_03_on.gif','images/main_04_on.gif','images/main_05_on.gif','images/main_06_on.gif')">
+    <div id="wrap">
+        <!--상단//-->
+        <script type="text/javascript">
+            WriteGNB('main', 'False');
+        </script>
+        <!--상단//-->
+        <!--컨텐츠//-->
+        <div id="wrap_main_contain">
+            <ul class="footer_txt">
+			<li><a href="../Introduction/Default.aspx"><img src="images/main_01_off.gif" alt="자치회관소개" id="Image1" onmouseover="MM_swapImage('Image1','','images/main_01_on.gif',1)" onmouseout="MM_swapImgRestore()"></a></li>
+			<li><a href="../Center/Default.aspx"><img src="images/main_04_off.gif" alt="주민자치위원회" id="Image4" onmouseover="MM_swapImage('Image4','','images/main_04_on.gif',1)" onmouseout="MM_swapImgRestore()"></a></li>
+			<li><a href="../Program/Default.aspx"><img src="images/main_02_off.gif" alt="프로그램신청"  id="Image2" onmouseover="MM_swapImage('Image2','','images/main_02_on.gif',1)" onmouseout="MM_swapImgRestore()"></a></li>
+
+			<li><a href="../Teacher/Default.aspx"><img src="images/main_03_off.gif" alt="강사뱅크" id="Image3" onmouseover="MM_swapImage('Image3','','images/main_03_on.gif',1)" onmouseout="MM_swapImgRestore()"></a></li>
+			<li><a href="../Participation/Gallery.aspx"><img src="images/main_05_off.gif" alt="참여마당"  id="Image5" onmouseover="MM_swapImage('Image5','','images/main_05_on.gif',1)" onmouseout="MM_swapImgRestore()"></a></li>
+			<li><a href="../Mypage/Default.aspx"><img src="images/main_06_off.gif" alt="마이페이지"  id="Image6" onmouseover="MM_swapImage('Image6','','images/main_06_on.gif',1)" onmouseout="MM_swapImgRestore()"></a></li>
+          </ul>
+        </div>
+        <!--컨텐츠//-->
+        <!--푸터//-->
+        <script type="text/javascript">WriteFooter2(1, 1);</script>
+        <!--푸터//-->
+    </div>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            SelectAuthenticated();
+
+            $.ajax({
+                type: 'POST',
+                url: '/Common/Ajax.aspx',
+                data: {
+                    method: "SelectPopup"
+                },
+                success: function (data) {
+                    var tables = $.parseJSON(data);
+                    for (var i = 0; i < tables.Table.length; i++) {
+
+                        var popupValue = getCookie('popup_' + tables.Table[i].seq);
+                        if (popupValue != 'close') {
+                            window.open('/Common/Popup.aspx?popupSeq=' + tables.Table[i].seq
+                                        , ''
+                                        , 'scrollbars=yes,toolbar=no,resizable=yes,width=' + tables.Table[i].width + ',height=' + tables.Table[i].height + ',left=' + tables.Table[i].position_left + ',top=' + tables.Table[i].position_top + '');
+                        }
+                    }
+                    
+                }
+            });
+
+
+            $.ajax({
+                type: 'POST',
+                url: '/Common/Ajax.aspx',
+                data: {
+                    method: "SelectEnteredCount"
+                },
+                success: function (data) {
+                    var tables = $.parseJSON(data);
+                    $('#spToday').html(tables.Table[0].Today);
+                    $('#spTotal').html(tables.Table[0].Total);
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>

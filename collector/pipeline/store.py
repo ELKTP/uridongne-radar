@@ -55,7 +55,7 @@ def save_drafts(source_id: str, drafts: list[dict]) -> dict:
         text, digest = _raw_hash(d["_raw"])
         raws.append({"source_id": source_id, "url": d["_link"], "external_id": d["external_id"],
                      "title": d["title"], "body_text": text, "body_hash": digest,
-                     "kind": "api_record"})
+                     "kind": d.get("_raw_kind", "api_record")})
 
     # 새 항목과 기존 항목은 열 구성이 달라(from_backfill) 따로 보낸다.
     db.upsert("item", [r for r in items if "from_backfill" in r], "id")

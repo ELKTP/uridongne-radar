@@ -86,3 +86,21 @@ def test_도구():
     assert n.coords("", "") is None
     assert n.clean("<p>가&amp;나</p><br/> 다 ") == "가&나\n다"
     assert len(n.detail_lines([("content", "\n".join(f"줄 {i}" for i in range(20)))])) == 7
+
+
+def test_jongno_library_detail():
+    from pathlib import Path
+    from collector.sources import jongno_library as lib
+
+    d = Path(__file__).parent / "fixtures" / "jongno-library"
+    assert len(lib.list_ids((d / "list1.html").read_text(encoding="utf-8"))) == 30
+    x = lib.normalize((d / "detail-6241.html").read_text(encoding="utf-8"), "6241",
+                      today=date(2026, 12, 1))
+    assert x["title"] == "성인 겨울특강 <국악으로 얼쑤절쑤_겨울, 해금>"
+    assert (x["start_date"], x["end_date"]) == (date(2026, 12, 4), date(2026, 12, 18))
+    assert (x["apply_start"], x["apply_end"]) == (date(2026, 11, 25), date(2026, 12, 3))
+    assert x["place_text"] == "우리소리도서관" and x["time_text"] == "19:00 ~ 21:00 / 금요일"
+    assert x["cost_text"] is None and "cost_text" in x["unknown_fields"]   # 본문 값은 지어내지 않는다
+    y = lib.normalize((d / "detail-6253.html").read_text(encoding="utf-8"), "6253",
+                      today=date(2026, 12, 1))
+    assert y["time_text"] == "금요일" and y["contact"] == "02-3672-0234"

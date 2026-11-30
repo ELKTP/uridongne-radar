@@ -1,0 +1,12 @@
+User-agent: *
+#Disallow: /
+Disallow: /asset/
+Disallow: /admin/
+Disallow: /design/
+Disallow: /uploadfile/
+Disallow: /site/main/file/
+Disallow: /site/main/board/
+Disallow: /site/main/admin/
+#Disallow: /*? # block any URL that includes a ?
+
+Sitemap:https://www.jfac.or.kr/sitemap/Sitemap_ecms.xml

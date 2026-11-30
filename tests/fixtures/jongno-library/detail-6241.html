@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=0,maximum-scale=10,user-scalable=yes">
+<meta http-equiv="imagetoolbar" content="no">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>성인 겨울특강 &lt;국악으로 얼쑤절쑤_겨울, 해금&gt; > 도서관 프로그램 | 종로구립도서관</title>
+<link rel="stylesheet" href="https://lib.jongno.go.kr/theme/basic/css/default.css?ver=210618">
+<link rel="stylesheet" href="https://lib.jongno.go.kr/js/font-awesome/css/font-awesome.min.css?ver=210618">
+<link rel="stylesheet" href="//code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css?ver=210618">
+<link rel="stylesheet" href="https://lib.jongno.go.kr/theme/basic/skin/outlogin/basic/style.css?ver=210618">
+<link rel="stylesheet" href="https://lib.jongno.go.kr/theme/basic/skin/board/culturelecture/style.css?ver=210618">
+<link rel="stylesheet" href="https://lib.jongno.go.kr/theme/basic/css/mobile.css?ver=210618">
+<!--[if lte IE 8]>
+<script src="https://lib.jongno.go.kr/js/html5.js"></script>
+<![endif]-->
+<script>
+// 자바스크립트에서 사용하는 전역변수 선언
+var g5_url       = "https://lib.jongno.go.kr";
+var g5_bbs_url   = "https://lib.jongno.go.kr/bbs";
+var g5_is_member = "";
+var g5_is_admin  = "";
+var g5_is_mobile = "";
+var g5_bo_table  = "ReadingPgm";
+var g5_sca       = "";
+var g5_editor    = "smarteditor2";
+var g5_cookie_domain = "";
+
+
+if(g5_is_member == 1){
+	var tid;
+	var timer = 1800;
+	var cnt = parseInt(timer);//초기값(초단위)
+	function counter_init() {
+		tid = setInterval("counter_run()", 1000);
+	}
+
+
+	function counter_run() {
+		cnt--;
+       // console.log(cnt);
+		if(cnt < 0) {
+			alert('개인정보를 위해 자동 로그아웃 되었습니다. 다시 한 번 로그인해 주시기 바랍니다.');
+			clearInterval(tid);
+			self.location = "/bbs/logout.php";
+		}
+	}
+	function time_format(s) {
+		var nHour=0;
+		var nMin=0;
+		var nSec=0;
+		if(s>0) {
+			nMin = parseInt(s/60);
+			nSec = s%60;
+
+			if(nMin>60) {
+				nHour = parseInt(nMin/60);
+				nMin = nMin%60;
+			}
+		} 
+		if(nSec<10) nSec = "0"+nSec;
+		if(nMin<10) nMin = "0"+nMin;
+
+		return ""+nHour+":"+nMin+":"+nSec;
+	}
+
+	function counter_reset(t) {
+		clearInterval(tid);
+		cnt = parseInt(t);
+		counter_init();
+	}
+	counter_init();
+
+	document.addEventListener('click', function(){
+		counter_reset(timer);
+	});
+
+	document.addEventListener('keydown', function(){
+		counter_reset(timer);
+	});
+
+}
+
+</script>
+
+<script src="https://lib.jongno.go.kr/js/jquery-1.12.4.min.js?ver=210618"></script>
+<script src="https://lib.jongno.go.kr/js/jquery-migrate-1.4.1.min.js?ver=210618"></script>
+<script src="https://lib.jongno.go.kr/js/jquery.menu.js?ver=210618"></script>
+<script src="https://lib.jongno.go.kr/js/common.js?ver=210618"></script>
+<script src="https://lib.jongno.go.kr/js/wrest.js?ver=210618"></script>
+<script src="https://lib.jongno.go.kr/js/placeholders.min.js?ver=210618"></script>
+<script src="//code.jquery.com/ui/1.12.1/jquery-ui.min.js" integrity="sha256-VazP97ZCwtekAsvgPBSUwPFKdrwD3unUfSGVYrahUqU=" crossorigin="anonymous"></script>
+<script src="https://lib.jongno.go.kr/theme/basic/js/menu.js?ver=210618"></script>
+</head>
+<body>
+
+<!-- 상단 시작 { -->
+<div id="hd">
+    <h1 id="hd_h1">성인 겨울특강 &lt;국악으로 얼쑤절쑤_겨울, 해금&gt; > 도서관 프로그램</h1>
+    <div id="skip_to_container"><a href="#container">본문 바로가기</a></div>
+
+        <div class="header_top">
+        <div id="hd_wrapper">
+            <!-- <div id="logo">
+                <a href="https://lib.jongno.go.kr"><img src="https://lib.jongno.go.kr/img/logo.gif" alt="종로구립도서관"></a>
+            </div> -->
+        
+            <ul class="hd_login">        
+                                <li><a href="https://lib.jongno.go.kr/bbs/login.php">로그인</a></li>
+                <li><a href="https://lib.jongno.go.kr/menu/member/join01.php">회원가입</a></li>
+                
+            </ul>
+        </div>
+    </div>
+    <div class="header_search">
+        <div id="search_wrapper">
+            <div id="logo">
+                <a href="https://lib.jongno.go.kr"><img src="https://lib.jongno.go.kr/img/logo2.gif" alt="종로구립도서관"></a>
+            </div>
+            <div class="booksearch">
+                <form action="https://lib.jongno.go.kr/menu/subpage/subpage_02/sub01.php" type="get" >
+                    <input type="hidden" name="library" value="ALL">
+                    <input type="hidden" name="search_type" value="normal">
+                    <!-- <div class="booksearch_text">통합검색</div> -->
+                    <input type="text" name="search_value" id="booksearch_txt" />
+                    <input type="image" id="bookserch_img" src="https://lib.jongno.go.kr/img/main/find.gif" alt="검색" />
+                </form>
+            </div>
+        </div>
+        
+    </div>
+        <div class="header_middle sub_m">
+    
+        <button type="button" id="gnb_open" class="hd_opener navToggle" ><img src="https://lib.jongno.go.kr/img/m_menu.gif" alt="메뉴열기"><span class="sound_only"> 메뉴열기</span></button>
+		<div class="navClose" style="display: none;"></div>
+        <div class="navigation transform">
+            <div class="navigationMenu">
+                <div class="user"></div>
+                <div class="icons">
+                                            <a href="https://lib.jongno.go.kr/bbs/login.php"><!-- <img src="https://lib.jongno.go.kr/img/mobile/menu/logout.png" /> --><span>로그인</span></a>
+                                    </div>
+            </div>
+            <ul>
+                                    <li>
+                        <strong><!-- <img src="https://lib.jongno.go.kr/img/mobile/menu/mobile_card.png" /> -->도서관 안내</strong>
+                        <ul>
+                            									<li><a href="/menu/subpage/subpage_01/sub01.php" target="_self" >연혁</a></li>
+																	<li><a href="/menu/subpage/subpage_01/sub02.php" target="_self" >종로구 도서관 한눈에 보기</a></li>
+																	<li><a href="/menu/subpage/subpage_01/sub02_1_2.php" target="_self" >구립도서관 안내</a></li>
+																	<li><a href="/menu/subpage/subpage_01/sub03.php" target="_self" >회원가입</a></li>
+																	<li><a href="/menu/subpage/subpage_01/sub04.php" target="_self" >도서이용규정</a></li>
+								                            <li></li>
+                        </ul>
+                    </li>
+                                    <li>
+                        <strong><!-- <img src="https://lib.jongno.go.kr/img/mobile/menu/mobile_card.png" /> -->자료검색</strong>
+                        <ul>
+                            									<li><a href="/menu/subpage/subpage_02/sub01.php" target="_self" >통합검색</a></li>
+																	<li><a href="/menu/subpage/subpage_02/sub02.php" target="_self" >신착자료</a></li>
+																	<li><a href="/menu/subpage/subpage_02/sub06.php" target="_self" >인기도서</a></li>
+																	<li><a href="/menu/subpage/subpage_02/sub05.php" target="_self" >우리소리 음원 검색</a></li>
+																	<li><a href="/menu/subpage/subpage_02/sub07.php" target="_self" >희망도서 신청</a></li>
+								                            <li></li>
+                        </ul>
+                    </li>
+                                    <li>
+                        <strong><!-- <img src="https://lib.jongno.go.kr/img/mobile/menu/mobile_card.png" /> -->도서관 서비스</strong>
+                        <ul>
+                            									<li><a href="/menu/subpage/subpage_05/sub08.php" target="_self" >전자도서관</a></li>
+																	<li><a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm" target="_self" >도서관 프로그램</a></li>
+																	<li><a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=bookstart" target="_self" >북스타트</a></li>
+																	<li><a href="/menu/subpage/subpage_05/sub09.php" target="_self" >상호대차</a></li>
+																	<li><a href="/menu/subpage/subpage_05/sub07.php" target="_self" >책나래</a></li>
+																	<li><a href="/menu/subpage/subpage_05/sub01.php" target="_self" >책이음</a></li>
+																	<li><a href="https://lib.jongno.go.kr/menu/subpage/subpage_05/sub04.php" target="_self" >모바일회원증</a></li>
+								                            <li></li>
+                        </ul>
+                    </li>
+                                    <li>
+                        <strong><!-- <img src="https://lib.jongno.go.kr/img/mobile/menu/mobile_card.png" /> -->내서재</strong>
+                        <ul>
+                            									<li><a href="/menu/subpage/subpage_03/sub01.php" target="_self" >대출현황</a></li>
+																	<li><a href="/menu/subpage/subpage_03/sub13.php" target="_self" >상호대차현황</a></li>
+																	<li><a href="/menu/subpage/subpage_03/sub011.php" target="_self" >대출이력</a></li>
+																	<li><a href="/menu/subpage/subpage_03/sub07.php" target="_self" >예약현황</a></li>
+																	<li><a href="/menu/subpage/subpage_03/sub09.php" target="_self" >관심자료</a></li>
+																	<li><a href="/menu/subpage/subpage_03/sub02.php" target="_self" >나의신청정보</a></li>
+																	<li><a href="/menu/subpage/subpage_03/sub12.php" target="_self" >도서추천서비스</a></li>
+								                            <li></li>
+                        </ul>
+                    </li>
+                                    <li>
+                        <strong><!-- <img src="https://lib.jongno.go.kr/img/mobile/menu/mobile_card.png" /> -->참여공간</strong>
+                        <ul>
+                            									<li><a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=Notice" target="_self" >공지사항</a></li>
+																	<li><a href="https://lib.jongno.go.kr/menu/subpage/subpage_06/faq.php" target="_self" >자주하는질문</a></li>
+																	<li><a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=QnA" target="_self" >묻고답하기</a></li>
+								                            <li></li>
+                        </ul>
+                    </li>
+                				            </ul>
+        </div>
+        <nav id="gnb" class="hd_div">
+            <!-- <button type="button" id="gnb_close" class="hd_closer"><span class="sound_only">메뉴 닫기</span><i class="fa fa-times" aria-hidden="true"></i></button> -->
+			
+<aside id="ol_before" class="ol">
+    <h2>회원로그인</h2>
+    <a href="https://lib.jongno.go.kr/bbs/login.php" class="btn_b01">로그인</a>
+	<a href="https://lib.jongno.go.kr/bbs/register.php" class="btn_b02">회원가입</a>
+</aside>
+
+<!-- 로그인 전 외부로그인 끝 -->
+
+            <div class="gnb_wrap">
+                <ul id="gnb_1dul">
+                    <!-- <li class="gnb_1dli gnb_mnal"><button type="button" class="gnb_menu_btn" title="전체메뉴"><i class="fa fa-bars" aria-hidden="true"></i><span class="sound_only">전체메뉴열기</span></button></li> -->
+                                        <li class="gnb_1dli gnb_al_li_plus" style="z-index:999">
+                        <div class="gnb_form">
+                            <a onclick="go_href('/menu/subpage/subpage_01/sub01.php','1');" target="_self" class="gnb_1da">도서관 안내</a>
+                        </div>
+                      
+                    </li>
+                                        <li class="gnb_1dli gnb_al_li_plus" style="z-index:998">
+                        <div class="gnb_form">
+                            <a onclick="go_href('/menu/subpage/subpage_02/sub01.php','2');" target="_self" class="gnb_1da">자료검색</a>
+                        </div>
+                      
+                    </li>
+                                        <li class="gnb_1dli gnb_al_li_plus" style="z-index:997">
+                        <div class="gnb_form">
+                            <a onclick="go_href('/menu/subpage/subpage_05/sub08.php','3');" target="_self" class="gnb_1da">도서관 서비스</a>
+                        </div>
+                      
+                    </li>
+                                        <li class="gnb_1dli gnb_al_li_plus" style="z-index:996">
+                        <div class="gnb_form">
+                            <a onclick="go_href('/menu/subpage/subpage_03/sub01.php','4');" target="_self" class="gnb_1da">내서재</a>
+                        </div>
+                      
+                    </li>
+                                        <li class="gnb_1dli gnb_al_li_plus" style="z-index:995">
+                        <div class="gnb_form">
+                            <a onclick="go_href('https://lib.jongno.go.kr/bbs/board.php?bo_table=Notice','5');" target="_self" class="gnb_1da">참여공간</a>
+                        </div>
+                      
+                    </li>
+                                    </ul>
+                <div id="gnb_all">
+                    <!-- <h2>전체메뉴</h2> -->
+                    <ul class="gnb_al_ul">
+                                                <li class="gnb_al_li">
+                            <!-- <a href="/menu/subpage/subpage_01/sub01.php" target="_self" class="gnb_al_a">도서관 안내</a> -->
+                            <ul>
+									<li><a href="/menu/subpage/subpage_01/sub01.php" target="_self">연혁</a></li>
+																	<li><a href="/menu/subpage/subpage_01/sub02.php" target="_self">종로구 도서관 현황</a></li>
+																	<li><a href="/menu/subpage/subpage_01/sub03.php" target="_self">이용안내</a></li>
+								</ul>
+                        </li>
+                                                <li class="gnb_al_li">
+                            <!-- <a href="/menu/subpage/subpage_02/sub01.php" target="_self" class="gnb_al_a">자료검색</a> -->
+                            <ul>
+									<li><a href="/menu/subpage/subpage_02/sub01.php" target="_self">통합검색</a></li>
+																	<li><a href="/menu/subpage/subpage_02/sub02.php" target="_self">신착자료</a></li>
+																	<li><a href="/menu/subpage/subpage_02/sub06.php" target="_self">인기도서</a></li>
+																	<li><a href="/menu/subpage/subpage_02/sub05.php" target="_self">우리소리 음원 검색</a></li>
+																	<li><a href="/menu/subpage/subpage_02/sub07.php" target="_self">희망도서 신청</a></li>
+								</ul>
+                        </li>
+                                                <li class="gnb_al_li">
+                            <!-- <a href="/menu/subpage/subpage_05/sub08.php" target="_self" class="gnb_al_a">도서관 서비스</a> -->
+                            <ul>
+									<li><a href="/menu/subpage/subpage_05/sub08.php" target="_self">전자도서관</a></li>
+																	<li><a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm" target="_self">도서관 프로그램</a></li>
+																	<li><a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=bookstart" target="_self">북스타트</a></li>
+																	<li><a href="/menu/subpage/subpage_05/sub09.php" target="_self">상호대차</a></li>
+																	<li><a href="/menu/subpage/subpage_05/sub07.php" target="_self">책나래</a></li>
+																	<li><a href="/menu/subpage/subpage_05/sub01.php" target="_self">책이음</a></li>
+																	<li><a href="https://lib.jongno.go.kr/menu/subpage/subpage_05/sub04.php" target="_self">모바일회원증</a></li>
+								</ul>
+                        </li>
+                                                <li class="gnb_al_li">
+                            <!-- <a href="/menu/subpage/subpage_03/sub01.php" target="_self" class="gnb_al_a">내서재</a> -->
+                            <ul>
+									<li><a href="/menu/subpage/subpage_03/sub01.php" target="_self">도서이용정보</a></li>
+																	<li><a href="/menu/subpage/subpage_03/sub011.php" target="_self">대출이력</a></li>
+																	<li><a href="/menu/subpage/subpage_03/sub07.php" target="_self">예약현황</a></li>
+																	<li><a href="/menu/subpage/subpage_03/sub09.php" target="_self">관심자료</a></li>
+																	<li><a href="/menu/subpage/subpage_03/sub02.php" target="_self">나의신청정보</a></li>
+																	<li><a href="/menu/subpage/subpage_03/sub12.php" target="_self">도서추천서비스</a></li>
+								</ul>
+                        </li>
+                                                <li class="gnb_al_li">
+                            <!-- <a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=Notice" target="_self" class="gnb_al_a">참여공간</a> -->
+                            <ul>
+									<li><a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=Notice" target="_self">공지사항</a></li>
+																	<li><a href="https://lib.jongno.go.kr/menu/subpage/subpage_06/faq.php" target="_self">자주하는질문</a></li>
+																	<li><a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=QnA" target="_self">묻고답하기</a></li>
+								</ul>
+                        </li>
+                                            </ul>
+                    <!-- <button type="button" class="gnb_close_btn"><i class="fa fa-times" aria-hidden="true"></i></button> -->
+                </div>
+                <div id="gnb_all_bg"></div>
+            </div>
+        </nav>
+    </div>
+    
+    <script>
+    function go_href(href,code){
+        if (window.outerWidth >= 820) {
+            location.href = href;
+        }else{
+            $(".gnb_al_li").removeClass("active");
+            $(".gnb_al_li").eq(code-1).addClass("active");
+        }
+    }
+    
+    $(function () {
+        //폰트 크기 조정 위치 지정
+        var font_resize_class = get_cookie("ck_font_resize_add_class");
+        if( font_resize_class == 'ts_up' ){
+            $("#text_size button").removeClass("select");
+            $("#size_def").addClass("select");
+        } else if (font_resize_class == 'ts_up2') {
+            $("#text_size button").removeClass("select");
+            $("#size_up").addClass("select");
+        }
+
+        $(".hd_opener").on("click", function() {
+            var $this = $(this);
+            var $hd_layer = $this.next(".hd_div");
+
+            if($hd_layer.is(":visible")) {
+                $hd_layer.hide();
+                $this.find("span").text("열기");
+            } else {
+                var $hd_layer2 = $(".hd_div:visible");
+                $hd_layer2.prev(".hd_opener").find("span").text("열기");
+                $hd_layer2.hide();
+
+                $hd_layer.show();
+                $this.find("span").text("닫기");
+            }
+        });
+
+
+        $(".btn_gnb_op").click(function(){
+            $(this).toggleClass("btn_gnb_cl").next(".gnb_2dul").slideToggle(300);
+            
+        });
+
+        $(".hd_closer").on("click", function() {
+            var idx = $(".hd_closer").index($(this));
+            $(".hd_div:visible").hide();
+            $(".hd_opener:eq("+idx+")").find("span").text("열기");
+        });
+    });
+    if (window.outerWidth >= 820) {
+        
+    }else{
+        $(function(){
+            $(".gnb_menu_btn").click(function(){
+                $("#gnb_all, #gnb_all_bg").show();
+            });
+            $(".gnb_close_btn, #gnb_all_bg").click(function(){
+                $("#gnb_all, #gnb_all_bg").hide();
+            });
+        });
+        $("#container").on("click", function() {
+            $(".hd_div").hide();
+
+        });
+    }
+
+    </script>
+</div>
+<!-- } 상단 끝 -->
+
+
+
+<!-- 콘텐츠 시작 { -->
+<div id="wrapper">
+    <div id="container_wr">
+   
+    <div id="container">
+<style>
+	.align_left{
+		text-align: left !important;
+	}
+</style>
+<div id="subWrapper">
+	<div id="container">
+	
+
+<div id="left_menu">
+	<h3>도서관 서비스</h3>
+	<ul>
+                        <li ><a href="/menu/subpage/subpage_05/sub08.php" target="_self">전자도서관</a></li>
+                            <li class="active"><a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm" target="_self">도서관 프로그램</a></li>
+                            <li ><a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=bookstart" target="_self">북스타트</a></li>
+                            <li ><a href="/menu/subpage/subpage_05/sub09.php" target="_self">상호대차</a></li>
+                            <li ><a href="/menu/subpage/subpage_05/sub07.php" target="_self">책나래</a></li>
+                            <li ><a href="/menu/subpage/subpage_05/sub01.php" target="_self">책이음</a></li>
+                            <li ><a href="https://lib.jongno.go.kr/menu/subpage/subpage_05/sub04.php" target="_self">모바일회원증</a></li>
+            	</ul>
+</div>	<div id="subContent">
+        <div id="location">
+            <div class="location_title">
+                <h3>도서관 프로그램 </h3>
+            </div>
+            <div class="location_history">
+                홈  <span class="first_loc"> 도서관 서비스 </span>  <strong class="last_loc">도서관 프로그램 </strong>
+            </div>
+        </div>
+        <div class="main_con">
+                        
+<script src="https://lib.jongno.go.kr/js/viewimageresize.js"></script>
+
+<style type="text/css">
+.culturelecture_info{width:100%; border:solid 1px #CCC; border-left:0; border-bottom:0 }
+.culturelecture_info tr th{width:10%; border-left:solid 1px #CCC; border-bottom:solid 1px #CCC; padding:5px; background:#EEE; }
+.culturelecture_info tr td{width:30%; border-left:solid 1px #CCC; border-bottom:solid 1px #CCC; padding:5px;  }
+.culturelecture_info tr td.title{font-size:16px; font-weight:bold; }
+.culturelecture_info tr td span.ca_name{font-size:14px; color:#777;  }
+.red {
+	color: red;
+	font-weight: bold;
+}
+.blue {
+	color: blue;
+	font-weight: bold;
+}
+</style>
+
+<!-- 게시물 읽기 시작 { -->
+
+<article id="bo_v" style="width:100%">
+	<!--
+	<header>
+        <h1 id="bo_v_title">
+            우리소리도서관 | 성인 겨울특강 &lt;국악으로 얼쑤절쑤_겨울, 해금&gt;        </h1>
+    </header>
+	-->
+    <section id="bo_v_info">
+        <h2>페이지 정보</h2>
+		<!--
+		<div>
+			작성자 <strong><span class="sv_member">우리소리도서관</span></strong>
+			<span class="sound_only">작성일</span><strong>26-11-19 16:05</strong>
+			조회<strong>1,226회</strong>
+			댓글<strong>0건</strong>
+		</div>
+		-->
+        <div class="thumbnail">
+            <img src='https://lib.jongno.go.kr/data/file/ReadingPgm/thumb-31208546_IFYWCDKB_65545d53579d9fe325a85b240ba8c0e18a3f4d75_230x310.png' alt='성인 겨울특강 &lt;국악으로 얼쑤절쑤_겨울, 해금&gt;' onerror='this.src="https://lib.jongno.go.kr/img/main/no_image.png"' >
+        </div>
+        <div class="culturelecture_view">
+            <h3 class="culturelecture_subject">성인 겨울특강 &lt;국악으로 얼쑤절쑤_겨울, 해금&gt; ( 우리소리도서관 )</h3>
+            <h3><strong>신청기간</strong> : 2026-11-25 ~ 2026-12-03</h3>
+            <h3><strong>강좌장소</strong> : 우리소리도서관</h3>
+            <h3><strong>강좌기간</strong> : 2026-12-04 ~ 2026-12-18</h3>
+            <h3><strong>강좌시간</strong> : 19:00 ~ 21:00</h3>
+            <h3>
+                <strong>강좌요일</strong>  : 
+            
+                금요일            </h3>
+            <h3><strong>정원</strong> : 15명</h3>
+        </div>
+    </section>
+
+    
+    
+
+
+    <section id="bo_v_atc">
+        <h2 id="bo_v_atc_title">본문</h2>
+
+        <div id="bo_v_img">
+<a href="https://lib.jongno.go.kr/bbs/view_image.php?bo_table=ReadingPgm&amp;fn=31208546_IFYWCDKB_65545d53579d9fe325a85b240ba8c0e18a3f4d75.png" target="_blank" class="view_image"><img src="https://lib.jongno.go.kr/data/file/ReadingPgm/thumb-31208546_IFYWCDKB_65545d53579d9fe325a85b240ba8c0e18a3f4d75_600x750.png" alt=""/></a></div>
+
+        <!-- 본문 내용 시작 { -->
+        <div id="bo_v_con"><p><a href="https://lib.jongno.go.kr/bbs/view_image.php?fn=%2Fdata%2Feditor%2F2611%2F8231b6963b40ab8a54d28e9da15308b2_1795071885_8702.png" target="_blank" class="view_image"><img src="https://lib.jongno.go.kr/data/editor/2611/thumb-8231b6963b40ab8a54d28e9da15308b2_1795071885_8702_600x849.png" alt="8231b6963b40ab8a54d28e9da15308b2_1795071885_8702.png"/></a><br style="clear:both;" /><a href="https://lib.jongno.go.kr/bbs/view_image.php?fn=%2Fdata%2Feditor%2F2611%2F8231b6963b40ab8a54d28e9da15308b2_1795071887_1699.png" target="_blank" class="view_image"><img src="https://lib.jongno.go.kr/data/editor/2611/thumb-8231b6963b40ab8a54d28e9da15308b2_1795071887_1699_600x849.png" alt="8231b6963b40ab8a54d28e9da15308b2_1795071887_1699.png"/></a><br style="clear:both;" /> </p><p><br /></p><div style="margin:0px;padding:0px;border:0px;font-size:16px;vertical-align:baseline;line-height:25.6px;color:rgb(51,51,51);font-family:'Nanum Gothic', sans-serif;text-align:center;width:auto;height:auto;">우리소리도서관 <strong style="margin:0px;padding:0px;border:0px;vertical-align:baseline;line-height:25.6px;width:auto;height:auto;">성인</strong> 해금 겨울특강 운영<br style="width:auto;height:auto;" /><br style="width:auto;height:auto;" /><span style="margin:0px;padding:0px;border:0px;vertical-align:baseline;color:rgb(240,255,240);width:auto;height:auto;"><span style="margin:0px;padding:0px;border:0px;font-size:22px;vertical-align:baseline;width:auto;height:auto;"><span style="margin:0px;padding:0px;border:0px;vertical-align:baseline;font-family:'나눔고딕';width:auto;height:auto;"><strong style="margin:0px;padding:0px;border:0px;vertical-align:baseline;line-height:35.2px;width:auto;height:auto;"><span style="margin:0px;padding:0px;border:0px;vertical-align:baseline;background-color:rgb(47,79,79);width:auto;height:auto;">국악으로 얼쑤절쑤_겨울, 해금</span></strong></span></span></span><br style="width:auto;height:auto;" /><br style="width:auto;height:auto;" /><br style="width:auto;height:auto;" />두 줄로 다양한 음역대의 소리를 내는 해금, <br style="width:auto;height:auto;" />우리소리도서관에서 해금을 배워보는 시간을 가져보시길 바랍니다. <br style="width:auto;height:auto;" /> </div><div style="margin:0px;padding:0px;border:0px;font-size:16px;vertical-align:baseline;line-height:25.6px;color:rgb(51,51,51);font-family:'Nanum Gothic', sans-serif;width:auto;height:auto;">                                        ○ 일시 : 2026. 12. 4.(금) ~  12. 18.(금) 저녁 7시 (*총 3회차)<br style="width:auto;height:auto;" />                                        <span style="margin:0px;padding:0px;border:0px;vertical-align:baseline;text-align:center;width:auto;height:auto;">○ 장소 : 우리소리도서관</span><br style="width:auto;height:auto;" />                                        <span style="margin:0px;padding:0px;border:0px;vertical-align:baseline;text-align:center;width:auto;height:auto;">○ 대상 : 성인 15명 </span><br style="width:auto;height:auto;" />                                        <span style="margin:0px;padding:0px;border:0px;vertical-align:baseline;text-align:center;width:auto;height:auto;">○ 내용 : '해금' 구조 및 기본 연주법 교육, 캐롤 연주 </span><br style="width:auto;height:auto;" />                                        <span style="margin:0px;padding:0px;border:0px;vertical-align:baseline;text-align:center;width:auto;height:auto;">○ 참가비 : 10,000원</span></div><div style="margin:0px;padding:0px;border:0px;font-size:16px;vertical-align:baseline;line-height:25.6px;color:rgb(51,51,51);font-family:'Nanum Gothic', sans-serif;text-align:center;width:auto;height:auto;"><br style="width:auto;height:auto;" />모집 (11.25.(수) 9시 ~ 선착순 접수)<br style="width:auto;height:auto;" />▼<br style="width:auto;height:auto;" /><a href="https://forms.gle/TsuL9vFvXQ8LMdDk9" style="margin:0px;padding:0px;border:0px;vertical-align:baseline;line-height:25.6px;color:rgb(51,51,51);text-decoration:none;width:auto;height:auto;" rel="nofollow"> https://forms.gle/TsuL9vFvXQ8LMdDk9</a></div></div>
+                <!-- } 본문 내용 끝 -->
+
+        
+        <!-- 스크랩 추천 비추천 시작 { -->
+                <!-- } 스크랩 추천 비추천 끝 -->
+    </section>
+
+    	<!-- <div style="color: red;font-weight: bold;font-size: 1.2em;padding-bottom: 20px;">
+		※ 위의 독서프로그램을 확인하신 후 신청하시기 바랍니다.
+	</div> -->
+    
+<script>
+// 글자수 제한
+var char_min = parseInt(0); // 최소
+var char_max = parseInt(0); // 최대
+</script>
+
+
+<!-- 댓글 시작 { -->
+<div align="left"><div class="user_list">
+	<span>
+		신청자 :
+		<strong></strong>
+	</span> /
+	<span>정원 :
+		<strong>15</strong>
+	</span>
+</div>
+<!-- <div style="margin-bottom:10px; ">
+	<table class="guideTable tableWb" width="100%">
+		<tr>
+			<th>번호</th>
+			<th>신청자명</th>
+			<th>연락처</th>
+			<th>이메일</th>
+			<th>신청일</th>
+			<th>상태</th>
+		</tr>
+			</table>
+</div>
+ -->
+<section id="bo_vc" style="display:none;">
+    <h2>댓글목록</h2>
+        <p id="bo_vc_empty">등록된 댓글이 없습니다.</p>
+</section>
+
+<!-- } 댓글 끝 -->
+
+<!-- } 댓글 쓰기 끝 --><script src="https://lib.jongno.go.kr/js/md5.js"></script>
+
+    <!-- 링크 버튼 시작 { -->
+    <div id="bo_v_bot">
+    <!-- 게시물 상단 버튼 시작 { -->
+        
+        <ul class="bo_v_com">
+                                    <!--                        -->
+            <li><a href="https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm" class="btn btn_gray">목록</a></li>
+            <!---->
+                    </ul>
+            <!-- } 게시물 상단 버튼 끝 -->
+    </div>
+    <!-- } 링크 버튼 끝 -->
+
+</article>
+<!-- } 게시판 읽기 끝 -->
+
+<script>
+
+function board_move(href)
+{
+    window.open(href, "boardmove", "left=50, top=50, width=500, height=550, scrollbars=1");
+}
+</script>
+
+<script>
+$(function() {
+    $("a.view_image").click(function() {
+        window.open(this.href, "large_image", "location=yes,links=no,toolbar=no,top=10,left=10,width=10,height=10,resizable=yes,scrollbars=no,status=no");
+        return false;
+    });
+
+    // 추천, 비추천
+    $("#good_button, #nogood_button").click(function() {
+        var $tx;
+        if(this.id == "good_button")
+            $tx = $("#bo_v_act_good");
+        else
+            $tx = $("#bo_v_act_nogood");
+
+        excute_good(this.href, $(this), $tx);
+        return false;
+    });
+
+    // 이미지 리사이즈
+    $("#bo_v_atc").viewimageresize();
+});
+
+function excute_good(href, $el, $tx)
+{
+    $.post(
+        href,
+        { js: "on" },
+        function(data) {
+            if(data.error) {
+                alert(data.error);
+                return false;
+            }
+
+            if(data.count) {
+                $el.find("strong").text(number_format(String(data.count)));
+                if($tx.attr("id").search("nogood") > -1) {
+                    $tx.text("이 글을 비추천하셨습니다.");
+                    $tx.fadeIn(200).delay(2500).fadeOut(200);
+                } else {
+                    $tx.text("이 글을 추천하셨습니다.");
+                    $tx.fadeIn(200).delay(2500).fadeOut(200);
+                }
+            }
+        }, "json"
+    );
+}
+</script>
+<!-- } 게시글 읽기 끝 -->		    </div>
+		</div>
+	</div>
+</div>
+
+
+    </div>
+</div>
+
+</div>
+<!-- } 콘텐츠 끝 -->
+
+<hr>
+
+<!-- 하단 시작 { -->
+<div id="ft">
+
+   
+    <div id="ft_lib_info">
+        <ul>
+           <li>
+                <dl>
+                    <dt>청운문학도서관</dt>
+                    <dd>070-4680-4032</dd>
+                    <dd>자하문로36길 40</dd>
+                </dl>
+                <dl>
+                    <dt>어린이청소년 국학도서관</dt>
+                    <dd>02-747-8335</dd>
+                    <dd>명륜길 26</dd>
+                </dl>
+                <dl>
+                    <dt>창신소담도서관</dt>
+                    <dd>02-3672-0234</dd>
+                    <dd>창신길 83</dd>
+                </dl>
+                <dl>
+                    <dt>아름꿈 도서관</dt>
+                    <dd>02-2237-6644</dd>
+                    <dd>종로58가길 19</dd>
+                </dl>
+				 <dl>
+                    <dt>삼청공원 숲속도서관</dt>
+				    <dd>02-734-3900</dd>
+					<dd>북촌로 134-3 삼청공원 내</dd>
+                </dl>
+                <dl>
+                    <dt>우리소리도서관</dt>
+                    <dd>070-4550-5015</dd>
+                    <dd> 삼일대로30길 47 (종로1.2.3.4가동주민센터 4,5층)</dd>
+                </dl>
+                <dl>
+                    <dt>통인 어린이 작은도서관</dt>
+                    <dd>02-739-8444</dd>
+                    <dd>자하문로13길 20</dd>
+                </dl>
+				 <dl>
+                    <dt>도담도담 한옥도서관</dt>
+                    <dd>02-928-1133</dd>
+                    <dd> 숭인동길 43</dd>
+                </dl>
+				 <dl>
+                    <dt>청운효자동 북카페</dt>
+                    <dd>02-2148-5020</dd>
+                    <dd>자하문로 92 (청운효자동주민센터 2층)</dd>
+                </dl>
+			    </li>
+
+
+            <li>
+				<dl>
+                    <dt>꿈꾸는 평창동 작은도서관</dt>
+                    <dd>02-2148-5140</dd>
+                    <dd>평창문화로 65 (평창동주민센터 2층)</dd>
+                </dl>
+			 <dl>
+                    <dt>무악다솜방</dt>
+                    <dd>02-2148-5164</dd>
+                    <dd> 통일로14길 36 (무악동주민센터 2층)</dd>
+                </dl>
+				 <dl>
+                    <dt>홍파랑 북카페</dt>
+                    <dd>02-2148-5197</dd>
+                    <dd>송월길 154 (교남동주민센터 2층)</dd>
+                </dl>
+				<dl>
+                    <dt>지혜만들기 작은도서관</dt>
+                    <dd>02-2148-5285</dd>
+                    <dd>종로35가길 19 (종로5.6가동주민센터 3층)</dd>
+                </dl>
+                <dl>
+                    <dt>이화마을 작은도서관</dt>
+                    <dd>02-2148-5309</dd>
+                    <dd>이화장길 33 (이화동주민센터 2층)</dd>
+                </dl>
+                <dl>
+                    <dt>혜화마을 북카페</dt>
+                    <dd>02-2148-5339</dd>
+                    <dd>혜화로 12 (혜화동자치회관 4층)</dd>
+                </dl>
+                <!-- <dl>
+                    <dt>창이 작은도서관</dt>
+                    <dd>02-2148-5439</dd>
+                    <dd>창신길 62 (창신2동주민센터 2층)</dd>
+                </dl> -->
+                <dl>
+                    <dt>숭인마루 작은도서관</dt>
+					<dd>02-2148-5496</dd>
+                    <dd>지봉로 86 (숭인1동주민센터 2층)</dd>
+                </dl>
+                <dl>
+                    <dt>작은도서관 삼봉서랑</dt>
+                    <dd>(휴관 중)</dd>
+                    <dd></dd>
+                </dl>
+            </li>
+        </ul>
+    </div>
+	 <div id="ft_wr">
+        <div id="ft_company" class="ft_left_cnt">
+        	<dl>
+                <dd>종로구청 평생교육과</dd>
+                <dd>서울특별시 종로구 종로1길 36</dd>
+                <dd>문의전화 : <font color="white"><strong>02-2148-2082~2085</strong></font></dd>
+                <dd>팩스 : 2148-5877</dd>
+            </dl>
+	    </div>
+        <div id="ft_link" class="ft_right_cnt">
+            <ul>
+                <li><a href="https://lib.jongno.go.kr/menu/member/privacy.php">개인정보처리방침</a></li>
+                <li>
+                    <select name="" id="" onchange="window.open(value,'_blank');">
+						<option value="/">관련사이트 바로가기</option>
+						<option value="http://www.jongno.go.kr/portalMain.do" title="종로구자치회관">종로구청</option>
+						<option value="http://jdlib.sen.go.kr" title="정독도서관">서울시교육청 정독도서관</option>
+						<option value="http://jnlib.sen.go.kr/jnlib_index.jsp" title="종로도서관">서울시교육청 종로도서관</option>
+						<option value="http://childlib.sen.go.kr/" title="서울시립어린이도서관">서울시교육청 어린이도서관</option>
+						<option value="http://lib.seoul.go.kr/" title="서울도서관">서울도서관</option>
+						<option value="https://www.nld.go.kr/ableFront/index.jsp" title="국립장애인도서관">국립장애인도서관</option>
+                    </select>
+                </li>
+            </ul>
+            
+        </div>
+    </div>      
+        <!-- <div id="ft_catch"><img src="https://lib.jongno.go.kr/img/ft_logo.png" alt="그누보드5"></div> -->
+    <div id="ft_copy">Copyright &copy; 종로구립도서관. All Rights Reserved.</div>
+    
+    
+    <button type="button" id="top_btn">
+    	<i class="fa fa-arrow-up" aria-hidden="true"></i><span class="sound_only">상단으로</span>
+    </button>
+    <script>
+    $(function() {
+        $("#top_btn").on("click", function() {
+            $("html, body").animate({scrollTop:0}, '500');
+            return false;
+        });
+    });
+    </script>
+</div>
+<div class="background_dark"></div>
+
+<!-- } 하단 끝 -->
+
+<script>
+$(function() {
+    // 폰트 리사이즈 쿠키있으면 실행
+    font_resize("container", get_cookie("ck_font_resize_rmv_class"), get_cookie("ck_font_resize_add_class"));
+});
+</script>
+
+
+
+<!-- ie6,7에서 사이드뷰가 게시판 목록에서 아래 사이드뷰에 가려지는 현상 수정 -->
+<!--[if lte IE 7]>
+<script>
+$(function() {
+    var $sv_use = $(".sv_use");
+    var count = $sv_use.length;
+
+    $sv_use.each(function() {
+        $(this).css("z-index", count);
+        $(this).css("position", "relative");
+        count = count - 1;
+    });
+});
+</script>
+<![endif]-->
+
+
+
+</body>
+</html>
+
+<!-- 사용스킨 : theme/culturelecture -->

@@ -1,0 +1,18 @@
+<div>User-agent: *<br />
+#Disallow: /<br />
+Disallow: /asset/<br />
+Disallow: /admin/<br />
+Disallow: /design/<br />
+Disallow: /uploadfile/<br />
+Disallow: /site/main/file/<br />
+Disallow: /site/main/board/<br />
+Disallow: /site/main/admin/</div>
+
+<div>Disallow: /site/main/program/</div>
+
+<div>Disallow: /site/main/lle/</div>
+
+<div>Disallow: /site/main/content/</div>
+
+<div>Disallow: /site/main/archive/<br />
+#Disallow: /*? # block any URL that includes a ?</div>

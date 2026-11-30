@@ -309,7 +309,8 @@ sources:
     env: pc
     automate_at: w2
     robots_status: unknown
-    survey: pending
+    survey: done-2026-12-01
+    notes: "robots.txt 주소가 규칙 파일이 아니라 화면을 돌려준다. 확인 불가이므로 사람 확인 경로."
 
   - id: jongno-edu-portal
     group: 종로구 하위·산하
@@ -322,8 +323,9 @@ sources:
     cadence: "매일 1회"
     env: pc
     automate_at: w2
-    robots_status: unknown
-    survey: pending
+    robots_status: disallowed
+    survey: done-2026-12-01
+    notes: "robots.txt 가 HTML 로 깨져 있으나 /site/main/program/ 불허 의도가 분명하다. 사람 확인 경로."
 
   - id: jongno-culture-platform
     group: 종로구 하위·산하
@@ -336,9 +338,9 @@ sources:
     cadence: "매일 1회"
     env: pc
     automate_at: w2
-    robots_status: unknown
-    survey: pending
-    notes: "robots.txt 재확인 필요."
+    robots_status: allowed
+    survey: done-2026-12-01
+    notes: "Crawl-delay 10초. 주소의 ;CUSTOM_SESSION= 은 제거. 첨부 내려받기 경로는 불허."
 
   - id: jongno-library
     group: 종로구 하위·산하
@@ -347,12 +349,13 @@ sources:
     url: https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm
     url_checked: true
     path: [crawl]
-    path_now: manual
+    path_now: crawl
     cadence: "매일 1회"
     env: pc
     automate_at: w2
-    robots_status: unknown
-    survey: pending
+    robots_status: allowed
+    survey: done-2026-12-01
+    notes: "전부 허용. 글 번호(wr_id)형. 신청기간·강좌기간·장소가 정해진 칸에 있다. 2구간 자동 수집 대상."
 
   - id: jongno-jfac
     group: 종로구 하위·산하
@@ -365,9 +368,9 @@ sources:
     cadence: "매일 1회"
     env: pc
     automate_at: w2
-    robots_status: unknown
-    survey: pending
-    notes: "뉴스레터가 있으면 수신함 구독을 함께 건다."
+    robots_status: allowed
+    survey: done-2026-12-01
+    notes: "/site/main/program/ 허용, /site/main/board/ 와 /site/main/file/(첨부)은 불허."
 
   - id: jongno-ijongno
     group: 종로구 하위·산하
@@ -380,8 +383,9 @@ sources:
     cadence: "매일 1회"
     env: pc
     automate_at: w2
-    robots_status: unknown
-    survey: pending
+    robots_status: allowed
+    survey: done-2026-12-01
+    notes: "전부 허용. 글 주소가 해시값(action-value)이라 구조 확인이 더 필요하다."
 
   # ── 6. 종로구청 본 누리집·구의회 ───────────────────────────────────
   - id: jongno-main
