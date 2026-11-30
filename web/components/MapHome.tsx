@@ -22,6 +22,10 @@ const KINDS = [
 ] as const;
 type Kind = (typeof KINDS)[number]["key"];
 
+// 같은 건물이 다른 이름으로 등록된 경우가 많아, 약 10m 안의 장소는 아이콘 하나로 묶는다.
+const spotKey = (it: Item) =>
+  it.place ? `${it.place.lat.toFixed(4)},${it.place.lng.toFixed(4)}` : null;
+
 const NO_PLACE = "__no_place__";
 const ALL = "__all__";
 
@@ -88,10 +92,13 @@ export default function MapHome() {
 
   const pins = useMemo<Pin[]>(() => {
     const by = new Map<string, Pin>();
+    const names = new Map<string, Set<string>>();
     for (const it of shown) {
-      if (!it.place) continue;
-      const p = by.get(it.place.id) ?? {
-        placeId: it.place.id,
+      const key = spotKey(it);
+      if (!it.place || !key) continue;
+      names.set(key, (names.get(key) ?? new Set()).add(it.place.name));
+      const p = by.get(key) ?? {
+        placeId: key,
         name: it.place.name,
         lat: it.place.lat,
         lng: it.place.lng,
@@ -102,7 +109,11 @@ export default function MapHome() {
       p.count += 1;
       p.allPrivate &&= isPrivate(it.category);
       p.allUnconfirmed &&= it.verify_level === "unconfirmed";
-      by.set(it.place.id, p);
+      by.set(key, p);
+    }
+    for (const [key, p] of by) {
+      const extra = (names.get(key)?.size ?? 1) - 1;
+      if (extra > 0) p.name = `${p.name} 외 ${extra}곳`;
     }
     return [...by.values()];
   }, [shown]);
@@ -112,7 +123,7 @@ export default function MapHome() {
   const listed = useMemo(() => {
     if (!panel) return [];
     const rows =
-      panel === ALL ? shown : panel === NO_PLACE ? noPlace : shown.filter((it) => it.place?.id === panel);
+      panel === ALL ? shown : panel === NO_PLACE ? noPlace : shown.filter((it) => spotKey(it) === panel);
     const today = todayKST();
     // 진행 중 → 예정 순
     return [...rows].sort((a, b) => {
