@@ -34,7 +34,16 @@ def save_drafts(source_id: str, drafts: list[dict]) -> dict:
     places = {d["_place"]["id"]: d["_place"] for d in drafts if d["_place"]}
     db.upsert("place", places.values(), "id")
 
+    # 모델이나 사람이 채운 칸. 다시 수집해도 지우지 않는다.
+    filled: dict[str, dict[str, set]] = {}
+    old_ids = [o["id"] for o in existing.values()]
+    for part in db.chunks(old_ids, 100):
+        for e in (db.client().table("field_evidence").select("item_id,field,method")
+                  .in_("item_id", part).in_("method", ["model", "human"]).execute().data):
+            filled.setdefault(e["item_id"], {}).setdefault(e["method"], set()).add(e["field"])
+
     items, links, details, raws = [], [], [], []
+    kept_details: set[str] = set()
     new_count = kept = 0
     for d in drafts:
         old = existing.get(d["external_id"])
@@ -49,21 +58,32 @@ def save_drafts(source_id: str, drafts: list[dict]) -> dict:
         if not old:
             # 처음 들어올 때 이미 끝난 항목은 최초 구축분으로 표시한다.
             row["from_backfill"] = bool(d.get("end_date") and d["end_date"] < today)
+        keep = protected(row, filled.get(item_id, {}))
+        for name in keep:
+            row.pop(name, None)
+        if keep and "unknown_fields" in row:
+            row["unknown_fields"] = [f for f in row["unknown_fields"] if f not in keep]
         items.append(_jsonable(row))
         links.append({"item_id": item_id, "url": d["_link"], "role": "latest", "checked_at": now})
-        details.extend({"item_id": item_id, **line} for line in d["_details"])
+        if "_extracted" in filled.get(item_id, {}).get("model", ()):
+            kept_details.add(item_id)          # 모델이 근거와 함께 쓴 상세 내용을 둔다
+        else:
+            details.extend({"item_id": item_id, **line} for line in d["_details"])
         text, digest = _raw_hash(d["_raw"])
         raws.append({"source_id": source_id, "url": d["_link"], "external_id": d["external_id"],
                      "title": d["title"], "body_text": text, "body_hash": digest,
                      "kind": d.get("_raw_kind", "api_record")})
 
-    # 새 항목과 기존 항목은 열 구성이 달라(from_backfill) 따로 보낸다.
-    db.upsert("item", [r for r in items if "from_backfill" in r], "id")
-    db.upsert("item", [r for r in items if "from_backfill" not in r], "id")
+    # 열 구성이 같은 행끼리 묶어 보낸다. 섞어 보내면 빠진 열이 빈 값으로 덮인다.
+    groups: dict[frozenset, list[dict]] = {}
+    for r in items:
+        groups.setdefault(frozenset(r), []).append(r)
+    for rows in groups.values():
+        db.upsert("item", rows, "id")
     db.upsert("item_link", links, "item_id,url")
 
     # 상세 내용은 항목 단위로 갈아 끼운다 (줄 수가 줄어든 경우를 위해).
-    ids = [r["id"] for r in items if r["id"] in {o["id"] for o in existing.values()}]
+    ids = [r["id"] for r in items if r["id"] in set(old_ids) and r["id"] not in kept_details]
     for part in db.chunks(ids, 100):
         db.client().table("detail_line").delete().in_("item_id", part).execute()
     db.upsert("detail_line", details, "item_id,ord")
@@ -78,6 +98,16 @@ def save_drafts(source_id: str, drafts: list[dict]) -> dict:
 
     return {"source": source_id, "drafts": len(drafts), "new": new_count,
             "updated": len(items) - new_count, "kept": kept, "places": len(places)}
+
+
+def protected(row: dict, filled: dict[str, set]) -> set[str]:
+    """이번 수집 값으로 덮어쓰면 안 되는 칸.
+
+    사람이 넣은 칸은 언제나 둔다. 모델이 채운 칸은 수집기가 그 칸을 읽지 못했을 때만 둔다.
+    """
+    human = {f for f in filled.get("human", ()) if not f.startswith("_")}
+    model = {f for f in filled.get("model", ()) if not f.startswith("_") and row.get(f) is None}
+    return human | model
 
 
 def _raw_hash(row: dict) -> tuple[str, str]:

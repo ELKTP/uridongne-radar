@@ -98,6 +98,7 @@ Python은 프로젝트 폴더의 가상 환경(`.venv`)을 쓴다. 처음 한 �
 - 도서관 좌표 적재: `.venv\Scripts\python -m collector.jobs.load_library_places`
 - 실사용 표본 받기: `.venv\Scripts\python -m collector.jobs.survey_fetch <채널 id> <저장 이름>=<주소>`
 - LLM 추출(유료, 본인 PC): `.venv\Scripts\python -m collector.jobs.extract_notices` (도서관 글의 대상·참가비·신청 방법. 30건에 약 0.1달러. `--dry-run`은 호출 없이 건수만, `--limit N`, `--force`)
+- 운영 화면(사람 확인 입력, 본인 PC): `.venv\Scripts\python -m collector.jobs.review_app` (http://127.0.0.1:8765 이 열림. 끝낼 때 Ctrl+C. 과제 목록·새 항목 입력·장소 추가)
 - 감시 목록 점검: `.venv\Scripts\python -m collector.jobs.check_registry`
 - 시험 실행: `.venv\Scripts\python -m pytest`
 - 판정 시험: `.venv\Scripts\python -m pytest tests/rules`
