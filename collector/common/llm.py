@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import json
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 
 import anthropic
 
@@ -35,6 +35,8 @@ class Reply:
     tokens_in: int
     tokens_out: int
     usd: float
+    blocks: list = field(default_factory=list)   # 답의 모든 조각 (도구 결과 포함)
+    searches: int = 0                            # 서버가 실행한 웹 검색 횟수
 
 
 def load_prompt(name: str) -> tuple[str, str]:
@@ -71,7 +73,7 @@ def cap_usd() -> float:
 _client: anthropic.Anthropic | None = None
 
 
-def call(kind: str, tier: str, system: str, user: str) -> Reply:
+def call(kind: str, tier: str, system: str, user: str, tools: list | None = None) -> Reply:
     """한 번 호출하고 사용량을 기록한다. 답의 글만 돌려준다."""
     global _client
     spent, cap = spent_this_month(), cap_usd()
@@ -84,6 +86,7 @@ def call(kind: str, tier: str, system: str, user: str) -> Reply:
         max_tokens=MAX_TOKENS,
         system=system,
         messages=[{"role": "user", "content": user}],
+        **({"tools": tools} if tools else {}),
     )
     t_in, t_out = resp.usage.input_tokens, resp.usage.output_tokens
     p_in, p_out = PRICES[model]
@@ -95,7 +98,9 @@ def call(kind: str, tier: str, system: str, user: str) -> Reply:
     text = "".join(b.text for b in resp.content if b.type == "text")
     if resp.stop_reason != "end_turn":
         text = ""                              # 잘렸거나 거절된 답은 쓰지 않는다
-    return Reply(text, model, t_in, t_out, usd)
+    server = getattr(resp.usage, "server_tool_use", None)
+    searches = int(getattr(server, "web_search_requests", 0) or 0)
+    return Reply(text, model, t_in, t_out, usd, list(resp.content), searches)
 
 
 def parse_json(text: str) -> dict | None:

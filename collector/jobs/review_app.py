@@ -122,6 +122,14 @@ def task_page(task: dict, errors=(), form: dict | None = None) -> str:
     if problems:
         head += "<div class='box'>확인할 점: " + e(" / ".join(problems)) + "</div>"
     if not item:
+        urls = (task.get("result") or {}).get("urls") or []
+        if urls:
+            head += ("<p class='muted'>자동으로 열어 볼 수 없던 검색 결과입니다. 직접 열어 보고, 이 장소의 "
+                     "행사가 맞으면 '새 항목 입력'으로 넣습니다. 개인 블로그·SNS 글은 공지가 아니므로 "
+                     "주최 측 공지를 찾았을 때만 넣습니다.</p><table>" + "".join(
+                         f"<tr><td><a href='{e(u.get('url'))}' target='_blank' rel='noreferrer'>"
+                         f"{e(u.get('title') or u.get('url'))}</a><br><span class='muted'>"
+                         f"{e(u.get('reason'))}</span></td></tr>" for u in urls) + "</table>")
         body = head + (f"<form method='post' action='/task?id={e(task['id'])}'>{hidden()}"
                        "<button name='do' value='skip'>확인함 (닫기)</button></form>")
         return page(task["title"], body)
