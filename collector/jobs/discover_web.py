@@ -28,6 +28,7 @@ KIND = "extract-mention"
 EST_PER_SEARCH, EST_PER_PAGE = 0.015, 0.003
 # Actions 에서는 기관 누리집에 접속하지 않는다 (.claude/rules/collector.md). 이 꼬리의 호스트는 사람 확인으로 보낸다.
 INSTITUTION_TAILS = ("go.kr", "or.kr", "re.kr", "ac.kr", "seoul.kr", "korea.kr")
+DEFERRED = "기관 누리집: 본인 PC 에서 자동으로 엶 (read_deferred)"
 LEAD_WHY = "다른 서비스가 모은 목록의 글입니다. 값은 옮기지 않고 단서로만 씁니다. 주최 측 공지를 찾으면 '새 항목 입력'으로 넣습니다"
 
 
@@ -88,6 +89,28 @@ def save_event(spot: dict, url: str, text: str, ev: mt.Event, press: set[str], c
     return (f"      언급: {ev.values['title'][:30]} / {ev.values.get('start_date', '-')} / "
             f"{ev.values.get('place_text', '-')[:20]}"
             + (f"  → 세지 않음: {ev.exclude_reason}" if ev.exclude_reason else "  → 후보"))
+
+
+def extract_page(spot: dict, words: list[str], url: str, text: str, *, system: str, template: str,
+                 press: set[str], cands: list[dict], today) -> tuple[int, float, list[dict]]:
+    """원문 한 쪽에서 언급을 뽑아 저장한다 (유료 호출 1회). (언급 수, 추정 비용, 사람 확인으로 보낼 것)"""
+    user = llm.fill(template, {
+        "웹 검색 | 뉴스 | 블로그 | 인스타그램 | X | 사용자 제보": "웹 검색",
+        "작성일 또는 알 수 없음": "알 수 없음", "spot 이름": spot["name"], "글 본문": text})
+    reply = llm.call(KIND, "light", system, user)
+    events = mt.check_mention(llm.parse_json(reply.text), text, today=today)
+    print(f"    ○ {mt.host_of(url)}: 행사 {len(events or [])}건" + (" (답의 양식이 깨짐)" if events is None else ""))
+    if not events:
+        save_empty(url, text, "행사 언급 없음" if events is not None else "추출 실패")
+        return 0, reply.usd, []
+    rallies = []
+    for ev in events:
+        if not ev.exclude_reason and not at_spot(ev, words):
+            ev.exclude_reason = "탐색한 장소의 행사인지 확인되지 않음"
+        print(save_event(spot, url, text, ev, press, cands))
+        if ev.rally:
+            rallies.append({"url": url, "title": ev.values["title"], "reason": "집회 성격으로 보임"})
+    return len(events), reply.usd, rallies
 
 
 def save_empty(url: str, key: str, reason: str) -> None:
@@ -166,10 +189,9 @@ def main() -> int:
                         print(f"    → {mt.host_of(p['url'])}: 공식 채널, 사람 확인으로")
                         continue
                     if on_actions and in_hosts(host, INSTITUTION_TAILS):
-                        why = "기관 누리집이라 자동 실행에서는 열지 않음"
-                        unread.append({"url": p["url"], "title": p["title"], "reason": why})
-                        save_empty(p["url"], p["url"], f"원문을 가져오지 못함: {why}")
-                        print(f"    → {host}: 기관 누리집, 사람 확인으로")
+                        unread.append({"url": p["url"], "title": p["title"], "reason": DEFERRED})
+                        save_empty(p["url"], p["url"], DEFERRED)
+                        print(f"    → {host}: 기관 누리집, 본인 PC 에서 열도록 미룸")
                         continue
                     text, why = fetch_text(fetcher, p["url"])
                     if text is None:
@@ -178,25 +200,11 @@ def main() -> int:
                         print(f"    × {mt.host_of(p['url'])}: {why}")
                         continue
                     total["page"] += 1
-                    user = llm.fill(template, {
-                        "웹 검색 | 뉴스 | 블로그 | 인스타그램 | X | 사용자 제보": "웹 검색",
-                        "작성일 또는 알 수 없음": "알 수 없음", "spot 이름": spot["name"], "글 본문": text})
-                    reply = llm.call(KIND, "light", system, user)
-                    total["usd"] += reply.usd
-                    events = mt.check_mention(llm.parse_json(reply.text), text, today=today)
-                    print(f"    ○ {mt.host_of(p['url'])}: 행사 {len(events or [])}건"
-                          + (" (답의 양식이 깨짐)" if events is None else ""))
-                    if not events:
-                        save_empty(p["url"], text, "행사 언급 없음" if events is not None else "추출 실패")
-                        continue
-                    for ev in events:
-                        if not ev.exclude_reason and not at_spot(ev, words):
-                            ev.exclude_reason = "탐색한 장소의 행사인지 확인되지 않음"
-                        total["mention"] += 1
-                        print(save_event(spot, p["url"], text, ev, press, cands))
-                        if ev.rally:
-                            unread.append({"url": p["url"], "title": ev.values["title"],
-                                           "reason": "집회 성격으로 보임"})
+                    count, usd, rallies = extract_page(spot, words, p["url"], text, system=system,
+                                                       template=template, press=press, cands=cands, today=today)
+                    total["usd"] += usd
+                    total["mention"] += count
+                    unread += rallies
             if unread:
                 total["manual"] += len(unread)
                 table("review_task").insert({

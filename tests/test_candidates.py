@@ -68,3 +68,22 @@ def test_unconfirmed_item_fills_only_agreed_values():
     assert row["verify_level"] == "unconfirmed" and row["category"] == "private_public_space"
     assert "organizer" in row["unknown_fields"]
     assert agreed(["a", "b"]) is None and agreed(["a", "a", "b"]) == "a"
+
+
+def test_deferred_pages_are_planned_gently_and_tasks_keep_only_unread():
+    from collector.jobs import discover_web as dw
+    from collector.jobs.read_deferred import left_after, plan
+    d = lambda u: {"url": u, "title": u, "reason": dw.DEFERRED}
+    t1 = {"id": "t1", "created_at": "1", "result": {"urls": [
+        d("https://a.go.kr/1"), d("https://a.go.kr/2"), d("https://a.go.kr/3"), d("https://a.go.kr/4"),
+        {"url": "https://blog.kr/1", "title": "", "reason": "응답 404"}]}}
+    t2 = {"id": "t2", "created_at": "2", "result": {"urls": [d("https://a.go.kr/1"), d("https://b.or.kr/1"),
+                                                           d("https://stopped.go.kr/1")]}}
+    todo = plan([t2, t1], {"stopped.go.kr"})
+    assert [e["url"] for _, e in todo] == ["https://a.go.kr/1", "https://a.go.kr/2", "https://a.go.kr/3",
+                                           "https://b.or.kr/1"]          # 호스트당 3쪽, 차단된 곳과 중복은 뺌
+    assert len(plan([t1, t2], set(), total=2)) == 2
+    left = left_after(t1, {"https://a.go.kr/1": None, "https://a.go.kr/2": "PC 에서도 열지 못함: 응답 500"})
+    assert [u["url"] for u in left] == ["https://a.go.kr/2", "https://a.go.kr/3", "https://a.go.kr/4",
+                                        "https://blog.kr/1"]
+    assert left[0]["reason"].startswith("PC 에서도") and left[1]["reason"] == dw.DEFERRED
