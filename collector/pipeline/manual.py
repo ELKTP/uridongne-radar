@@ -157,6 +157,19 @@ def make_tasks(source_id: str, needed=("target_text", "cost_text", "apply_method
     return len(rows)
 
 
+def host_source(host: str, org: str) -> dict:
+    """자주 나오는 누리집을 감시 목록의 공식 채널로 넣을 행. 사람이 확인한 뒤에만 넣는다."""
+    return {"id": "host-" + re.sub(r"[^a-z0-9]+", "-", host.lower()).strip("-"),
+            "region_id": config.REGION_ID, "group_name": "탐색에서 찾은 공식 채널", "org": org,
+            "name": host, "url": f"https://{host}/", "url_checked": True, "paths": ["manual"],
+            "path_now": "manual", "run_env": "pc", "added_by": "repeat_source",
+            "official_basis": f"운영자가 확인함 ({config.today_kst().isoformat()})"}
+
+
+def register_host(host: str, org: str) -> None:
+    db.client().table("source").upsert(host_source(host, org), on_conflict="id").execute()
+
+
 def close_task(task: dict, status: str, minutes: int | None, note: dict) -> None:
     db.client().table("review_task").update({
         "status": status, "minutes": minutes, "result": {**(task.get("result") or {}), **note},

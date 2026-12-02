@@ -25,8 +25,12 @@ from collector.jobs import discover_web as dw
 from collector.jobs import judge_candidates
 from collector.pipeline import candidates as cd
 from collector.pipeline import mentions as mt
+from collector.pipeline import official as of
 
 MAX_PER_HOST, MAX_TOTAL = 3, 30
+REASONS = (dw.DEFERRED, dw.OFFICIAL)
+NOTICE_KIND = "extract-notice"
+EST_NOTICE = 0.01          # 공식 채널 글 1쪽 (걸리면 상위 모델로 한 번 더 봐서 최대 0.06달러)
 NIGHT = (23, 7)
 
 
@@ -37,7 +41,7 @@ def plan(tasks: list[dict], stopped: set[str], per_host: int = MAX_PER_HOST,
     for task in sorted(tasks, key=lambda t: t["created_at"]):
         for entry in (task.get("result") or {}).get("urls") or []:
             host = mt.host_of(entry.get("url") or "")
-            if entry.get("reason") != dw.DEFERRED or entry["url"] in seen or host in stopped:
+            if entry.get("reason") not in REASONS or entry["url"] in seen or host in stopped:
                 continue
             if count.get(host, 0) >= per_host or len(out) >= total:
                 continue
@@ -56,6 +60,39 @@ def left_after(task: dict, results: dict[str, str | None]) -> list[dict]:
         elif results[entry["url"]]:
             left.append({**entry, "reason": results[entry["url"]]})
     return left
+
+
+def read_notice(source: dict | None, spot: dict, url: str, title: str, text: str, today,
+                items: list[dict], places: list[dict]) -> tuple[str | None, float, int]:
+    """공식 채널의 글 한 쪽을 공지로 읽는다. (사람에게 남길 사유 또는 None, 추정 비용, 새 항목 수)"""
+    if not source:
+        return "감시 목록에서 이 누리집의 채널을 찾지 못함", 0.0, 0
+    system, template = llm.load_prompt(NOTICE_KIND)
+    user = llm.fill(template, {"기관명": source["org"], "채널명": source["name"], "제목": title,
+                               "게시일": "", "주소": url, "본문 텍스트": text,
+                               "첨부 파일명": "없음", "첨부에서 추출한 텍스트": ""})
+    words, cost = dw.spot_words(spot), 0.0
+    checked, category, problems = None, "", []
+    for tier in ("light", "strong"):
+        reply = llm.call(NOTICE_KIND, tier, system, user)
+        cost += reply.usd
+        data = llm.parse_json(reply.text)
+        checked, category, problems = of.accept(data, text, words, today)
+        one = isinstance(data, dict) and isinstance(data.get("items"), list) and len(data["items"]) == 1
+        if checked or not one:                  # 행사 하나를 읽었는데 검사에 걸린 글만 상위 모델로 한 번 더 본다
+            break
+    if not checked:
+        print(f"    △ {mt.host_of(url)}: 자동으로 넣지 않음 — {' / '.join(problems)[:80]}")
+        return "자동 추출에서 걸림: " + " / ".join(problems)[:300], cost, 0
+    same = of.same_item(checked.values, items)
+    if same:
+        print(f"    = {mt.host_of(url)}: 이미 있는 항목과 같은 행사 — {same['title'][:30]}")
+        return None, cost, 0
+    item_id = of.save(source, url, category, checked, spot, places)
+    items.append({"id": item_id, "title": checked.values["title"], "start_date": checked.values["start_date"],
+                  "end_date": checked.values.get("end_date"), "state": "active", "category": category})
+    print(f"    ● {mt.host_of(url)}: 공지확인 항목으로 넣음 — {checked.values['title'][:30]}")
+    return None, cost, 1
 
 
 def main() -> int:
@@ -79,9 +116,10 @@ def main() -> int:
                if t["status"] == "open"}
     todo = plan(tasks, stopped)
     waiting = sum(1 for t in tasks for u in (t.get("result") or {}).get("urls") or []
-                  if u.get("reason") == dw.DEFERRED)
+                  if u.get("reason") in REASONS)
     print(f"미뤄 둔 기관 누리집 주소 {waiting}건 중 이번에 {len(todo)}건을 엽니다. "
-          f"예상 비용 최대 ${len(todo) * dw.EST_PER_PAGE:.2f}. 차단되어 멈춘 호스트 {len(stopped)}곳")
+          f"예상 비용 약 ${sum(EST_NOTICE if e['reason'] == dw.OFFICIAL else dw.EST_PER_PAGE for _, e in todo):.2f}. "
+          f"차단되어 멈춘 호스트 {len(stopped)}곳")
     if args.dry_run or not todo:
         for _, entry in todo:
             print("  ", entry["url"])
@@ -90,6 +128,10 @@ def main() -> int:
     spots = {s["id"]: s for s in db.select_all("spot", "*")}
     press, cands = dw.press_domains(), cd.open_candidates()
     system, template = llm.load_prompt(dw.KIND)
+    sources, places = dw.official_sources(), db.select_all("place", "id,name", region_id=config.REGION_ID)
+    items = [i for i in db.select_all("item", "id,title,start_date,end_date,state,category")
+             if i["category"] != "benefit" and i["state"] in ("active", "changed")]
+    made = 0
     today = config.today_kst()
     fetcher = Fetcher(source_id=None)
     results: dict[str, dict[str, str | None]] = {}       # 과제 id → {주소: 남길 사유 또는 None}
@@ -106,7 +148,7 @@ def main() -> int:
                 print(f"    × {host}: {why}")
                 results.setdefault(task["id"], {})[url] = f"PC 에서도 열지 못함: {why}"
                 mark({"exclude_reason": f"원문을 가져오지 못함: {why}"}).eq("channel", dw.CHANNEL) \
-                    .eq("url", url).eq("exclude_reason", dw.DEFERRED).execute()
+                    .eq("url", url).in_("exclude_reason", REASONS).execute()
                 if why and why.startswith("차단 응답"):
                     stopped.add(host)
                     table("review_task").insert({
@@ -114,13 +156,22 @@ def main() -> int:
                         "title": f"차단 응답: {host} (이 과제를 닫을 때까지 자동으로 열지 않음)"}).execute()
                 continue
             pages += 1
+            if entry["reason"] == dw.OFFICIAL:
+                why, cost, new = read_notice(sources.get(host), spot, url, entry.get("title") or "", text,
+                                             today, items, places)
+                usd += cost
+                made += new
+                results.setdefault(task["id"], {})[url] = why
+                mark({"exclude_reason": "본인 PC 에서 공지로 읽음" + (f": {why}" if why else "")}) \
+                    .eq("channel", dw.CHANNEL).eq("url", url).in_("exclude_reason", REASONS).execute()
+                continue
             count, cost, rallies = dw.extract_page(spot, dw.spot_words(spot), url, text, system=system,
                                                    template=template, press=press, cands=cands, today=today)
             usd += cost
             found += count
             results.setdefault(task["id"], {})[url] = rallies[0]["reason"] if rallies else None
             mark({"exclude_reason": "본인 PC 에서 열어 처리함"}).eq("channel", dw.CHANNEL) \
-                .eq("url", url).eq("exclude_reason", dw.DEFERRED).execute()
+                .eq("url", url).in_("exclude_reason", REASONS).execute()
     except llm.CapReached as e:
         table("review_task").insert({"kind": "cap_reached", "title": str(e)[:200]}).execute()
         print("중단:", e)
@@ -138,7 +189,7 @@ def main() -> int:
                 closed += 1
             table("review_task").update(patch).eq("id", task["id"]).execute()
 
-    print(f"끝. 원문 {pages}쪽, 언급 {found}건, 닫은 과제 {closed}건, 추정 비용 ${usd:.4f}")
+    print(f"끝. 원문 {pages}쪽, 새 공지확인 항목 {made}건, 언급 {found}건, 닫은 과제 {closed}건, 추정 비용 ${usd:.4f}")
     judge_candidates.run()
     return 0
 

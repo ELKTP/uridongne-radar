@@ -29,6 +29,7 @@ EST_PER_SEARCH, EST_PER_PAGE = 0.015, 0.003
 # Actions 에서는 기관 누리집에 접속하지 않는다 (.claude/rules/collector.md). 이 꼬리의 호스트는 사람 확인으로 보낸다.
 INSTITUTION_TAILS = ("go.kr", "or.kr", "re.kr", "ac.kr", "seoul.kr", "korea.kr")
 DEFERRED = "기관 누리집: 본인 PC 에서 자동으로 엶 (read_deferred)"
+OFFICIAL = "감시 목록의 공식 채널 글: 본인 PC 에서 자동으로 읽어 공지로 넣음 (read_deferred)"
 LEAD_WHY = "다른 서비스가 모은 목록의 글입니다. 값은 옮기지 않고 단서로만 씁니다. 주최 측 공지를 찾으면 '새 항목 입력'으로 넣습니다"
 
 
@@ -49,9 +50,17 @@ def at_spot(ev: mt.Event, words: list[str]) -> bool:
     return any(squash(w) in where for w in words)
 
 
+def official_sources() -> dict[str, dict]:
+    """감시 목록에 있는 공식 채널: 호스트 → 채널. 이곳의 글은 언급이 아니라 공지 경로로 다룬다."""
+    out: dict[str, dict] = {}
+    for s in sorted(db.select_all("source", "id,region_id,org,name,url"), key=lambda s: s["id"]):
+        if s.get("url"):
+            out.setdefault(mt.host_of(s["url"]), s)
+    return out
+
+
 def official_hosts() -> set[str]:
-    """감시 목록에 있는 공식 채널의 호스트. 이곳의 글은 언급이 아니라 공지 경로로 다룬다."""
-    return {mt.host_of(s["url"]) for s in db.select_all("source", "url") if s.get("url")}
+    return set(official_sources())
 
 
 def fetch_text(fetcher: Fetcher, url: str) -> tuple[str | None, str | None]:
@@ -183,10 +192,9 @@ def main() -> int:
                         print(f"    × {host}: 쓰지 않는 누리집")
                         continue
                     if host in official:
-                        why = "감시 목록의 공식 채널 글 (공지이므로 '새 항목 입력'으로 넣음)"
-                        unread.append({"url": p["url"], "title": p["title"], "reason": why})
-                        save_empty(p["url"], p["url"], "감시 목록의 공식 채널 (공지 경로로 처리)")
-                        print(f"    → {mt.host_of(p['url'])}: 공식 채널, 사람 확인으로")
+                        unread.append({"url": p["url"], "title": p["title"], "reason": OFFICIAL})
+                        save_empty(p["url"], p["url"], OFFICIAL)
+                        print(f"    → {host}: 공식 채널, 본인 PC 에서 공지로 읽도록 미룸")
                         continue
                     if on_actions and in_hosts(host, INSTITUTION_TAILS):
                         unread.append({"url": p["url"], "title": p["title"], "reason": DEFERRED})

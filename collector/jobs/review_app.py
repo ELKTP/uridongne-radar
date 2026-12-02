@@ -142,6 +142,16 @@ def task_page(task: dict, errors=(), form: dict | None = None) -> str:
                          f"<tr><td><a href='{e(u.get('url'))}' target='_blank' rel='noreferrer'>"
                          f"{e(u.get('title') or u.get('url'))}</a><br><span class='muted'>"
                          f"{e(u.get('reason'))}</span></td></tr>" for u in urls) + "</table>")
+        if task.get("target_type") == "host":
+            body = head + messages(list(errors)) + (
+                "<p class='muted'>이 누리집이 행사를 여는 기관·운영자의 공식 누리집이면 이름을 적고 등록합니다. "
+                "등록하면 감시 목록에 들어가, 다음부터 이곳의 글은 본인 PC 에서만 열어 공지로 읽습니다. "
+                "블로그·커뮤니티·소식 모음이면 '공식 채널 아님'을 누릅니다.</p>"
+                f"<form method='post' action='/task?id={e(task['id'])}'>{hidden()}"
+                "<label>기관·운영자 이름<input name='org'></label>"
+                "<button name='do' value='register'>공식 채널로 등록</button> "
+                "<button name='do' value='skip'>공식 채널 아님 (닫기)</button></form>")
+            return page(task["title"], body)
         body = head + (f"<form method='post' action='/task?id={e(task['id'])}'>{hidden()}"
                        "<button name='do' value='skip'>확인함 (닫기)</button></form>")
         return page(task["title"], body)
@@ -220,6 +230,13 @@ def post_task(task: dict, form: dict) -> tuple[str, str | None]:
     if form.get("do") == "skip":
         manual.close_task(task, "skipped", None, {"note": "원문에도 값이 없음"})
         return "", "/?note=skipped"
+    if form.get("do") == "register" and task.get("target_type") == "host":
+        org = " ".join((form.get("org") or "").split())
+        if not org:
+            return task_page(task, ["기관·운영자 이름을 적어 주세요"]), None
+        manual.register_host(task["target_id"], org)
+        manual.close_task(task, "done", None, {"registered": org})
+        return "", "/?note=registered"
     item = one("item", task["target_id"])
     values, errors = manual.clean_form(form, new=False)
     place_id, place_errors = find_place(form.get("place_name", ""))
@@ -292,7 +309,8 @@ def post_place(form: dict) -> str:
     return place_page(note=f"장소 사전에 넣었습니다: {place['name']}")
 
 
-NOTES = {"saved": "저장했습니다. 항목에 반영됐습니다.", "skipped": "건너뜀으로 닫았습니다."}
+NOTES = {"saved": "저장했습니다. 항목에 반영됐습니다.", "skipped": "건너뜀으로 닫았습니다.",
+         "registered": "감시 목록에 공식 채널로 등록했습니다."}
 
 
 class Handler(BaseHTTPRequestHandler):

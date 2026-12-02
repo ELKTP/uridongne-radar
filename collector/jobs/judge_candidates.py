@@ -21,6 +21,8 @@ from collector.common import config, db
 from collector.pipeline import candidates as cd
 from collector.pipeline import judge as jd
 from collector.pipeline import manual
+from collector.pipeline import mentions as mt
+from collector.pipeline import official as of
 
 PUBLIC_SPACE = ("광장", "공원", "문화시설")     # 이런 spot 의 후보는 '민간 행사(공공 공간)' 으로 싣는다
 STATUS = {jd.Verdict.UNCONFIRMED: "promoted", jd.Verdict.HOLD: "hold", jd.Verdict.EXCLUDED: "excluded"}
@@ -185,7 +187,29 @@ def run(dry_run: bool = False, say=print) -> Counter:
             hide_own(c, "근거 언급이 기준에 못 미치게 됨")
         if any(c.get(k) != v for k, v in patch.items()):
             update(c, **patch)
+    suggest_hosts(by_cand, {c["id"]: c for c in cands}, spots, dry_run, say, done)
     return done
+
+
+def suggest_hosts(by_cand: dict, cands: dict, spots: dict, dry_run: bool, say, done: Counter) -> None:
+    """같은 spot 의 행사를 3번 이상 알려 준 누리집을 '공식 채널인지 확인' 과제로 올린다 (docs/04 11장)."""
+    from collector.jobs import discover_web as dw
+    known = dw.official_hosts() | {t["target_id"] for t in db.select_all("review_task", "target_id,target_type")
+                                   if t["target_type"] == "host"}
+    never = set(dw.press_domains()) | set(dw.listed("blocked_domains.txt")) | set(dw.listed("lead_domains.txt"))
+    pairs = [(mt.host_of(m["url"]), cands[cid]["spot_id"], m["url"])
+             for cid, rows in by_cand.items() if cid in cands for m in rows if m.get("url")]
+    for host, spot_id, urls in of.repeat_hosts(
+            pairs, lambda h: h in known or h in mt.MULTI_AUTHOR or dw.in_hosts(h, never)):
+        name = spots.get(spot_id, {}).get("name", spot_id)
+        say(f"  자주 나오는 누리집: {host} ({name}, {len(urls)}건) → 공식 채널인지 확인 과제")
+        done["host"] += 1
+        if not dry_run:
+            db.client().table("review_task").insert({
+                "kind": "manual_check", "target_type": "host", "target_id": host,
+                "title": f"공식 채널인지 확인: {host} ({name}의 행사를 {len(urls)}번 알려 줌)",
+                "result": {"spot_id": spot_id, "urls": [
+                    {"url": u, "title": u, "reason": "이 누리집에서 찾은 글"} for u in urls[:8]]}}).execute()
 
 
 def main() -> int:

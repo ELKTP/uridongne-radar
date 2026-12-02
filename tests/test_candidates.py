@@ -87,3 +87,38 @@ def test_deferred_pages_are_planned_gently_and_tasks_keep_only_unread():
     assert [u["url"] for u in left] == ["https://a.go.kr/2", "https://a.go.kr/3", "https://a.go.kr/4",
                                         "https://blog.kr/1"]
     assert left[0]["reason"].startswith("PC 에서도") and left[1]["reason"] == dw.DEFERRED
+
+
+def notice(**cells):
+    cell = lambda v, q=None: {"value": v, "quote": q or v}
+    base = {"category": "private_public_space", "title": cell("광화문 겨울 장터"),
+            "start_date": cell("2026-12-12", "2026. 12. 12.(토)"), "place_text": cell("광화문광장 놀이마당")}
+    return {"is_target": True, "items": [{**base, **cells}]}
+
+
+NOTICE = "광화문 겨울 장터\n일시: 2026. 12. 12.(토) 11시\n장소: 광화문광장 놀이마당\n주최: 서울시"
+
+
+def test_official_notice_is_added_only_when_everything_checks_out():
+    from collector.pipeline import official as of
+    c, category, problems = of.accept(notice(), NOTICE, ["광화문광장"], TODAY)
+    assert c and not problems and category == "private_public_space" and c.values["start_date"] == "2026-12-12"
+    two = {"is_target": True, "items": notice()["items"] * 2}
+    assert of.accept(two, NOTICE, ["광화문광장"], TODAY)[0] is None                 # 목록 화면
+    assert "끝난" in of.accept(notice(), NOTICE, ["광화문광장"], date(2026, 12, 20))[2][0]
+    assert of.accept(notice(), NOTICE, ["익선동"], TODAY)[0] is None                  # 다른 장소
+    bad_day = notice(start_date={"value": "2026-12-12", "quote": "2026. 12. 12.(금)"})
+    assert of.accept(bad_day, NOTICE.replace("(토)", "(금)"), ["광화문광장"], TODAY)[0] is None   # 요일 불일치
+    no_place = notice(place_text={"value": "세종로공원", "quote": "세종로공원"})
+    assert "장소" in " ".join(of.accept(no_place, NOTICE, ["광화문광장"], TODAY)[2])
+    item = {"title": "2026 광화문 겨울 장터", "start_date": "2026-12-10", "end_date": "2026-12-14"}
+    assert of.same_item(c.values, [item]) is item
+
+
+def test_repeat_hosts_and_host_registration_row():
+    from collector.pipeline import manual, official as of
+    pairs = [("a.kr", "s1", f"https://a.kr/{i}") for i in range(3)] + [("a.kr", "s1", "https://a.kr/0")] + \
+        [("b.kr", "s1", f"https://b.kr/{i}") for i in range(2)] + [("c.go.kr", "s1", f"https://c.go.kr/{i}") for i in range(4)]
+    assert [(h, s, len(u)) for h, s, u in of.repeat_hosts(pairs, lambda h: h == "c.go.kr")] == [("a.kr", "s1", 3)]
+    row = manual.host_source("www2.Some-Org.kr", "어느 재단")
+    assert row["id"] == "host-www2-some-org-kr" and row["added_by"] == "repeat_source" and row["run_env"] == "pc"
