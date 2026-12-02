@@ -89,6 +89,29 @@ def test_혜택_대상_요건은_원문_그대로이고_연도_없는_마감일�
     assert d["time_text"] == n.clean(r["신청기한"])
 
 
+def test_세종문화회관_공연():
+    from collector.sources import sejong_perform as sp
+    assert sp.venue("세종체임버홀") == ("seoul-jongno", "세종문화회관 세종체임버홀")
+    assert sp.venue("꿈의숲 콘서트홀") == ("seoul-gangbuk", "꿈의숲아트센터 콘서트홀")
+    assert sp.venue("어느 다른 곳") is None
+    assert sp.seats("{SEAT_PRICE=KRW 70,000, PERFORM_IDX=1, SEAT_RATING=R}, {SEAT_PRICE=KRW 50,000, PERFORM_IDX=1, SEAT_RATING=S}") \
+        == "R KRW 70,000 / S KRW 50,000"
+    row = {"PERFORM_IDX": "37811", "GENRE_NAME": "클래식", "TITLE": "겨울 음악회", "START_DATE": "20261216",
+           "END_DATE": "20261216", "PLACE_LIST": "세종체임버홀", "LIMIT_AGE": "7", "INQUIRY_PHONE": "02-399-1000",
+           "PLAY_TIME": "{DATE=2026-12-16, NAME=, TIME=17:00, PERFORM_IDX=37811}", "SEAT_INFO": "",
+           "INFO_URL": "https://www.sejongpac.or.kr/x", "FILE_URL": "", "SYNOPSIS": "<p>현악 사중주</p>"}
+    d = sp.normalize(row, today=TODAY)
+    assert d["region_id"] == "seoul-jongno" and d["time_text"] == "17:00" and d["start_date"] == date(2026, 12, 16)
+    assert d["target_text"] == "관람 연령: 7세 이상" and d["_details"][0]["sentence"] == "현악 사중주"
+    assert sp.normalize({**row, "END_DATE": "20261101", "START_DATE": "20261101"}, today=TODAY) is None   # 지난 공연
+    place = {"id": "p1", "region_id": "seoul-jongno", "name": "세종문화회관 세종체임버홀", "lat": 37.57, "lng": 126.97,
+             "coord_source": "seoul_api"}
+    other = {"region_id": "seoul-jongno", "source_id": "api-seoul-culture-event", "title": "[세종문화회관] 겨울 음악회",
+             "start_date": "2026-12-16", "end_date": "2026-12-16"}
+    assert sp.prepare([dict(d)], [place], [])[0]["_place"]["id"] == "p1"
+    assert sp.prepare([dict(d)], [place], [other]) == []                # 다른 출처에 이미 있는 공연
+
+
 def test_도구():
     assert n.parse_date("2026-12-01 00:00:00.0") == date(2026, 12, 1)
     assert n.parse_date("12월 1일") is None

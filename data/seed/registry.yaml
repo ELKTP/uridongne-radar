@@ -33,6 +33,19 @@ sources:
     automate_at: w1
     notes: "서울 열린데이터광장 OA-15486. 좌표 필드의 위도·경도 이름이 뒤바뀌어 있다는 메모가 있음(미검증). 첫 호출에서 확인."
 
+  - id: api-sejong-perform
+    group: 공공 API
+    org: "세종문화회관"
+    name: "세종문화회관 공연 정보"
+    url: https://data.seoul.go.kr/
+    url_checked: false
+    path: [api]
+    path_now: api
+    cadence: "매일 1회"
+    env: actions
+    automate_at: w1
+    notes: "서울 열린데이터광장 서비스 SJWPerform (2026-12-03 실제 호출로 확인, 17,350행). 자료 안내 쪽의 주소는 미확인. 꿈의숲아트센터(강북구) 공연 포함."
+
   - id: api-seoul-reservation
     group: 공공 API
     org: "서울특별시"
