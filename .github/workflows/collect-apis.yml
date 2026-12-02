@@ -51,6 +51,9 @@ jobs:
       - name: 웹 검색 탐색
         if: ${{ env.ANTHROPIC_API_KEY != '' }}
         run: python -m collector.jobs.discover_web
+      - name: 새 지역의 첫 조사
+        if: ${{ env.ANTHROPIC_API_KEY != '' }}
+        run: python -m collector.jobs.onboard_regions
       - name: 대조와 판정
         if: ${{ always() }}
         run: python -m collector.jobs.judge_candidates

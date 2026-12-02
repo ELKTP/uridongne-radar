@@ -124,6 +124,20 @@ def test_repeat_hosts_and_host_registration_row():
     assert row["id"] == "host-www2-some-org-kr" and row["added_by"] == "repeat_source" and row["run_env"] == "pc"
 
 
+def test_new_region_gets_an_area_spot_and_busy_facilities():
+    from collector.jobs.onboard_regions import area_spot, facility_spots
+    from collector.jobs.discover_web import spot_words
+    jung = {"id": "seoul-jung", "name": "서울 중구"}
+    spot = area_spot(jung)
+    assert spot["id"] == "seoul-jung-area" and spot["grade"] == "하" and spot["status"] == "active"
+    assert spot_words(spot) == ["서울 중구", "서울시 중구", "서울특별시 중구"]      # '중구' 만으로는 쓰지 않는다
+    assert "수원시" in area_spot({"id": "gyeonggi-suwon", "name": "경기 수원시"})["aliases"]
+    facilities = [{"FAC_NAME": "DDP(동대문디자인플라자)", "GNGU": "중구"}, {"FAC_NAME": "남산골한옥마을", "GNGU": "중구"},
+                  {"FAC_NAME": "세종문화회관", "GNGU": "종로구"}, {"FAC_NAME": "홀", "GNGU": "중구"}]
+    places = ["남산골한옥마을 천우각", "남산골한옥마을", "DDP(동대문디자인플라자) 아트홀", "세종문화회관 대극장", "세종문화회관"]
+    assert [s["name"] for s in facility_spots(jung, facilities, places)] == ["남산골한옥마을"]
+
+
 def test_golden_scoring():
     from collector.jobs.score_golden import score_document, score_group
     answer = {"start_date": "2026-12-12", "end_date": "2026-12-12", "apply_start": None, "apply_end": "2026-12-11"}

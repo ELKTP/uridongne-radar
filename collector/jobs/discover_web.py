@@ -130,14 +130,14 @@ def save_empty(url: str, key: str, reason: str) -> None:
     }, on_conflict="channel,url,body_hash", ignore_duplicates=True).execute()
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--spot", default="")
     ap.add_argument("--force", action="store_true", help="오늘 이미 탐색한 spot 도 다시")
     ap.add_argument("--max-queries", type=int, default=3, help="spot 하나의 검색어 수")
     ap.add_argument("--max-pages", type=int, default=5, help="검색어 하나에서 열어 볼 주소 수")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
     config.load_env()
     today = config.today_kst()
 
