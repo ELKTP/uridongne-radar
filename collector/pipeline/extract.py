@@ -16,6 +16,12 @@ DATE_FIELDS = ("start_date", "end_date", "apply_start", "apply_end")
 DETAIL_KINDS = {"content", "cast", "scale", "intent"}
 MAX_DETAILS = 7
 _MOBILE = re.compile(r"01[016789][-.\s]?\d{3,4}[-.\s]?\d{4}")
+_EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
+
+
+def personal(text: str | None) -> bool:
+    """휴대전화 번호나 이메일 주소가 들어 있는가. 이런 글은 화면에 싣지 않는다."""
+    return bool(_MOBILE.search(text or "") or _EMAIL.search(text or ""))
 _WEEKDAYS = "월화수목금토일"
 # '2026. 12. 4.(금)' 처럼 날짜 바로 뒤에 요일이 붙은 표기
 _DATE_WITH_DAY = re.compile(r"(\d{4})\s*[.\-/년]\s*(\d{1,2})\s*[.\-/월]\s*(\d{1,2})\s*[.일]?\s*\(\s*([월화수목금토일])")
@@ -70,8 +76,8 @@ def check_item(item: dict, material: str) -> Checked:
             if m and (int(m.group(1)), int(m.group(2)), int(m.group(3))) == (d.year, d.month, d.day) \
                     and _WEEKDAYS[d.weekday()] != m.group(4):
                 out.problems.append(f"{name}: 날짜 {d} 와 요일 ({m.group(4)}) 이 맞지 않음")
-        if name == "contact" and _MOBILE.search(str(value)):
-            out.dropped.append(name)           # 휴대전화는 싣지 않는다
+        if name == "contact" and personal(str(value)):
+            out.dropped.append(name)           # 휴대전화·이메일은 싣지 않는다
             continue
         out.values[name], out.quotes[name] = str(value).strip(), str(quote).strip()
 
@@ -89,7 +95,7 @@ def check_item(item: dict, material: str) -> Checked:
         text, quote = (line.get("text") or "").strip(), line.get("quote")
         if len(out.details) >= MAX_DETAILS or not text or line.get("kind") not in DETAIL_KINDS:
             continue
-        if supported(quote):
+        if supported(quote) and not personal(text):
             out.details.append({"ord": len(out.details) + 1, "kind": line["kind"],
                                 "sentence": text, "quote": str(quote).strip()})
     return out

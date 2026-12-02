@@ -50,6 +50,26 @@ export function toICS(items: Item[], origin: string): string {
   return lines.join("\r\n") + "\r\n";
 }
 
+/** Google 캘린더의 '일정 만들기' 화면을 여는 주소. 파일 없이 바로 넣을 수 있다. */
+export function googleCalendarUrl(item: Item, origin: string): string | null {
+  const dates = icsDates(item);
+  if (!dates) return null;
+  const details = [
+    item.time_text ? `시간: ${item.time_text}` : "",
+    item.apply_end ? `신청 마감: ${item.apply_end}` : "",
+    "참여 전 원문을 확인하세요.",
+    origin,
+  ].filter(Boolean);
+  const query = new URLSearchParams({
+    action: "TEMPLATE",
+    text: item.title,
+    dates: `${compact(dates[0])}/${compact(addDays(dates[1], 1))}`,
+    details: details.join("\n"),
+    location: item.place_text ?? "",
+  });
+  return `https://calendar.google.com/calendar/render?${query}`;
+}
+
 export function downloadICS(items: Item[], name: string): void {
   const blob = new Blob([toICS(items, window.location.origin)], { type: "text/calendar;charset=utf-8" });
   const a = document.createElement("a");

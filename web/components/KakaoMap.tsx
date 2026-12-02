@@ -17,6 +17,7 @@ export type Pin = {
   count: number;
   allPrivate: boolean;
   allUnconfirmed: boolean;
+  unconfirmed: number; // 그 가운데 '공지 확인불가' 항목 수
 };
 
 export type PinGroup = { keys: string[]; name: string };
@@ -85,6 +86,7 @@ export default function KakaoMap({
           near.places += 1;
           near.allPrivate &&= p.allPrivate;
           near.allUnconfirmed &&= p.allUnconfirmed;
+          near.unconfirmed += p.unconfirmed;
         } else {
           clusters.push({ ...p, keys: [p.key], x: pt.x, y: pt.y, places: 1 });
         }
@@ -102,8 +104,9 @@ export default function KakaoMap({
           active ? "pin-active" : "",
         ].join(" ");
         el.textContent = String(c.count);
-        el.title = `${name} ${c.count}건`;
-        el.setAttribute("aria-label", `${name}, 항목 ${c.count}건`);
+        const note = c.unconfirmed ? ` (공지 확인불가 ${c.unconfirmed}건 포함)` : "";
+        el.title = `${name} ${c.count}건${note}`;
+        el.setAttribute("aria-label", `${name}, 항목 ${c.count}건${note}`);
         el.addEventListener("click", () => onSelect({ keys: c.keys, name }));
         const overlay = new kakao.maps.CustomOverlay({
           position: new kakao.maps.LatLng(c.lat, c.lng),

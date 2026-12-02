@@ -161,6 +161,9 @@ def main() -> int:
     blocked, leads = web_search.blocked_domains(), listed("lead_domains.txt")
     on_actions = config.run_env() == "actions"
     fetcher = Fetcher(source_id=None)
+    if on_actions:                               # 넘겨진 주소가 기관 누리집이어도 열지 않는다
+        fetcher.deny_host = lambda h: "기관 누리집 (본인 PC 에서만 엶)" \
+            if in_hosts(h, INSTITUTION_TAILS) or in_hosts(h, official) else None
     system, template = llm.load_prompt(KIND)
     known = {m["url"] for m in db.select_all("mention", "url", channel=CHANNEL)}
     cands = cd.open_candidates()
@@ -192,7 +195,7 @@ def main() -> int:
                         save_empty(p["url"], p["url"], "언급의 출처로 쓰지 않는 누리집")
                         print(f"    × {host}: 쓰지 않는 누리집")
                         continue
-                    if host in official:
+                    if in_hosts(host, official):
                         unread.append({"url": p["url"], "title": p["title"], "reason": OFFICIAL})
                         save_empty(p["url"], p["url"], OFFICIAL)
                         print(f"    → {host}: 공식 채널, 본인 PC 에서 공지로 읽도록 미룸")

@@ -103,10 +103,12 @@ export default function MapHome() {
         count: 0,
         allPrivate: true,
         allUnconfirmed: true,
+        unconfirmed: 0,
       };
       p.count += 1;
       p.allPrivate &&= isPrivate(it.category);
       p.allUnconfirmed &&= it.verify_level === "unconfirmed";
+      p.unconfirmed += it.verify_level === "unconfirmed" ? 1 : 0;
       by.set(key, p);
     }
     return [...by.values()];

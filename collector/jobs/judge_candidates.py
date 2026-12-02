@@ -61,7 +61,7 @@ def item_row(cand: dict, rows: list[dict], count: int, spot: dict, places: list[
            "title": cd.best_title(cand), "start_date": cand["start_date"],
            "end_date": agreed([e.get("end_date") for e in notes]),
            "place_id": place["id"] if place else None,
-           "place_text": agreed([m.get("place_text") for m in rows]) or spot["name"],
+           "place_text": agreed([m.get("place_text") for m in rows]),
            "spot_id": spot["id"], "verify_level": "unconfirmed", "state": "active",
            "mention_count": count}
     row["unknown_fields"] = manual.unknown_of(row)

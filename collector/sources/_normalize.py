@@ -12,6 +12,8 @@ import json
 import re
 from datetime import date
 
+from collector.pipeline.extract import personal
+
 MAX_DETAIL_LINES = 7
 MAX_LINE_CHARS = 300
 
@@ -66,9 +68,9 @@ def last_date(value) -> date | None:
 
 
 def org_phone(value) -> str | None:
-    """문의처는 기관·부서 전화만 싣는다. 휴대전화가 섞여 있으면 싣지 않는다."""
+    """문의처는 기관·부서 전화만 싣는다. 휴대전화나 이메일이 섞여 있으면 싣지 않는다."""
     text = clean(value)
-    if not text or _MOBILE.search(text):
+    if not text or personal(text):
         return None
     return text
 
@@ -101,7 +103,7 @@ def detail_lines(parts: list[tuple[str, str | None]]) -> list[dict]:
     for kind, text in parts:
         for line in (clean(text) or "").split("\n"):
             line = line.strip()
-            if len(line) < 2 or len(out) >= MAX_DETAIL_LINES:
+            if len(line) < 2 or len(out) >= MAX_DETAIL_LINES or personal(line):
                 continue
             if len(line) > MAX_LINE_CHARS:
                 line = line[:MAX_LINE_CHARS].rstrip() + "…"

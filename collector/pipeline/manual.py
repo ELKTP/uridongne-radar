@@ -12,6 +12,7 @@ import uuid
 from datetime import date
 
 from collector.common import config, db
+from collector.pipeline.extract import personal
 
 TEXT_COLS = ("time_text", "place_text", "organizer", "target_text", "cost_text",
              "apply_method", "contact")
@@ -42,8 +43,8 @@ def clean_form(form: dict[str, str], *, new: bool) -> tuple[dict, list[str]]:
                 errors.append(f"{DATE_NAMES[name]}: 날짜는 2026-12-05 처럼 적습니다")
                 continue
         values[name] = text
-    if _MOBILE.search(values.get("contact", "")):
-        errors.append("문의처에 휴대전화 번호는 넣지 않습니다 (기관·부서 전화만)")
+    if personal(values.get("contact", "")):
+        errors.append("문의처에 휴대전화 번호와 이메일은 넣지 않습니다 (기관·부서 전화만)")
     start, end = values.get("start_date"), values.get("end_date")
     if start and end and start > end:
         errors.append("시작일이 종료일보다 늦습니다")

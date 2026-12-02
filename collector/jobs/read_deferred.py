@@ -150,14 +150,12 @@ def main() -> int:
                 mark({"exclude_reason": f"원문을 가져오지 못함: {why}"}).eq("channel", dw.CHANNEL) \
                     .eq("url", url).in_("exclude_reason", REASONS).execute()
                 if why and why.startswith("차단 응답"):
-                    stopped.add(host)
-                    table("review_task").insert({
-                        "kind": "blocked_host", "target_type": "host", "target_id": host,
-                        "title": f"차단 응답: {host} (이 과제를 닫을 때까지 자동으로 열지 않음)"}).execute()
+                    stopped.add(host)                  # 과제는 요청 도구가 만든다
                 continue
             pages += 1
             if entry["reason"] == dw.OFFICIAL:
-                why, cost, new = read_notice(sources.get(host), spot, url, entry.get("title") or "", text,
+                source = next((s for h, s in sources.items() if dw.in_hosts(host, [h])), None)
+                why, cost, new = read_notice(source, spot, url, entry.get("title") or "", text,
                                              today, items, places)
                 usd += cost
                 made += new

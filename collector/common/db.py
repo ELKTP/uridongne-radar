@@ -38,6 +38,12 @@ def select_all(table: str, columns: str, **eq) -> list[dict]:
         start += 1000
 
 
+def upsert_plain(table: str, rows: list[dict]) -> None:
+    """그냥 넣기 (묶음으로)."""
+    for part in chunks(rows):
+        client().table(table).insert(part, returning="minimal").execute()
+
+
 def upsert(table: str, rows: Iterable[dict], on_conflict: str, *, ignore_duplicates: bool = False) -> int:
     rows = list(rows)
     for part in chunks(rows):

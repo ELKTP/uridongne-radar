@@ -6,6 +6,9 @@
 - 호스트마다 요청 간격을 3초 이상 둔다. 동시에 여러 요청을 보내지 않는다.
 - 차단 응답(403, 429)을 받으면 그 호스트의 요청을 멈춘다. 다시 시도하거나 우회하지 않는다.
 - 모든 요청의 시각, 주소, 응답 코드를 기록한다. 주소 안의 인증키는 가려서 남긴다.
+  기록은 임시 파일에 쓰고, close() 에서 fetch_log 테이블에 넣는다.
+- 차단된 호스트는 'blocked_host' 과제로 남긴다. 사람이 그 과제를 닫을 때까지 다음 실행에서도 열지 않는다.
+- 다른 주소로 넘기는 응답(리다이렉트)은 넘어갈 때마다 위 검사를 다시 한다.
 """
 
 from __future__ import annotations
@@ -17,10 +20,12 @@ from urllib.parse import urlsplit
 from urllib.robotparser import RobotFileParser
 
 import httpx
+from urllib.parse import urljoin
 
 from collector.common import config
 
 MIN_INTERVAL_SEC = 3.0
+MAX_REDIRECTS = 5
 BLOCK_CODES = {403, 429}
 LOG_FILE = config.ROOT / "tmp" / "fetch_log.jsonl"   # DB 에 넣기 전의 임시 기록 (git 제외)
 
@@ -43,12 +48,14 @@ class Fetcher:
         self.client = httpx.Client(
             headers={"User-Agent": self.user_agent},
             timeout=30.0,
-            follow_redirects=True,
+            follow_redirects=False,
             limits=httpx.Limits(max_connections=1),
         )
         self._last: dict[str, float] = {}
         self._robots: dict[str, RobotFileParser | None] = {}
-        self._blocked: set[str] = set()
+        self._blocked: set[str] | None = None     # 처음 요청할 때 DB 의 열린 과제에서 읽는다
+        self._saved = 0
+        self.deny_host = None                     # 호스트를 받아 '열지 않을 곳'이면 사유를 돌려주는 함수
         self.log: list[dict] = []
 
     # ── 내부 ──────────────────────────────────────────────────────────
@@ -77,9 +84,33 @@ class Fetcher:
         with LOG_FILE.open("a", encoding="utf-8") as f:
             f.write(json.dumps(row, ensure_ascii=False) + "\n")
 
+    @staticmethod
+    def _host(url: str) -> str:
+        return urlsplit(url).netloc.lower().removeprefix("www.")
+
+    def _stopped(self) -> set[str]:
+        if self._blocked is None:
+            from collector.common import db
+            try:
+                rows = db.select_all("review_task", "target_id", kind="blocked_host", status="open")
+                self._blocked = {r["target_id"] for r in rows if r["target_id"]}
+            except Exception:                  # DB 를 못 읽어도 요청 도구는 돌아야 한다 (시험, 실사)
+                self._blocked = set()
+        return self._blocked
+
+    def _block(self, host: str, status: int) -> None:
+        self._stopped().add(host)
+        from collector.common import db
+        try:
+            db.client().table("review_task").insert({
+                "kind": "blocked_host", "target_type": "host", "target_id": host,
+                "title": f"차단 응답 {status}: {host} (이 과제를 닫을 때까지 자동으로 열지 않음)"}).execute()
+        except Exception:
+            pass
+
     def _send(self, url: str, params: dict | None) -> httpx.Response:
         host = urlsplit(url).netloc
-        if host in self._blocked:
+        if self._host(url) in self._stopped():
             raise HostBlocked(host)
         self._wait(host)
         req = self.client.build_request("GET", url, params=params)
@@ -92,7 +123,7 @@ class Fetcher:
         self._last[host] = time.monotonic()
         self._record(str(req.url), resp.status_code)
         if resp.status_code in BLOCK_CODES:
-            self._blocked.add(host)
+            self._block(self._host(url), resp.status_code)
             raise HostBlocked(f"{host} 응답 {resp.status_code}")
         return resp
 
@@ -131,13 +162,33 @@ class Fetcher:
     def get(self, url: str, params: dict | None = None, *, kind: str = "web") -> httpx.Response:
         """kind="api": 공공 Open API (인증키로 허용된 경로. robots 확인 대상이 아님)
         kind="web": 기관 누리집. robots.txt 가 허용할 때만 요청한다."""
-        if kind == "web":
-            status = self.robots_status(url)
-            if status != "allowed":
-                raise RobotsDisallowed(f"{urlsplit(url).netloc}: robots {status}")
-        elif kind != "api":
+        if kind not in ("web", "api"):
             raise ValueError(kind)
-        return self._send(url, params)
+        for _ in range(MAX_REDIRECTS + 1):
+            if kind == "web":
+                why = self.deny_host(self._host(url)) if self.deny_host else None
+                if why:
+                    raise RobotsDisallowed(f"{urlsplit(url).netloc}: {why}")
+                status = self.robots_status(url)
+                if status != "allowed":
+                    raise RobotsDisallowed(f"{urlsplit(url).netloc}: robots {status}")
+            resp = self._send(url, params)
+            if resp.status_code not in (301, 302, 303, 307, 308) or "location" not in resp.headers:
+                return resp
+            url, params = urljoin(str(resp.url), resp.headers["location"]), None
+        raise RuntimeError("요청 실패: 주소가 너무 여러 번 넘겨짐")
+
+    def flush(self) -> None:
+        """이번 실행의 요청 기록을 fetch_log 테이블에 넣는다. 못 넣어도 임시 파일에는 남아 있다."""
+        rows, self._saved = self.log[self._saved:], len(self.log)
+        if not rows:
+            return
+        from collector.common import db
+        try:
+            db.upsert_plain("fetch_log", rows)
+        except Exception as e:
+            print("요청 기록을 DB 에 넣지 못함:", type(e).__name__)
 
     def close(self) -> None:
+        self.flush()
         self.client.close()

@@ -64,7 +64,7 @@ def test_unconfirmed_item_fills_only_agreed_values():
     spot = {"id": "s1", "name": "청계광장", "type": "광장"}
     row = item_row(cand, rows, 3, spot, [{"id": "p1", "name": "청계광장"}])
     assert row["title"] == "2026 청계천의 빛" and row["end_date"] == "2026-12-31"
-    assert row["place_text"] == "청계광장" and row["place_id"] == "p1"      # 장소 표기가 엇갈려 spot 이름
+    assert row["place_text"] is None and row["place_id"] == "p1"          # 장소 표기가 엇갈리면 확인되지 않음
     assert row["verify_level"] == "unconfirmed" and row["category"] == "private_public_space"
     assert "organizer" in row["unknown_fields"]
     assert agreed(["a", "b"]) is None and agreed(["a", "a", "b"]) == "a"

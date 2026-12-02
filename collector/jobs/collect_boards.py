@@ -38,6 +38,10 @@ def main() -> int:
     if config.run_env() != "pc":
         print("기관 누리집 수집은 본인 PC 에서만 돌린다.")
         return 1
+    hour = config.now_kst().hour
+    if (hour >= 23 or hour < 7) and not args.dry_run:
+        print("밤(23시~7시)에는 게시판을 열지 않습니다. 아침에 다시 실행하세요.")
+        return 0
     today = config.today_kst()
     next_month = date(today.year + (today.month == 12), today.month % 12 + 1, 1)
 

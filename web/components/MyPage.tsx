@@ -8,6 +8,7 @@ import { downloadICS, icsDates } from "@/lib/ics";
 import { REGION_ID, supabase } from "@/lib/supabase";
 import { ITEM_COLUMNS, type Item } from "@/lib/types";
 import ItemCard from "./ItemCard";
+import { CalendarHelp } from "./ItemActions";
 
 // 프로필에는 관심 spot 과 관심 분야만 받는다 (docs/06 3구간).
 const INTERESTS = ["문화", "교육", "육아", "청년", "건강", "일자리", "팝업"];
@@ -132,7 +133,40 @@ function Account({ user }: { user: User }) {
     );
 
   const today = todayKST();
-  const withDates = saved.filter((i) => icsDates(i));
+  const isOver = (i: Item) => (i.end_date ?? i.start_date ?? i.apply_end ?? today) < today;
+  const coming = saved.filter((i) => !isOver(i));
+  const past = saved.filter(isOver).reverse(); // 최근에 끝난 것부터
+  const withDates = coming.filter((i) => icsDates(i));
+  const row = (i: Item) => {
+    const applyOpen = i.apply_end && i.apply_end >= today ? i.apply_end : null;
+    const started = i.start_date && i.start_date <= today;
+    const due = applyOpen ?? (started ? null : i.start_date);
+    const left = due ? daysLeft(due) : null;
+    return (
+      <li key={i.id} className="flex items-start gap-2 py-3">
+        <button type="button" onClick={() => setOpen(i)} className="min-w-0 flex-1 text-left">
+          <span className="block font-semibold">{i.title}</span>
+          <span className="block text-muted">
+            {formatRange(i.start_date, i.end_date) || "기간 확인되지 않음"}
+            {i.apply_end && ` · 신청 마감 ${formatRange(i.apply_end, i.apply_end)}`}
+          </span>
+        </button>
+        {isOver(i) ? (
+          <span className="shrink-0 text-muted">지남</span>
+        ) : left !== null && left <= 7 ? (
+          <span className="shrink-0 rounded border border-ink px-1.5 font-semibold">
+            {applyOpen ? "신청 마감 " : "시작 "}
+            {left === 0 ? "오늘" : `D-${left}`}
+          </span>
+        ) : (
+          started && <span className="shrink-0 text-muted">진행 중</span>
+        )}
+        <button type="button" onClick={() => unsave(i.id)} className="shrink-0 text-muted underline">
+          해제
+        </button>
+      </li>
+    );
+  };
   return (
     <div className="mx-auto max-w-2xl space-y-8 px-4 py-6 text-sm">
       <div className="flex items-center gap-3">
@@ -145,47 +179,31 @@ function Account({ user }: { user: User }) {
       {note && <p className="text-warn">{note}</p>}
 
       <section>
-        <h2 className="text-base font-bold">저장한 항목 ({saved.length})</h2>
+        <h2 className="text-base font-bold">저장한 항목</h2>
+        <h3 className="mt-3 font-bold">진행 중·예정 ({coming.length})</h3>
         <p className="mt-1 text-muted">신청 마감이나 시작일이 가까운 순서입니다.</p>
-        {saved.length === 0 ? (
-          <p className="mt-3 text-muted">아직 저장한 항목이 없습니다. 상세 카드에서 ‘저장’을 누르세요.</p>
+        {coming.length === 0 ? (
+          <p className="mt-3 text-muted">
+            {saved.length === 0
+              ? "아직 저장한 항목이 없습니다. 상세 카드에서 ‘저장’을 누르세요."
+              : "다가오는 항목이 없습니다."}
+          </p>
         ) : (
-          <ul className="mt-3 divide-y divide-line border-y border-line">
-            {saved.map((i) => {
-              const due = i.apply_end ?? i.start_date;
-              const left = due ? daysLeft(due) : null;
-              const over = (i.end_date ?? i.start_date ?? i.apply_end ?? today) < today;
-              return (
-                <li key={i.id} className="flex items-start gap-2 py-3">
-                  <button type="button" onClick={() => setOpen(i)} className="min-w-0 flex-1 text-left">
-                    <span className="block font-semibold">{i.title}</span>
-                    <span className="block text-muted">
-                      {formatRange(i.start_date, i.end_date) || "기간 확인되지 않음"}
-                      {i.apply_end && ` · 신청 마감 ${formatRange(i.apply_end, i.apply_end)}`}
-                    </span>
-                  </button>
-                  {over ? (
-                    <span className="shrink-0 text-muted">지남</span>
-                  ) : (
-                    left !== null && left >= 0 && left <= 7 && (
-                      <span className="shrink-0 rounded border border-ink px-1.5 font-semibold">
-                        {i.apply_end ? "마감 " : ""}
-                        {left === 0 ? "오늘" : `D-${left}`}
-                      </span>
-                    )
-                  )}
-                  <button type="button" onClick={() => unsave(i.id)} className="shrink-0 text-muted underline">
-                    해제
-                  </button>
-                </li>
-              );
-            })}
-          </ul>
+          <ul className="mt-2 divide-y divide-line border-y border-line">{coming.map(row)}</ul>
         )}
         {withDates.length > 0 && (
-          <button type="button" onClick={() => downloadICS(withDates, "radar-saved")} className={`mt-3 ${BUTTON}`}>
-            저장한 항목 {withDates.length}건을 캘린더 파일(.ics)로 받기
-          </button>
+          <>
+            <button type="button" onClick={() => downloadICS(withDates, "radar-saved")} className={`mt-3 ${BUTTON}`}>
+              진행 중·예정 {withDates.length}건을 캘린더 파일(.ics)로 받기
+            </button>
+            <CalendarHelp />
+          </>
+        )}
+        {past.length > 0 && (
+          <details className="mt-5">
+            <summary className="cursor-pointer font-bold">지난 항목 ({past.length})</summary>
+            <ul className="mt-2 divide-y divide-line border-y border-line text-muted">{past.map(row)}</ul>
+          </details>
         )}
       </section>
 
