@@ -145,7 +145,8 @@ def main() -> int:
     if not args.force:                          # 오늘 이미 탐색한 spot 은 건너뛴다
         spots = [s for s in spots if not s["last_discovered_at"] or
                  datetime.fromisoformat(s["last_discovered_at"]).astimezone(config.KST).date() != today]
-    spots.sort(key=lambda s: ("상중하".index(s["grade"]), s["id"]))
+    # 등급이 높은 곳, 그 안에서는 관심 장소로 등록한 사람이 많은 곳부터 (월 상한에 닿으면 뒤쪽이 밀린다)
+    spots.sort(key=lambda s: ("상중하".index(s["grade"]), -s["registrant_count"], s["id"]))
     plan = [(s, q) for s in spots for q in web_search.queries(s["name"], today)[: args.max_queries]]
     worst = len(plan) * (EST_PER_SEARCH + args.max_pages * EST_PER_PAGE)
     print(f"spot {len(spots)}곳, 검색 {len(plan)}회, 원문 최대 {len(plan) * args.max_pages}쪽. "

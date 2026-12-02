@@ -54,3 +54,6 @@ jobs:
       - name: 대조와 판정
         if: ${{ always() }}
         run: python -m collector.jobs.judge_candidates
+      - name: 지표 집계
+        if: ${{ always() }}
+        run: python -m collector.jobs.metrics
