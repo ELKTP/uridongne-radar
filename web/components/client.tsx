@@ -10,3 +10,4 @@ function Loading() {
 export const MapHome = dynamic(() => import("./MapHome"), { ssr: false, loading: Loading });
 export const ItemBrowser = dynamic(() => import("./ItemBrowser"), { ssr: false, loading: Loading });
 export const ReportForm = dynamic(() => import("./ReportForm"), { ssr: false, loading: Loading });
+export const MyPage = dynamic(() => import("./MyPage"), { ssr: false, loading: Loading });

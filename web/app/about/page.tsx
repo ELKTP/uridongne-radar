@@ -50,7 +50,7 @@ export default function AboutPage() {
         <section>
           <h2 className="text-base font-bold">준비 중인 기능</h2>
           <p className="mt-1">
-            알림, 맞춤 추천, 게시판·SNS의 자동 수집 확대는 준비 중입니다. 지금 수집 현황과 지표는
+            알림(웹 푸시), 관심 분야에 맞춘 추천, 게시판·SNS의 자동 수집 확대는 준비 중입니다. 지금은 로그인 후 항목 저장, 관심 장소 설정, 캘린더 파일 받기를 쓸 수 있습니다. 지금 수집 현황과 지표는
             곧 이 화면에 공개합니다.
           </p>
         </section>

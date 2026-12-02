@@ -3,11 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const NAV = [
+const NAV: { href: string; label: string; short?: string }[] = [
   { href: "/", label: "지도" },
   { href: "/benefits", label: "혜택" },
-  { href: "/past", label: "지난 행사" },
-  { href: "/about", label: "서비스 안내" },
+  { href: "/past", label: "지난 행사", short: "지난" },
+  { href: "/about", label: "서비스 안내", short: "안내" },
+  { href: "/me", label: "내 정보", short: "내 정보" },
 ];
 
 export default function Header() {
@@ -28,11 +29,12 @@ export default function Header() {
               key={n.href}
               href={n.href}
               aria-current={on ? "page" : undefined}
-              className={`whitespace-nowrap rounded-md px-2 py-1.5 sm:px-2.5 ${
+              className={`whitespace-nowrap rounded-md px-1.5 py-1.5 sm:px-2.5 ${
                 on ? "bg-ink font-semibold text-white" : "text-ink hover:bg-paper"
               }`}
             >
-              {n.label}
+              <span className="sm:hidden">{n.short ?? n.label}</span>
+              <span className="hidden sm:inline">{n.label}</span>
             </Link>
           );
         })}

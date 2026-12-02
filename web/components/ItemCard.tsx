@@ -6,6 +6,7 @@ import { formatDateTime, formatDay, formatRange } from "@/lib/dates";
 import { CATEGORY_LABEL, STATE_LABEL, UNKNOWN, VERIFY_LABEL, isPrivate } from "@/lib/labels";
 import { supabase } from "@/lib/supabase";
 import type { DetailLine, Item, ItemLink } from "@/lib/types";
+import ItemActions from "./ItemActions";
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -187,6 +188,7 @@ export default function ItemCard({ item, onBack }: { item: Item; onBack: () => v
               틀린 정보 신고
             </Link>
           </div>
+          <ItemActions item={item} />
           {previous.length > 0 && (
             <ul className="mt-3 space-y-1 text-muted">
               {previous.map((p) => (

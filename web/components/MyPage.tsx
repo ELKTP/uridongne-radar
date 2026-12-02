@@ -1,0 +1,274 @@
+"use client";
+
+import type { User } from "@supabase/supabase-js";
+import { useCallback, useEffect, useState } from "react";
+import { PROVIDER_LABEL, signIn, signOut, takeConsent, useUser } from "@/lib/auth";
+import { daysLeft, formatRange, todayKST } from "@/lib/dates";
+import { downloadICS, icsDates } from "@/lib/ics";
+import { REGION_ID, supabase } from "@/lib/supabase";
+import { ITEM_COLUMNS, type Item } from "@/lib/types";
+import ItemCard from "./ItemCard";
+
+// 프로필에는 관심 spot 과 관심 분야만 받는다 (docs/06 3구간).
+const INTERESTS = ["문화", "교육", "육아", "청년", "건강", "일자리", "팝업"];
+const BUTTON = "rounded-md border border-line bg-surface px-3 py-2 text-sm";
+const PRIMARY = "rounded-md bg-ink px-4 py-2 text-sm font-semibold text-white disabled:opacity-40";
+
+type Spot = { id: string; name: string; type: string | null };
+
+function Consent({ onAgree, label }: { onAgree: () => void; label: string }) {
+  const [agreed, setAgreed] = useState(false);
+  return (
+    <section className="rounded-lg border border-line bg-paper p-4 text-sm leading-relaxed">
+      <h2 className="font-bold">개인정보 수집·이용 동의</h2>
+      <ul className="mt-2 list-disc space-y-1 pl-5">
+        <li>수집하는 것: 로그인 계정의 식별값과 이메일, 내가 고른 관심 장소·관심 분야, 저장한 항목</li>
+        <li>쓰는 곳: 저장 목록과 관심 장소 설정을 보여 주는 데에만 씁니다. 외부에 보내지 않습니다</li>
+        <li>보관: 탈퇴(내 기록 지우기)할 때까지. 지우면 바로 삭제됩니다</li>
+        <li>동의하지 않아도 지도·목록·상세 카드는 로그인 없이 볼 수 있습니다</li>
+      </ul>
+      <label className="mt-3 flex items-start gap-2">
+        <input type="checkbox" className="mt-1" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
+        <span>위 내용을 읽었고 동의합니다.</span>
+      </label>
+      <button type="button" disabled={!agreed} onClick={onAgree} className={`mt-3 ${PRIMARY}`}>
+        {label}
+      </button>
+    </section>
+  );
+}
+
+function Account({ user }: { user: User }) {
+  const [ready, setReady] = useState<boolean | null>(null); // 프로필(동의)이 있는가
+  const [interests, setInterests] = useState<string[]>([]);
+  const [spots, setSpots] = useState<Spot[]>([]);
+  const [mine, setMine] = useState<Set<string>>(new Set());
+  const [saved, setSaved] = useState<Item[]>([]);
+  const [open, setOpen] = useState<Item | null>(null);
+  const [note, setNote] = useState("");
+
+  const load = useCallback(async () => {
+    const db = supabase();
+    let { data: profile } = await db.from("profile").select("interests").eq("user_id", user.id).maybeSingle();
+    const consent = takeConsent();
+    if (!profile && consent) {
+      const made = await db.from("profile").insert({ user_id: user.id, consent_at: consent }).select("interests").single();
+      profile = made.data;
+    }
+    setReady(Boolean(profile));
+    if (!profile) return;
+    setInterests(profile.interests ?? []);
+    const [s, u, v] = await Promise.all([
+      db.from("spot").select("id,name,type").eq("region_id", REGION_ID).order("name"),
+      db.from("user_spot").select("spot_id"),
+      db.from("saved_item").select(`item:item_id(${ITEM_COLUMNS})`),
+    ]);
+    setSpots((s.data as Spot[]) ?? []);
+    setMine(new Set((u.data ?? []).map((r) => r.spot_id as string)));
+    const items = ((v.data ?? []) as unknown as { item: Item | null }[]).flatMap((r) => (r.item ? [r.item] : []));
+    const key = (i: Item) => i.apply_end ?? i.start_date ?? "9999";
+    setSaved(items.sort((a, b) => key(a).localeCompare(key(b))));
+  }, [user.id]);
+
+  useEffect(() => {
+    const timer = setTimeout(load, 0); // 화면을 그린 뒤에 불러온다
+    return () => clearTimeout(timer);
+  }, [load]);
+
+  async function agree() {
+    const { error } = await supabase().from("profile").insert({ user_id: user.id, consent_at: new Date().toISOString() });
+    if (error) setNote("저장하지 못했습니다. 잠시 뒤 다시 눌러 주세요.");
+    else load();
+  }
+
+  async function toggleSpot(id: string) {
+    const table = supabase().from("user_spot");
+    const on = mine.has(id);
+    const { error } = on
+      ? await table.delete().eq("user_id", user.id).eq("spot_id", id)
+      : await table.insert({ user_id: user.id, spot_id: id });
+    if (error) return setNote("저장하지 못했습니다. 잠시 뒤 다시 눌러 주세요.");
+    const next = new Set(mine);
+    if (on) next.delete(id);
+    else next.add(id);
+    setMine(next);
+    setNote("");
+  }
+
+  async function toggleInterest(name: string) {
+    const next = interests.includes(name) ? interests.filter((x) => x !== name) : [...interests, name];
+    const { error } = await supabase().from("profile").update({ interests: next }).eq("user_id", user.id);
+    if (error) return setNote("저장하지 못했습니다. 잠시 뒤 다시 눌러 주세요.");
+    setInterests(next);
+    setNote("");
+  }
+
+  async function unsave(id: string) {
+    const { error } = await supabase().from("saved_item").delete().eq("user_id", user.id).eq("item_id", id);
+    if (!error) setSaved(saved.filter((i) => i.id !== id));
+  }
+
+  async function leave() {
+    if (!window.confirm("관심 장소, 관심 분야, 저장한 항목을 모두 지우고 로그아웃합니다. 계속할까요?")) return;
+    const db = supabase();
+    await db.from("user_spot").delete().eq("user_id", user.id);
+    await db.from("saved_item").delete().eq("user_id", user.id);
+    await db.from("profile").delete().eq("user_id", user.id);
+    await signOut();
+  }
+
+  if (open) return <ItemCard item={open} onBack={() => setOpen(null)} />;
+  if (ready === null) return <p className="p-6 text-sm text-muted">불러오는 중…</p>;
+  if (!ready)
+    return (
+      <div className="mx-auto max-w-2xl space-y-4 px-4 py-6">
+        <h1 className="text-xl font-bold">내 정보</h1>
+        <Consent onAgree={agree} label="동의하고 시작" />
+        {note && <p className="text-sm text-warn">{note}</p>}
+        <button type="button" onClick={signOut} className={BUTTON}>
+          동의하지 않고 로그아웃
+        </button>
+      </div>
+    );
+
+  const today = todayKST();
+  const withDates = saved.filter((i) => icsDates(i));
+  return (
+    <div className="mx-auto max-w-2xl space-y-8 px-4 py-6 text-sm">
+      <div className="flex items-center gap-3">
+        <h1 className="text-xl font-bold">내 정보</h1>
+        <span className="ml-auto truncate text-muted">{user.email}</span>
+        <button type="button" onClick={signOut} className={BUTTON}>
+          로그아웃
+        </button>
+      </div>
+      {note && <p className="text-warn">{note}</p>}
+
+      <section>
+        <h2 className="text-base font-bold">저장한 항목 ({saved.length})</h2>
+        <p className="mt-1 text-muted">신청 마감이나 시작일이 가까운 순서입니다.</p>
+        {saved.length === 0 ? (
+          <p className="mt-3 text-muted">아직 저장한 항목이 없습니다. 상세 카드에서 ‘저장’을 누르세요.</p>
+        ) : (
+          <ul className="mt-3 divide-y divide-line border-y border-line">
+            {saved.map((i) => {
+              const due = i.apply_end ?? i.start_date;
+              const left = due ? daysLeft(due) : null;
+              const over = (i.end_date ?? i.start_date ?? i.apply_end ?? today) < today;
+              return (
+                <li key={i.id} className="flex items-start gap-2 py-3">
+                  <button type="button" onClick={() => setOpen(i)} className="min-w-0 flex-1 text-left">
+                    <span className="block font-semibold">{i.title}</span>
+                    <span className="block text-muted">
+                      {formatRange(i.start_date, i.end_date) || "기간 확인되지 않음"}
+                      {i.apply_end && ` · 신청 마감 ${formatRange(i.apply_end, i.apply_end)}`}
+                    </span>
+                  </button>
+                  {over ? (
+                    <span className="shrink-0 text-muted">지남</span>
+                  ) : (
+                    left !== null && left >= 0 && left <= 7 && (
+                      <span className="shrink-0 rounded border border-ink px-1.5 font-semibold">
+                        {i.apply_end ? "마감 " : ""}
+                        {left === 0 ? "오늘" : `D-${left}`}
+                      </span>
+                    )
+                  )}
+                  <button type="button" onClick={() => unsave(i.id)} className="shrink-0 text-muted underline">
+                    해제
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+        {withDates.length > 0 && (
+          <button type="button" onClick={() => downloadICS(withDates, "radar-saved")} className={`mt-3 ${BUTTON}`}>
+            저장한 항목 {withDates.length}건을 캘린더 파일(.ics)로 받기
+          </button>
+        )}
+      </section>
+
+      <section>
+        <h2 className="text-base font-bold">관심 장소</h2>
+        <p className="mt-1 text-muted">
+          고른 장소는 새 행사를 찾는 탐색 대상에 반영됩니다. 누가 등록했는지는 공개하지 않습니다.
+        </p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {spots.map((s) => (
+            <button
+              key={s.id}
+              type="button"
+              aria-pressed={mine.has(s.id)}
+              onClick={() => toggleSpot(s.id)}
+              className={`rounded-full border px-3 py-1.5 ${
+                mine.has(s.id) ? "border-ink bg-ink font-semibold text-white" : "border-line bg-surface"
+              }`}
+            >
+              {mine.has(s.id) ? "✓ " : ""}
+              {s.name}
+            </button>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2 className="text-base font-bold">관심 분야</h2>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {INTERESTS.map((name) => (
+            <button
+              key={name}
+              type="button"
+              aria-pressed={interests.includes(name)}
+              onClick={() => toggleInterest(name)}
+              className={`rounded-full border px-3 py-1.5 ${
+                interests.includes(name) ? "border-ink bg-ink font-semibold text-white" : "border-line bg-surface"
+              }`}
+            >
+              {interests.includes(name) ? "✓ " : ""}
+              {name}
+            </button>
+          ))}
+        </div>
+        <p className="mt-2 text-muted">관심 분야에 맞춘 추천은 준비 중입니다. 지금은 설정만 저장합니다.</p>
+      </section>
+
+      <section className="border-t border-line pt-4">
+        <button type="button" onClick={leave} className="text-muted underline">
+          내 기록 모두 지우기 (탈퇴)
+        </button>
+        <p className="mt-1 text-muted">
+          관심 장소·관심 분야·저장한 항목이 바로 삭제됩니다. 로그인 계정 정보까지 지우려면 제보·신고로 요청해 주세요.
+        </p>
+      </section>
+    </div>
+  );
+}
+
+export default function MyPage() {
+  const user = useUser();
+  const [error, setError] = useState("");
+  if (user === undefined) return <p className="p-6 text-sm text-muted">불러오는 중…</p>;
+  if (user)
+    return (
+      <div className="h-full overflow-y-auto">
+        <Account user={user} />
+      </div>
+    );
+  return (
+    <div className="h-full overflow-y-auto">
+      <div className="mx-auto max-w-2xl space-y-4 px-4 py-6">
+        <h1 className="text-xl font-bold">로그인</h1>
+        <p className="text-sm leading-relaxed">
+          로그인하면 항목을 저장하고, 관심 장소와 관심 분야를 정해 둘 수 있습니다. 지도·목록·상세 카드와 캘린더
+          파일 받기는 로그인 없이 쓸 수 있습니다.
+        </p>
+        <Consent
+          label={`동의하고 ${PROVIDER_LABEL} 계정으로 로그인`}
+          onAgree={async () => setError((await signIn()) ?? "")}
+        />
+        {error && <p className="text-sm text-warn">{error}</p>}
+      </div>
+    </div>
+  );
+}
