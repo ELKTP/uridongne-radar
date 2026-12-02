@@ -18,10 +18,22 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 from urllib.parse import parse_qs, urlparse
 
 from collector.common import config, db
+from collector.pipeline import candidates as cd
 from collector.pipeline import manual
+from collector.pipeline import mentions as mt
 
 CRAWL_SOURCES = ("jongno-library",)
 TOKEN = secrets.token_urlsafe(24)
+MENTION_CHANNEL = "manual_read"       # 사람이 원문을 읽고 넣은 언급
+ORIGINS = {"official": "주최 측·기관의 공지 (공지확인 항목으로 실림)",
+           "press": "언론 보도 (언급 1건으로 셈. 판정 기준을 채우면 '공지 확인불가'로 실림)",
+           "other": "블로그·그 밖의 글 (언급 1건으로 셈)"}
+TOGGLE = """<script>
+const o=document.querySelector("[name=origin]");
+function show(){document.querySelectorAll("[data-for]").forEach(x=>{
+  x.style.display=(x.dataset.for=="official")==(o.value=="official")?"":"none"})}
+o.addEventListener("change",show);show();
+</script>"""
 LABELS = {"title": "명칭 (원문 그대로)", "start_date": "시작일", "end_date": "종료일",
           "time_text": "시간 (원문 표기)", "place_text": "장소 (원문 표기)", "organizer": "주최",
           "target_text": "대상 (원문 그대로)", "cost_text": "참가비", "apply_start": "신청 시작일",
@@ -125,8 +137,8 @@ def task_page(task: dict, errors=(), form: dict | None = None) -> str:
         urls = (task.get("result") or {}).get("urls") or []
         if urls:
             head += ("<p class='muted'>자동으로 열어 볼 수 없던 검색 결과입니다. 직접 열어 보고, 이 장소의 "
-                     "행사가 맞으면 '새 항목 입력'으로 넣습니다. 개인 블로그·SNS 글은 공지가 아니므로 "
-                     "주최 측 공지를 찾았을 때만 넣습니다.</p><table>" + "".join(
+                     "행사가 맞으면 '새 항목 입력'으로 넣습니다. 주최 측 공지면 '주최 측·기관의 공지'로, "
+                     "기사나 블로그 글이면 '언론 보도'·'블로그·그 밖의 글'로 고릅니다.</p><table>" + "".join(
                          f"<tr><td><a href='{e(u.get('url'))}' target='_blank' rel='noreferrer'>"
                          f"{e(u.get('title') or u.get('url'))}</a><br><span class='muted'>"
                          f"{e(u.get('reason'))}</span></td></tr>" for u in urls) + "</table>")
@@ -152,25 +164,38 @@ def task_page(task: dict, errors=(), form: dict | None = None) -> str:
     return page(task["title"], body)
 
 
+def options(pairs, current: str) -> str:
+    return "".join(f"<option value='{e(k)}'{' selected' if current == k else ''}>{e(v)}</option>"
+                   for k, v in pairs)
+
+
 def new_page(errors=(), form: dict | None = None, note: str = "") -> str:
     form = form or {}
     sources = [s for s in db.select_all("source", "id,org,name,path_now")
                if s["path_now"] in ("manual", "request")]
     sources.sort(key=lambda s: (s["org"], s["name"]))
-    src = "".join(f"<option value='{e(s['id'])}'{' selected' if form.get('source_id') == s['id'] else ''}>"
-                  f"{e(s['org'])} — {e(s['name'])}</option>" for s in sources)
-    cat = "".join(f"<option value='{k}'{' selected' if form.get('category') == k else ''}>{e(v)}</option>"
-                  for k, v in manual.CATEGORIES.items())
+    spots = sorted(db.select_all("spot", "id,name", status="active"), key=lambda s: s["name"])
     body = (f"<div class='ok'>{e(note)}</div>" if note else "") + (
-        "<p class='muted'>자동 수집이 안 되는 채널을 직접 열어 보고 찾은 행사·혜택을 넣습니다. "
-        "값은 원문에 적힌 그대로 넣고, 원문에 없는 칸은 비워 둡니다.</p>" + messages(list(errors)) +
+        "<p class='muted'>직접 열어 본 글에서 찾은 행사·혜택을 넣습니다. 값은 원문에 적힌 그대로 넣고, "
+        "원문에 없는 칸은 비워 둡니다. 먼저 그 글이 어떤 글인지 고릅니다.</p>" + messages(list(errors)) +
         f"<form method='post' action='/new'>{hidden()}"
-        f"<label>채널 (감시 목록)<select name='source_id'>{src}</select></label>"
+        f"<label>출처 종류<select name='origin'>{options(ORIGINS.items(), form.get('origin', 'official'))}"
+        "</select></label>"
+        "<label data-for='official'>채널 (감시 목록)<select name='source_id'>"
+        + options(((s["id"], f"{s['org']} — {s['name']}") for s in sources), form.get("source_id", ""))
+        + "</select></label>"
+        "<label data-for='mention'>어느 장소(spot)의 행사인가<select name='spot_id'>"
+        + options(((s["id"], s["name"]) for s in spots), form.get("spot_id", "")) + "</select></label>"
         f"<label>원문 주소<input name='url' type='url' value='{e(form.get('url', ''))}'></label>"
-        f"<label>분류<select name='category'>{cat}</select></label>"
-        + fields(form, ("title", "start_date", "end_date") + manual.TEXT_COLS + ("apply_start", "apply_end"))
-        + place_field(places(), form.get("place_name", ""))
-        + "<button>항목으로 넣기</button></form>")
+        "<label data-for='official'>분류<select name='category'>"
+        + options(manual.CATEGORIES.items(), form.get("category", "")) + "</select></label>"
+        + fields(form, ("title", "start_date", "end_date", "place_text"))
+        + "<div data-for='official'>"
+        + fields(form, tuple(c for c in manual.TEXT_COLS if c != "place_text") + ("apply_start", "apply_end"))
+        + place_field(places(), form.get("place_name", "")) + "</div>"
+        "<p class='muted' data-for='mention'>언론 보도와 블로그 글은 명칭·날짜·장소만 받습니다. "
+        "기사나 글의 본문은 저장하지 않습니다. 언론 보도인지는 언론사 목록(press_domains.txt)으로 가립니다.</p>"
+        "<button>넣기</button></form>" + TOGGLE)
     return page("새 항목 입력", body)
 
 
@@ -209,7 +234,41 @@ def post_task(task: dict, form: dict) -> tuple[str, str | None]:
     return "", "/?note=saved"
 
 
+def post_mention(form: dict) -> str:
+    """언론 보도·블로그 등에서 사람이 읽은 내용을 언급 1건으로 넣고 바로 판정한다."""
+    from collector.jobs import discover_web, judge_candidates
+    values, errors = manual.clean_form({**form, "category": "private_public_space"}, new=True)
+    spot = one("spot", form.get("spot_id", ""))
+    if not spot:
+        errors.append("장소(spot)를 골라 주세요")
+    if "place_text" not in values:
+        errors.append("장소를 원문 표기대로 적어 주세요 (날짜나 장소가 없는 글은 언급으로 세지 않습니다)")
+    last = values.get("end_date") or values.get("start_date")
+    if last and last < config.today_kst().isoformat():
+        errors.append("이미 끝난 행사는 언급으로 넣지 않습니다")
+    if errors:
+        return new_page(errors, form)
+    url = mt.normalize_url(form["url"].strip())
+    host = mt.host_of(url)
+    if discover_web.in_hosts(host, discover_web.listed("blocked_domains.txt") + discover_web.listed("lead_domains.txt")):
+        return new_page(["이 누리집의 글은 언급으로 세지 않습니다 (다른 서비스의 목록·SNS). "
+                         "주최 측 공지를 찾아 '주최 측·기관의 공지'로 넣어 주세요"], form)
+    press = mt.is_press(url, discover_web.press_domains())
+    picked = {k: values[k] for k in ("title", "start_date", "end_date", "place_text") if k in values}
+    cd.add_mention(spot, url, picked, cands=cd.open_candidates(), channel=MENTION_CHANNEL,
+                   body_key=url, simhash=None, is_press=press, exclude_reason=None)
+    lines: list[str] = []
+    judge_candidates.run(say=lines.append)
+    note = f"언급 1건으로 넣었습니다 ({'언론 보도' if press else '일반 글'}로 셈): {values['title']}."
+    if form.get("origin") == "press" and not press:
+        note += f" {host} 은(는) 언론사 목록에 없어 일반 글로 셌습니다. 언론사가 맞으면 알려 주세요."
+    return new_page(note=note + (" 판정: " + " / ".join(x.strip() for x in lines) if lines
+                                 else " 판정: 아직 기준(독립 출처 3건, 언론 포함 시 2건)에 못 미칩니다."))
+
+
 def post_new(form: dict) -> str:
+    if form.get("origin") in ("press", "other"):
+        return post_mention(form)
     values, errors = manual.clean_form(form, new=True)
     source = one("source", form.get("source_id", ""))
     if not source:

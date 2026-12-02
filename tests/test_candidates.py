@@ -1,0 +1,70 @@
+from datetime import date
+
+from collector.jobs.judge_candidates import agreed, item_row, match_item, to_judge
+from collector.pipeline import candidates as cd
+from collector.pipeline import judge as jd
+
+TODAY = date(2026, 12, 2)
+
+
+def mention(i, author=None, sim=None, press=False, day="2026-12-11", place="청계광장 일대"):
+    return {"id": f"m{i}", "channel": "web_search", "author_hash": author or f"a{i}", "simhash": sim,
+            "is_press": press, "event_date": day, "place_text": place, "exclude_reason": None,
+            "created_at": f"2026-12-02T00:00:{i:02d}", "url": f"https://x{i}.kr/1"}
+
+
+def test_name_variants_are_the_same_event():
+    assert cd.core_name("[서울시] 2026 서울라이트 광화문 [윤슬 : 시간의 수면]") == "서울라이트광화문"
+    assert cd.same_name("2026광화문마켓", "광화문마켓2026")
+    assert cd.same_name("제12회 인사동 플리마켓", "인사동 플리마켓 (겨울)")
+    assert not cd.same_name("2026광화문크리스마스마켓", "2026 광화문마켓")
+    assert not cd.same_name("서울윈터페스티벌", "서울라이트 광화문")
+    assert cd.core_name("[전시]") == "전시"
+
+
+def test_candidate_is_found_only_at_same_spot_and_date():
+    c = {"id": "c1", "spot_id": "s1", "start_date": "2026-12-11", "name_norm": "2026광화문마켓", "trace_log": []}
+    assert cd.find([c], "s1", "광화문 마켓 2026", "2026-12-11") is c
+    assert cd.find([c], "s2", "광화문 마켓 2026", "2026-12-11") is None
+    assert cd.find([c], "s1", "광화문 마켓 2026", "2026-12-12") is None
+    c["trace_log"] = [{"merged_into": "c0"}]
+    assert cd.find([c], "s1", "광화문 마켓 2026", "2026-12-11") is None
+
+
+def test_same_author_or_near_copy_counts_once():
+    rows = [mention(1, author="a", sim="00000000000000ff"), mention(2, author="a", sim="ffffffff00000000"),
+            mention(3, sim="00000000000000fe"), mention(4, sim="0f0f0f0f0f0f0f0f")]
+    keys = cd.cluster_keys(rows)
+    assert keys["m1"] == keys["m2"] == keys["m3"] != keys["m4"]
+    j = jd.judge(to_judge(rows, "s1"), today=TODAY)
+    assert j.independent_count == 2 and j.verdict is jd.Verdict.HOLD
+
+
+def test_three_independent_mentions_become_unconfirmed_and_press_needs_two():
+    assert jd.judge(to_judge([mention(i) for i in (1, 2, 3)], "s1"), today=TODAY).verdict is jd.Verdict.UNCONFIRMED
+    rows = [mention(1, press=True), mention(2)]
+    assert jd.judge(to_judge(rows, "s1"), today=TODAY).verdict is jd.Verdict.UNCONFIRMED
+
+
+def test_candidate_matches_confirmed_item_by_name_and_period():
+    item = {"id": "i1", "region_id": "r", "title": "2026 서울빛초롱축제", "start_date": "2026-12-11",
+            "end_date": "2027-01-31"}
+    cand = {"region_id": "r", "name_norm": "서울빛초롱축제", "start_date": "2026-12-12", "end_date": None}
+    assert match_item(cand, [item]) is item
+    assert match_item({**cand, "start_date": "2027-03-01"}, [item]) is None
+    assert match_item({**cand, "name_norm": "청계천의빛"}, [item]) is None
+
+
+def test_unconfirmed_item_fills_only_agreed_values():
+    cand = {"id": "c1", "region_id": "r", "name_norm": "2026청계천의빛", "start_date": "2026-12-11",
+            "trace_log": [{"title": "2026 청계천의 빛", "end_date": "2026-12-31"},
+                          {"title": "청계천의 빛", "end_date": "2026-12-31"},
+                          {"title": "2026 청계천의 빛", "end_date": "2027-01-03"}]}
+    rows = [mention(1), mention(2, place="청계천"), mention(3, place="청계광장")]
+    spot = {"id": "s1", "name": "청계광장", "type": "광장"}
+    row = item_row(cand, rows, 3, spot, [{"id": "p1", "name": "청계광장"}])
+    assert row["title"] == "2026 청계천의 빛" and row["end_date"] == "2026-12-31"
+    assert row["place_text"] == "청계광장" and row["place_id"] == "p1"      # 장소 표기가 엇갈려 spot 이름
+    assert row["verify_level"] == "unconfirmed" and row["category"] == "private_public_space"
+    assert "organizer" in row["unknown_fields"]
+    assert agreed(["a", "b"]) is None and agreed(["a", "a", "b"]) == "a"

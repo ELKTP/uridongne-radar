@@ -15,18 +15,20 @@ import argparse
 import hashlib
 import sys
 from datetime import datetime
-from difflib import SequenceMatcher
 
 from collector.common import config, db, llm
 from collector.common.http import Fetcher, HostBlocked, RobotsDisallowed
 from collector.discover import web_search
+from collector.pipeline import candidates as cd
 from collector.pipeline import mentions as mt
 from collector.pipeline.extract import squash
 
 CHANNEL = "web_search"
 KIND = "extract-mention"
 EST_PER_SEARCH, EST_PER_PAGE = 0.015, 0.003
-SAME_NAME = 0.6            # 같은 spot·같은 시작일에서 이름이 이만큼 비슷하면 같은 후보로 묶는다
+# Actions 에서는 기관 누리집에 접속하지 않는다 (.claude/rules/collector.md). 이 꼬리의 호스트는 사람 확인으로 보낸다.
+INSTITUTION_TAILS = ("go.kr", "or.kr", "re.kr", "ac.kr", "seoul.kr", "korea.kr")
+LEAD_WHY = "다른 서비스가 모은 목록의 글입니다. 값은 옮기지 않고 단서로만 씁니다. 주최 측 공지를 찾으면 '새 항목 입력'으로 넣습니다"
 
 
 def press_domains() -> set[str]:
@@ -69,35 +71,20 @@ def fetch_text(fetcher: Fetcher, url: str) -> tuple[str | None, str | None]:
     return (text, None) if len(text) >= 200 else (None, "읽을 글이 거의 없음 (화면을 스크립트로 그리는 누리집 등)")
 
 
-def find_candidate(cands: list[dict], spot_id: str, ev: mt.Event) -> dict | None:
-    name = squash(ev.values["title"]).lower()
-    for c in cands:
-        if c["spot_id"] == spot_id and c["start_date"] == ev.values.get("start_date") and \
-                SequenceMatcher(None, c["name_norm"], name).ratio() >= SAME_NAME:
-            return c
-    return None
+def listed(name: str) -> list[str]:
+    lines = (config.SEED_DIR / name).read_text(encoding="utf-8").splitlines()
+    return [ln.strip() for ln in lines if ln.strip() and not ln.startswith("#")]
+
+
+def in_hosts(host: str, hosts) -> bool:
+    return any(host == d or host.endswith("." + d) for d in hosts)
 
 
 def save_event(spot: dict, url: str, text: str, ev: mt.Event, press: set[str], cands: list[dict]) -> str:
     """언급 1건을 저장한다. 셀 수 있는 언급이면 후보에 묶는다. 화면에 찍을 한 줄을 돌려준다."""
-    table = db.client().table
-    candidate_id = None
-    if not ev.exclude_reason:
-        cand = find_candidate(cands, spot["id"], ev)
-        if not cand:
-            cand = table("candidate").insert({
-                "region_id": spot["region_id"], "name_norm": squash(ev.values["title"]).lower(),
-                "start_date": ev.values.get("start_date"), "end_date": ev.values.get("end_date"),
-                "place_text": ev.values.get("place_text"), "spot_id": spot["id"]}).execute().data[0]
-            cands.append(cand)
-        candidate_id = cand["id"]
-    digest = hashlib.sha256((text + "#" + ev.values["title"]).encode()).hexdigest()
-    table("mention").upsert({
-        "channel": CHANNEL, "url": url, "author_hash": mt.author_hash(url), "body_hash": digest,
-        "simhash": mt.simhash(text), "event_date": ev.values.get("start_date"),
-        "place_text": ev.values.get("place_text"), "is_press": mt.is_press(url, press),
-        "candidate_id": candidate_id, "exclude_reason": ev.exclude_reason,
-    }, on_conflict="channel,url,body_hash", ignore_duplicates=True).execute()
+    cd.add_mention(spot, url, ev.values, cands=cands, channel=CHANNEL, body_key=text,
+                   simhash=mt.simhash(text), is_press=mt.is_press(url, press),
+                   exclude_reason=ev.exclude_reason)
     return (f"      언급: {ev.values['title'][:30]} / {ev.values.get('start_date', '-')} / "
             f"{ev.values.get('place_text', '-')[:20]}"
             + (f"  → 세지 않음: {ev.exclude_reason}" if ev.exclude_reason else "  → 후보"))
@@ -138,11 +125,12 @@ def main() -> int:
         return 0
 
     press, official = press_domains(), official_hosts()
-    blocked = web_search.blocked_domains()
+    blocked, leads = web_search.blocked_domains(), listed("lead_domains.txt")
+    on_actions = config.run_env() == "actions"
     fetcher = Fetcher(source_id=None)
     system, template = llm.load_prompt(KIND)
     known = {m["url"] for m in db.select_all("mention", "url", channel=CHANNEL)}
-    cands = [c for c in db.select_all("candidate", "*") if c["status"] in ("new", "hold")]
+    cands = cd.open_candidates()
     total = {"usd": 0.0, "search": 0, "page": 0, "mention": 0, "cand": len(cands), "manual": 0}
     table = db.client().table
     try:
@@ -162,7 +150,12 @@ def main() -> int:
                 for p in fresh:
                     known.add(p["url"])
                     host = mt.host_of(p["url"])
-                    if any(host == d or host.endswith("." + d) for d in blocked):
+                    if in_hosts(host, leads):
+                        unread.append({"url": p["url"], "title": p["title"], "reason": LEAD_WHY})
+                        save_empty(p["url"], p["url"], "단서로만 쓰는 누리집 (사람 확인으로)")
+                        print(f"    → {host}: 단서로만, 사람 확인으로")
+                        continue
+                    if in_hosts(host, blocked):
                         save_empty(p["url"], p["url"], "언급의 출처로 쓰지 않는 누리집")
                         print(f"    × {host}: 쓰지 않는 누리집")
                         continue
@@ -171,6 +164,12 @@ def main() -> int:
                         unread.append({"url": p["url"], "title": p["title"], "reason": why})
                         save_empty(p["url"], p["url"], "감시 목록의 공식 채널 (공지 경로로 처리)")
                         print(f"    → {mt.host_of(p['url'])}: 공식 채널, 사람 확인으로")
+                        continue
+                    if on_actions and in_hosts(host, INSTITUTION_TAILS):
+                        why = "기관 누리집이라 자동 실행에서는 열지 않음"
+                        unread.append({"url": p["url"], "title": p["title"], "reason": why})
+                        save_empty(p["url"], p["url"], f"원문을 가져오지 못함: {why}")
+                        print(f"    → {host}: 기관 누리집, 사람 확인으로")
                         continue
                     text, why = fetch_text(fetcher, p["url"])
                     if text is None:
