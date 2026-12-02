@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { PROVIDER_LABEL, signIn, signOut, takeConsent, useUser } from "@/lib/auth";
 import { daysLeft, formatRange, todayKST } from "@/lib/dates";
 import { downloadICS, icsDates } from "@/lib/ics";
-import { hasChosenRegion, setRegion, shortName, useRegion } from "@/lib/region";
+import { refreshMe, setRegion, shortName, useRegion } from "@/lib/region";
 import { supabase } from "@/lib/supabase";
 import { ITEM_COLUMNS, type Item } from "@/lib/types";
 import ItemCard from "./ItemCard";
@@ -50,7 +50,10 @@ function Account({ user }: { user: User }) {
   const [open, setOpen] = useState<Item | null>(null);
   const [note, setNote] = useState("");
   const [home, setHome] = useState<string | null>(null); // 거주 지역 (profile.home_dong 에 지역 id 로 둔다)
-  const [region, regions] = useRegion();
+  const [more, setMore] = useState<string[] | null>(null); // 관심 지역. null 이면 아직 쓸 수 없음(0003 적용 전)
+  const view = useRegion();
+  const regions = view.all;
+  const mineKey = view.mine.join(",");
 
   const load = useCallback(async () => {
     const db = supabase();
@@ -64,9 +67,10 @@ function Account({ user }: { user: User }) {
     if (!profile) return;
     setInterests(profile.interests ?? []);
     setHome(profile.home_dong ?? null);
-    if (profile.home_dong && !hasChosenRegion()) setRegion(profile.home_dong); // 처음 연 기기에서는 거주 지역으로 맞춘다
+    const extra = await db.from("profile").select("regions").eq("user_id", user.id).maybeSingle();
+    setMore(extra.error ? null : ((extra.data?.regions as string[]) ?? []));
     const [s, u, v] = await Promise.all([
-      db.from("spot").select("id,name,type").eq("region_id", region).order("name"),
+      db.from("spot").select("id,name,type").in("region_id", mineKey ? mineKey.split(",") : ["-"]).order("name"),
       db.from("user_spot").select("spot_id"),
       db.from("saved_item").select(`item:item_id(${ITEM_COLUMNS})`),
     ]);
@@ -75,7 +79,7 @@ function Account({ user }: { user: User }) {
     const items = ((v.data ?? []) as unknown as { item: Item | null }[]).flatMap((r) => (r.item ? [r.item] : []));
     const key = (i: Item) => i.apply_end ?? i.start_date ?? "9999";
     setSaved(items.sort((a, b) => key(a).localeCompare(key(b))));
-  }, [user.id, region]);
+  }, [user.id, mineKey]);
 
   useEffect(() => {
     const timer = setTimeout(load, 0); // 화면을 그린 뒤에 불러온다
@@ -94,6 +98,15 @@ function Account({ user }: { user: User }) {
     setHome(id);
     setRegion(id);
     setNote("");
+    refreshMe();
+  }
+
+  async function saveMore(next: string[]) {
+    const { error } = await supabase().from("profile").update({ regions: next }).eq("user_id", user.id);
+    if (error) return setNote("저장하지 못했습니다. 잠시 뒤 다시 눌러 주세요.");
+    setMore(next);
+    setNote("");
+    refreshMe();
   }
 
   async function toggleSpot(id: string) {
@@ -196,7 +209,7 @@ function Account({ user }: { user: User }) {
         <h2 className="text-base font-bold">거주 지역</h2>
         <p className="mt-1 text-muted">
           {home
-            ? "지도와 혜택이 이 지역 기준으로 열립니다. 위쪽 메뉴의 지역 선택으로 다른 지역도 볼 수 있습니다."
+            ? "지도와 혜택이 이 지역 기준으로 열립니다. 다른 지역도 보려면 아래 ‘관심 지역’에 더하세요."
             : "먼저 사는 곳을 골라 주세요. 고르면 바로 그 지역의 행사와 혜택이 열립니다."}
         </p>
         <select
@@ -219,6 +232,11 @@ function Account({ user }: { user: User }) {
             게시판 수집과 민간 행사 탐색은 준비 중입니다.
           </p>
         )}
+        {home && regions.find((r) => r.id === home)?.status === "waiting" && (
+          <p className="mt-2 text-muted">
+            {shortName(regions.find((r) => r.id === home)?.name ?? "")}는 지금 혜택 정보만 보입니다. 행사 정보는 준비 중입니다.
+          </p>
+        )}
         {home && (
           <p className="mt-2">
             <Link href="/" className="underline">
@@ -227,6 +245,46 @@ function Account({ user }: { user: User }) {
           </p>
         )}
       </section>
+
+      {home && (
+        <section>
+          <h2 className="text-base font-bold">관심 지역</h2>
+          <p className="mt-1 text-muted">
+            직장이나 자주 가는 곳처럼 더 보고 싶은 지역을 더합니다. 위쪽 메뉴에서 지역을 바꾸거나 ‘내 지역 모두’로 한꺼번에 볼 수 있습니다.
+          </p>
+          {more === null ? (
+            <p className="mt-2 text-muted">관심 지역 추가는 준비 중입니다.</p>
+          ) : (
+            <>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {more.map((id) => (
+                  <span key={id} className="flex items-center gap-1 rounded-full border border-ink bg-ink px-3 py-1.5 font-semibold text-white">
+                    {regions.find((r) => r.id === id)?.name ?? id}
+                    <button type="button" aria-label="관심 지역에서 빼기" onClick={() => saveMore(more.filter((x) => x !== id))}>
+                      ×
+                    </button>
+                  </span>
+                ))}
+              </div>
+              <select
+                aria-label="관심 지역 추가"
+                value=""
+                onChange={(e) => e.target.value && saveMore([...more, e.target.value])}
+                className="mt-2 rounded-md border border-line bg-surface px-3 py-2"
+              >
+                <option value="">＋ 지역 추가</option>
+                {regions
+                  .filter((r) => r.id !== home && !more.includes(r.id))
+                  .map((r) => (
+                    <option key={r.id} value={r.id}>
+                      {r.name}
+                    </option>
+                  ))}
+              </select>
+            </>
+          )}
+        </section>
+      )}
 
       <section>
         <h2 className="text-base font-bold">저장한 항목</h2>

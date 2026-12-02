@@ -15,9 +15,9 @@ from collector.common import config, db, regions
 from collector.jobs.check_registry import check
 
 REGIONS = [
-    *regions.rows(),                 # 서울 25개 자치구. 시범 지역은 종로구
+    *regions.rows(),                 # 수도권의 시군구. 시범 지역은 종로구
+    *regions.province_rows(),
     # 혜택의 범위 구분용. 전국·광역 단위의 공공 API 항목이 여기에 속한다.
-    {"id": "seoul", "name": "서울특별시", "status": "running"},
     {"id": "kr", "name": "전국", "status": "running"},
 ]
 

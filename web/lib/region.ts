@@ -1,57 +1,127 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { REGION_ID, supabase } from "./supabase";
 
-// 지금 보고 있는 지역. 브라우저에 기억해 두고, 로그인한 사람은 거주 지역으로 맞춘다.
-// 시범 지역(종로구)은 모든 기능이, 그 밖의 자치구는 공공 API 정보만 열려 있다.
+// 지금 보고 있는 지역.
+// - 로그인한 사람: 거주 지역과 내가 더한 관심 지역만 고를 수 있다 (정보가 너무 많지 않게).
+// - 운영자와 로그인하지 않은 사람: 모든 지역을 고를 수 있다.
+// 항목은 모두 공개 정보라서 이 제한은 보안이 아니라 보기 편하게 하려는 것이다.
 
 export type Region = { id: string; name: string; status: "pilot" | "building" | "running" | "waiting" };
+export type Me = { home: string | null; regions: string[]; operator: boolean };
 
+export const MINE = "mine"; // 고른 값이 이것이면 '내 지역 모두'
 const KEY = "radar.region";
 const EVENT = "radar-region";
-let cache: Region[] | null = null;
+const PROVINCE_LABEL: Record<string, string> = { seoul: "서울시", gyeonggi: "경기도", incheon: "인천시", kr: "전국" };
 
-export function currentRegion(): string {
-  return (typeof window !== "undefined" && localStorage.getItem(KEY)) || REGION_ID;
-}
+let allRegions: Region[] | null = null;
+let me: Me | null | undefined; // undefined: 아직 모름, null: 로그인하지 않음
 
-export function hasChosenRegion(): boolean {
-  return typeof window !== "undefined" && localStorage.getItem(KEY) !== null;
-}
+const stored = () => (typeof window !== "undefined" && localStorage.getItem(KEY)) || "";
+const notify = () => window.dispatchEvent(new Event(EVENT));
 
 export function setRegion(id: string): void {
   localStorage.setItem(KEY, id);
-  window.dispatchEvent(new Event(EVENT));
+  notify();
 }
 
-/** [지금 지역 id, 고를 수 있는 지역 목록]. 지역을 바꾸면 이 훅을 쓰는 화면이 모두 다시 그려진다. */
-export function useRegion(): [string, Region[]] {
-  const [id, setId] = useState(currentRegion);
-  const [regions, setRegions] = useState<Region[]>(cache ?? []);
+/** 내 프로필의 지역 설정을 다시 읽는다. 내 정보 화면에서 지역을 바꾼 뒤에 부른다. */
+export async function refreshMe(): Promise<void> {
+  const db = supabase();
+  const { data: session } = await db.auth.getSession();
+  const user = session.session?.user;
+  if (!user) me = null;
+  else {
+    const base = await db.from("profile").select("home_dong,is_operator").eq("user_id", user.id).maybeSingle();
+    // regions 칸은 0003 을 적용한 뒤에 생긴다. 없으면 관심 지역 없이 돈다.
+    const extra = await db.from("profile").select("regions").eq("user_id", user.id).maybeSingle();
+    me = {
+      home: base.data?.home_dong ?? null,
+      operator: Boolean(base.data?.is_operator),
+      regions: (extra.data?.regions as string[] | undefined) ?? [],
+    };
+  }
+  notify();
+}
+
+export function provinceLabel(id: string): string {
+  return PROVINCE_LABEL[id] ?? id;
+}
+
+export const shortName = (name: string) => name.replace(/^(서울|경기|인천) /, "");
+
+export type RegionView = {
+  id: string; // 고른 값 (지역 id 또는 MINE)
+  ids: string[]; // 실제로 조회할 지역들
+  label: string;
+  options: { id: string; name: string }[];
+  all: Region[];
+  limited: boolean; // 내 지역만 고를 수 있는 상태인가
+  mine: string[];
+  status: (id: string) => Region["status"] | undefined;
+};
+
+/** 지역을 바꾸면 이 훅을 쓰는 화면이 모두 다시 그려진다. */
+export function useRegion(): RegionView {
+  const [, bump] = useState(0);
+  const [mounted, setMounted] = useState(false); // 서버가 그린 화면과 처음에는 똑같이 그린다
 
   useEffect(() => {
-    const sync = () => setId(currentRegion());
+    const sync = () => bump((n) => n + 1);
+    const timer = setTimeout(() => setMounted(true), 0);
     window.addEventListener(EVENT, sync);
     window.addEventListener("storage", sync);
-    if (!cache) {
-      supabase()
-        .from("region")
+    const db = supabase();
+    if (!allRegions) {
+      db.from("region")
         .select("id,name,status")
-        .like("id", "seoul-%")
+        .like("id", "%-%")
         .order("name")
         .then(({ data }) => {
-          cache = (data as Region[]) ?? [];
-          setRegions(cache);
+          allRegions = (data as Region[]) ?? [];
+          sync();
         });
     }
+    if (me === undefined) refreshMe();
+    const { data } = db.auth.onAuthStateChange(() => {
+      refreshMe();
+    });
     return () => {
+      clearTimeout(timer);
       window.removeEventListener(EVENT, sync);
       window.removeEventListener("storage", sync);
+      data.subscription.unsubscribe();
     };
   }, []);
 
-  return [id, regions];
-}
+  const all = allRegions ?? [];
+  const home = me?.home ?? null;
+  const picked = mounted ? stored() : "";
+  const mineKey = [home, ...(me?.regions ?? [])].filter(Boolean).join(",");
 
-export const shortName = (name: string) => name.replace(/^서울 /, "");
+  return useMemo(() => {
+    const mine = [...new Set(mineKey ? mineKey.split(",") : [])];
+    const limited = Boolean(me && !me.operator && home);
+    const name = (rid: string) => all.find((r) => r.id === rid)?.name ?? rid;
+    let id = picked || home || REGION_ID;
+    if (limited && id !== MINE && !mine.includes(id)) id = home as string;
+    if (id === MINE && mine.length < 2) id = home || REGION_ID;
+    const options = limited
+      ? [...(mine.length > 1 ? [{ id: MINE, name: "내 지역 모두" }] : []), ...mine.map((rid) => ({ id: rid, name: name(rid) }))]
+      : all.map((r) => ({ id: r.id, name: r.name + (r.status === "pilot" ? " (시범)" : "") }));
+    return {
+      id,
+      ids: id === MINE ? mine : [id],
+      label: id === MINE ? "내 지역" : shortName(name(id)),
+      options,
+      all,
+      limited,
+      mine,
+      status: (rid: string) => all.find((r) => r.id === rid)?.status,
+    };
+    // allRegions·me 는 모듈 변수라 bump 로 다시 그릴 때 새 값이 읽힌다.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [all.length, picked, home, mineKey, me?.operator]);
+}

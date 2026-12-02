@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { setRegion, shortName, useRegion } from "@/lib/region";
+import { usePathname, useRouter } from "next/navigation";
+import { setRegion, useRegion } from "@/lib/region";
 
 const NAV: { href: string; label: string; short?: string }[] = [
   { href: "/", label: "지도" },
@@ -14,7 +14,8 @@ const NAV: { href: string; label: string; short?: string }[] = [
 
 export default function Header() {
   const path = usePathname();
-  const [region, regions] = useRegion();
+  const router = useRouter();
+  const view = useRegion();
   return (
     <header className="z-30 flex shrink-0 items-center gap-2 border-b border-line bg-surface px-2.5 py-2 sm:gap-3 sm:px-5">
       <Link href="/" className="shrink-0 text-[15px] font-bold tracking-tight sm:text-lg">
@@ -22,17 +23,17 @@ export default function Header() {
       </Link>
       <select
         aria-label="지역 선택"
-        value={region}
-        onChange={(e) => setRegion(e.target.value)}
-        className="min-w-0 shrink rounded-md border border-line bg-surface px-1 py-1 text-[13px] sm:px-2 sm:text-sm"
+        value={view.id}
+        onChange={(e) => (e.target.value === "+" ? router.push("/me") : setRegion(e.target.value))}
+        className="min-w-0 max-w-[9.5rem] shrink rounded-md border border-line bg-surface px-1 py-1 text-[13px] sm:px-2 sm:text-sm"
       >
-        {regions.length === 0 && <option value={region}>지역</option>}
-        {regions.map((r) => (
-          <option key={r.id} value={r.id}>
-            {shortName(r.name)}
-            {r.status === "pilot" ? " (시범)" : ""}
+        {!view.options.some((o) => o.id === view.id) && <option value={view.id}>{view.label}</option>}
+        {view.options.map((o) => (
+          <option key={o.id} value={o.id}>
+            {o.name}
           </option>
         ))}
+        {view.limited && <option value="+">＋ 관심 지역 추가</option>}
       </select>
       <nav className="ml-auto flex items-center gap-0.5 text-[13px] sm:gap-1 sm:text-sm" aria-label="주 메뉴">
         {NAV.map((n) => {

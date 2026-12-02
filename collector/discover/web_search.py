@@ -33,11 +33,46 @@ class SearchCapReached(Exception):
     """월 검색 상한에 닿았다."""
 
 
+QUERY_WORDS = ("행사", "팝업 플리마켓", "축제 공연 전시")     # 검색어의 종류. 성과 기록의 이름으로도 쓴다
+GRADE_DAYS = {"상": 1, "중": 2, "하": 7}                    # 등급별 탐색 주기: 매일, 주 3회쯤, 주 1회
+EMPTY_STREAK, REST_DAYS = 3, 7                              # 3번 연속 새 주소가 없던 검색어는 7일에 한 번만
+
+
 def queries(spot_name: str, today: date) -> list[str]:
     """spot 하나의 검색어 묶음. 지난 연도의 글이 섞이지 않게 연도와 월을 넣는다."""
     when = f"{today.year}년 {today.month}월"
-    return [f"{spot_name} {when} 행사", f"{spot_name} {when} 팝업 플리마켓",
-            f"{spot_name} {when} 축제 공연 전시"]
+    return [f"{spot_name} {when} {words}" for words in QUERY_WORDS]
+
+
+def spot_due(grade: str, last: date | None, today: date) -> bool:
+    """이 등급의 spot 을 오늘 탐색할 차례인가."""
+    return last is None or (today - last).days >= GRADE_DAYS.get(grade, 7)
+
+
+def query_due(stat: dict | None, today: date) -> bool:
+    """이 검색어를 오늘 돌릴 차례인가. 계속 빈손이던 검색어는 쉬었다가 돌린다."""
+    if not stat or stat["empty_streak"] < EMPTY_STREAK:
+        return True
+    return (today - date.fromisoformat(stat["last_run_on"])).days >= REST_DAYS
+
+
+def load_stats() -> dict[tuple[str, str], dict] | None:
+    """검색어별 성과 기록. 표가 아직 없으면(0003 을 적용하기 전) None: 모든 검색어를 돌린다."""
+    try:
+        return {(r["spot_id"], r["query_key"]): r for r in db.select_all("search_query_stat", "*")}
+    except Exception:
+        return None
+
+
+def save_stat(stats: dict | None, spot_id: str, key: str, fresh: int, today: date) -> None:
+    if stats is None:
+        return
+    old = stats.get((spot_id, key)) or {"runs": 0, "new_urls": 0, "empty_streak": 0}
+    row = {"spot_id": spot_id, "query_key": key, "last_run_on": today.isoformat(),
+           "runs": old["runs"] + 1, "new_urls": old["new_urls"] + fresh,
+           "empty_streak": 0 if fresh else old["empty_streak"] + 1}
+    stats[(spot_id, key)] = row
+    db.upsert("search_query_stat", [row], "spot_id,query_key")
 
 
 def used_this_month() -> int:

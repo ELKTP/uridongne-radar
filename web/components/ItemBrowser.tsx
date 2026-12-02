@@ -2,22 +2,24 @@
 
 import { useEffect, useState } from "react";
 import { formatDay } from "@/lib/dates";
-import { SCOPE_LABEL } from "@/lib/labels";
-import { shortName, useRegion } from "@/lib/region";
+import { provinceLabel, useRegion } from "@/lib/region";
 import { supabase } from "@/lib/supabase";
 import { ITEM_COLUMNS, type Item } from "@/lib/types";
 import ItemCard from "./ItemCard";
 import ItemRow from "./ItemRow";
 
 const PAGE = 30;
-const SCOPES = ["local", "seoul", "kr"] as const;
 
 /** 혜택 탭과 지난 행사 메뉴가 함께 쓰는 목록 화면. 누르면 왼쪽에서 상세 카드가 나온다. */
 export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
-  const [region, regions] = useRegion();
-  const [pick, setPick] = useState<(typeof SCOPES)[number]>("local");
-  const scope = pick === "local" ? region : pick;
-  const localName = shortName(regions.find((r) => r.id === region)?.name ?? "우리 지역");
+  const view = useRegion();
+  const regionKey = view.ids.join(",");
+  // 혜택의 범위: 내 지역(시군구) → 그 지역이 속한 시·도 → 전국
+  const provinces = [...new Set(view.ids.map((id) => id.split("-")[0]))];
+  const scopes = ["local", ...provinces, "kr"];
+  const [picked, setPick] = useState("local");
+  const pick = scopes.includes(picked) ? picked : "local";
+  const scopeKey = pick === "local" ? regionKey : pick;
   const [query, setQuery] = useState("");
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(0);
@@ -35,13 +37,13 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
       if (mode === "benefits") {
         q = q
           .eq("category", "benefit")
-          .eq("region_id", scope)
+          .in("region_id", scopeKey.split(","))
           .in("state", ["active", "changed"])
           .order("apply_end", { ascending: true, nullsFirst: false })
           .order("title");
       } else {
         q = q
-          .eq("region_id", region)
+          .in("region_id", regionKey.split(","))
           .neq("category", "benefit")
           .eq("state", "expired")
           .order("end_date", { ascending: false })
@@ -57,7 +59,7 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
     return () => {
       alive = false;
     };
-  }, [mode, scope, region, search, page]);
+  }, [mode, scopeKey, regionKey, search, page]);
 
   useEffect(() => {
     if (mode !== "past") return;
@@ -65,7 +67,7 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
     supabase()
       .from("item")
       .select("start_date")
-      .eq("region_id", region)
+      .in("region_id", regionKey.split(","))
       .eq("state", "expired")
       .neq("category", "benefit")
       .order("start_date")
@@ -74,7 +76,7 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
     return () => {
       alive = false;
     };
-  }, [mode, region]);
+  }, [mode, regionKey]);
 
   const pages = Math.max(1, Math.ceil(total / PAGE));
 
@@ -93,7 +95,7 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
 
           <div className="mt-4 flex flex-wrap items-center gap-2">
             {mode === "benefits" &&
-              SCOPES.map((s) => (
+              scopes.map((s) => (
                 <button
                   key={s}
                   type="button"
@@ -108,7 +110,7 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
                       : "border-line bg-surface"
                   }`}
                 >
-                  {s === "local" ? localName : SCOPE_LABEL[s]}
+                  {s === "local" ? view.label : provinceLabel(s)}
                 </button>
               ))}
             <form

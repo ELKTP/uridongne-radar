@@ -1,10 +1,10 @@
 """대한민국 공공서비스(혜택) 정보 (공공데이터포털 15113968, serviceList).
 
-서울의 자치구·서울시·전국 대상 사업을 구분해 넣는다. 구분은 항목의 region_id 에 담는다.
-  seoul-<자치구>  소관기관이 서울의 그 자치구 (예: seoul-jongno)
-  seoul         소관기관이 서울시 본청·교육청·시 산하기관
+수도권의 시군구·광역·전국 대상 사업을 구분해 넣는다. 구분은 항목의 region_id 에 담는다.
+  seoul-jongno, gyeonggi-suwon, incheon-bupyeong …  소관기관이 그 시군구
+  seoul, gyeonggi, incheon                          소관기관이 시·도 본청·교육청·산하기관
   kr            중앙행정기관·공공기관
-다른 시·도의 사업은 넣지 않는다.
+수도권 밖 시·도의 사업은 넣지 않는다.
 
 자격을 판정하지 않는다. 대상 요건은 요약하지 않고 원문 문장을 그대로 싣는다.
 """
@@ -42,14 +42,9 @@ def scope(row: dict) -> str | None:
     kind = (row.get("소관기관유형") or "").strip()
     if "종로구" in org:
         return regions.PILOT
-    gu = regions.seoul_gu_in(org)              # '서울특별시 강남구', '서울특별시금천구시설관리공단'
-    if gu:
-        return gu
     if kind in NATIONAL_TYPES:
         return "kr"
-    if org.startswith(("서울", "(재)서울")):
-        return "seoul"
-    return None
+    return regions.of_org(org)                 # '서울특별시 강남구' → seoul-gangnam, '경기도교육청' → gyeonggi
 
 
 def normalize(row: dict, *, today: date) -> dict | None:

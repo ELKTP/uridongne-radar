@@ -142,18 +142,22 @@ def main() -> int:
     today = config.today_kst()
 
     spots = [s for s in db.select_all("spot", "*", status="active") if not args.spot or s["id"] == args.spot]
-    if not args.force:                          # 오늘 이미 탐색한 spot 은 건너뛴다
-        spots = [s for s in spots if not s["last_discovered_at"] or
-                 datetime.fromisoformat(s["last_discovered_at"]).astimezone(config.KST).date() != today]
+    stats = web_search.load_stats()
+    if not args.force:                          # 등급별 주기가 아직 안 된 spot 은 건너뛴다 (상: 매일)
+        spots = [s for s in spots if web_search.spot_due(
+            s["grade"], datetime.fromisoformat(s["last_discovered_at"]).astimezone(config.KST).date()
+            if s["last_discovered_at"] else None, today)]
     # 등급이 높은 곳, 그 안에서는 관심 장소로 등록한 사람이 많은 곳부터 (월 상한에 닿으면 뒤쪽이 밀린다)
     spots.sort(key=lambda s: ("상중하".index(s["grade"]), -s["registrant_count"], s["id"]))
-    plan = [(s, q) for s in spots for q in web_search.queries(s["name"], today)[: args.max_queries]]
+    plan = [(s, q, key) for s in spots
+            for q, key in list(zip(web_search.queries(s["name"], today), web_search.QUERY_WORDS))[: args.max_queries]
+            if args.force or web_search.query_due((stats or {}).get((s["id"], key)), today)]
     worst = len(plan) * (EST_PER_SEARCH + args.max_pages * EST_PER_PAGE)
     print(f"spot {len(spots)}곳, 검색 {len(plan)}회, 원문 최대 {len(plan) * args.max_pages}쪽. "
           f"예상 비용 최대 ${worst:.2f}. 이번 달 검색 {web_search.used_this_month()}/{web_search.cap()}회, "
           f"LLM ${llm.spent_this_month():.2f}/${llm.cap_usd():.2f}")
     if args.dry_run or not plan:
-        for s, q in plan:
+        for s, q, _ in plan:
             print("  ", s["id"], "|", q)
         return 0
 
@@ -173,12 +177,13 @@ def main() -> int:
         for spot in spots:
             label = ", ".join([spot["name"], *spot["aliases"]])
             unread: list[dict] = []
-            for _, query in [p for p in plan if p[0]["id"] == spot["id"]]:
+            for _, query, key in [p for p in plan if p[0]["id"] == spot["id"]]:
                 picked, found, usd = web_search.search(query, label, today)
                 words = spot_words(spot)
                 total["usd"] += usd
                 total["search"] += 1
                 fresh = [p for p in picked if p["url"] not in known][: args.max_pages]
+                web_search.save_stat(stats, spot["id"], key, len(fresh), today)
                 print(f"[{spot['name']}] {query} → 결과 {len(found)}건, 고른 것 {len(picked)}건, 새 주소 {len(fresh)}건")
                 skipped = sorted({mt.host_of(u) for u in found} - {mt.host_of(p["url"]) for p in picked})
                 if skipped:

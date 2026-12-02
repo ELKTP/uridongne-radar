@@ -78,6 +78,18 @@ def test_queries_carry_year_and_month():
     assert len(qs) == 3 and all("2026년 12월" in q and q.startswith("인사동") for q in qs)
 
 
+def test_grade_cadence_and_resting_of_empty_queries():
+    from datetime import timedelta
+    day = lambda n: TODAY - timedelta(days=n)
+    assert web_search.spot_due("상", day(1), TODAY) and not web_search.spot_due("상", TODAY, TODAY)
+    assert web_search.spot_due("중", day(2), TODAY) and not web_search.spot_due("중", day(1), TODAY)
+    assert web_search.spot_due("하", day(7), TODAY) and not web_search.spot_due("하", day(6), TODAY)
+    assert web_search.spot_due("하", None, TODAY)
+    stat = lambda streak, n: {"empty_streak": streak, "last_run_on": day(n).isoformat()}
+    assert web_search.query_due(None, TODAY) and web_search.query_due(stat(2, 1), TODAY)
+    assert not web_search.query_due(stat(3, 1), TODAY) and web_search.query_due(stat(3, 7), TODAY)
+
+
 def test_event_must_be_at_the_searched_spot():
     from collector.jobs.discover_web import at_spot, spot_words
     words = spot_words({"name": "삼청동·북촌", "aliases": ["북촌한옥마을"]})

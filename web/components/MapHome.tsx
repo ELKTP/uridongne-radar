@@ -54,8 +54,14 @@ export default function MapHome() {
   const [kind, setKind] = useState<Kind>("all");
   const [panel, setPanel] = useState<Panel | null>(null);
   const [open, setOpen] = useState<Item | null>(null);
-  const [region, regions] = useRegion();
-  const partial = regions.find((r) => r.id === region)?.status === "building";
+  const view = useRegion();
+  const regionKey = view.ids.join(",");
+  const statuses = view.ids.map(view.status);
+  const partial = statuses.includes("waiting")
+    ? " · 행사 정보는 준비 중 (혜택만 제공)"
+    : statuses.includes("building")
+      ? " · 공공기관 등록 정보만 (탐색 준비 중)"
+      : "";
 
   useEffect(() => {
     let alive = true;
@@ -65,7 +71,7 @@ export default function MapHome() {
         const { data, error } = await supabase()
           .from("item")
           .select(`${ITEM_COLUMNS},place:place_id(id,name,lat,lng)`)
-          .eq("region_id", region)
+          .in("region_id", regionKey.split(","))
           .neq("category", "benefit")
           .in("state", ["active", "changed", "cancelled"])
           .order("start_date")
@@ -83,7 +89,7 @@ export default function MapHome() {
     return () => {
       alive = false;
     };
-  }, [region]);
+  }, [regionKey]);
 
   const [from, to] = periodRange(period, picked);
 
@@ -219,7 +225,7 @@ export default function MapHome() {
             ? error
             : items === null
               ? "불러오는 중…"
-              : `${rangeLabel} · ${shown.length}건${partial ? " · 공공기관 등록 정보만 (탐색 준비 중)" : ""}`}
+              : `${rangeLabel} · ${shown.length}건${partial}`}
         </span>
         <button
           type="button"

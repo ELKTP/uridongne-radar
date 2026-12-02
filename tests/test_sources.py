@@ -73,6 +73,11 @@ def test_혜택_범위_구분():
     assert gov_benefit.scope({"소관기관명": "서울특별시 동대문구", "소관기관유형": "시군구"}) == "seoul-dongdaemun"
     assert gov_benefit.scope({"소관기관명": "부산광역시 중구", "소관기관유형": "시군구"}) is None
     assert gov_benefit.scope({"소관기관명": "부산광역시", "소관기관유형": "광역시도"}) is None
+    assert gov_benefit.scope({"소관기관명": "경기도 남양주시", "소관기관유형": "시군구"}) == "gyeonggi-namyangju"
+    assert gov_benefit.scope({"소관기관명": "경기도 양주시", "소관기관유형": "시군구"}) == "gyeonggi-yangju"
+    assert gov_benefit.scope({"소관기관명": "경기도교육청", "소관기관유형": "교육청"}) == "gyeonggi"
+    assert gov_benefit.scope({"소관기관명": "인천광역시부평구시설관리공단", "소관기관유형": "지방공기업"}) == "incheon-bupyeong"
+    assert gov_benefit.scope({"소관기관명": "인천광역시", "소관기관유형": "광역시도"}) == "incheon"
 
 
 def test_혜택_대상_요건은_원문_그대로이고_연도_없는_마감일은_추정하지_않는다():
