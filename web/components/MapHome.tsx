@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { type Period, formatDay, periodRange, todayKST } from "@/lib/dates";
 import { isPrivate } from "@/lib/labels";
 import { useRegion } from "@/lib/region";
+import { relevance, usePrefs } from "@/lib/relevance";
 import { supabase } from "@/lib/supabase";
 import { ITEM_COLUMNS, type Item } from "@/lib/types";
 import ItemCard from "./ItemCard";
@@ -55,6 +56,7 @@ export default function MapHome() {
   const [panel, setPanel] = useState<Panel | null>(null);
   const [open, setOpen] = useState<Item | null>(null);
   const view = useRegion();
+  const prefs = usePrefs();
   const regionKey = view.ids.join(",");
   const statuses = view.ids.map(view.status);
   const partial = statuses.includes("waiting")
@@ -138,13 +140,18 @@ export default function MapHome() {
           ? noPlace
           : shown.filter((it) => panel.keys.includes(spotKey(it) ?? ""));
     const today = todayKST();
-    // 진행 중 → 예정 순
+    // 나와 관련된 것 먼저 → 진행 중 → 예정 순
+    const score = new Map(rows.map((it) => [it.id, relevance(it, prefs).score]));
     return [...rows].sort((a, b) => {
       const ag = (a.start_date ?? "") <= today ? 0 : 1;
       const bg = (b.start_date ?? "") <= today ? 0 : 1;
-      return ag - bg || (a.start_date ?? "").localeCompare(b.start_date ?? "");
+      return (
+        (score.get(b.id) ?? 0) - (score.get(a.id) ?? 0) ||
+        ag - bg ||
+        (a.start_date ?? "").localeCompare(b.start_date ?? "")
+      );
     });
-  }, [panel, shown, noPlace]);
+  }, [panel, shown, noPlace, prefs]);
 
   const panelTitle = !panel
     ? ""
@@ -284,7 +291,7 @@ export default function MapHome() {
                 {listed.length ? (
                   <ul className="space-y-2">
                     {listed.map((it) => (
-                      <ItemRow key={it.id} item={it} onOpen={setOpen} />
+                      <ItemRow key={it.id} item={it} onOpen={setOpen} reasons={relevance(it, prefs).reasons} />
                     ))}
                   </ul>
                 ) : (

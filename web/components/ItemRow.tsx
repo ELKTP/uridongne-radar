@@ -5,7 +5,15 @@ import { CATEGORY_LABEL, UNKNOWN, VERIFY_LABEL, isPrivate } from "@/lib/labels";
 import type { Item } from "@/lib/types";
 
 /** 목록의 한 줄. 누르면 상세 카드가 열린다. */
-export default function ItemRow({ item, onOpen }: { item: Item; onOpen: (item: Item) => void }) {
+export default function ItemRow({
+  item,
+  onOpen,
+  reasons = [],
+}: {
+  item: Item;
+  onOpen: (item: Item) => void;
+  reasons?: string[];
+}) {
   const unconfirmed = item.verify_level === "unconfirmed";
   const isBenefit = item.category === "benefit";
   const left = item.apply_end ? daysLeft(item.apply_end) : null;
@@ -32,6 +40,11 @@ export default function ItemRow({ item, onOpen }: { item: Item; onOpen: (item: I
           {unconfirmed && <span className="text-ink"> · {VERIFY_LABEL.unconfirmed}</span>}
         </p>
         <p className="mt-1 font-semibold leading-snug">{item.title}</p>
+        {reasons.length > 0 && (
+          <p className="mt-1 text-xs font-semibold">
+            <span className="rounded border border-ink px-1.5 py-0.5">★ {reasons.join(" · ")}</span>
+          </p>
+        )}
         <p className="mt-1 line-clamp-1 text-sm text-muted">{when}</p>
         {!isBenefit && item.place_text && (
           <p className="line-clamp-1 text-sm text-muted">{item.place_text}</p>

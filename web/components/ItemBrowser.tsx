@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { formatDay } from "@/lib/dates";
 import { provinceLabel, useRegion } from "@/lib/region";
+import { relevance, usePrefs } from "@/lib/relevance";
 import { supabase } from "@/lib/supabase";
 import { ITEM_COLUMNS, type Item } from "@/lib/types";
 import ItemCard from "./ItemCard";
@@ -13,6 +14,7 @@ const PAGE = 30;
 /** 혜택 탭과 지난 행사 메뉴가 함께 쓰는 목록 화면. 누르면 왼쪽에서 상세 카드가 나온다. */
 export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
   const view = useRegion();
+  const prefs = usePrefs();
   const regionKey = view.ids.join(",");
   // 혜택의 범위: 내 지역(시군구) → 그 지역이 속한 시·도 → 전국
   const provinces = [...new Set(view.ids.map((id) => id.split("-")[0]))];
@@ -144,7 +146,7 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
 
           <ul className="mt-2 space-y-2">
             {(rows ?? []).map((it) => (
-              <ItemRow key={it.id} item={it} onOpen={setOpen} />
+              <ItemRow key={it.id} item={it} onOpen={setOpen} reasons={relevance(it, prefs).reasons} />
             ))}
           </ul>
           {rows?.length === 0 && !error && (

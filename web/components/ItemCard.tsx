@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { formatDateTime, formatDay, formatRange } from "@/lib/dates";
 import { CATEGORY_LABEL, STATE_LABEL, UNKNOWN, VERIFY_LABEL, isPrivate } from "@/lib/labels";
+import { relevance, usePrefs } from "@/lib/relevance";
 import { supabase } from "@/lib/supabase";
 import type { DetailLine, Item, ItemLink } from "@/lib/types";
 import ItemActions from "./ItemActions";
@@ -24,6 +25,7 @@ const orUnknown = (v: string | null | undefined) =>
 export default function ItemCard({ item, onBack }: { item: Item; onBack: () => void }) {
   const [links, setLinks] = useState<ItemLink[]>([]);
   const [lines, setLines] = useState<DetailLine[]>([]);
+  const reasons = relevance(item, usePrefs()).reasons;
 
   useEffect(() => {
     let alive = true;
@@ -94,6 +96,7 @@ export default function ItemCard({ item, onBack }: { item: Item; onBack: () => v
         )}
 
         <dl className="mt-4">
+          {reasons.length > 0 && <Row label="나와의 관련">{reasons.join(" · ")} 일치</Row>}
           {isBenefit ? (
             <Row label="신청 기한">{orUnknown(item.time_text)}</Row>
           ) : (

@@ -16,6 +16,8 @@ export type Item = {
   end_date: string | null;
   time_text: string | null;
   place_id: string | null;
+  spot_id: string | null;
+  interests: string[];
   place_text: string | null;
   organizer: string | null;
   target_text: string | null;
@@ -40,7 +42,7 @@ export type ItemLink = { url: string; role: "latest" | "previous"; checked_at: s
 export type DetailLine = { ord: number; kind: string; sentence: string };
 
 export const ITEM_COLUMNS =
-  "id,region_id,category,subtype,title,start_date,end_date,time_text,place_id,place_text," +
+  "id,region_id,category,subtype,title,start_date,end_date,time_text,place_id,spot_id,interests,place_text," +
   "organizer,target_text,cost_text,apply_start,apply_end,apply_method,contact,verify_level," +
   "state,mention_count,caution,poster_path,poster_status,poster_source,manual_checked_on," +
   "last_verified_at";

@@ -7,13 +7,14 @@ import { PROVIDER_LABEL, signIn, signOut, takeConsent, useUser } from "@/lib/aut
 import { daysLeft, formatRange, todayKST } from "@/lib/dates";
 import { downloadICS, icsDates } from "@/lib/ics";
 import { refreshMe, setRegion, shortName, useRegion } from "@/lib/region";
+import { refreshPrefs } from "@/lib/relevance";
 import { supabase } from "@/lib/supabase";
 import { ITEM_COLUMNS, type Item } from "@/lib/types";
 import ItemCard from "./ItemCard";
 import { CalendarHelp } from "./ItemActions";
 
 // 프로필에는 관심 spot 과 관심 분야만 받는다 (docs/06 3구간).
-const INTERESTS = ["문화", "교육", "육아", "청년", "건강", "일자리", "팝업"];
+const INTERESTS = ["문화", "교육", "독서", "육아", "청년", "건강", "일자리", "팝업"];
 const BUTTON = "rounded-md border border-line bg-surface px-3 py-2 text-sm";
 const PRIMARY = "rounded-md bg-ink px-4 py-2 text-sm font-semibold text-white disabled:opacity-40";
 
@@ -121,6 +122,7 @@ function Account({ user }: { user: User }) {
     else next.add(id);
     setMine(next);
     setNote("");
+    refreshPrefs();
   }
 
   async function toggleInterest(name: string) {
@@ -129,6 +131,7 @@ function Account({ user }: { user: User }) {
     if (error) return setNote("저장하지 못했습니다. 잠시 뒤 다시 눌러 주세요.");
     setInterests(next);
     setNote("");
+    refreshPrefs();
   }
 
   async function unsave(id: string) {
@@ -359,7 +362,7 @@ function Account({ user }: { user: User }) {
             </button>
           ))}
         </div>
-        <p className="mt-2 text-muted">관심 분야에 맞춘 추천은 준비 중입니다. 지금은 설정만 저장합니다.</p>
+        <p className="mt-2 text-muted">관심 장소나 관심 분야와 맞는 항목은 목록 위쪽에 ★ 표시와 함께 먼저 보입니다. 다른 항목이 숨겨지지는 않습니다.</p>
       </section>
 
       <section className="border-t border-line pt-4">
