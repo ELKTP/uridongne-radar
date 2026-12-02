@@ -85,6 +85,7 @@ export default function ItemCard({ item, onBack }: { item: Item; onBack: () => v
           {item.state !== "active" && ` · ${STATE_LABEL[item.state]}`}
         </p>
         <h2 className="mt-1 text-lg font-bold leading-snug">{item.title}</h2>
+        <ItemActions item={item} />
 
         {unconfirmed && (
           <p className="mt-2 text-sm text-muted">
@@ -188,7 +189,6 @@ export default function ItemCard({ item, onBack }: { item: Item; onBack: () => v
               틀린 정보 신고
             </Link>
           </div>
-          <ItemActions item={item} />
           {previous.length > 0 && (
             <ul className="mt-3 space-y-1 text-muted">
               {previous.map((p) => (
