@@ -171,6 +171,34 @@ def register_host(host: str, org: str) -> None:
     db.client().table("source").upsert(host_source(host, org), on_conflict="id").execute()
 
 
+SPOT_TYPES = ("광장", "공원", "상권", "시장", "문화시설", "기타")
+
+
+def spot_from_request(req: dict, kind: str) -> dict:
+    """이용자가 제안한 장소로 만들 spot. 주 1회 탐색(등급 하)으로 시작한다."""
+    name = " ".join(req["name"].split())
+    digest = hashlib.sha1(f"{req['region_id']}|{name}".encode()).hexdigest()[:10]
+    return {"id": f"u-{digest}", "region_id": req["region_id"], "name": name, "aliases": [],
+            "type": kind if kind in SPOT_TYPES else "기타", "grade": "하", "status": "active"}
+
+
+def approve_spot_request(req: dict, kind: str) -> str:
+    """제안을 받아들인다: spot 을 만들고, 제안한 사람의 관심 장소에 넣는다. 누가 제안했는지는 화면에 내지 않는다."""
+    table = db.client().table
+    spot = spot_from_request(req, kind)
+    table("spot").upsert(spot, on_conflict="id").execute()
+    table("user_spot").upsert({"user_id": req["user_id"], "spot_id": spot["id"]},
+                              on_conflict="user_id,spot_id").execute()
+    table("spot_request").update({"status": "approved", "spot_id": spot["id"]}).eq("id", req["id"]).execute()
+    return spot["id"]
+
+
+def reject_spot_request(req: dict, reply: str) -> None:
+    db.client().table("spot_request").update({
+        "status": "rejected", "reply": " ".join(reply.split())[:200] or "공개 장소로 확인되지 않았습니다"}) \
+        .eq("id", req["id"]).execute()
+
+
 def close_task(task: dict, status: str, minutes: int | None, note: dict) -> None:
     db.client().table("review_task").update({
         "status": status, "minutes": minutes, "result": {**(task.get("result") or {}), **note},

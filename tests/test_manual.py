@@ -47,3 +47,12 @@ def test_recollect_keeps_human_and_model_values():
     # 사람이 넣은 칸은 언제나, 모델이 채운 칸은 수집기가 못 읽었을 때만 지킨다.
     assert protected(row, filled) == {"cost_text", "place_id", "target_text"}
     assert protected(row, {}) == set()
+
+
+def test_spot_from_request_is_weekly_and_stable():
+    from collector.pipeline import manual as m
+    req = {"region_id": "seoul-jung", "name": "  남산골   한옥마을 "}
+    spot = m.spot_from_request(req, "문화시설")
+    assert spot["name"] == "남산골 한옥마을" and spot["grade"] == "하" and spot["status"] == "active"
+    assert spot["id"] == m.spot_from_request({**req, "name": "남산골 한옥마을"}, "공원")["id"] and spot["id"].startswith("u-")
+    assert m.spot_from_request(req, "아무거나")["type"] == "기타"

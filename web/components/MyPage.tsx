@@ -12,6 +12,7 @@ import { supabase } from "@/lib/supabase";
 import { ITEM_COLUMNS, type Item } from "@/lib/types";
 import ItemCard from "./ItemCard";
 import { CalendarHelp } from "./ItemActions";
+import SpotRequests from "./SpotRequests";
 
 // 프로필에는 관심 spot 과 관심 분야만 받는다 (docs/06 3구간).
 const INTERESTS = ["문화", "교육", "독서", "육아", "청년", "건강", "일자리", "팝업"];
@@ -324,7 +325,7 @@ function Account({ user }: { user: User }) {
           고른 장소는 새 행사를 찾는 탐색 대상에 반영됩니다. 누가 등록했는지는 공개하지 않습니다.
         </p>
         {spots.length === 0 && (
-          <p className="mt-3 text-muted">이 지역의 관심 장소는 아직 준비 중입니다. 시범 지역(종로구)에서 먼저 쓸 수 있습니다.</p>
+          <p className="mt-3 text-muted">이 지역에는 아직 등록된 관심 장소가 없습니다. 아래에서 새 장소를 제안할 수 있습니다.</p>
         )}
         <div className="mt-3 flex flex-wrap gap-2">
           {spots.map((s) => (
@@ -342,6 +343,7 @@ function Account({ user }: { user: User }) {
             </button>
           ))}
         </div>
+        <SpotRequests userId={user.id} regions={regions.filter((r) => view.mine.includes(r.id))} />
       </section>
 
       <section>

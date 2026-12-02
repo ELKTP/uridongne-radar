@@ -59,7 +59,7 @@ def e(value) -> str:
 def page(title: str, body: str) -> str:
     return (f"<!doctype html><html lang='ko'><meta charset='utf-8'><title>{e(title)}</title>"
             f"<style>{STYLE}</style><nav><a href='/'>과제 목록</a><a href='/new'>새 항목 입력</a>"
-            f"<a href='/place'>장소 추가</a></nav><h1>{e(title)}</h1>{body}</html>")
+            f"<a href='/place'>장소 추가</a><a href='/spots'>장소 제안</a></nav><h1>{e(title)}</h1>{body}</html>")
 
 
 def field(name: str, value="", kind="text", note="") -> str:
@@ -223,6 +223,43 @@ def place_page(errors=(), form: dict | None = None, note: str = "") -> str:
     return page("장소 추가", body)
 
 
+def spots_page(note: str = "", errors=()) -> str:
+    """이용자가 보낸 새 관심 장소 제안. 누가 보냈는지는 보이지 않는다."""
+    try:
+        rows = db.select_all("spot_request", "id,region_id,name,note,created_at", status="open")
+    except Exception:
+        return page("장소 제안", "<div class='err'>아직 쓸 수 없습니다. Supabase 의 SQL Editor 에서 "
+                                 "supabase/migrations/0004_spot_request.sql 을 실행해 주세요.</div>")
+    names = {r["id"]: r["name"] for r in db.select_all("region", "id,name")}
+    rows.sort(key=lambda r: r["created_at"])
+    types = options(((t, t) for t in manual.SPOT_TYPES), "문화시설")
+    cards = "".join(
+        f"<form method='post' action='/spots' class='box' style='margin-top:12px'>{hidden()}"
+        f"<input type='hidden' name='id' value='{e(r['id'])}'>"
+        f"<b>{e(r['name'])}</b> · {e(names.get(r['region_id'], r['region_id']))}"
+        f"<br><span class='muted'>{e(r.get('note') or '한마디 없음')} · {e(r['created_at'][:10])}</span>"
+        f"<label>유형<select name='type'>{types}</select></label>"
+        "<label>받지 않는 까닭 (받지 않을 때만)<input name='reply'></label>"
+        "<button name='do' value='approve'>받아들이기 (장소 추가)</button> "
+        "<button name='do' value='reject'>받지 않기</button></form>" for r in rows)
+    body = (f"<div class='ok'>{e(note)}</div>" if note else "") + messages(list(errors)) + (
+        "<p class='muted'>광장·공원·시장·상권·문화시설처럼 누구나 갈 수 있는 곳만 받습니다. 개인의 집이나 사업장, "
+        "실제로 있는지 확인되지 않는 곳은 받지 않습니다. 받아들이면 주 1회 탐색 대상이 되고, 다음 정기 탐색에서 처음 조사합니다.</p>"
+        f"<p>확인을 기다리는 제안 {len(rows)}건</p>{cards}")
+    return page("장소 제안", body)
+
+
+def post_spots(form: dict) -> str:
+    req = one("spot_request", form.get("id", ""))
+    if not req or req["status"] != "open":
+        return spots_page(errors=["이미 처리된 제안입니다"])
+    if form.get("do") == "approve":
+        manual.approve_spot_request(req, form.get("type", ""))
+        return spots_page(note=f"장소를 추가했습니다: {req['name']}")
+    manual.reject_spot_request(req, form.get("reply", ""))
+    return spots_page(note=f"받지 않았습니다: {req['name']}")
+
+
 # ---- 처리 ----
 
 def post_task(task: dict, form: dict) -> tuple[str, str | None]:
@@ -350,6 +387,8 @@ class Handler(BaseHTTPRequestHandler):
             return self._send(body, location=location)
         if url.path == "/new":
             return self._send(new_page() if form is None else post_new(form))
+        if url.path == "/spots":
+            return self._send(spots_page() if form is None else post_spots(form))
         if url.path == "/place":
             return self._send(place_page() if form is None else post_place(form))
         self._send(page("없는 주소", ""), 404)
