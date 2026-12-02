@@ -122,3 +122,17 @@ def test_repeat_hosts_and_host_registration_row():
     assert [(h, s, len(u)) for h, s, u in of.repeat_hosts(pairs, lambda h: h == "c.go.kr")] == [("a.kr", "s1", 3)]
     row = manual.host_source("www2.Some-Org.kr", "어느 재단")
     assert row["id"] == "host-www2-some-org-kr" and row["added_by"] == "repeat_source" and row["run_env"] == "pc"
+
+
+def test_golden_scoring():
+    from collector.jobs.score_golden import score_document, score_group
+    answer = {"start_date": "2026-12-12", "end_date": "2026-12-12", "apply_start": None, "apply_end": "2026-12-11"}
+    assert score_document(answer, dict(answer)) == (4, [])
+    got, wrong = score_document(answer, {**answer, "apply_end": None})
+    assert got == 3 and "apply_end" in wrong[0]
+    rows = [{**mention(1), "candidate_id": "c1"}, {**mention(2), "candidate_id": "c1"}]
+    group = {"urls": [r["url"] for r in rows], "answer": {"independent_count": 2, "status": "hold"}}
+    assert score_group(group, rows, {"c1": {"status": "hold"}}) == []
+    assert "판정" in score_group(group, rows, {"c1": {"status": "excluded"}})[0]
+    rows[1]["candidate_id"] = "c2"
+    assert "묶이지" in score_group(group, rows, {"c1": {}, "c2": {}})[0]

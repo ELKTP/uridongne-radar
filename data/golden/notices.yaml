@@ -1,0 +1,94 @@
+# 정답 문서 (초안). 사람이 원문을 열어 answer 를 확인하고 confirmed 를 true 로 바꾼다.
+# 채점: python -m collector.jobs.score_golden  (확정된 문서만 센다)
+# 값이 원문에 없으면 null 이 정답이다.
+documents:
+- id: library-5733
+  url: https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&wr_id=5733
+  title: 지역 독서동아리 모집
+  confirmed: false
+  answer:
+    start_date: '2026-03-03'
+    end_date: '2026-12-31'
+    apply_start: '2026-03-03'
+    apply_end: '2026-11-30'
+- id: library-5736
+  url: https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&wr_id=5736
+  title: 아름꿈도서관 지역 독서동아리
+  confirmed: false
+  answer:
+    start_date: '2026-03-05'
+    end_date: '2026-12-31'
+    apply_start: '2026-03-05'
+    apply_end: '2026-11-30'
+- id: library-5747
+  url: https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&wr_id=5747
+  title: 일본그림책 동아리
+  confirmed: false
+  answer:
+    start_date: '2026-03-23'
+    end_date: '2026-12-28'
+    apply_start: '2026-03-10'
+    apply_end: '2026-03-20'
+- id: library-5943
+  url: https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&wr_id=5943
+  title: 고전 함께 읽기 '고함'
+  confirmed: false
+  answer:
+    start_date: '2026-04-22'
+    end_date: '2026-12-31'
+    apply_start: '2026-04-01'
+    apply_end: '2026-10-31'
+- id: library-5916
+  url: https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&wr_id=5916
+  title: 꽃잎 낭독회
+  confirmed: false
+  answer:
+    start_date: '2026-06-10'
+    end_date: '2026-12-31'
+    apply_start: '2026-06-01'
+    apply_end: '2026-06-09'
+- id: library-6139
+  url: https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&wr_id=6139
+  title: 그림책 꿈마루
+  confirmed: false
+  answer:
+    start_date: '2026-09-03'
+    end_date: '2026-12-17'
+    apply_start: '2026-09-01'
+    apply_end: '2026-11-30'
+- id: library-6142
+  url: https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&wr_id=6142
+  title: 도담서당
+  confirmed: false
+  answer:
+    start_date: '2026-09-04'
+    end_date: '2026-12-18'
+    apply_start: '2026-09-01'
+    apply_end: '2026-11-30'
+- id: library-6246
+  url: https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&wr_id=6246
+  title: 도서관과 함께하는 밤 '문학, 재즈를 만나다'
+  confirmed: false
+  answer:
+    start_date: '2026-12-12'
+    end_date: '2026-12-12'
+    apply_start: '2026-11-25'
+    apply_end: '2026-12-12'
+- id: library-6248
+  url: https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&wr_id=6248
+  title: 12월 종로책크인 <겨울 빛 공방>
+  confirmed: false
+  answer:
+    start_date: '2026-12-12'
+    end_date: '2026-12-12'
+    apply_start: '2026-11-26'
+    apply_end: '2026-12-11'
+- id: library-6250
+  url: https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm&wr_id=6250
+  title: '가족체험프로그램: 마음을 담은 병'
+  confirmed: false
+  answer:
+    start_date: '2026-12-19'
+    end_date: '2026-12-19'
+    apply_start: '2026-11-27'
+    apply_end: '2026-12-18'

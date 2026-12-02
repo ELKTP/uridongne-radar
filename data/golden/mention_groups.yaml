@@ -1,0 +1,63 @@
+# 언급 묶음 정답 (초안). urls 의 글들이 모두 같은 행사를 말하는지, 서로 다른 작성 주체가 몇인지
+# 사람이 확인하고 confirmed 를 true 로 바꾼다. status: promoted(실림) | hold(보류) | excluded(제외)
+groups:
+- id: group-1
+  event: 2026서울빛초롱축제
+  spot_id: cheonggye-plaza
+  start_date: '2026-12-11'
+  confirmed: false
+  urls:
+  - https://korean.visitkorea.or.kr/kfes/detail/fstvlDetail.do?fstvlCntntsId=bcd79254-697d-47f5-a408-e022f0e9f7fd
+  - https://news.make2t.kr/2026/11/2026-seoul-christmas-places-guide.html
+  - https://nolgo.net/guide/seoul-lantern-course-stay-2026
+  - https://www.ftimes.kr/news/articleView.html?idxno=41400
+  - https://www.make2t.kr/2026/11/2026-seoul-christmas-events-guide.html
+  - https://www.make2t.kr/2026/11/seoul-lantern-festival-2026-route-hours.html
+  - https://www.yugacrew.com/crewletter/seoul-lantern-festival-2026
+  answer:
+    independent_count: 6
+    status: promoted
+- id: group-2
+  event: 2026청계천의빛
+  spot_id: cheonggye-plaza
+  start_date: '2026-12-11'
+  confirmed: false
+  urls:
+  - https://campingfriend.co.kr/culture/407806
+  - https://campingfriend.co.kr/festivals/2785797
+  - https://www.balpumnews.com/travel/seoul-cheonggye-lights
+  answer:
+    independent_count: 2
+    status: hold
+- id: group-3
+  event: 서울윈터페스티벌
+  spot_id: gwanghwamun-square
+  start_date: '2026-12-11'
+  confirmed: false
+  urls:
+  - https://www.ardentnews.co.kr/news/articleView.html?idxno=22240
+  answer:
+    independent_count: 1
+    status: excluded
+- id: group-4
+  event: 서울라이트광화문
+  spot_id: gwanghwamun-square
+  start_date: '2026-12-11'
+  confirmed: false
+  urls:
+  - https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=372
+  - https://www.ardentnews.co.kr/news/articleView.html?idxno=22240
+  answer:
+    independent_count: 2
+    status: promoted
+- id: group-5
+  event: 2026광화문마켓
+  spot_id: gwanghwamun-square
+  start_date: '2026-12-11'
+  confirmed: false
+  urls:
+  - https://festival.seoul.go.kr/festival/main/festivalView.do?festacode=984
+  - https://wooyupost.com/%EA%B4%91%ED%99%94%EB%AC%B8%EB%A7%88%EC%BC%93-2026-%EC%9D%BC%EC%A0%95-%EC%9A%B4%EC%98%81%EC%8B%9C%EA%B0%84-%EC%9E%85%EC%9E%A5%EB%A3%8C-%EC%98%88%EC%95%BD-%EA%B8%B0%EA%B0%84-%EC%9C%84%EC%B9%98/
+  answer:
+    independent_count: 2
+    status: promoted

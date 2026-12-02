@@ -1,6 +1,6 @@
 @echo off
-rem 본인 PC 에서 하루 한 번 도는 작업 (기관 누리집에 접속하는 것만 모음).
-rem 손으로 실행: scripts\pc-daily.cmd   /   매일 자동 실행 등록은 CLAUDE.md 의 "명령" 참고.
+rem Daily PC job: tasks that visit institution sites (boards, extraction, deferred pages).
+rem Run by hand: scripts\pc-daily.cmd   Log: tmp\pc-daily.log
 cd /d "%~dp0.."
 set PYTHONIOENCODING=utf-8
 if not exist tmp mkdir tmp
