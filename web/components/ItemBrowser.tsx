@@ -3,17 +3,21 @@
 import { useEffect, useState } from "react";
 import { formatDay } from "@/lib/dates";
 import { SCOPE_LABEL } from "@/lib/labels";
-import { REGION_ID, supabase } from "@/lib/supabase";
+import { shortName, useRegion } from "@/lib/region";
+import { supabase } from "@/lib/supabase";
 import { ITEM_COLUMNS, type Item } from "@/lib/types";
 import ItemCard from "./ItemCard";
 import ItemRow from "./ItemRow";
 
 const PAGE = 30;
-const SCOPES = ["seoul-jongno", "seoul", "kr"];
+const SCOPES = ["local", "seoul", "kr"] as const;
 
 /** 혜택 탭과 지난 행사 메뉴가 함께 쓰는 목록 화면. 누르면 왼쪽에서 상세 카드가 나온다. */
 export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
-  const [scope, setScope] = useState(REGION_ID);
+  const [region, regions] = useRegion();
+  const [pick, setPick] = useState<(typeof SCOPES)[number]>("local");
+  const scope = pick === "local" ? region : pick;
+  const localName = shortName(regions.find((r) => r.id === region)?.name ?? "우리 지역");
   const [query, setQuery] = useState("");
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(0);
@@ -37,7 +41,7 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
           .order("title");
       } else {
         q = q
-          .eq("region_id", REGION_ID)
+          .eq("region_id", region)
           .neq("category", "benefit")
           .eq("state", "expired")
           .order("end_date", { ascending: false })
@@ -53,7 +57,7 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
     return () => {
       alive = false;
     };
-  }, [mode, scope, search, page]);
+  }, [mode, scope, region, search, page]);
 
   useEffect(() => {
     if (mode !== "past") return;
@@ -61,7 +65,7 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
     supabase()
       .from("item")
       .select("start_date")
-      .eq("region_id", REGION_ID)
+      .eq("region_id", region)
       .eq("state", "expired")
       .neq("category", "benefit")
       .order("start_date")
@@ -70,7 +74,7 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
     return () => {
       alive = false;
     };
-  }, [mode]);
+  }, [mode, region]);
 
   const pages = Math.max(1, Math.ceil(total / PAGE));
 
@@ -93,18 +97,18 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
                 <button
                   key={s}
                   type="button"
-                  aria-pressed={scope === s}
+                  aria-pressed={pick === s}
                   onClick={() => {
-                    setScope(s);
+                    setPick(s);
                     setPage(0);
                   }}
                   className={`rounded-full border px-3 py-1.5 text-sm ${
-                    scope === s
+                    pick === s
                       ? "border-ink bg-ink font-semibold text-white"
                       : "border-line bg-surface"
                   }`}
                 >
-                  {SCOPE_LABEL[s]}
+                  {s === "local" ? localName : SCOPE_LABEL[s]}
                 </button>
               ))}
             <form

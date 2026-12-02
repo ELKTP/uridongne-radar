@@ -13,14 +13,13 @@ import hashlib
 import re
 from datetime import date
 
-from collector.common import config
+from collector.common import config, regions
 from collector.common.http import Fetcher
 from collector.sources import _normalize as n
 from collector.sources._fetch import seoul_rows
 
 SOURCE_ID = "api-seoul-culture-event"
 SERVICE = "culturalEventInfo"
-DISTRICT = "종로구"
 
 _CULTCODE = re.compile(r"cultcode=(\d+)")
 _AGES = {"어린이/청소년 문화행사": "어린이·청소년", "어르신 문화행사": "어르신"}
@@ -31,8 +30,9 @@ def fetch(fetcher: Fetcher) -> list[dict]:
 
 
 def normalize(row: dict, *, today: date) -> dict | None:
-    """시범 지역의, 조사 대상 기간(2025-07 이후)에 걸친 행만 항목 초안으로 만든다."""
-    if (row.get("GUNAME") or "").strip() != DISTRICT:
+    """서울 자치구의 행을 항목 초안으로 만든다. 시범 지역은 2025-07 이후의 지난 행사까지, 그 밖은 진행·예정만."""
+    region_id = regions.seoul_gu(row.get("GUNAME"))
+    if not region_id:
         return None
     start, end = n.parse_date(row.get("STRTDATE")), n.parse_date(row.get("END_DATE"))
     title, link = n.clean(row.get("TITLE")), n.clean(row.get("HMPG_ADDR"))
@@ -40,6 +40,8 @@ def normalize(row: dict, *, today: date) -> dict | None:
         return None
     if end < config.BACKFILL_FROM:
         return None
+    if region_id != regions.PILOT and end < today:
+        return None                            # 시범 지역 밖은 지난 행사를 거슬러 넣지 않는다
 
     m = _CULTCODE.search(link)
     external_id = m.group(1) if m else "h-" + hashlib.sha1(
@@ -52,7 +54,7 @@ def normalize(row: dict, *, today: date) -> dict | None:
     age = _AGES.get((row.get("THEMECODE") or "").strip())
 
     draft = {
-        "region_id": config.REGION_ID,
+        "region_id": region_id,
         "source_id": SOURCE_ID,
         "external_id": external_id,
         "category": "private_private_space" if is_other else "public_event",
@@ -75,7 +77,7 @@ def normalize(row: dict, *, today: date) -> dict | None:
         "interests": interests,
         "target_ages": [age] if age else [],
         "_link": link,
-        "_place": n.place_draft(config.REGION_ID, row.get("PLACE"), row.get("LAT"),
+        "_place": n.place_draft(region_id, row.get("PLACE"), row.get("LAT"),
                                 row.get("LOT"), "seoul_api"),
         "_details": n.detail_lines([("content", row.get("PROGRAM")),
                                     ("cast", row.get("PLAYER")),

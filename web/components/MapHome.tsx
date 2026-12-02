@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { type Period, formatDay, periodRange, todayKST } from "@/lib/dates";
 import { isPrivate } from "@/lib/labels";
-import { REGION_ID, supabase } from "@/lib/supabase";
+import { useRegion } from "@/lib/region";
+import { supabase } from "@/lib/supabase";
 import { ITEM_COLUMNS, type Item } from "@/lib/types";
 import ItemCard from "./ItemCard";
 import ItemRow from "./ItemRow";
@@ -53,6 +54,8 @@ export default function MapHome() {
   const [kind, setKind] = useState<Kind>("all");
   const [panel, setPanel] = useState<Panel | null>(null);
   const [open, setOpen] = useState<Item | null>(null);
+  const [region, regions] = useRegion();
+  const partial = regions.find((r) => r.id === region)?.status === "building";
 
   useEffect(() => {
     let alive = true;
@@ -62,13 +65,17 @@ export default function MapHome() {
         const { data, error } = await supabase()
           .from("item")
           .select(`${ITEM_COLUMNS},place:place_id(id,name,lat,lng)`)
-          .eq("region_id", REGION_ID)
+          .eq("region_id", region)
           .neq("category", "benefit")
           .in("state", ["active", "changed", "cancelled"])
           .order("start_date")
           .limit(1000);
         if (error) throw error;
-        if (alive) setItems((data as unknown as Item[]) ?? []);
+        if (alive) {
+          setItems((data as unknown as Item[]) ?? []);
+          setPanel(null);
+          setOpen(null);
+        }
       } catch {
         if (alive) setError("항목을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.");
       }
@@ -76,7 +83,7 @@ export default function MapHome() {
     return () => {
       alive = false;
     };
-  }, []);
+  }, [region]);
 
   const [from, to] = periodRange(period, picked);
 
@@ -212,7 +219,7 @@ export default function MapHome() {
             ? error
             : items === null
               ? "불러오는 중…"
-              : `${rangeLabel} · ${shown.length}건`}
+              : `${rangeLabel} · ${shown.length}건${partial ? " · 공공기관 등록 정보만 (탐색 준비 중)" : ""}`}
         </span>
         <button
           type="button"

@@ -10,14 +10,13 @@ from __future__ import annotations
 
 from datetime import date
 
-from collector.common import config
+from collector.common import config, regions
 from collector.common.http import Fetcher
 from collector.sources import _normalize as n
 from collector.sources._fetch import seoul_rows
 
 SOURCE_ID = "api-seoul-reservation"
 SERVICE = "tvYeyakCOllect"
-DISTRICT = "종로구"
 EVENT_DIVS = {"문화행사": "문화", "교육": "교육"}
 
 
@@ -35,7 +34,8 @@ def fetch(fetcher: Fetcher) -> list[dict]:
 
 
 def normalize(row: dict, *, today: date) -> dict | None:
-    if (row.get("AREANM") or "").strip() != DISTRICT:
+    region_id = regions.seoul_gu(row.get("AREANM"))
+    if not region_id:
         return None
     div = (row.get("DIV") or "").strip()
     if div not in EVENT_DIVS:
@@ -47,10 +47,12 @@ def normalize(row: dict, *, today: date) -> dict | None:
         return None
     if end < config.BACKFILL_FROM:
         return None
+    if region_id != regions.PILOT and end < today:
+        return None                            # 시범 지역 밖은 지난 행사를 거슬러 넣지 않는다
 
     v_min, v_max = n.clean(row.get("V_MIN")), n.clean(row.get("V_MAX"))
     draft = {
-        "region_id": config.REGION_ID,
+        "region_id": region_id,
         "source_id": SOURCE_ID,
         "external_id": external_id,
         "category": "public_event",
@@ -73,7 +75,7 @@ def normalize(row: dict, *, today: date) -> dict | None:
         "interests": [EVENT_DIVS[div]],
         "target_ages": [],
         "_link": link,
-        "_place": n.place_draft(config.REGION_ID, row.get("PLACENM"), row.get("Y"),
+        "_place": n.place_draft(region_id, row.get("PLACENM"), row.get("Y"),
                                 row.get("X"), "seoul_api"),
         "_details": n.detail_lines([("content", _without_boilerplate(row.get("DTLCONT")))]),
         "_raw": row,

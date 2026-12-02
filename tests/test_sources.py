@@ -19,8 +19,10 @@ def rows(name, service=None):
 def test_문화행사_종로구만_항목이_되고_좌표는_위도_경도_순서가_맞다():
     rs = rows("seoul-culture-event.culturalEventInfo.json", "culturalEventInfo")
     drafts = [d for d in (seoul_culture.normalize(r, today=TODAY) for r in rs) if d]
-    assert drafts and len(drafts) == sum(1 for r in rs if r["GUNAME"] == "종로구")
-    d = drafts[0]
+    jongno = [d for d in drafts if d["region_id"] == "seoul-jongno"]
+    assert jongno and len(jongno) == sum(1 for r in rs if r["GUNAME"] == "종로구")
+    assert all(d["region_id"].startswith("seoul-") for d in drafts)
+    d = jongno[0]
     assert d["verify_level"] == "confirmed"
     assert d["start_date"] <= d["end_date"]
     assert d["_link"].startswith("http")
@@ -31,7 +33,12 @@ def test_문화행사_종로구만_항목이_되고_좌표는_위도_경도_순�
 
 def test_문화행사_다른_구와_조사_기간_이전은_넣지_않는다():
     r = dict(rows("seoul-culture-event.culturalEventInfo.json", "culturalEventInfo")[0])
-    r["GUNAME"] = "강남구"
+    r.update(GUNAME="강남구", STRTDATE="2026-11-01 00:00:00.0", END_DATE="2026-12-31 00:00:00.0")
+    d = seoul_culture.normalize(r, today=TODAY)
+    assert d["region_id"] == "seoul-gangnam" and (d["_place"] is None or d["_place"]["region_id"] == "seoul-gangnam")
+    r.update(END_DATE="2026-11-15 00:00:00.0")          # 시범 지역 밖은 지난 행사를 넣지 않는다
+    assert seoul_culture.normalize(r, today=TODAY) is None
+    r["GUNAME"] = "수원시"
     assert seoul_culture.normalize(r, today=TODAY) is None
     r.update(GUNAME="종로구", STRTDATE="2025-01-01 00:00:00.0", END_DATE="2025-06-30 00:00:00.0")
     assert seoul_culture.normalize(r, today=TODAY) is None
@@ -61,8 +68,10 @@ def test_혜택_범위_구분():
     assert gov_benefit.scope({"소관기관명": "서울특별시", "소관기관유형": "광역시도"}) == "seoul"
     assert gov_benefit.scope({"소관기관명": "서울시설공단", "소관기관유형": "지방공기업"}) == "seoul"
     assert gov_benefit.scope({"소관기관명": "국세청", "소관기관유형": "중앙행정기관"}) == "kr"
-    assert gov_benefit.scope({"소관기관명": "서울특별시 강남구", "소관기관유형": "시군구"}) is None
-    assert gov_benefit.scope({"소관기관명": "서울특별시금천구시설관리공단", "소관기관유형": "지방공기업"}) is None
+    assert gov_benefit.scope({"소관기관명": "서울특별시 강남구", "소관기관유형": "시군구"}) == "seoul-gangnam"
+    assert gov_benefit.scope({"소관기관명": "서울특별시금천구시설관리공단", "소관기관유형": "지방공기업"}) == "seoul-geumcheon"
+    assert gov_benefit.scope({"소관기관명": "서울특별시 동대문구", "소관기관유형": "시군구"}) == "seoul-dongdaemun"
+    assert gov_benefit.scope({"소관기관명": "부산광역시 중구", "소관기관유형": "시군구"}) is None
     assert gov_benefit.scope({"소관기관명": "부산광역시", "소관기관유형": "광역시도"}) is None
 
 

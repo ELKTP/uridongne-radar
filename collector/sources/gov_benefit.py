@@ -1,10 +1,10 @@
 """대한민국 공공서비스(혜택) 정보 (공공데이터포털 15113968, serviceList).
 
-종로구·서울시·전국 대상 사업을 구분해 넣는다. 구분은 항목의 region_id 에 담는다.
-  seoul-jongno  소관기관이 종로구
+서울의 자치구·서울시·전국 대상 사업을 구분해 넣는다. 구분은 항목의 region_id 에 담는다.
+  seoul-<자치구>  소관기관이 서울의 그 자치구 (예: seoul-jongno)
   seoul         소관기관이 서울시 본청·교육청·시 산하기관
   kr            중앙행정기관·공공기관
-다른 시·도와 다른 자치구의 사업은 넣지 않는다.
+다른 시·도의 사업은 넣지 않는다.
 
 자격을 판정하지 않는다. 대상 요건은 요약하지 않고 원문 문장을 그대로 싣는다.
 """
@@ -14,6 +14,7 @@ from __future__ import annotations
 import re
 from datetime import date
 
+from collector.common import regions
 from collector.common.http import Fetcher
 from collector.sources import _normalize as n
 from collector.sources._fetch import odcloud_rows
@@ -22,7 +23,6 @@ SOURCE_ID = "api-gov-benefit"
 URL = "https://api.odcloud.kr/api/gov24/v3/serviceList"
 
 NATIONAL_TYPES = {"중앙행정기관", "공공기관"}
-_OTHER_GU = re.compile(r"서울특별시\s?\S+구")   # '서울특별시 강남구', '서울특별시금천구시설관리공단'
 
 INTEREST_BY_FIELD = {
     "보육·교육": ["육아", "교육"],
@@ -41,10 +41,13 @@ def scope(row: dict) -> str | None:
     org = (row.get("소관기관명") or "").strip()
     kind = (row.get("소관기관유형") or "").strip()
     if "종로구" in org:
-        return "seoul-jongno"
+        return regions.PILOT
+    gu = regions.seoul_gu_in(org)              # '서울특별시 강남구', '서울특별시금천구시설관리공단'
+    if gu:
+        return gu
     if kind in NATIONAL_TYPES:
         return "kr"
-    if org.startswith(("서울", "(재)서울")) and not _OTHER_GU.search(org):
+    if org.startswith(("서울", "(재)서울")):
         return "seoul"
     return None
 

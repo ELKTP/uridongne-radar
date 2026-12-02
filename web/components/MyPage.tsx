@@ -1,11 +1,13 @@
 "use client";
 
 import type { User } from "@supabase/supabase-js";
+import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { PROVIDER_LABEL, signIn, signOut, takeConsent, useUser } from "@/lib/auth";
 import { daysLeft, formatRange, todayKST } from "@/lib/dates";
 import { downloadICS, icsDates } from "@/lib/ics";
-import { REGION_ID, supabase } from "@/lib/supabase";
+import { hasChosenRegion, setRegion, shortName, useRegion } from "@/lib/region";
+import { supabase } from "@/lib/supabase";
 import { ITEM_COLUMNS, type Item } from "@/lib/types";
 import ItemCard from "./ItemCard";
 import { CalendarHelp } from "./ItemActions";
@@ -47,20 +49,24 @@ function Account({ user }: { user: User }) {
   const [saved, setSaved] = useState<Item[]>([]);
   const [open, setOpen] = useState<Item | null>(null);
   const [note, setNote] = useState("");
+  const [home, setHome] = useState<string | null>(null); // 거주 지역 (profile.home_dong 에 지역 id 로 둔다)
+  const [region, regions] = useRegion();
 
   const load = useCallback(async () => {
     const db = supabase();
-    let { data: profile } = await db.from("profile").select("interests").eq("user_id", user.id).maybeSingle();
+    let { data: profile } = await db.from("profile").select("interests,home_dong").eq("user_id", user.id).maybeSingle();
     const consent = takeConsent();
     if (!profile && consent) {
-      const made = await db.from("profile").insert({ user_id: user.id, consent_at: consent }).select("interests").single();
+      const made = await db.from("profile").insert({ user_id: user.id, consent_at: consent }).select("interests,home_dong").single();
       profile = made.data;
     }
     setReady(Boolean(profile));
     if (!profile) return;
     setInterests(profile.interests ?? []);
+    setHome(profile.home_dong ?? null);
+    if (profile.home_dong && !hasChosenRegion()) setRegion(profile.home_dong); // 처음 연 기기에서는 거주 지역으로 맞춘다
     const [s, u, v] = await Promise.all([
-      db.from("spot").select("id,name,type").eq("region_id", REGION_ID).order("name"),
+      db.from("spot").select("id,name,type").eq("region_id", region).order("name"),
       db.from("user_spot").select("spot_id"),
       db.from("saved_item").select(`item:item_id(${ITEM_COLUMNS})`),
     ]);
@@ -69,7 +75,7 @@ function Account({ user }: { user: User }) {
     const items = ((v.data ?? []) as unknown as { item: Item | null }[]).flatMap((r) => (r.item ? [r.item] : []));
     const key = (i: Item) => i.apply_end ?? i.start_date ?? "9999";
     setSaved(items.sort((a, b) => key(a).localeCompare(key(b))));
-  }, [user.id]);
+  }, [user.id, region]);
 
   useEffect(() => {
     const timer = setTimeout(load, 0); // 화면을 그린 뒤에 불러온다
@@ -80,6 +86,14 @@ function Account({ user }: { user: User }) {
     const { error } = await supabase().from("profile").insert({ user_id: user.id, consent_at: new Date().toISOString() });
     if (error) setNote("저장하지 못했습니다. 잠시 뒤 다시 눌러 주세요.");
     else load();
+  }
+
+  async function chooseHome(id: string) {
+    const { error } = await supabase().from("profile").update({ home_dong: id }).eq("user_id", user.id);
+    if (error) return setNote("저장하지 못했습니다. 잠시 뒤 다시 눌러 주세요.");
+    setHome(id);
+    setRegion(id);
+    setNote("");
   }
 
   async function toggleSpot(id: string) {
@@ -178,6 +192,42 @@ function Account({ user }: { user: User }) {
       </div>
       {note && <p className="text-warn">{note}</p>}
 
+      <section className={home ? "" : "rounded-lg border-2 border-ink bg-paper p-4"}>
+        <h2 className="text-base font-bold">거주 지역</h2>
+        <p className="mt-1 text-muted">
+          {home
+            ? "지도와 혜택이 이 지역 기준으로 열립니다. 위쪽 메뉴의 지역 선택으로 다른 지역도 볼 수 있습니다."
+            : "먼저 사는 곳을 골라 주세요. 고르면 바로 그 지역의 행사와 혜택이 열립니다."}
+        </p>
+        <select
+          aria-label="거주 지역"
+          value={home ?? ""}
+          onChange={(e) => e.target.value && chooseHome(e.target.value)}
+          className="mt-2 rounded-md border border-line bg-surface px-3 py-2"
+        >
+          <option value="">지역 선택</option>
+          {regions.map((r) => (
+            <option key={r.id} value={r.id}>
+              {r.name}
+              {r.status === "pilot" ? " (시범 지역)" : ""}
+            </option>
+          ))}
+        </select>
+        {home && regions.find((r) => r.id === home)?.status === "building" && (
+          <p className="mt-2 text-muted">
+            {shortName(regions.find((r) => r.id === home)?.name ?? "")}는 지금 공공기관이 등록한 행사·혜택만 보입니다.
+            게시판 수집과 민간 행사 탐색은 준비 중입니다.
+          </p>
+        )}
+        {home && (
+          <p className="mt-2">
+            <Link href="/" className="underline">
+              지도에서 보기 →
+            </Link>
+          </p>
+        )}
+      </section>
+
       <section>
         <h2 className="text-base font-bold">저장한 항목</h2>
         <h3 className="mt-3 font-bold">진행 중·예정 ({coming.length})</h3>
@@ -212,6 +262,9 @@ function Account({ user }: { user: User }) {
         <p className="mt-1 text-muted">
           고른 장소는 새 행사를 찾는 탐색 대상에 반영됩니다. 누가 등록했는지는 공개하지 않습니다.
         </p>
+        {spots.length === 0 && (
+          <p className="mt-3 text-muted">이 지역의 관심 장소는 아직 준비 중입니다. 시범 지역(종로구)에서 먼저 쓸 수 있습니다.</p>
+        )}
         <div className="mt-3 flex flex-wrap gap-2">
           {spots.map((s) => (
             <button
