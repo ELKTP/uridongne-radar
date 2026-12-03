@@ -101,6 +101,7 @@ Python은 프로젝트 폴더의 가상 환경(`.venv`)을 쓴다. 처음 한 �
 - 웹 검색 탐색(유료): `.venv\Scripts\python -m collector.jobs.discover_web` (spot 11곳·검색 33회에 최대 1달러. 오늘 이미 탐색한 spot 은 건너뜀. `--dry-run`은 호출 없이 검색어와 예상 비용만, `--spot <id>`, `--force`)
 - 미뤄 둔 기관 누리집 열기(유료, 본인 PC 전용): `.venv\Scripts\python -m collector.jobs.read_deferred` (정기 실행이 열지 않고 미룬 기관 누리집 주소를 열어 언급을 뽑고, 감시 목록 공식 채널의 글은 공지로 읽어 '공지확인' 항목으로 넣고, 과제를 닫음. 호스트당 3쪽·전체 30쪽까지, 밤에는 쉼, 차단 응답을 받은 호스트는 멈춤. 쪽당 약 0.003달러. `--dry-run`)
 - 본인 PC 하루 작업 묶음: `scripts\pc-daily.cmd` (게시판 수집 → LLM 추출 → 미뤄 둔 기관 누리집 열기. 기록은 `tmp\pc-daily.log`)
+- GitHub 실행 깨우기(본인 PC): `scripts\gh-trigger.cmd collect-apis.yml` 또는 `onboard.yml` (GitHub 의 예약 실행이 늦거나 빠져서, PC 의 작업 스케줄러가 대신 깨운다. 작업 이름: uridongne-radar-wake-collect(매일 08:50), uridongne-radar-wake-onboard(30분마다), uridongne-radar-daily(매일 09:30, PC 하루 작업). 기록은 `tmp\gh-trigger.log`)
 - 지표 집계(무료): `.venv\Scripts\python -m collector.jobs.metrics` (경로 지정률·가동률·사람 확인 대기·채널별 최종 점검일을 계산해 서비스 안내 화면에 공개. 관심 장소 등록자 수도 맞춤. 정기 실행에서 매일 돎. `--dry-run`)
 - 정답 채점(무료): `.venv\Scripts\python -m collector.jobs.score_golden` (`data/golden/` 의 확정된 정답과 DB 를 비교)
 - 새 지역의 첫 조사(유료): `.venv\Scripts\python -m collector.jobs.onboard_regions` (거주·관심 지역으로 고른 사람이 처음 생긴 지역에 spot 을 만들고 바로 탐색. 지역 하나에 검색 3~12회, 약 0.1~0.4달러. GitHub 에서 20분마다 돎. `--dry-run`)
