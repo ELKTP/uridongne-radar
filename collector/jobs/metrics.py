@@ -24,11 +24,20 @@ def fresh(stamp: str | None, now: datetime) -> bool:
     return bool(stamp) and now - datetime.fromisoformat(stamp) <= timedelta(hours=FRESH_HOURS)
 
 
+def on_time(spot: dict, now: datetime) -> bool:
+    """등급의 주기(상 1일, 중 2일, 하 7일)에 하루의 여유를 더한 시간 안에 탐색됐는가."""
+    days = {"상": 1, "중": 2, "하": 7}.get(spot.get("grade"), 7) + 1
+    stamp = spot.get("last_discovered_at")
+    return bool(stamp) and now - datetime.fromisoformat(stamp) <= timedelta(days=days)
+
+
 def compute(sources: list[dict], spots: list[dict], tasks: list[dict], items: list[dict],
             now: datetime) -> dict[str, tuple[float, dict | list | None]]:
     """지표 이름 → (값, 덧붙일 내용)."""
     auto = [s for s in sources if s["path_now"] in AUTO_PATHS]
-    active = [s for s in spots if s["status"] == "active"]
+    # 탐색 대상인 spot 만 센다: 문화시설 목록에서 온 곳(kc-)은 고른 사람이 있을 때만 탐색한다.
+    active = [s for s in spots if s["status"] == "active"
+              and (not s["id"].startswith("kc-") or s.get("registrant_count", 0) > 0)]
     live = [i for i in items if i["state"] in ("active", "changed")]
     open_tasks = [t for t in tasks if t["status"] == "open"]
     channels = [{"org": s["org"], "name": s["name"], "path": s["path_now"],
@@ -39,8 +48,8 @@ def compute(sources: list[dict], spots: list[dict], tasks: list[dict], items: li
                       {"total": len(sources), "by_path": dict(Counter(s["path_now"] for s in sources))}),
         "uptime_channels": (sum(fresh(s.get("last_success_at"), now) for s in auto) / len(auto) if auto else 0.0,
                             {"total": len(auto), "ok": sum(fresh(s.get("last_success_at"), now) for s in auto)}),
-        "uptime_spots": (sum(fresh(s.get("last_discovered_at"), now) for s in active) / len(active) if active else 0.0,
-                         {"total": len(active), "ok": sum(fresh(s.get("last_discovered_at"), now) for s in active)}),
+        "uptime_spots": (sum(on_time(s, now) for s in active) / len(active) if active else 0.0,
+                         {"total": len(active), "ok": sum(on_time(s, now) for s in active)}),
         "review_open": (len(open_tasks), dict(Counter(t["kind"] for t in open_tasks))),
         "items_live": (len(live), {"unconfirmed": sum(i["verify_level"] == "unconfirmed" for i in live),
                                    "events": sum(i["category"] != "benefit" for i in live)}),
@@ -54,7 +63,7 @@ def main() -> int:
     args = ap.parse_args()
     config.load_env()
     now, table = config.now_kst(), db.client().table
-    spots = db.select_all("spot", "id,status,last_discovered_at,registrant_count")
+    spots = db.select_all("spot", "id,status,grade,last_discovered_at,registrant_count")
     result = compute(db.select_all("source", "group_name,org,name,paths,path_now,last_success_at,last_checked_at"),
                      spots, db.select_all("review_task", "kind,status"),
                      db.select_all("item", "state,verify_level,category"), now)

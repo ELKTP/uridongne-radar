@@ -1,6 +1,6 @@
-"""공공 API 4종을 수집해 항목으로 넣고, 종료된 항목을 만료 처리한다.
+"""공공 API 6종을 수집해 항목으로 넣고, 종료된 항목을 만료 처리한다.
 
-실행: python -m collector.jobs.collect_apis            전체 (요청 약 65건, 4분쯤)
+실행: python -m collector.jobs.collect_apis            전체 (요청 약 100건 + 처음 보는 행사의 상세, 5~25분)
       python -m collector.jobs.collect_apis --dry-run   DB 에 쓰지 않고 건수만 본다
       python -m collector.jobs.collect_apis --cache     받아 둔 응답(tmp/api_cache)으로 실행 (개발용)
 
@@ -16,10 +16,12 @@ import sys
 from collections import Counter
 
 from collector.common import config
-from collector.sources import gov_benefit, sejong_perform, seoul_culture, seoul_reservation
+from collector.sources import (gov_benefit, kcisa_culture, sejong_perform, seoul_culture,
+                               seoul_reservation, tour_festival)
 from collector.sources._fetch import api_fetcher
 
-SOURCES = [seoul_culture, seoul_reservation, sejong_perform, gov_benefit]   # 세종 공연은 문화행사 뒤에: 겹치는 공연을 대조해 뺀다
+# 순서가 뜻이 있다: 뒤의 출처는 앞의 출처에 이미 있는 행사를 대조해 뺀다.
+SOURCES = [seoul_culture, seoul_reservation, sejong_perform, tour_festival, kcisa_culture, gov_benefit]
 CACHE_DIR = config.ROOT / "tmp" / "api_cache"
 
 
@@ -27,14 +29,18 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--cache", action="store_true")
+    ap.add_argument("--only", default="", help="이 출처만 (쉼표로 여러 개). 예: api-tourapi")
     args = ap.parse_args()
 
     config.load_env()
     today = config.today_kst()
     failed = 0
 
+    only = {x for x in args.only.split(",") if x}
     for module in SOURCES:
         sid = module.SOURCE_ID
+        if only and sid not in only:
+            continue
         try:
             cache_file = CACHE_DIR / f"{sid}.json"
             if args.cache:
@@ -42,7 +48,12 @@ def main() -> int:
             else:
                 fetcher = api_fetcher(sid)
                 try:
-                    rows = module.fetch(fetcher)
+                    if hasattr(module, "fetch_new"):   # 상세를 따로 불러야 하는 출처: 처음 보는 글만 받는다
+                        from collector.common import db
+                        known = {r["external_id"] for r in db.select_all("item", "external_id", source_id=sid)}
+                        rows = module.fetch_new(fetcher, known)
+                    else:
+                        rows = module.fetch(fetcher)
                 finally:
                     fetcher.close()
                 if config.run_env() == "pc":

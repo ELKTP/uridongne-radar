@@ -18,8 +18,9 @@ MAX_DETAIL_LINES = 7
 MAX_LINE_CHARS = 300
 
 # 시범 지역 주변의 좌표 범위 (서울). 벗어나면 좌표가 없는 것으로 본다.
-LAT_RANGE = (37.40, 37.72)
-LNG_RANGE = (126.75, 127.20)
+# 수도권(서울·경기·인천) 바깥의 좌표는 잘못된 값으로 본다.
+LAT_RANGE = (36.85, 38.35)
+LNG_RANGE = (126.00, 127.95)
 
 _TAG = re.compile(r"<[^>]+>")
 _SPACE = re.compile(r"[ \t 　]+")
@@ -109,6 +110,20 @@ def detail_lines(parts: list[tuple[str, str | None]]) -> list[dict]:
                 line = line[:MAX_LINE_CHARS].rstrip() + "…"
             out.append({"ord": len(out) + 1, "kind": kind, "sentence": line, "quote": line})
     return out
+
+
+def drop_known(drafts: list[dict], items: list[dict], source_id: str) -> list[dict]:
+    """다른 출처에 이미 있는 같은 행사(같은 지역, 이름이 같고 기간이 겹침)를 뺀다. items 는 DB 의 진행·예정 항목."""
+    from collector.pipeline import candidates as cd
+
+    by_region: dict[str, list[dict]] = {}
+    for i in items:
+        if i["source_id"] != source_id:
+            by_region.setdefault(i["region_id"], []).append(i)
+    return [d for d in drafts if not any(
+        cd.same_name(i["title"], d["title"])
+        and cd.overlaps(str(d["start_date"]), str(d["end_date"]), i["start_date"], i["end_date"])
+        for i in by_region.get(d["region_id"], []))]
 
 
 def body_hash(row: dict) -> tuple[str, str]:

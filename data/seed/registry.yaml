@@ -145,10 +145,11 @@ sources:
     url: null
     url_checked: false
     path: [api]
-    path_now: manual
+    path_now: api
     cadence: "매일 1회"
     env: actions
-    automate_at: later
+    automate_at: w1
+    notes: "한국문화정보원 '한눈에보는문화정보'(B553457/cultureinfo). 2026-12-05 활용신청·실제 호출 확인. 수도권의 공연·전시만 넣음."
 
   - id: api-tourapi
     group: 공공 API
@@ -157,11 +158,11 @@ sources:
     url: null
     url_checked: false
     path: [api]
-    path_now: manual
-    cadence: "주 1회"
+    path_now: api
+    cadence: "매일 1회"
     env: actions
-    automate_at: later
-    notes: "개발계정 1일 1,000건으로 확인됨(영문 서비스 페이지 기준). 국문 서비스 페이지는 미열람."
+    automate_at: w1
+    notes: "KorService2 의 searchFestival2 (2026-12-05 활용신청·실제 호출 확인). 수도권의 축제·행사만 넣음. 개발계정 1일 1,000건으로 확인됨(영문 서비스 페이지 기준)."
 
   - id: api-kopis
     group: 공공 API

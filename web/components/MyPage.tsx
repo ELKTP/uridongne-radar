@@ -12,6 +12,7 @@ import { supabase } from "@/lib/supabase";
 import { ITEM_COLUMNS, type Item } from "@/lib/types";
 import ItemCard from "./ItemCard";
 import { CalendarHelp } from "./ItemActions";
+import SpotPicker from "./SpotPicker";
 import SpotRequests from "./SpotRequests";
 
 // 프로필에는 관심 spot 과 관심 분야만 받는다 (docs/06 3구간).
@@ -19,7 +20,6 @@ const INTERESTS = ["문화", "교육", "독서", "육아", "청년", "건강", "
 const BUTTON = "rounded-md border border-line bg-surface px-3 py-2 text-sm";
 const PRIMARY = "rounded-md bg-ink px-4 py-2 text-sm font-semibold text-white disabled:opacity-40";
 
-type Spot = { id: string; name: string; type: string | null };
 
 function Consent({ onAgree, label }: { onAgree: () => void; label: string }) {
   const [agreed, setAgreed] = useState(false);
@@ -46,8 +46,6 @@ function Consent({ onAgree, label }: { onAgree: () => void; label: string }) {
 function Account({ user }: { user: User }) {
   const [ready, setReady] = useState<boolean | null>(null); // 프로필(동의)이 있는가
   const [interests, setInterests] = useState<string[]>([]);
-  const [spots, setSpots] = useState<Spot[]>([]);
-  const [mine, setMine] = useState<Set<string>>(new Set());
   const [saved, setSaved] = useState<Item[]>([]);
   const [open, setOpen] = useState<Item | null>(null);
   const [note, setNote] = useState("");
@@ -55,7 +53,6 @@ function Account({ user }: { user: User }) {
   const [more, setMore] = useState<string[] | null>(null); // 관심 지역. null 이면 아직 쓸 수 없음(0003 적용 전)
   const view = useRegion();
   const regions = view.all;
-  const mineKey = view.mine.join(",");
 
   const load = useCallback(async () => {
     const db = supabase();
@@ -71,17 +68,11 @@ function Account({ user }: { user: User }) {
     setHome(profile.home_dong ?? null);
     const extra = await db.from("profile").select("regions").eq("user_id", user.id).maybeSingle();
     setMore(extra.error ? null : ((extra.data?.regions as string[]) ?? []));
-    const [s, u, v] = await Promise.all([
-      db.from("spot").select("id,name,type").in("region_id", mineKey ? mineKey.split(",") : ["-"]).order("name"),
-      db.from("user_spot").select("spot_id"),
-      db.from("saved_item").select(`item:item_id(${ITEM_COLUMNS})`),
-    ]);
-    setSpots((s.data as Spot[]) ?? []);
-    setMine(new Set((u.data ?? []).map((r) => r.spot_id as string)));
+    const v = await db.from("saved_item").select(`item:item_id(${ITEM_COLUMNS})`);
     const items = ((v.data ?? []) as unknown as { item: Item | null }[]).flatMap((r) => (r.item ? [r.item] : []));
     const key = (i: Item) => i.apply_end ?? i.start_date ?? "9999";
     setSaved(items.sort((a, b) => key(a).localeCompare(key(b))));
-  }, [user.id, mineKey]);
+  }, [user.id]);
 
   useEffect(() => {
     const timer = setTimeout(load, 0); // 화면을 그린 뒤에 불러온다
@@ -109,21 +100,6 @@ function Account({ user }: { user: User }) {
     setMore(next);
     setNote("");
     refreshMe();
-  }
-
-  async function toggleSpot(id: string) {
-    const table = supabase().from("user_spot");
-    const on = mine.has(id);
-    const { error } = on
-      ? await table.delete().eq("user_id", user.id).eq("spot_id", id)
-      : await table.insert({ user_id: user.id, spot_id: id });
-    if (error) return setNote("저장하지 못했습니다. 잠시 뒤 다시 눌러 주세요.");
-    const next = new Set(mine);
-    if (on) next.delete(id);
-    else next.add(id);
-    setMine(next);
-    setNote("");
-    refreshPrefs();
   }
 
   async function toggleInterest(name: string) {
@@ -322,27 +298,9 @@ function Account({ user }: { user: User }) {
       <section>
         <h2 className="text-base font-bold">관심 장소</h2>
         <p className="mt-1 text-muted">
-          고른 장소는 새 행사를 찾는 탐색 대상에 반영됩니다. 누가 등록했는지는 공개하지 않습니다.
+          고른 장소의 행사는 목록에서 먼저 보이고, 그 장소가 새 행사를 찾는 탐색 대상에 들어갑니다. 누가 골랐는지는 공개하지 않습니다.
         </p>
-        {spots.length === 0 && (
-          <p className="mt-3 text-muted">이 지역에는 아직 등록된 관심 장소가 없습니다. 아래에서 새 장소를 제안할 수 있습니다.</p>
-        )}
-        <div className="mt-3 flex flex-wrap gap-2">
-          {spots.map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              aria-pressed={mine.has(s.id)}
-              onClick={() => toggleSpot(s.id)}
-              className={`rounded-full border px-3 py-1.5 ${
-                mine.has(s.id) ? "border-ink bg-ink font-semibold text-white" : "border-line bg-surface"
-              }`}
-            >
-              {mine.has(s.id) ? "✓ " : ""}
-              {s.name}
-            </button>
-          ))}
-        </div>
+        <SpotPicker userId={user.id} regions={regions.filter((r) => view.mine.includes(r.id))} />
         <SpotRequests userId={user.id} regions={regions.filter((r) => view.mine.includes(r.id))} />
       </section>
 

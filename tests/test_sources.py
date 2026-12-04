@@ -141,3 +141,37 @@ def test_jongno_library_detail():
     y = lib.normalize((d / "detail-6253.html").read_text(encoding="utf-8"), "6253",
                       today=date(2026, 12, 1))
     assert y["time_text"] == "금요일" and y["contact"] == "02-3672-0234"
+
+
+def test_문화포털_공연전시():
+    from collector.sources import kcisa_culture as kc
+    xml = ("<response><header><resultCode>00</resultCode></header><body><totalCount>1</totalCount><items><item>"
+           "<seq>393376</seq><title>[대학로] 연극 &amp;amp;lt;오백에 삼십&amp;amp;gt;</title><startDate>20261121</startDate>"
+           "<endDate>20261231</endDate><place>JTN아트홀</place><realmName>연극</realmName><area>서울</area>"
+           "<sigungu>종로구</sigungu><gpsX>127.0039</gpsX><gpsY>37.5766</gpsY><price>일반석 50,000원</price>"
+           "<url>https://example.org/t/1</url><phone>02-743-7679</phone></item></items></body></response>")
+    rows, total = kc._items(xml)
+    assert total == 1 and kc.region_of(rows[0]) == "seoul-jongno"
+    d = kc.normalize(rows[0], today=TODAY)
+    assert d["title"] == "[대학로] 연극 <오백에 삼십>" and d["category"] == "private_private_space"
+    assert d["_place"]["lat"] == 37.5766 and d["_place"]["coord_source"] == "public_data" and d["_link"] == "https://example.org/t/1"
+    assert kc.normalize({**rows[0], "place": "국립극장"}, today=TODAY)["category"] == "public_event"
+    assert kc.normalize({**rows[0], "url": ""}, today=TODAY) is None                  # 원문 주소가 없으면 넣지 않는다
+    assert kc.region_of({"area": "충북", "sigungu": "청주시"}) is None
+    assert kc.region_of({"area": "경기", "sigungu": "수원시"}) == "gyeonggi-suwon"
+
+
+def test_관광공사_축제():
+    from collector.sources import tour_festival as tf
+    row = {"contentid": "3439947", "title": "겨울 빛 축제", "addr1": "경기도 고양시 일산서구 킨텍스로 217-59",
+           "eventstartdate": "20261203", "eventenddate": "20261227", "mapx": "126.7420", "mapy": "37.6646",
+           "tel": "02-552-1281", "homepage": '<a href="https://example.org/fest" target="_blank">누리집</a>',
+           "sponsor1": "고양시청", "playtime": "12:00 ~ 22:00", "eventplace": "킨텍스 광장", "overview": "빛 조형물 전시"}
+    d = tf.normalize(row, today=TODAY)
+    assert d["region_id"] == "gyeonggi-goyang" and d["_link"] == "https://example.org/fest"
+    assert d["category"] == "public_event" and d["time_text"] == "12:00 ~ 22:00" and d["_place"]["lng"] == 126.742
+    assert tf.normalize({**row, "sponsor1": "어느 상인회"}, today=TODAY)["category"] == "private_public_space"
+    assert tf.normalize({**row, "homepage": ""}, today=TODAY) is None
+    assert tf.normalize({**row, "addr1": "부산광역시 중구 광복로"}, today=TODAY) is None
+    assert n.drop_known([d], [{"region_id": "gyeonggi-goyang", "source_id": "x", "title": "2026 겨울 빛 축제",
+                               "start_date": "2026-12-01", "end_date": "2026-12-31"}], "api-tourapi") == []
