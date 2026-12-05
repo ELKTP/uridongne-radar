@@ -192,3 +192,11 @@ def test_관광공사_축제():
     assert tf.normalize({**row, "addr1": "부산광역시 중구 광복로"}, today=TODAY) is None
     assert n.drop_known([d], [{"region_id": "gyeonggi-goyang", "source_id": "x", "title": "2026 겨울 빛 축제",
                                "start_date": "2026-12-01", "end_date": "2026-12-31"}], "api-tourapi") == []
+
+
+def test_문의처에서_담당자_이름을_지운다():
+    from collector.sources import _normalize as n
+    assert n.org_phone("기획팀 홍길동 대리/02-123-4567") == "기획팀 /02-123-4567"
+    assert n.org_phone("기술보호과 김철수 사무관 044-123-4567") == "기술보호과 044-123-4567"
+    assert n.org_phone("정책과 과장 02-123-4567") == "정책과 과장 02-123-4567"      # 부서 이름은 둔다
+    assert n.org_phone("02-733-2798 (UNC갤러리)") == "02-733-2798 (UNC갤러리)"

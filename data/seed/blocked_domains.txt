@@ -19,3 +19,10 @@ instagram.com
 tiktok.com
 cafe.naver.com
 band.us
+
+# 2026-12-05 3차 점검: 문화포털 자료의 원문 주소로 실제 나온 예매처·SNS
+booking.naver.com
+enticket.com
+playticket.co.kr
+ticket.melon.com
+facebook.com

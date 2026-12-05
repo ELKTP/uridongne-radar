@@ -26,6 +26,9 @@ LNG_RANGE = (126.00, 127.95)
 _TAG = re.compile(r"<[^>]+>")
 _SPACE = re.compile(r"[ \t 　]+")
 _MOBILE = re.compile(r"01[016789][-.\s]?\d{3,4}[-.\s]?\d{4}")
+# 직함이 붙은 담당자 이름. 부서 이름('정책과 과장')은 건드리지 않게 과·팀·실 등으로 끝나는 낱말은 뺀다.
+_STAFF = re.compile(r"(?<![가-힣])[가-힣]{2,4}(?<![과팀실국부터단소원회청관])\s?"
+                    r"(?:주무관|사무관|서기관|주사보?|대리|과장|차장|부장|팀장|주임|계장|실장|국장|연구원|연구사|매니저|선생님?|간사)님?")
 _DATE = re.compile(r"(20\d{2})[-.](\d{1,2})[-.](\d{1,2})")
 
 # "확인되지 않음"으로 표시할 수 있는 필드
@@ -74,7 +77,8 @@ def org_phone(value) -> str | None:
     text = clean(value)
     if not text or personal(text):
         return None
-    return text
+    text = " ".join(_STAFF.sub("", text).split()).strip(" /,·")    # '기획팀 홍길동 대리/전화' → '기획팀 /전화'
+    return text or None
 
 
 def coords(lat, lng) -> tuple[float, float] | None:

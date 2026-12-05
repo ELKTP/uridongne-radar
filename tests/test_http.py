@@ -72,3 +72,24 @@ def test_host_gate_spaces_requests(monkeypatch, tmp_path):
     with http.HostGate("b.kr"):                          # 다른 호스트는 기다리지 않는다
         pass
     assert len(slept) == 1 and 2.5 < slept[0] <= 3.0
+
+
+def test_keys_are_masked_even_without_being_told(monkeypatch, fetcher):
+    monkeypatch.setenv("SOME_API_KEY", "abcdef1234567890")
+    f = http.Fetcher()
+    assert "abcdef1234567890" not in f._redact("https://a.kr/x?p=1&other=abcdef1234567890")
+    assert f._redact("https://a.kr/x?serviceKey=zzzzzzzzzz&p=1") == "https://a.kr/x?serviceKey=***&p=1"
+    f.client.close()
+
+
+def test_host_gate_waits_in_full_when_the_clock_went_back(monkeypatch, tmp_path):
+    slept = []
+    monkeypatch.setattr(http, "GATE_DIR", tmp_path / "gate")
+    monkeypatch.setattr(http.time, "sleep", slept.append)
+    with http.HostGate("a.kr"):
+        pass
+    now = http.time.time()
+    monkeypatch.setattr(http.time, "time", lambda: now - 100)
+    with http.HostGate("a.kr"):
+        pass
+    assert slept and slept[-1] == 3.0

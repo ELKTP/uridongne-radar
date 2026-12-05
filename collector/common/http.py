@@ -82,8 +82,8 @@ class HostGate:
         except ValueError:
             last = 0.0
         gap = time.time() - last
-        if 0 <= gap < self.interval:
-            time.sleep(self.interval - gap)
+        if gap < self.interval:                # 시계가 뒤로 가서 음수가 되면 간격을 다 기다린다
+            time.sleep(self.interval - max(gap, 0.0))
         return self
 
     def __exit__(self, *exc) -> None:
@@ -105,13 +105,28 @@ class HostBlocked(Exception):
     """차단 응답을 받았다. 이 호스트의 수집을 멈추고 사람 확인 과제를 만든다."""
 
 
+_KEY_PARAM = re.compile(r"(?i)([?&](?:key|servicekey|apikey|api_key|token|access_token)=)[^&#\s]+")
+
+
+def _env_secrets() -> list[str]:
+    """환경 변수 가운데 키·비밀값으로 보이는 것의 값 (주소에 쓰이는 꼴 포함)."""
+    from urllib.parse import quote, unquote
+
+    out = []
+    for name, value in os.environ.items():
+        if value and len(value) >= 8 and any(w in name.upper() for w in ("KEY", "SECRET", "TOKEN")):
+            out += [value, unquote(value), quote(value, safe="")]
+    return out
+
+
 class Fetcher:
     def __init__(self, source_id: str | None = None, secrets: list[str] | None = None):
         name = config.require("COLLECTOR_NAME")
         contact = config.require("COLLECTOR_CONTACT")
         self.user_agent = f"{name} (+{contact})"
         self.source_id = source_id
-        self.secrets = [s for s in (secrets or []) if s]
+        # 넘겨받은 값에 더해, 환경 변수의 키·비밀값은 누가 만든 요청 도구든 언제나 가린다.
+        self.secrets = sorted({s for s in [*(secrets or []), *_env_secrets()] if s}, key=len, reverse=True)
         self.client = httpx.Client(
             headers={"User-Agent": self.user_agent},
             timeout=30.0,
@@ -128,7 +143,7 @@ class Fetcher:
     def _redact(self, text: str) -> str:
         for s in self.secrets:
             text = text.replace(s, "***")
-        return text
+        return _KEY_PARAM.sub(r"\1***", text)   # 모르는 키라도 키 칸의 값은 남기지 않는다
 
     def _record(self, url: str, status: int | None) -> None:
         row = {
