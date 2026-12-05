@@ -31,6 +31,15 @@ INTEREST_BY_FIELD = {
     "고용·창업": ["일자리"],
     "문화·환경": ["문화"],
 }
+# '문화·환경' 분야에는 음식물 처리기·발효액 보급 같은 환경 사업이 섞여 있다. 이름에 이런 낱말이 있을 때만 '문화'로 본다.
+_CULTURE = re.compile(r"문화|예술|공연|전시|관람|도서|독서|박물관|미술|체육|스포츠|관광|여가|영화|축제")
+
+
+def interests_of(field: str | None, title: str | None) -> list[str]:
+    field = (field or "").strip()
+    if field == "문화·환경" and not _CULTURE.search(title or ""):
+        return []
+    return INTEREST_BY_FIELD.get(field, [])
 
 
 def fetch(fetcher: Fetcher) -> list[dict]:
@@ -82,7 +91,7 @@ def normalize(row: dict, *, today: date) -> dict | None:
         "verify_level": "confirmed",
         "poster_status": "missing",
         "poster_source": None,
-        "interests": INTEREST_BY_FIELD.get((row.get("서비스분야") or "").strip(), []),
+        "interests": interests_of(row.get("서비스분야"), title),
         "target_ages": [],
         "_link": link,
         "_place": None,                        # 혜택은 지도에 찍지 않는다

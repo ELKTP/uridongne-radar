@@ -206,3 +206,10 @@ def test_탐색_순서는_등급_등록자_오래된_순이고_제한만큼만_�
              {"id": "d", "grade": "중", "registrant_count": 2, "last_discovered_at": "2026-12-04T09:00:00+09:00"}]
     assert [s["id"] for s in in_order(spots)] == ["c", "b", "d", "a"]
     assert [s["id"] for s in in_order(spots, 2)] == ["c", "b"]
+
+
+def test_공지의_행사가_탐색한_장소를_가리키는지_이름과_별칭으로_본다():
+    from collector.pipeline.official import at_words
+    values = {"title": "겨울 빛 축제", "place_text": "서울 광장 일대"}
+    assert at_words(values, ["서울광장"])
+    assert not at_words(values, ["청계광장", "광화문광장"])

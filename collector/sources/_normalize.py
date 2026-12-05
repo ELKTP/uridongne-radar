@@ -111,9 +111,29 @@ def coords(lat, lng) -> tuple[float, float] | None:
     return None
 
 
+# 장소 이름 자리에 들어온 안내 문구. 장소가 아니므로 '확인되지 않음'으로 두고 지도에도 찍지 않는다.
+_NO_PLACE = re.compile(r"^(본문\s*(장소\s*)?참[조고]|추후\s*(공지|안내)|(장소\s*)?미정)$")
+# 자료를 올린 사람이 관리자에게 남긴 부탁. 행사 소개가 아니므로 상세 줄에서 뺀다.
+_MEMO = re.compile(r"삭제해\s*주시|업로드\s*부탁|수정\s*부탁드|등록\s*부탁드")
+
+
+def real_place(name) -> str | None:
+    """장소 이름. '본문 장소 참조' 같은 안내 문구면 None."""
+    name = clean(name)
+    return None if not name or _NO_PLACE.match(name) else name
+
+
+def clock_text(start, end) -> str | None:
+    """'10:00~18:00'. 값이 없다는 뜻으로 양쪽이 모두 00:00 이면 None."""
+    a, b = clean(start), clean(end)
+    if not a or not b or (a in ("00:00", "0:00") and b in ("00:00", "0:00")):
+        return None
+    return f"{a}~{b}"
+
+
 def place_draft(region_id: str, name: str | None, lat, lng, coord_source: str) -> dict | None:
     """공공 API 가 준 좌표로 장소 사전의 한 행을 만든다. 좌표가 없으면 만들지 않는다."""
-    name = clean(name)
+    name = real_place(name)
     xy = coords(lat, lng)
     if not name or not xy:
         return None
@@ -129,7 +149,7 @@ def detail_lines(parts: list[tuple[str, str | None]]) -> list[dict]:
     for kind, text in parts:
         for line in (clean(text) or "").split("\n"):
             line = line.strip()
-            if len(line) < 2 or len(out) >= MAX_DETAIL_LINES or personal(line):
+            if len(line) < 2 or len(out) >= MAX_DETAIL_LINES or personal(line) or _MEMO.search(line):
                 continue
             if len(line) > MAX_LINE_CHARS:
                 line = line[:MAX_LINE_CHARS].rstrip() + "…"

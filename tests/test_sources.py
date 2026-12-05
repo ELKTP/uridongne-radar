@@ -219,3 +219,34 @@ def test_예약_글의_약관과_빈_제목은_상세에서_뺀다():
     assert seoul_reservation._without_boilerplate(text) is None
     kept = seoul_reservation._without_boilerplate(text.replace("&crarr;", "숲길을 걸으며 정원을 가꿉니다.") + "편한 신발을 신고 오세요.")
     assert kept.splitlines() == ["숲길을 걸으며 정원을 가꿉니다.", "편한 신발을 신고 오세요."]
+
+
+def test_장소_자리의_안내_문구는_장소로_쓰지_않는다():
+    assert n.real_place("본문 장소 참조") is None
+    assert n.real_place("추후 공지") is None
+    assert n.real_place("서울식물원 마곡문화관") == "서울식물원 마곡문화관"
+    assert n.place_draft("seoul-mapo", "본문 장소 참조", 37.55, 126.92, "seoul_api") is None
+
+
+def test_시간이_양쪽_모두_0시면_값이_없는_것으로_본다():
+    assert n.clock_text("00:00", "00:00") is None
+    assert n.clock_text("10:00", "18:00") == "10:00~18:00"
+    assert n.clock_text("10:00", None) is None
+
+
+def test_올린_사람이_관리자에게_남긴_부탁은_상세에_싣지_않는다():
+    text = "동대문디자인플라자를 걸으며 건축 이야기를 듣습니다." + chr(10) + "기존 건축투어 글은 삭제해주시고, 새로 업로드 부탁드립니다."
+    assert [d["sentence"] for d in n.detail_lines([("content", text)])] == ["동대문디자인플라자를 걸으며 건축 이야기를 듣습니다."]
+
+
+def test_예약_행사의_관심_분야는_소분류로_나눈다():
+    assert seoul_reservation.interests_of("문화행사", "서울형키즈카페") == ["육아"]
+    assert seoul_reservation.interests_of("문화행사", "산림여가") == ["건강"]
+    assert seoul_reservation.interests_of("문화행사", "전시/관람") == ["문화"]
+    assert seoul_reservation.interests_of("교육", "역사") == ["교육"]
+
+
+def test_문화_환경_분야의_혜택은_이름에_문화_낱말이_있을_때만_문화로_본다():
+    assert gov_benefit.interests_of("문화·환경", "EM 발효액 무상 보급") == []
+    assert gov_benefit.interests_of("문화·환경", "구립 미술관 관람료 감면") == ["문화"]
+    assert gov_benefit.interests_of("보건·의료", "예방접종 지원") == ["건강"]

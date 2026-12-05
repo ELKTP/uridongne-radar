@@ -19,6 +19,19 @@ from collector.sources._fetch import seoul_rows
 SOURCE_ID = "api-seoul-reservation"
 SERVICE = "tvYeyakCOllect"
 EVENT_DIVS = {"문화행사": "문화", "교육": "교육"}
+# 소분류로 관심 분야를 더 가늘게 나눈다. 큰 분류만 쓰면 키즈카페·숲 체험까지 모두 '문화'가 된다
+# (2026-12-05 베타테스트: 거의 모든 항목에 '관심 분야(문화)'가 붙어 구분이 되지 않음).
+SUBTYPE_INTERESTS = {
+    "서울형키즈카페": ["육아"],
+    "산림여가": ["건강"],
+    "스포츠": ["건강"],
+    "청년정보": ["청년"],
+    "교육체험": ["교육"],
+}
+
+
+def interests_of(div: str, subtype: str | None) -> list[str]:
+    return SUBTYPE_INTERESTS.get((subtype or "").strip(), [EVENT_DIVS[div]])
 
 
 # 모든 예약 글의 앞에 똑같이 붙는 이용 약관·회원 안내 문단. 행사 소개가 아니므로 상세 내용에서 뺀다.
@@ -65,18 +78,18 @@ def normalize(row: dict, *, today: date) -> dict | None:
     if region_id != regions.PILOT and end < today:
         return None                            # 시범 지역 밖은 지난 행사를 거슬러 넣지 않는다
 
-    v_min, v_max = n.clean(row.get("V_MIN")), n.clean(row.get("V_MAX"))
+    subtype = n.clean(row.get("MINCLASSNM")) or n.clean(row.get("MAXCLASSNM"))
     draft = {
         "region_id": region_id,
         "source_id": SOURCE_ID,
         "external_id": external_id,
         "category": "public_event",
-        "subtype": n.clean(row.get("MINCLASSNM")) or n.clean(row.get("MAXCLASSNM")),
+        "subtype": subtype,
         "title": title,
         "start_date": start,
         "end_date": end,
-        "time_text": f"{v_min}~{v_max}" if v_min and v_max else None,
-        "place_text": n.clean(row.get("PLACENM")),
+        "time_text": n.clock_text(row.get("V_MIN"), row.get("V_MAX")),
+        "place_text": n.real_place(row.get("PLACENM")),
         "organizer": None,                    # 응답에 주최 기관 필드가 없다
         "target_text": n.clean(row.get("USETGTINFO")),
         "cost_text": n.clean(row.get("PAYATNM")),
@@ -87,7 +100,7 @@ def normalize(row: dict, *, today: date) -> dict | None:
         "verify_level": "confirmed",
         "poster_status": "link_only" if n.clean(row.get("IMGURL")) else "missing",
         "poster_source": n.clean(row.get("IMGURL")),
-        "interests": [EVENT_DIVS[div]],
+        "interests": interests_of(div, subtype),
         "target_ages": [],
         "_link": link,
         "_place": n.place_draft(region_id, row.get("PLACENM"), row.get("Y"),

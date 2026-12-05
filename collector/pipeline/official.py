@@ -50,6 +50,12 @@ def accept(data: dict | None, text: str, words: list[str], today: date) -> tuple
     return (None if problems else c), category if category in manual.CATEGORIES else "public_event", problems
 
 
+def at_words(values: dict, words: list[str]) -> bool:
+    """행사의 이름·장소·지역 표기에 이 낱말들(spot 의 이름과 별칭) 가운데 하나가 글자 그대로 있는가."""
+    where = squash(values.get("title", "") + values.get("place_text", "") + values.get("region_text", ""))
+    return any(squash(w) in where for w in words)
+
+
 def same_item(values: dict, items: list[dict]) -> dict | None:
     """이미 있는 항목 가운데 같은 행사 (이름이 같고 기간이 겹침)."""
     for i in items:
@@ -59,8 +65,10 @@ def same_item(values: dict, items: list[dict]) -> dict | None:
     return None
 
 
-def save(source: dict, url: str, category: str, c: Checked, spot: dict, places: list[dict]) -> str:
-    """근거가 확인된 값으로 '공지확인' 항목을 만든다. 같은 주소를 다시 넣지 않는다. 항목 id 를 돌려준다."""
+def save(source: dict, url: str, category: str, c: Checked, spot: dict, places: list[dict],
+         region_id: str | None = None) -> str:
+    """근거가 확인된 값으로 '공지확인' 항목을 만든다. 같은 주소를 다시 넣지 않는다. 항목 id 를 돌려준다.
+    region_id 를 주지 않으면 채널의 지역으로 넣는다. places 는 그 지역의 장소만 넘긴다."""
     table = db.client().table
     external_id = "auto:" + hashlib.sha1(url.encode()).hexdigest()[:16]
     old = table("item").select("id").eq("source_id", source["id"]).eq("external_id", external_id).execute().data
@@ -70,7 +78,7 @@ def save(source: dict, url: str, category: str, c: Checked, spot: dict, places: 
     place = next((p for p in places if p["name"] == values["place_text"]), None) or \
         next((p for p in places if p["name"] == spot["name"] and squash(spot["name"]) in squash(values["place_text"])), None)
     item_id = str(uuid.uuid4())
-    row = {"id": item_id, "region_id": source["region_id"], "source_id": source["id"],
+    row = {"id": item_id, "region_id": region_id or source["region_id"], "source_id": source["id"],
            "external_id": external_id, "category": category, "verify_level": "confirmed",
            "state": "active", "place_id": place["id"] if place else None, "spot_id": spot["id"], **values}
     row.setdefault("organizer", source["org"])

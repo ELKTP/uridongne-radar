@@ -88,7 +88,10 @@ def read_notice(source: dict | None, spot: dict, url: str, title: str, text: str
     if same:
         print(f"    = {mt.host_of(url)}: 이미 있는 항목과 같은 행사 — {same['title'][:30]}")
         return None, cost, 0
-    item_id = of.save(source, url, category, checked, spot, places)
+    # 글이 탐색한 spot 을 가리키면 그 spot 의 지역으로 넣는다 (서울시 누리집의 글이 다른 구의 광장 행사일 수 있다).
+    region_id = spot["region_id"] if of.at_words(checked.values, words) else source["region_id"]
+    item_id = of.save(source, url, category, checked, spot,
+                      [p for p in places if p["region_id"] == region_id], region_id)
     items.append({"id": item_id, "title": checked.values["title"], "start_date": checked.values["start_date"],
                   "end_date": checked.values.get("end_date"), "state": "active", "category": category})
     print(f"    ● {mt.host_of(url)}: 공지확인 항목으로 넣음 — {checked.values['title'][:30]}")
@@ -128,7 +131,7 @@ def main() -> int:
     spots = {s["id"]: s for s in db.select_all("spot", "*")}
     press, cands = dw.press_domains(), cd.open_candidates()
     system, template = llm.load_prompt(dw.KIND)
-    sources, places = dw.official_sources(), db.select_all("place", "id,name", region_id=config.REGION_ID)
+    sources, places = dw.official_sources(), db.select_all("place", "id,name,region_id")
     items = [i for i in db.select_all("item", "id,title,start_date,end_date,state,category")
              if i["category"] != "benefit" and i["state"] in ("active", "changed")]
     made = 0
