@@ -1,0 +1,217 @@
+# 서울 강남구 (코엑스·압구정) — spot 과 공식 채널 (2026-12-05 조사)
+# 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: seoul-gangnam
+
+spots:
+  - id: gangnam-starfield-library
+    name: "별마당도서관"
+    type: 문화시설
+    grade: 상
+    status: active
+    aliases: ["별마당 도서관", "스타필드 코엑스몰", "코엑스몰"]
+    alias_candidates: []
+    hashtags: []
+    site: https://www.starfield.co.kr/coexmall/
+    dong: null
+
+  - id: gangnam-garosu
+    name: "가로수길"
+    type: 상권
+    grade: 상
+    status: active
+    aliases: ["신사동 가로수길", "세로수길"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: gangnam-apgujeong-rodeo
+    name: "압구정로데오거리"
+    type: 상권
+    grade: 중
+    status: active
+    aliases: ["압구정 로데오", "압구정로데오"]
+    alias_candidates: ["청담동 명품거리"]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: gangnam-dosan-park
+    name: "도산공원"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: ["도산공원 일대", "도산대로"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: gangnam-daero
+    name: "강남대로"
+    type: 거리
+    grade: 중
+    status: active
+    aliases: ["강남역", "강남스퀘어", "강남역 미디어폴"]
+    alias_candidates: ["강남역 사거리"]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: gangnam-setec
+    name: "SETEC"
+    type: 문화시설
+    grade: 중
+    status: active
+    aliases: ["세텍", "서울무역전시장", "서울무역전시컨벤션센터"]
+    alias_candidates: []
+    hashtags: []
+    site: https://www.setec.or.kr/
+    dong: null
+
+  - id: gangnam-myart
+    name: "마이아트뮤지엄"
+    type: 문화시설
+    grade: 중
+    status: active
+    aliases: ["MY ART MUSEUM"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: gangnam-songeun
+    name: "송은"
+    type: 문화시설
+    grade: 하
+    status: active
+    aliases: ["송은아트스페이스", "SONGEUN"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: gangnam-seolleung
+    name: "선정릉"
+    type: 공원
+    grade: 하
+    status: active
+    aliases: ["선릉과 정릉", "선릉"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: gangnam-bongeunsa
+    name: "봉은사"
+    type: 문화시설
+    grade: 하
+    status: active
+    aliases: ["삼성동 봉은사"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+promote:
+  - {name: "코엑스", grade: 상}
+
+sources:
+  - id: gangnam-gu
+    group: 자치단체
+    org: "강남구청"
+    name: "구청 누리집 (공지·행사)"
+    url: https://www.gangnam.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '강남구청'."
+
+  - id: gangnam-culture-foundation
+    group: 문화재단·시설
+    org: "강남문화재단"
+    name: "재단 누리집 (공연·행사)"
+    url: https://www.gangnam.go.kr/office/gfac/main.do
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '강남문화재단'."
+
+  - id: gangnam-library
+    group: 도서관
+    org: "강남구립도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: https://library.gangnam.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '강남구통합도서관'."
+
+  - id: gangnam-coex
+    group: 문화재단·시설
+    org: "코엑스"
+    name: "누리집 (전시·박람회 일정)"
+    url: https://www.coex.co.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '코엑스 VISITOR'."
+
+  - id: gangnam-starfield-coexmall
+    group: 민간 주체
+    org: "스타필드 코엑스몰"
+    name: "누리집 (별마당도서관 행사·팝업)"
+    url: https://www.starfield.co.kr/coexmall/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '메인 | 스타필드 코엑스몰'."
+
+  - id: gangnam-setec
+    group: 문화재단·시설
+    org: "SETEC"
+    name: "누리집 (전시·박람회 일정)"
+    url: https://www.setec.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 'SETEC'."
+
+  - id: gangnam-songeun
+    group: 민간 주체
+    org: "송은문화재단"
+    name: "누리집 (전시)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: human
+    automate_at: never
+    robots_status: disallowed
+    notes: "후보 주소 https://www.songeun.or.kr/ 는 미확인(2026-12-05). robots.txt 가 불허해 열지 않았다. 자동 수집하지 않는다. 사람이 확인해 주소를 채울 것."

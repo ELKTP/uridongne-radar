@@ -1,0 +1,226 @@
+# 경기 수원시 (행궁동·광교) — spot 과 공식 채널 (2026-12-05 조사)
+# 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: gyeonggi-suwon
+
+spots:
+  - id: suwon-haenggung
+    name: "화성행궁"
+    type: 문화시설
+    grade: 상
+    status: active
+    aliases: ["수원 화성행궁", "화성행궁광장", "행궁광장"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: suwon-haenggung-dong
+    name: "행궁동"
+    type: 상권
+    grade: 상
+    status: active
+    aliases: ["행리단길", "행궁동 카페거리", "행궁동 벽화마을"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: suwon-hwaseong
+    name: "수원화성"
+    type: 문화시설
+    grade: 중
+    status: active
+    aliases: ["수원 화성", "장안문", "팔달문", "연무대", "방화수류정", "화홍문"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: suwon-gwanggyo-lake
+    name: "광교호수공원"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: ["광교 호수공원", "원천호수", "신대호수"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: suwon-alleyway
+    name: "앨리웨이 광교"
+    type: 상권
+    grade: 중
+    status: active
+    aliases: ["광교 앨리웨이"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: suwon-starfield
+    name: "스타필드 수원"
+    type: 상권
+    grade: 중
+    status: active
+    aliases: ["수원 스타필드", "별마당도서관 수원"]
+    alias_candidates: []
+    hashtags: []
+    site: https://www.starfield.co.kr/suwon/
+    dong: null
+
+  - id: suwon-sangsang-campus
+    name: "경기상상캠퍼스"
+    type: 문화시설
+    grade: 중
+    status: active
+    aliases: ["상상캠퍼스"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: suwon-station-rodeo
+    name: "수원역 로데오거리"
+    type: 상권
+    grade: 하
+    status: active
+    aliases: ["수원역", "AK플라자 수원", "타임빌라스 수원"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+promote:
+  - {name: "수원컨벤션센터", grade: 중}
+  - {name: "경기아트센터", grade: 중}
+  - {name: "수원SK아트리움", grade: 중}
+  - {name: "수원시립미술관", grade: 중}
+
+sources:
+  - id: suwon-si
+    group: 자치단체
+    org: "수원특례시청"
+    name: "시청 누리집 (공지·행사)"
+    url: https://www.suwon.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '수원특례시청'."
+
+  - id: suwon-culture-foundation
+    group: 문화재단·시설
+    org: "수원문화재단"
+    name: "재단 누리집 (화성행궁·공연·행사)"
+    url: https://www.swcf.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '메인페이지 | 수원문화재단'."
+
+  - id: suwon-library
+    group: 도서관
+    org: "수원시도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: https://www.suwonlib.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '도서관사업소'."
+
+  - id: suwon-suma
+    group: 문화재단·시설
+    org: "수원시립미술관"
+    name: "누리집 (전시·교육)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://suma.suwon.go.kr/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+
+  - id: suwon-convention
+    group: 문화재단·시설
+    org: "수원컨벤션센터"
+    name: "누리집 (전시·박람회 일정)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: human
+    automate_at: never
+    robots_status: unknown
+    notes: "후보 주소 https://www.scc.or.kr/ 는 미확인(2026-12-05). 차단 응답(403)을 받아 멈췄다. 다시 시도하지 않는다. 사람이 확인해 주소를 채울 것."
+
+  - id: suwon-ggac
+    group: 문화재단·시설
+    org: "경기아트센터"
+    name: "누리집 (공연)"
+    url: https://www.ggac.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '경기아트센터'."
+
+  - id: suwon-sk-artrium
+    group: 문화재단·시설
+    org: "수원SK아트리움"
+    name: "누리집 (공연)"
+    url: https://www.suwonskartrium.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '수원SK아트리움 메인'."
+
+  - id: suwon-sangsang-campus
+    group: 문화재단·시설
+    org: "경기상상캠퍼스"
+    name: "누리집 (행사·프로그램)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://sscampus.kr/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+
+  - id: suwon-starfield
+    group: 민간 주체
+    org: "스타필드 수원"
+    name: "누리집 (행사·팝업)"
+    url: https://www.starfield.co.kr/suwon/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '메인 | 스타필드 수원'."

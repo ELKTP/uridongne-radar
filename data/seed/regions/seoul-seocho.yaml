@@ -1,0 +1,201 @@
+# 서울 서초구 (예술의전당·반포) — spot 과 공식 채널 (2026-12-05 조사)
+# 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: seoul-seocho
+
+spots:
+  - id: seocho-banpo-hangang
+    name: "반포한강공원"
+    type: 공원
+    grade: 상
+    status: active
+    aliases: ["반포 한강공원", "한강공원 반포지구", "달빛무지개분수", "잠수교"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: seocho-central-city
+    name: "센트럴시티"
+    type: 상권
+    grade: 중
+    status: active
+    aliases: ["고속터미널", "신세계백화점 강남점", "고투몰", "파미에스테이션"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: seocho-yangjae-forest
+    name: "양재시민의숲"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: ["매헌시민의숲", "양재 시민의숲"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: seocho-at-center
+    name: "aT센터"
+    type: 문화시설
+    grade: 중
+    status: active
+    aliases: ["양재 aT센터", "at센터"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: seocho-music-district
+    name: "서초음악문화지구"
+    type: 거리
+    grade: 중
+    status: active
+    aliases: ["서리풀 악기거리", "악기거리"]
+    alias_candidates: ["서리풀공원"]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: seocho-seorae
+    name: "서래마을"
+    type: 상권
+    grade: 하
+    status: active
+    aliases: ["서래마을 카페거리", "몽마르뜨공원"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: seocho-yangjaecheon
+    name: "양재천"
+    type: 공원
+    grade: 하
+    status: active
+    aliases: ["양재천 카페거리", "양재천 벚꽃길"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+promote:
+  - {name: "예술의전당 [서울]", grade: 상}
+  - {name: "국립국악원", grade: 중}
+  - {name: "국립중앙도서관", grade: 중}
+  - {name: "세빛섬", grade: 중}
+
+sources:
+  - id: seocho-gu
+    group: 자치단체
+    org: "서초구청"
+    name: "구청 누리집 (공지·행사)"
+    url: https://www.seocho.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '서초구청'."
+
+  - id: seocho-culture-foundation
+    group: 문화재단·시설
+    org: "서초문화재단"
+    name: "재단 누리집 (공연·행사)"
+    url: https://www.seochocf.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '서초문화재단'."
+
+  - id: seocho-library
+    group: 도서관
+    org: "서초구립도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: https://public.seocholib.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '서초구립도서관'."
+
+  - id: seocho-sac
+    group: 문화재단·시설
+    org: "예술의전당"
+    name: "누리집 (공연·전시)"
+    url: https://www.sac.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '예술의전당'."
+
+  - id: seocho-gugak
+    group: 문화재단·시설
+    org: "국립국악원"
+    name: "누리집 (공연·행사)"
+    url: https://www.gugak.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '국립국악원'."
+
+  - id: seocho-nl
+    group: 도서관
+    org: "국립중앙도서관"
+    name: "누리집 (전시·행사)"
+    url: https://www.nl.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '국립중앙도서관'."
+
+  - id: seocho-sevit
+    group: 민간 주체
+    org: "세빛섬"
+    name: "누리집 (행사)"
+    url: https://www.somesevit.co.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 'some sevit'."
+
+  - id: seocho-at-center
+    group: 문화재단·시설
+    org: "aT센터"
+    name: "누리집 (전시·박람회 일정)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: human
+    automate_at: never
+    robots_status: disallowed
+    notes: "후보 주소 https://atcenter.at.or.kr/ 는 미확인(2026-12-05). robots.txt 가 불허해 열지 않았다. 자동 수집하지 않는다. 사람이 확인해 주소를 채울 것."

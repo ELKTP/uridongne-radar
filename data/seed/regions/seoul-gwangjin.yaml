@@ -1,0 +1,186 @@
+# 서울 광진구 (건대·어린이대공원) — spot 과 공식 채널 (2026-12-05 조사)
+# 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: seoul-gwangjin
+
+spots:
+  - id: gwangjin-children-grand-park
+    name: "서울어린이대공원"
+    type: 공원
+    grade: 상
+    status: active
+    aliases: ["어린이대공원", "능동 어린이대공원"]
+    alias_candidates: []
+    hashtags: []
+    site: https://www.sisul.or.kr/open_content/childrenpark/
+    dong: null
+
+  - id: gwangjin-ttukseom-hangang
+    name: "뚝섬한강공원"
+    type: 공원
+    grade: 상
+    status: active
+    aliases: ["뚝섬 한강공원", "한강공원 뚝섬지구", "뚝섬유원지", "자벌레"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: gwangjin-kondae
+    name: "건대 맛의거리"
+    type: 상권
+    grade: 중
+    status: active
+    aliases: ["건대입구", "건대 로데오거리", "건대입구역"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: gwangjin-common-ground
+    name: "커먼그라운드"
+    type: 상권
+    grade: 중
+    status: active
+    aliases: ["건대 커먼그라운드", "COMMON GROUND"]
+    alias_candidates: []
+    hashtags: []
+    site: https://www.common-ground.co.kr/
+    dong: null
+
+  - id: gwangjin-seoul-childrens-museum
+    name: "서울상상나라"
+    type: 문화시설
+    grade: 중
+    status: active
+    aliases: ["상상나라"]
+    alias_candidates: []
+    hashtags: []
+    site: https://www.seoulchildrensmuseum.org/
+    dong: null
+
+  - id: gwangjin-walkerhill
+    name: "워커힐"
+    type: 문화시설
+    grade: 하
+    status: active
+    aliases: ["워커힐 호텔", "그랜드 워커힐", "빛의 시어터"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: gwangjin-achasan
+    name: "아차산"
+    type: 공원
+    grade: 하
+    status: active
+    aliases: ["아차산생태공원", "아차산 어울림광장"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+promote:
+  - {name: "나루아트센터", grade: 중}
+  - {name: "유니버설아트센터", grade: 중}
+  - {name: "예스24 라이브홀 (구. 악스코리아)", grade: 중}
+
+sources:
+  - id: gwangjin-gu
+    group: 자치단체
+    org: "광진구청"
+    name: "구청 누리집 (공지·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: never
+    robots_status: disallowed
+    notes: "후보 주소 https://www.gwangjin.go.kr/ 는 미확인(2026-12-05). robots.txt 가 불허해 열지 않았다. 자동 수집하지 않는다. 사람이 확인해 주소를 채울 것."
+
+  - id: gwangjin-culture-foundation
+    group: 문화재단·시설
+    org: "광진문화재단"
+    name: "재단 누리집 (나루아트센터 공연·행사)"
+    url: https://www.naruart.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '광진문화재단'."
+
+  - id: gwangjin-library
+    group: 도서관
+    org: "광진구립도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: https://www.gwangjinlib.seoul.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '광진구립도서관'."
+
+  - id: gwangjin-children-grand-park
+    group: 문화재단·시설
+    org: "서울시설공단"
+    name: "서울어린이대공원 누리집 (행사)"
+    url: https://www.sisul.or.kr/open_content/childrenpark/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '서울시설공단 | 서울어린이대공원'."
+
+  - id: gwangjin-seoul-childrens-museum
+    group: 문화재단·시설
+    org: "서울상상나라"
+    name: "누리집 (전시·교육)"
+    url: https://www.seoulchildrensmuseum.org/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '서울상상나라'."
+
+  - id: gwangjin-universal-arts
+    group: 민간 주체
+    org: "유니버설아트센터"
+    name: "누리집 (공연)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://www.uac.co.kr/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+
+  - id: gwangjin-common-ground
+    group: 민간 주체
+    org: "커먼그라운드"
+    name: "누리집 (행사·팝업)"
+    url: https://www.common-ground.co.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 'COMMON GROUND | HOME'."

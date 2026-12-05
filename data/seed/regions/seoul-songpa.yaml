@@ -1,0 +1,219 @@
+# 서울 송파구 (잠실·올림픽공원) — spot 과 공식 채널 (2026-12-05 조사)
+# 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: seoul-songpa
+
+spots:
+  - id: songpa-seokchon-lake
+    name: "석촌호수"
+    type: 공원
+    grade: 상
+    status: active
+    aliases: ["석촌호수공원", "송파나루공원", "석촌호수 동호", "석촌호수 서호"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: songpa-olympic-park
+    name: "올림픽공원"
+    type: 공원
+    grade: 상
+    status: active
+    aliases: ["올림픽공원 평화의광장", "88잔디마당", "올림픽홀", "KSPO DOME", "케이스포돔"]
+    alias_candidates: ["핸드볼경기장"]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: songpa-lotte-world-mall
+    name: "롯데월드몰"
+    type: 상권
+    grade: 상
+    status: active
+    aliases: ["롯데월드타워", "잠실 롯데월드몰", "월드파크 잔디광장"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: songpa-songridan
+    name: "송리단길"
+    type: 상권
+    grade: 중
+    status: active
+    aliases: ["송파 송리단길"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: songpa-jamsil-sports
+    name: "잠실종합운동장"
+    type: 문화시설
+    grade: 중
+    status: active
+    aliases: ["서울종합운동장", "잠실 종합운동장", "잠실실내체육관", "잠실주경기장"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: songpa-bookbogo
+    name: "서울책보고"
+    type: 문화시설
+    grade: 중
+    status: active
+    aliases: ["책보고"]
+    alias_candidates: []
+    hashtags: []
+    site: https://www.seoulbookbogo.kr/
+    dong: null
+
+promote:
+  - {name: "롯데콘서트홀", grade: 중}
+  - {name: "롯데뮤지엄", grade: 중}
+  - {name: "소마미술관", grade: 중}
+  - {name: "한성백제박물관", grade: 중}
+  - {name: "송파책박물관", grade: 중}
+
+sources:
+  - id: songpa-gu
+    group: 자치단체
+    org: "송파구청"
+    name: "구청 누리집 (공지·행사)"
+    url: https://www.songpa.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '송파구청에 오신것을 환영합니다.'."
+
+  - id: songpa-culture-foundation
+    group: 문화재단·시설
+    org: "송파문화재단"
+    name: "재단 누리집 (공연·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://www.songpafac.or.kr/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+
+  - id: songpa-library
+    group: 도서관
+    org: "송파구통합도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: https://www.splib.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '송파구통합도서관'."
+
+  - id: songpa-olympic-park
+    group: 문화재단·시설
+    org: "올림픽공원"
+    name: "누리집 (행사·공연 일정)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://olympicpark.kspo.or.kr/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+
+  - id: songpa-soma
+    group: 문화재단·시설
+    org: "소마미술관"
+    name: "누리집 (전시)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://soma.kspo.or.kr/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+
+  - id: songpa-lotte-concert-hall
+    group: 민간 주체
+    org: "롯데콘서트홀"
+    name: "누리집 (공연)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://www.lotteconcerthall.com/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+
+  - id: songpa-lotte-museum
+    group: 민간 주체
+    org: "롯데뮤지엄"
+    name: "누리집 (전시)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://www.lottemuseum.com/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+
+  - id: songpa-baekje-museum
+    group: 문화재단·시설
+    org: "한성백제박물관"
+    name: "누리집 (전시·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: human
+    automate_at: never
+    robots_status: disallowed
+    notes: "후보 주소 https://baekjemuseum.seoul.go.kr/ 는 미확인(2026-12-05). robots.txt 가 불허해 열지 않았다. 자동 수집하지 않는다. 사람이 확인해 주소를 채울 것."
+
+  - id: songpa-book-museum
+    group: 문화재단·시설
+    org: "송파책박물관"
+    name: "누리집 (전시·행사)"
+    url: https://www.bookmuseum.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '송파책박물관'."
+
+  - id: songpa-bookbogo
+    group: 문화재단·시설
+    org: "서울책보고"
+    name: "누리집 (행사·전시)"
+    url: https://www.seoulbookbogo.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '서울책보고'."

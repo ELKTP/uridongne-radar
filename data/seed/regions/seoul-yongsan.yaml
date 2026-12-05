@@ -1,0 +1,241 @@
+# 서울 용산구 (한남·이태원) — spot 과 공식 채널 (2026-12-05 조사)
+# 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: seoul-yongsan
+
+spots:
+  - id: yongsan-itaewon
+    name: "이태원관광특구"
+    type: 상권
+    grade: 상
+    status: active
+    aliases: ["이태원", "이태원로", "이태원 세계음식거리"]
+    alias_candidates: ["녹사평역 광장"]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: yongsan-hannam
+    name: "한남동"
+    type: 상권
+    grade: 상
+    status: active
+    aliases: ["한남동 카페거리", "한남오거리", "한강진역"]
+    alias_candidates: ["독서당로"]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: yongsan-yongridan
+    name: "용리단길"
+    type: 상권
+    grade: 중
+    status: active
+    aliases: ["신용산 용리단길"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: yongsan-children-garden
+    name: "용산어린이정원"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: ["용산 어린이정원"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: yongsan-war-memorial
+    name: "전쟁기념관"
+    type: 문화시설
+    grade: 중
+    status: active
+    aliases: ["용산 전쟁기념관", "전쟁기념관 평화광장"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: yongsan-apma
+    name: "아모레퍼시픽미술관"
+    type: 문화시설
+    grade: 중
+    status: active
+    aliases: ["APMA", "아모레퍼시픽 본사"]
+    alias_candidates: []
+    hashtags: []
+    site: https://apma.amorepacific.com/
+    dong: null
+
+  - id: yongsan-ipark-mall
+    name: "아이파크몰 용산"
+    type: 상권
+    grade: 중
+    status: active
+    aliases: ["용산 아이파크몰", "아이파크몰 용산점"]
+    alias_candidates: ["용산역 광장"]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: yongsan-haebangchon
+    name: "해방촌"
+    type: 상권
+    grade: 하
+    status: active
+    aliases: ["해방촌 신흥시장", "신흥시장"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+promote:
+  - {name: "국립중앙박물관", grade: 중}
+  - {name: "국립한글박물관", grade: 중}
+  - {name: "블루스퀘어", grade: 중}
+  - {name: "노들섬", grade: 중}
+  - {name: "삼성미술관 Leeum (리움)", grade: 중}
+
+sources:
+  - id: yongsan-gu
+    group: 자치단체
+    org: "용산구청"
+    name: "구청 누리집 (공지·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: never
+    robots_status: disallowed
+    notes: "후보 주소 https://www.yongsan.go.kr/ 는 미확인(2026-12-05). robots.txt 가 불허해 열지 않았다. 자동 수집하지 않는다. 사람이 확인해 주소를 채울 것."
+
+  - id: yongsan-library
+    group: 도서관
+    org: "용산구립도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: https://www.yslibrary.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '용산구립통합도서관'."
+
+  - id: yongsan-national-museum
+    group: 문화재단·시설
+    org: "국립중앙박물관"
+    name: "누리집 (전시·행사)"
+    url: https://www.museum.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '국립중앙박물관'."
+
+  - id: yongsan-hangeul-museum
+    group: 문화재단·시설
+    org: "국립한글박물관"
+    name: "누리집 (전시·행사)"
+    url: https://www.hangeul.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '국립한글박물관'."
+
+  - id: yongsan-war-memorial
+    group: 문화재단·시설
+    org: "전쟁기념관"
+    name: "누리집 (전시·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://www.warmemo.or.kr/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+
+  - id: yongsan-leeum
+    group: 민간 주체
+    org: "리움미술관"
+    name: "누리집 (전시·프로그램)"
+    url: https://www.leeumhoam.org/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '리움미술관 호암미술관'."
+
+  - id: yongsan-nodeul
+    group: 문화재단·시설
+    org: "노들섬"
+    name: "누리집 (공연·행사)"
+    url: https://nodeul.org/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '노들섬 &#8211; 노들섬 홈페이지'."
+
+  - id: yongsan-children-garden
+    group: 문화재단·시설
+    org: "용산어린이정원"
+    name: "누리집 (행사·프로그램)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://yongsanparkstory.kr/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+
+  - id: yongsan-apma
+    group: 민간 주체
+    org: "아모레퍼시픽미술관"
+    name: "누리집 (전시)"
+    url: https://apma.amorepacific.com/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 'APMA'."
+
+  - id: yongsan-bluesquare
+    group: 민간 주체
+    org: "블루스퀘어"
+    name: "누리집 (공연)"
+    url: https://www.bluesquare.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '블루스퀘어'."

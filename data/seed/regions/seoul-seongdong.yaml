@@ -1,0 +1,197 @@
+# 서울 성동구 (성수) — spot 과 공식 채널 (2026-12-05 조사)
+# 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: seoul-seongdong
+
+spots:
+  - id: seongdong-yeonmujang
+    name: "성수동 연무장길"
+    type: 거리
+    grade: 상
+    status: active
+    aliases: ["연무장길", "성수 연무장길", "성수동 카페거리"]
+    alias_candidates: ["성수역 일대"]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: seongdong-seoul-forest
+    name: "서울숲"
+    type: 공원
+    grade: 상
+    status: active
+    aliases: ["서울숲공원", "서울숲 가족마당"]
+    alias_candidates: ["서울숲 야외무대"]
+    hashtags: []
+    site: https://seoulforest.or.kr/
+    dong: null
+
+  - id: seongdong-atelier-gil
+    name: "서울숲 아뜰리에길"
+    type: 상권
+    grade: 중
+    status: active
+    aliases: ["서울숲 카페거리", "아뜰리에길"]
+    alias_candidates: ["서울숲길"]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: seongdong-understand-avenue
+    name: "언더스탠드에비뉴"
+    type: 문화시설
+    grade: 중
+    status: active
+    aliases: ["언더스탠드 에비뉴"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: seongdong-s-factory
+    name: "에스팩토리"
+    type: 문화시설
+    grade: 중
+    status: active
+    aliases: ["S팩토리", "성수 에스팩토리", "S-FACTORY"]
+    alias_candidates: []
+    hashtags: []
+    site: https://www.sfactory.co.kr/
+    dong: null
+
+  - id: seongdong-daelim-changgo
+    name: "대림창고"
+    type: 문화시설
+    grade: 하
+    status: active
+    aliases: ["성수 대림창고", "대림창고 갤러리"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: seongdong-wangsimni-plaza
+    name: "왕십리광장"
+    type: 광장
+    grade: 하
+    status: active
+    aliases: ["왕십리역 광장"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: seongdong-eungbongsan
+    name: "응봉산"
+    type: 공원
+    grade: 하
+    status: active
+    aliases: ["응봉산 팔각정"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+promote:
+  - {name: "D뮤지엄", grade: 중}
+  - {name: "성수아트홀(성수문화복지회관)", grade: 중}
+  - {name: "소월아트홀(성동문화회관)", grade: 중}
+
+sources:
+  - id: seongdong-gu
+    group: 자치단체
+    org: "성동구청"
+    name: "구청 누리집 (공지·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://www.sd.go.kr/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+
+  - id: seongdong-culture-foundation
+    group: 문화재단·시설
+    org: "성동문화재단"
+    name: "재단 누리집 (성수아트홀·소월아트홀 공연·행사)"
+    url: https://www.sdfac.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '성동문화재단'."
+
+  - id: seongdong-library
+    group: 도서관
+    org: "성동구립도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: https://www.sdlib.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '성동구립도서관'."
+
+  - id: seongdong-seoul-forest
+    group: 문화재단·시설
+    org: "서울숲"
+    name: "서울숲 누리집 (행사·프로그램)"
+    url: https://seoulforest.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '서울숲 컨서번시'."
+
+  - id: seongdong-understand-avenue
+    group: 민간 주체
+    org: "언더스탠드에비뉴"
+    name: "누리집 (전시·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: human
+    automate_at: later
+    robots_status: allowed
+    notes: "후보 주소 https://www.understandavenue.com/ 는 미확인(2026-12-05). 화면 제목을 읽지 못했다. 사람이 확인해 주소를 채울 것."
+
+  - id: seongdong-dmuseum
+    group: 민간 주체
+    org: "대림문화재단"
+    name: "디뮤지엄 누리집 (전시)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://www.daelimmuseum.org/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+
+  - id: seongdong-s-factory
+    group: 민간 주체
+    org: "에스팩토리"
+    name: "누리집 (전시·행사 일정)"
+    url: https://www.sfactory.co.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '에스팩토리 SFACTORY'."
