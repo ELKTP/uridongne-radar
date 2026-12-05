@@ -41,18 +41,23 @@ const NONE: string[] = [];
 
 const ALL: Panel = { kind: "all" };
 
-/** PC 폭인가. 목록과 상세를 한 곳에만 그리려고 쓴다. */
-function useDesktop() {
-  const [wide, setWide] = useState(false);
+/** 화면이 조건에 맞는가 (처음 그릴 때는 아니라고 본다). */
+function useMedia(query: string) {
+  const [hit, setHit] = useState(false);
   useEffect(() => {
-    const q = window.matchMedia("(min-width: 1024px)");
-    const on = () => setWide(q.matches);
+    const q = window.matchMedia(query);
+    const on = () => setHit(q.matches);
     on();
     q.addEventListener("change", on);
     return () => q.removeEventListener("change", on);
-  }, []);
-  return wide;
+  }, [query]);
+  return hit;
 }
+/** PC 폭인가. 목록과 상세를 한 곳에만 그리려고 쓴다. */
+const useDesktop = () => useMedia("(min-width: 1024px)");
+// 화면 세로가 이보다 짧으면(접는 전화기의 펼친 화면, 앱 안 브라우저) 지도 아래의 카드 줄을 접어 둔다.
+// 지도가 이 화면의 중심이라 지도 칸부터 지킨다 (2026-12-06 사용자 의견).
+const TALL = "(min-height: 760px)";
 
 /** 지도(홈): 지도 위 아이콘 → 왼쪽 목록 패널 → 상세 카드. */
 export default function MapHome() {
@@ -64,6 +69,9 @@ export default function MapHome() {
   const [kind, setKind] = useState<Kind>("all");
   const [free, setFree] = useState(false);
   const desktop = useDesktop();
+  const tall = useMedia(TALL);
+  const [strip, setStrip] = useState<boolean | null>(null); // 카드 줄을 사용자가 직접 펴거나 접었는가
+  const stripOpen = strip ?? tall;
   const [panel, setPanel] = useState<Panel | null>(null);
   const [open, setOpen] = useCard();
   const firstLoad = useRef(true);
@@ -215,7 +223,8 @@ export default function MapHome() {
         : current.name;
 
   // 지금 진행 중인 것 (모바일 지도 아래의 가로 줄)
-  const ongoing = useMemo(() => shown.filter((it) => statusOf(it)?.tone === "now").slice(0, 10), [shown]);
+  const nowOn = useMemo(() => shown.filter((it) => statusOf(it)?.tone === "now"), [shown]);
+  const ongoing = useMemo(() => nowOn.slice(0, 10), [nowOn]);
 
   const selectPlace = useCallback((group: PinGroup) => {
     setOpen(null);
@@ -330,6 +339,7 @@ export default function MapHome() {
     </>
   );
 
+  // 휴대전화의 한 줄 띠에서는 짧게 적는다 (360px 에서도 한 줄에 들어가게).
   const extra = noPlace.length > 0 && (
     <button
       type="button"
@@ -337,9 +347,10 @@ export default function MapHome() {
         setOpen(null);
         setPanel({ kind: "noplace" });
       }}
-      className="-my-2.5 py-2.5 text-[14px] font-semibold text-blue-text underline"
+      aria-label={`위치를 모르는 행사 ${noPlace.length}건`}
+      className="-my-2.5 shrink-0 whitespace-nowrap py-2.5 text-[14px] font-semibold text-blue-text underline"
     >
-      위치를 모르는 행사 {noPlace.length}건
+      {desktop ? "위치를 모르는 행사" : "위치 모름"} {noPlace.length}건
     </button>
   );
 
@@ -350,12 +361,13 @@ export default function MapHome() {
         <p className="text-[14px] text-sub">
           {view.label} · {count}
         </p>
-        <h1 className="mb-3 mt-0.5 text-[22px] font-extrabold tracking-[-0.5px] lg:text-[26px]">
+        {/* 세로가 아주 짧은 화면에서는 제목을 눈에 보이지 않게 두고(읽어 주는 도구에는 남는다) 그만큼을 지도에 준다. */}
+        <h1 className="mb-3 mt-0.5 text-[22px] font-extrabold tracking-[-0.5px] max-lg:[@media(max-height:639px)]:sr-only lg:text-[26px]">
           {/* 날짜를 따로 고르면 '지금'이 아니므로 제목을 그날에 맞춘다 */}
           <span className="highlighter">{period === "pick" && picked !== todayKST() ? "그날" : "지금"}</span> 근처에서{" "}
           {period === "pick" && picked < todayKST() ? "열린 것" : period === "pick" && picked > todayKST() ? "열릴 것" : "열리는 것"}
         </h1>
-        {chips}
+        <div className="max-lg:[@media(max-height:639px)]:mt-2">{chips}</div>
         {desktop && (
           <div className="mt-4">
             {list}
@@ -404,12 +416,28 @@ export default function MapHome() {
         )}
       </div>
 
-      {/* 모바일: 지금 진행 중인 것 */}
+      {/* 모바일: 지금 진행 중인 것. 한 줄 띠가 기본이고, 세로가 넉넉한 화면에서만 카드 줄을 펴 둔다. */}
       {!desktop && (
-        <section className="shrink-0 bg-surface px-4 pb-3 pt-3">
-          <div className="flex items-baseline gap-3">
-            <h2 className="min-w-0 flex-1 truncate text-[18px] font-bold">
-              {ongoing.length ? "지금 진행 중" : "이 기간의 행사"}
+        <section className={`shrink-0 bg-surface px-4 pt-1 ${stripOpen && ongoing.length ? "pb-3" : "pb-1"}`}>
+          <div className="flex items-center gap-3">
+            <h2 className="min-w-0 flex-1 text-[17px] font-bold">
+              {nowOn.length ? (
+                <button
+                  type="button"
+                  aria-expanded={stripOpen}
+                  aria-controls="now-strip"
+                  onClick={() => setStrip(!stripOpen)}
+                  className="flex h-11 max-w-full items-center gap-1 text-left"
+                >
+                  <span className="truncate">
+                    <span className="max-[379px]:hidden">지금 </span>진행 중 <span className="text-blue-text">{nowOn.length}건</span>
+                  </span>
+                  <Icon name="chevron" size={18} className={`shrink-0 ${stripOpen ? "" : "rotate-180"}`} />
+                  <span className="sr-only">{stripOpen ? "카드 접기" : "카드 펴기"}</span>
+                </button>
+              ) : (
+                <span className="flex h-11 items-center truncate">이 기간의 행사</span>
+              )}
             </h2>
             {extra}
             <button
@@ -418,13 +446,13 @@ export default function MapHome() {
                 setOpen(null);
                 setPanel(ALL);
               }}
-              className="-my-2.5 shrink-0 py-2.5 text-[15px] font-bold text-blue-text"
+              className="-my-2.5 shrink-0 whitespace-nowrap py-2.5 text-[15px] font-bold text-blue-text"
             >
               전체 보기
             </button>
           </div>
-          {ongoing.length > 0 && (
-            <ul className="no-bar -mx-4 mt-2 flex gap-3 overflow-x-auto px-4 pb-1">
+          {stripOpen && ongoing.length > 0 && (
+            <ul id="now-strip" className="no-bar -mx-4 mt-1 flex gap-3 overflow-x-auto px-4 pb-1">
               {ongoing.map((it) => (
                 <li key={it.id} className="w-[232px] shrink-0">
                   <button

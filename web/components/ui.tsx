@@ -1,7 +1,7 @@
 // 여러 화면이 함께 쓰는 작은 부품: 배지, 칩, 포스터 자리, 항목의 상태 문구.
 import Link from "next/link";
 import { addDays, clockRange, minutesNowKST, todayKST, weekday } from "@/lib/dates";
-import { VERIFY_LABEL, isPrivate } from "@/lib/labels";
+import { VERIFY_LABEL, isHandsOn, isPrivate } from "@/lib/labels";
 import type { Item } from "@/lib/types";
 import Icon from "./Icon";
 
@@ -86,6 +86,7 @@ export function ItemBadges({ item, status }: { item: Item; status?: Status | nul
       ) : (
         <Badge tone={isPrivate(item.category) ? "private" : "public"}>{isPrivate(item.category) ? "민간" : "공공"}</Badge>
       )}
+      {!benefit && isHandsOn(item) && <Badge tone="soon">체험형</Badge>}
       <Badge tone={item.verify_level}>
         {item.verify_level === "confirmed" && <Icon name="check" size={14} className="mr-0.5" />}
         {VERIFY_LABEL[item.verify_level]}
@@ -114,7 +115,7 @@ export function Poster({ item, past = false, className = "" }: { item: Item; pas
   const priv = isPrivate(item.category);
   const tone = past ? "bg-poster-past text-sub" : priv ? "bg-poster-private text-apricot-ink" : "bg-poster-public text-blue-text";
   // 7자까지 ('서울형키즈카페'가 잘리지 않게). 좁은 칸에서는 두 줄로 나뉜다.
-  const word = (item.subtype ?? "").split(/[\/·,\s(]/)[0].slice(0, 7) || (priv ? "민간 행사" : "공공 행사");
+  const word = isHandsOn(item) ? "체험 전시" : (item.subtype ?? "").split(/[\/·,\s(]/)[0].slice(0, 7) || (priv ? "민간 행사" : "공공 행사");
   return (
     <span
       aria-hidden="true"
