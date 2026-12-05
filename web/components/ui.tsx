@@ -1,7 +1,9 @@
 // 여러 화면이 함께 쓰는 작은 부품: 배지, 칩, 포스터 자리, 항목의 상태 문구.
+import Link from "next/link";
 import { addDays, todayKST, weekday } from "@/lib/dates";
 import { VERIFY_LABEL, isPrivate } from "@/lib/labels";
 import type { Item } from "@/lib/types";
+import Icon from "./Icon";
 
 const DAYS = ["일", "월", "화", "수", "목", "금", "토"];
 
@@ -135,4 +137,147 @@ export function Band({ tone = "white", kicker, title, children }: {
 
 export function Empty({ children }: { children: React.ReactNode }) {
   return <p className="rounded-card bg-surface px-4 py-6 text-center text-[15px] text-meta">{children}</p>;
+}
+
+// ── 단추 모양 ──
+/** 주 단추: 화면에 하나만. 파랑 + 또렷한 그림자 */
+export const BTN_PRIMARY =
+  "press inline-flex h-[52px] items-center justify-center gap-2 rounded-control bg-blue px-5 text-[16px] font-bold text-white shadow-[inset_0_0_0_1.5px_#15172b,3px_3px_0_#15172b]";
+/** 보조 단추: 흰 바탕 + 먹색 테두리 */
+export const BTN_LINE =
+  "inline-flex h-12 items-center justify-center gap-1.5 rounded-control bg-surface px-4 text-[16px] font-bold text-ink shadow-[inset_0_0_0_1.5px_#15172b]";
+/** 조용한 단추: 흰 바탕 + 옅은 테두리 */
+export const BTN_QUIET =
+  "inline-flex h-12 items-center justify-center gap-1.5 rounded-control border border-input-line bg-surface px-4 text-[15px] font-semibold text-ink";
+/** 위험 단추(테두리형) */
+export const BTN_DANGER =
+  "inline-flex h-12 items-center justify-center gap-1.5 rounded-control bg-surface px-4 text-[16px] font-bold text-danger shadow-[inset_0_0_0_1.5px_#c0301c]";
+
+/** 목록 화면이 아닌 화면의 흰 머리글 띠: 뒤로 단추 + 윗줄 + 제목 */
+export function PageHead({ title, kicker, back = "/", onBack, children }: {
+  title: string; kicker?: string; back?: string; onBack?: () => void; children?: React.ReactNode;
+}) {
+  const box = "grid h-11 w-11 shrink-0 place-items-center rounded-control bg-chip";
+  return (
+    <header className="shrink-0 border-b-[1.5px] border-ink bg-surface">
+      <div className="mx-auto flex max-w-[1200px] items-center gap-3 px-4 py-3 lg:px-8 lg:py-5">
+        {onBack ? (
+          <button type="button" onClick={onBack} aria-label="뒤로" className={box}>
+            <Icon name="back" size={22} />
+          </button>
+        ) : (
+          <Link href={back} aria-label="지도로 돌아가기" className={`${box} lg:hidden`}>
+            <Icon name="back" size={22} />
+          </Link>
+        )}
+        <div className="min-w-0 flex-1">
+          {kicker && <p className="text-[14px] text-sub">{kicker}</p>}
+          <h1 className="text-[22px] font-extrabold tracking-[-0.5px] lg:text-[30px] lg:tracking-[-1px]">{title}</h1>
+        </div>
+        {children}
+      </div>
+    </header>
+  );
+}
+
+/** 빈 목록: 점선 상자 + 기호 + 제목 + 설명 + 단추 하나 */
+export function EmptyBox({ icon, title, children, action }: {
+  icon: React.ReactNode; title: string; children?: React.ReactNode; action?: React.ReactNode;
+}) {
+  return (
+    <div className="rounded-card border-[1.5px] border-dashed border-dash bg-surface p-5">
+      <span className="grid h-14 w-14 place-items-center rounded-full bg-chip shadow-[inset_0_0_0_1px_#15172b]">{icon}</span>
+      <p className="mt-4 text-[19px] font-bold">{title}</p>
+      {children && <p className="mt-1.5 text-[16px] leading-[1.6] text-meta">{children}</p>}
+      {action && <div className="mt-4">{action}</div>}
+    </div>
+  );
+}
+
+/** 화면 전체를 불러오지 못했을 때. 색만으로 알리지 않고 기호와 글을 함께 쓴다. */
+export function ErrorBox({ title, children, onRetry }: { title: string; children?: React.ReactNode; onRetry?: () => void }) {
+  return (
+    <div role="alert" className="rounded-card border-[1.5px] border-danger bg-surface p-5">
+      <span className="grid h-14 w-14 place-items-center rounded-full bg-danger-soft text-danger">
+        <Icon name="alert" />
+      </span>
+      <p className="mt-4 text-[19px] font-bold">{title}</p>
+      {children && <p className="mt-1.5 text-[16px] leading-[1.6] text-meta">{children}</p>}
+      {onRetry && (
+        <button type="button" onClick={onRetry} className={`mt-4 ${BTN_LINE}`}>
+          다시 시도
+        </button>
+      )}
+    </div>
+  );
+}
+
+/** 한 동작이 실패했을 때의 띠 */
+export function ErrorLine({ children, onRetry }: { children: React.ReactNode; onRetry?: () => void }) {
+  return (
+    <p role="alert" className="flex items-center gap-2 rounded-control bg-danger-soft px-3.5 py-3 text-[15px] font-semibold text-danger">
+      <Icon name="alert" size={20} className="shrink-0" />
+      <span className="min-w-0 flex-1">{children}</span>
+      {onRetry && (
+        <button type="button" onClick={onRetry} className="shrink-0 font-bold underline">
+          다시 시도
+        </button>
+      )}
+    </p>
+  );
+}
+
+/** 불러오는 동안: 실제 줄과 같은 크기의 회색 덩어리 */
+export function Skeleton({ rows = 3 }: { rows?: number }) {
+  return (
+    <ul aria-busy="true" aria-label="불러오는 중" className="space-y-3">
+      {Array.from({ length: rows }, (_, i) => (
+        <li key={i} className="flex gap-3 rounded-card bg-surface p-3">
+          <span className="bone h-[104px] w-[84px] shrink-0" />
+          <span className="flex min-w-0 flex-1 flex-col gap-2.5 py-1">
+            <span className="bone h-[26px] w-16" />
+            <span className="bone h-4 w-4/5" />
+            <span className="bone h-4 w-3/5" />
+            <span className="bone h-4 w-[44%]" />
+          </span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+/** 입력 묶음: 이름표 → 칸 → 오류 글 → 도움말 */
+export function Field({ label, optional = false, error, help, children }: {
+  label: string; optional?: boolean; error?: string | null; help?: React.ReactNode; children: React.ReactNode;
+}) {
+  return (
+    <label className="block">
+      <span className="mb-1.5 block text-[15px] font-bold">
+        {label}
+        {optional && <span className="font-normal text-sub"> (선택)</span>}
+      </span>
+      {children}
+      {error && (
+        <span role="alert" className="mt-1.5 flex items-center gap-1.5 text-[14px] font-semibold text-danger">
+          <Icon name="alert" size={18} /> {error}
+        </span>
+      )}
+      {help && <span className="mt-1.5 block text-[14px] leading-[1.5] text-sub">{help}</span>}
+    </label>
+  );
+}
+
+/** 화면 바닥의 링크 줄 */
+export function FootLinks() {
+  const link = "inline-flex min-h-11 items-center underline";
+  return (
+    <footer className="flex flex-wrap gap-x-4 px-1 pb-5 pt-1 text-[14px] text-sub">
+      <Link href="/about" className={link}>
+        서비스 안내
+      </Link>
+      <Link href="/report" className={link}>
+        제보·신고
+      </Link>
+    </footer>
+  );
 }

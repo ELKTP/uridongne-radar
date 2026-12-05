@@ -22,6 +22,9 @@
   --color-poster-public: #dde1ea;
   --color-poster-private: #ffe1c7;
   --color-poster-past: #d9dce3;
+  --color-danger: #c0301c;
+  --color-danger-soft: #fdece8;
+  --color-disabled: #6b7088;
 
   /* 예전 이름. 아직 옮기지 않은 화면이 새 색으로 보이게 이어 둔다. */
   --color-paper: #f4f5f7;
@@ -64,8 +67,74 @@ body {
 }
 
 :focus-visible {
-  outline: 2.5px solid var(--color-blue);
+  outline: 3px solid var(--color-blue);
   outline-offset: 2px;
+}
+/* 파란 바탕·먹색 바탕 위에서는 버터색 테두리 */
+.on-dark :focus-visible,
+.on-dark:focus-visible {
+  outline-color: var(--color-butter);
+}
+.pin:focus-visible {
+  outline-offset: 7px;
+}
+
+/* 쓸 수 없는 단추·칩·입력 칸: 모두 같은 모습 */
+button:disabled,
+input:disabled,
+select:disabled,
+textarea:disabled,
+[aria-disabled="true"] {
+  color: var(--color-disabled) !important;
+  background: var(--color-line) !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+  cursor: not-allowed;
+}
+
+/* 입력 칸 */
+.field {
+  width: 100%;
+  height: 48px;
+  padding: 0 14px;
+  font-size: 16px;
+  color: var(--color-ink);
+  background: #fff;
+  border: 1px solid var(--color-input-line);
+  border-radius: 12px;
+}
+textarea.field {
+  height: 116px;
+  padding: 12px 14px;
+  line-height: 1.55;
+}
+select.field {
+  font-weight: 600;
+  appearance: none;
+  padding-right: 42px;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315172B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
+    no-repeat right 14px center / 20px;
+}
+.field-error {
+  border: 1.5px solid var(--color-danger);
+}
+
+/* 불러오는 동안의 뼈대 */
+.bone {
+  background: var(--color-line);
+  border-radius: 8px;
+  animation: bone 1.2s ease-in-out infinite;
+}
+@keyframes bone {
+  50% {
+    opacity: 0.55;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bone {
+    animation: none;
+  }
 }
 
 /* 가로로 미는 줄의 스크롤 막대는 숨긴다 (밀기는 그대로 된다) */
@@ -104,8 +173,9 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  height: 40px;
-  padding: 0 12px 0 4px;
+  position: relative;
+  height: 44px;
+  padding: 0 14px 0 5px;
   font-size: 14px;
   font-weight: 700;
   line-height: 1;
@@ -124,8 +194,8 @@ body {
 .pin-count {
   display: grid;
   place-items: center;
-  min-width: 32px;
-  height: 32px;
+  min-width: 34px;
+  height: 34px;
   padding: 0 6px;
   font-family: var(--font-print);
   font-size: 14px;
@@ -150,7 +220,7 @@ body {
   padding: 0 4px;
 }
 .pin-active {
-  height: 46px;
+  height: 48px;
   color: #fff;
   background: var(--color-blue);
   transform: scale(1.1);
@@ -161,13 +231,48 @@ body {
   box-shadow: none;
 }
 
-/* 내가 고른 관심 스팟: 버터 별 스티커 */
+/* 관심 스팟: 핀의 왼쪽 위 모서리에 버터 별을 걸친다 */
 .pin-star {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  cursor: pointer;
+  position: absolute;
+  left: -9px;
+  top: -12px;
+  width: 24px;
+  height: 24px;
   transform: rotate(8deg);
-  filter: drop-shadow(2px 3px 0 rgb(21 23 43 / 0.2));
+}
+/* 행사가 없는 관심 스팟: 납작한 점선 알약. 그림자·기울임이 없다. 누르는 영역은 44px. */
+.pin-zero {
+  height: 36px;
+  padding: 0 12px 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-meta);
+  border: 1.5px dashed var(--color-input-line);
+  box-shadow: none;
+  transform: none;
+}
+.pin-zero::before {
+  content: "";
+  position: absolute;
+  inset: -5px 0;
+}
+.pin-zero:hover {
+  transform: none;
+}
+.pin-zero .pin-count {
+  min-width: 26px;
+  height: 26px;
+  color: var(--color-sub);
+  background: var(--color-chip);
+}
+.pin-zero .pin-star {
+  left: -8px;
+  top: -10px;
+  width: 20px;
+  height: 20px;
+}
+@media (min-width: 1024px) {
+  .pin-active {
+    height: 52px;
+  }
 }

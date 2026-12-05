@@ -10,7 +10,8 @@ import { isPrivate } from "@/lib/labels";
 import DetailDrawer from "./DetailDrawer";
 import { StarSticker } from "./Icon";
 import ItemRow from "./ItemRow";
-import { Band, Chip, Empty, Poster, mdw } from "./ui";
+import Icon from "./Icon";
+import { Band, Chip, EmptyBox, ErrorBox, Poster, Skeleton, mdw } from "./ui";
 
 const PAGE = 30;
 
@@ -240,9 +241,23 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
               </section>
             ))
           )}
+          {rows === null && !error && (
+            <div className="mt-4">
+              <Skeleton />
+            </div>
+          )}
+          {error && (
+            <div className="mt-4">
+              <ErrorBox title="목록을 불러오지 못했어요" onRetry={() => window.location.reload()}>
+                인터넷 연결을 확인하고 다시 시도해 주세요.
+              </ErrorBox>
+            </div>
+          )}
           {rows?.length === 0 && !error && (
             <div className="mt-4">
-              <Empty>조건에 맞는 항목이 없어요.</Empty>
+              <EmptyBox icon={<Icon name="info" />} title="조건에 맞는 항목이 없어요">
+                범위나 구분을 바꿔 보세요.
+              </EmptyBox>
             </div>
           )}
 

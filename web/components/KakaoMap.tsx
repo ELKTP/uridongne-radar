@@ -107,9 +107,23 @@ export default function KakaoMap({
         }
       }
 
+      const STAR =
+        '<svg class="pin-star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z" fill="#FFD45C" stroke="#15172B" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+      // 관심 스팟이 핀과 같은 자리면 그 핀에 별을 걸치고, 아니면 '행사 없음' 핀을 따로 그린다.
+      const starred = new Set<Cluster>();
+      const lonely: (Star & { x: number; y: number })[] = [];
+      for (const s of stars) {
+        const pt = proj.containerPointFromCoords(new kakao.maps.LatLng(s.lat, s.lng));
+        const near = clusters.find((c) => Math.abs(c.x - pt.x) < MERGE_PX * 1.2 && Math.abs(c.y - pt.y) < MERGE_PX * 0.6);
+        if (near) starred.add(near);
+        else if (!lonely.some((l) => l.id === s.id || (Math.abs(l.x - pt.x) < MERGE_PX * 2 && Math.abs(l.y - pt.y) < MERGE_PX * 0.7)))
+          lonely.push({ ...s, x: pt.x, y: pt.y });
+      }
+
       overlays.current = clusters.map((c) => {
         const name = c.places > 1 ? `${c.name} 외 ${c.places - 1}곳` : c.name;
         const active = c.keys.some((k) => selected.includes(k));
+        const mine = starred.has(c);
         const el = document.createElement("button");
         el.type = "button";
         el.className = [
@@ -125,8 +139,9 @@ export default function KakaoMap({
         badge.textContent = `${c.count}건`;
         const label = document.createElement("span");
         label.textContent = name.length > 9 ? `${name.slice(0, 8)}…` : name;
+        if (mine) el.insertAdjacentHTML("beforeend", STAR);
         el.append(badge, label);
-        const note = c.unconfirmed ? ` (공지 확인불가 ${c.unconfirmed}건 포함)` : "";
+        const note = `${c.unconfirmed ? ` (공지 확인불가 ${c.unconfirmed}건 포함)` : ""}${mine ? ", 관심 스팟" : ""}`;
         el.title = `${name} ${c.count}건${note}`;
         el.setAttribute("aria-label", `${name}, 항목 ${c.count}건${note}`);
         el.addEventListener("click", () => onSelect({ keys: c.keys, name }));
@@ -135,26 +150,31 @@ export default function KakaoMap({
           content: el,
           yAnchor: 0.5,
           clickable: true,
-          zIndex: active ? 10 : 1,
+          zIndex: active ? 10 : 2,
         });
         overlay.setMap(map.current);
         return overlay;
       });
-      for (const s of stars) {
+      for (const s of lonely) {
         const el = document.createElement("button");
         el.type = "button";
-        el.className = "pin-star";
-        el.innerHTML =
-          '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z" fill="#FFD45C" stroke="#15172B" stroke-width="1.5" stroke-linejoin="round"/></svg>';
-        el.title = `관심 스팟: ${s.name}`;
-        el.setAttribute("aria-label", `관심 스팟 ${s.name}`);
+        el.className = "pin pin-zero";
+        el.insertAdjacentHTML("beforeend", STAR);
+        const badge = document.createElement("span");
+        badge.className = "pin-count";
+        badge.textContent = "0";
+        const label = document.createElement("span");
+        label.textContent = s.name.length > 9 ? `${s.name.slice(0, 8)}…` : s.name;
+        el.append(badge, label);
+        el.title = `관심 스팟 ${s.name}: 이 기간에 열리는 행사 없음`;
+        el.setAttribute("aria-label", `관심 스팟 ${s.name}, 이 기간에 열리는 행사 없음`);
         el.addEventListener("click", () => onStar?.(s));
         const overlay = new kakao.maps.CustomOverlay({
           position: new kakao.maps.LatLng(s.lat, s.lng),
           content: el,
-          yAnchor: 1.7,
+          yAnchor: 0.5,
           clickable: true,
-          zIndex: 5,
+          zIndex: 1,
         });
         overlay.setMap(map.current);
         overlays.current.push(overlay);

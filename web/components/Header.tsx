@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
 import Icon, { Logo, type IconName } from "@/components/Icon";
-import { setRegion, useRegion } from "@/lib/region";
+import { MINE, setRegion, useRegion } from "@/lib/region";
 
 // 주 메뉴. PC 는 머리글에, 모바일은 화면 아래에 둔다.
 const MAIN: { href: string; label: string; icon: IconName; on: string }[] = [
@@ -15,45 +16,105 @@ const MAIN: { href: string; label: string; icon: IconName; on: string }[] = [
 const SIDE: { href: string; label: string; icon: IconName }[] = [
   { href: "/benefits", label: "혜택", icon: "gift" },
   { href: "/about", label: "안내", icon: "info" },
-  { href: "/me", label: "내 정보", icon: "user" },
 ];
 
 function isOn(path: string, href: string) {
   return href === "/" ? path === "/" : path.startsWith(href);
 }
 
-function RegionSelect({ className = "" }: { className?: string }) {
-  const router = useRouter();
+/** 머리글의 지역 선택: 단추를 누르면 바로 아래에 목록이 펼쳐진다. */
+function RegionSelect() {
   const view = useRegion();
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const home = view.limited ? view.mine[0] : null;
+  const current = view.options.find((o) => o.id === view.id)?.name.replace(" (시범)", "") ?? (view.all.length ? view.label : "지역");
+
+  useEffect(() => {
+    if (!open) return;
+    const away = (e: PointerEvent) => !box.current?.contains(e.target as Node) && setOpen(false);
+    const key = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("pointerdown", away);
+    window.addEventListener("keydown", key);
+    return () => {
+      window.removeEventListener("pointerdown", away);
+      window.removeEventListener("keydown", key);
+    };
+  }, [open]);
+
   return (
-    <select
-      aria-label="지역 선택"
-      value={view.id}
-      onChange={(e) => (e.target.value === "+" ? router.push("/me") : setRegion(e.target.value))}
-      className={`h-11 min-w-0 rounded-control border border-input-line bg-surface px-2 text-[15px] font-semibold ${className}`}
-    >
-      {!view.options.some((o) => o.id === view.id) && <option value={view.id}>{view.label}</option>}
-      {view.options.map((o) => (
-        <option key={o.id} value={o.id}>
-          {o.name}
-        </option>
-      ))}
-      {view.limited && <option value="+">＋ 관심 지역 추가</option>}
-    </select>
+    <div ref={box} className="relative min-w-0">
+      <button
+        type="button"
+        aria-haspopup="listbox"
+        aria-expanded={open}
+        aria-label={`지역 선택, 지금 ${current}`}
+        onClick={() => setOpen(!open)}
+        className={`flex h-11 max-w-full items-center gap-1.5 rounded-control px-3 text-[16px] font-bold ${
+          open ? "bg-surface shadow-[inset_0_0_0_1.5px_#15172b]" : "bg-chip"
+        }`}
+      >
+        <Icon name="map" size={20} className="shrink-0 text-blue" />
+        <span className="truncate">{current}</span>
+        <Icon name="chevron" size={18} className={`shrink-0 ${open ? "rotate-180" : ""}`} />
+      </button>
+      {open && (
+        <div className="absolute left-0 top-full z-40 mt-1.5 w-[264px] rounded-control bg-surface p-1.5 shadow-hard-soft ring-[1.5px] ring-ink lg:w-[280px]">
+          <ul role="listbox" aria-label="지역" className="max-h-[60vh] overflow-y-auto">
+            {view.options.map((o) => {
+              const on = o.id === view.id;
+              return (
+                <li key={o.id} role="option" aria-selected={on}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setRegion(o.id);
+                      setOpen(false);
+                    }}
+                    className={`flex min-h-12 w-full items-center gap-2 rounded-tag px-3 py-1.5 text-left text-[16px] ${
+                      on ? "bg-blue-soft font-bold text-blue-text" : "font-semibold hover:bg-chip"
+                    }`}
+                  >
+                    <span className="min-w-0 flex-1">
+                      {o.name}
+                      {o.id === MINE && (
+                        <span className="block text-[13px] font-normal text-sub">거주 지역과 관심 지역 {view.mine.length - 1}곳</span>
+                      )}
+                    </span>
+                    {o.id === home && <span className="rounded-tag bg-chip px-1.5 py-0.5 text-[13px] font-semibold text-meta">거주</span>}
+                    {on && <Icon name="check" size={20} />}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+          <Link
+            href={view.limited ? "/me#regions" : "/me"}
+            onClick={() => setOpen(false)}
+            className="mt-1.5 flex h-12 items-center border-t border-line px-3 text-[15px] font-semibold text-meta"
+          >
+            <span className="flex-1">{view.limited ? "관심 지역 바꾸기" : "내 지역 정하기"}</span>
+            <Icon name="arrow" size={18} />
+          </Link>
+        </div>
+      )}
+    </div>
   );
 }
 
 export default function Header() {
   const path = usePathname();
+  const me = isOn(path, "/me");
   return (
-    <header className="z-30 flex shrink-0 items-center gap-2 border-b-[1.5px] border-ink bg-surface px-3 py-2 lg:gap-4 lg:px-6">
-      <Link href="/" className="flex shrink-0 items-center gap-2">
+    <header className="z-30 flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-b-[1.5px] border-ink bg-surface px-3 py-2 md:px-5 lg:gap-x-4 lg:px-6">
+      <Link href="/" className="hidden shrink-0 items-center gap-2 md:flex" aria-label="우리동네레이다 첫 화면">
         <Logo />
-        <span className="hidden font-print text-[19px] font-black tracking-tight min-[430px]:inline lg:text-[22px]">우리동네레이다</span>
+        <span className="font-print text-[20px] font-black tracking-tight lg:text-[22px]">우리동네레이다</span>
       </Link>
-      <RegionSelect className="max-w-[11rem] shrink" />
+      <RegionSelect />
 
-      <nav className="ml-2 hidden items-center gap-1 lg:flex" aria-label="주 메뉴">
+      {/* 태블릿에서는 둘째 줄로 내려간다 */}
+      <nav className="order-last hidden w-full items-center gap-1 md:flex lg:order-none lg:ml-2 lg:w-auto" aria-label="주 메뉴">
         {MAIN.map((n) => {
           const on = isOn(path, n.href);
           return (
@@ -71,7 +132,7 @@ export default function Header() {
         })}
       </nav>
 
-      <nav className="ml-auto flex items-center gap-1" aria-label="보조 메뉴">
+      <nav className="ml-auto flex items-center gap-1.5" aria-label="보조 메뉴">
         {SIDE.map((n) => {
           const on = isOn(path, n.href);
           return (
@@ -79,16 +140,25 @@ export default function Header() {
               key={n.href}
               href={n.href}
               aria-current={on ? "page" : undefined}
-              aria-label={n.label}
-              className={`flex h-11 min-w-11 items-center justify-center gap-1.5 rounded-control px-2 text-[15px] lg:px-3 ${
-                on ? "font-bold text-ink shadow-[inset_0_0_0_1.5px_#15172b]" : "font-semibold text-sub hover:text-blue-text"
+              className={`h-11 items-center rounded-control px-3.5 text-[16px] ${n.href === "/about" ? "hidden md:flex" : "flex"} ${
+                on ? "bg-ink font-bold text-white" : "font-bold text-ink shadow-[inset_0_0_0_1.5px_#15172b] md:font-semibold md:shadow-none md:hover:bg-chip"
               }`}
             >
-              <Icon name={n.icon} size={22} className="lg:hidden" />
-              <span className="hidden lg:inline">{n.label}</span>
+              {n.label}
             </Link>
           );
         })}
+        <Link
+          href="/me"
+          aria-current={me ? "page" : undefined}
+          aria-label="내 정보"
+          className={`flex h-11 min-w-11 items-center justify-center rounded-control bg-chip md:bg-surface md:px-3.5 md:text-[16px] ${
+            me ? "font-bold shadow-[inset_0_0_0_1.5px_#15172b]" : "font-semibold md:shadow-[inset_0_0_0_1px_#8a8fa3]"
+          }`}
+        >
+          <Icon name="user" size={22} className="md:hidden" />
+          <span className="hidden md:inline">내 정보</span>
+        </Link>
       </nav>
     </header>
   );
@@ -100,7 +170,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label="주 메뉴"
-      className="z-30 grid h-[66px] shrink-0 grid-cols-4 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] lg:hidden"
+      className="z-30 grid h-[66px] shrink-0 grid-cols-4 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] md:hidden"
     >
       {MAIN.map((n) => {
         const on = isOn(path, n.href);

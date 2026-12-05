@@ -10,7 +10,7 @@ import { ITEM_COLUMNS, type Item } from "@/lib/types";
 import Icon, { StarSticker } from "./Icon";
 import ItemCard from "./ItemCard";
 import ItemRow from "./ItemRow";
-import { Chip, Empty, Poster, isFree, md, statusOf } from "./ui";
+import { Chip, EmptyBox, ErrorBox, Poster, Skeleton, isFree, md, statusOf } from "./ui";
 import KakaoMap, { type Pin, type PinGroup, type Star } from "./KakaoMap";
 
 const PERIODS: { key: Period; label: string }[] = [
@@ -284,13 +284,17 @@ export default function MapHome() {
         </ul>
       ) : (
         <div className="mt-3">
-          <Empty>
-            {items === null
-              ? "불러오는 중…"
-              : current.kind === "mine"
-                ? "이 기간에는 이 관심 스팟의 소식이 없어요. 시기를 바꿔 보세요."
-                : "이 기간에는 조건에 맞는 소식이 없어요. 시기나 구분을 바꿔 보세요."}
-          </Empty>
+          {error ? (
+            <ErrorBox title="목록을 불러오지 못했어요" onRetry={() => window.location.reload()}>
+              인터넷 연결을 확인하고 다시 시도해 주세요.
+            </ErrorBox>
+          ) : items === null ? (
+            <Skeleton />
+          ) : (
+            <EmptyBox icon={current.kind === "mine" ? <StarSticker /> : <Icon name="map" />} title="이 기간에는 열리는 행사가 없어요">
+              {current.kind === "mine" ? "이 관심 스팟의 소식이 없어요. 시기를 넓혀 보세요." : "시기나 구분을 바꾸면 다가오는 행사를 볼 수 있어요."}
+            </EmptyBox>
+          )}
         </div>
       )}
       {current.kind === "noplace" && (
@@ -344,7 +348,7 @@ export default function MapHome() {
           fallback={fallback}
         />
         {/* 범례: 항상 보인다. 확인 수준은 색이 아니라 점선으로 구별한다. */}
-        <ul className="absolute left-3 top-3 z-10 flex items-center gap-3 rounded-control bg-surface px-3 py-2 text-[14px] font-semibold">
+        <ul className="absolute left-3 right-14 top-3 z-10 flex w-fit flex-wrap items-center gap-x-3 gap-y-1 rounded-control bg-surface px-3 py-2 text-[14px] font-semibold">
           <li className="flex items-center gap-1.5">
             <span className="inline-block h-3.5 w-3.5 rounded-full bg-blue" /> 공공
           </li>
@@ -354,6 +358,16 @@ export default function MapHome() {
           <li className="flex items-center gap-1.5">
             <span className="inline-block h-3.5 w-3.5 rounded-full border-2 border-dashed border-ink" /> 공지 확인불가
           </li>
+          {stars.length > 0 && (
+            <>
+              <li className="flex items-center gap-1">
+                <StarSticker size={16} /> 관심 스팟
+              </li>
+              <li className="flex items-center gap-1.5">
+                <span className="inline-block h-3.5 w-6 rounded-full border-[1.5px] border-dashed border-input-line" /> 행사 없음
+              </li>
+            </>
+          )}
         </ul>
         {/* PC: 지도 위에 떠 있는 상세 카드 */}
         {desktop && open && (

@@ -7,9 +7,9 @@ import { STATE_LABEL, UNKNOWN, isPrivate } from "@/lib/labels";
 import { relevance, usePrefs } from "@/lib/relevance";
 import { supabase } from "@/lib/supabase";
 import type { DetailLine, Item, ItemLink } from "@/lib/types";
-import Icon from "./Icon";
+import Icon, { StarSticker } from "./Icon";
 import ItemActions, { SaveButton } from "./ItemActions";
-import { Badge, ItemBadges, md, statusOf } from "./ui";
+import { ItemBadges, md, statusOf } from "./ui";
 
 const DAYS = ["일", "월", "화", "수", "목", "금", "토"];
 
@@ -85,6 +85,7 @@ export default function ItemCard({ item, onBack }: { item: Item; onBack: () => v
   const isBenefit = item.category === "benefit";
   const unconfirmed = item.verify_level === "unconfirmed";
   const band = isBenefit ? "bg-blue-soft" : isPrivate(item.category) ? "bg-poster-private" : "bg-poster-public";
+  const tone = isBenefit || !isPrivate(item.category) ? "text-blue-text" : "text-apricot-ink";
   const apply = [
     item.apply_start || item.apply_end ? formatRange(item.apply_start, item.apply_end) : null,
     item.apply_method,
@@ -94,7 +95,7 @@ export default function ItemCard({ item, onBack }: { item: Item; onBack: () => v
     <article className="flex h-full flex-col bg-ground">
       <div className="min-h-0 flex-1 overflow-y-auto">
         {/* 포스터 자리: 그림은 싣지 않는다. 종류만 적는다. */}
-        <div className={`relative h-28 ${band}`}>
+        <div className={`relative h-[180px] lg:h-[150px] ${band}`}>
           <button
             type="button"
             onClick={onBack}
@@ -103,35 +104,39 @@ export default function ItemCard({ item, onBack }: { item: Item; onBack: () => v
           >
             <Icon name="back" />
           </button>
-          <p className="grid h-20 place-items-center text-[14px] font-bold text-meta">
-            {item.subtype ?? (isBenefit ? "혜택" : "행사")}
+          <p className={`grid h-[148px] place-items-center px-16 text-center text-[28px] font-extrabold leading-tight lg:h-[118px] lg:text-[26px] ${tone}`}>
+            {(item.subtype ?? "").split(/[\/·,\s(]/)[0].slice(0, 8) || (isBenefit ? "혜택" : "행사")}
           </p>
         </div>
 
         <div className="-mt-8 space-y-3 px-3 pb-4">
-          <section
-            className={`relative rounded-card bg-surface p-4 ${
-              unconfirmed ? "outline-dashed outline-[1.5px] -outline-offset-1 outline-ink" : ""
-            }`}
-          >
+          <section className="relative rounded-card bg-surface p-4">
             <ItemBadges item={item} status={statusOf(item)} />
             <h2 className="mt-2 text-[22px] font-extrabold leading-[1.3] tracking-[-0.5px] lg:text-[23px]">{item.title}</h2>
-            <p className="mt-1.5 text-[14px] text-meta">
-              {unconfirmed
-                ? `공지 확인불가 = 주최 측 공지는 찾지 못했고, 여러 곳의 언급 ${item.mention_count}건을 근거로 실었어요`
-                : "✓ 공지확인 = 주최 측 공지나 공공기관 등록 정보와 일시·장소를 대조했어요"}
-              {item.state !== "active" && ` · 상태: ${STATE_LABEL[item.state]}`}
-            </p>
+            {unconfirmed ? (
+              // 점선 = 아직 확정되지 않았다는 뜻. 색이 아니라 테두리와 문구로 알린다.
+              <p className="mt-3 flex items-start gap-2 rounded-control border-[1.5px] border-dashed border-ink px-3 py-2.5 text-[15px] font-semibold leading-[1.5]">
+                <Icon name="info" size={20} className="mt-0.5 shrink-0" />
+                <span>
+                  여러 곳에서 언급됐지만 주최 측 공지를 찾지 못했어요
+                  <span className="block font-normal text-meta">언급 {item.mention_count}건을 근거로 실었어요. 일시·장소가 바뀔 수 있어요.</span>
+                </span>
+              </p>
+            ) : (
+              <p className="mt-1.5 text-[14px] leading-[1.5] text-meta">✓ 공지확인 = 주최 측 공지나 공공기관 등록 정보와 일시·장소를 대조했어요</p>
+            )}
+            {item.state !== "active" && <p className="mt-1 text-[14px] text-meta">상태: {STATE_LABEL[item.state]}</p>}
             {item.caution && (
               <p className="mt-3 rounded-control bg-butter px-3 py-2 text-[15px] font-semibold text-butter-ink">{item.caution}</p>
             )}
             {reasons.length > 0 && (
-              <p className="mt-3 flex flex-wrap items-center gap-1.5 text-[14px] text-meta">
-                나와의 관련
+              <p className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-line pt-3">
+                <span className="mr-0.5 text-[14px] font-bold text-meta">나와의 관련</span>
                 {reasons.map((r) => (
-                  <Badge key={r} tone="mine">
-                    ★ {r}
-                  </Badge>
+                  <span key={r} className="inline-flex h-[26px] items-center gap-1 rounded-tag bg-chip px-2 text-[14px] font-bold">
+                    {r.startsWith("관심 스팟") && <StarSticker size={16} />}
+                    {r}
+                  </span>
                 ))}
               </p>
             )}
@@ -152,6 +157,7 @@ export default function ItemCard({ item, onBack }: { item: Item; onBack: () => v
                 </>
               )}
               <Row label={isBenefit ? "지원" : "비용"}>{orUnknown(item.cost_text)}</Row>
+              <Row label="주최">{orUnknown(item.organizer)}</Row>
               <Row label="대상">
                 {/* 대상 요건은 원문 인용으로 보인다. 자격을 판정하지 않는다. */}
                 {item.target_text ? (
@@ -160,12 +166,29 @@ export default function ItemCard({ item, onBack }: { item: Item; onBack: () => v
                   orUnknown(null)
                 )}
               </Row>
-              <Row label="신청">{apply.length ? apply.join("\n") : orUnknown(null)}</Row>
+              <Row label="신청">
+                {apply.length ? (
+                  <>
+                    {apply[0]}
+                    {apply[1] && <span className="block font-normal text-meta">{apply[1]}</span>}
+                  </>
+                ) : (
+                  orUnknown(null)
+                )}
+              </Row>
               {isBenefit && item.place_text && <Row label="접수">{item.place_text}</Row>}
-              <Row label="주최">{orUnknown(item.organizer)}</Row>
               <Row label="문의">{orUnknown(item.contact)}</Row>
             </dl>
           </section>
+
+          {!isBenefit && (
+            <section className="rounded-card bg-surface p-4">
+              <h3 className="mb-2.5 flex items-center gap-2 text-[16px] font-bold">
+                <Icon name="calendar" size={20} /> 캘린더로 내보내기
+              </h3>
+              <ItemActions item={item} />
+            </section>
+          )}
 
           <section className="rounded-card bg-surface p-4">
             <h3 className="text-[17px] font-bold">상세 내용</h3>
@@ -180,12 +203,6 @@ export default function ItemCard({ item, onBack }: { item: Item; onBack: () => v
             )}
           </section>
 
-          {!isBenefit && (
-            <section className="rounded-card bg-surface p-4">
-              <h3 className="mb-2 text-[17px] font-bold">내 캘린더에 넣기</h3>
-              <ItemActions item={item} />
-            </section>
-          )}
 
           <section className="px-1 text-[14px] text-meta">
             <p className="font-bold text-ink">참여 전 원문을 확인하세요</p>
@@ -198,6 +215,7 @@ export default function ItemCard({ item, onBack }: { item: Item; onBack: () => v
                 틀린 정보 신고
               </Link>
             </p>
+            {!latest && <p className="mt-1">원문 주소: 확인되지 않음</p>}
             {!isBenefit && (
               <p className="mt-1">
                 포스터: {item.poster_status === "missing" ? "미확인" : "원문에서 볼 수 있어요"}
@@ -221,22 +239,24 @@ export default function ItemCard({ item, onBack }: { item: Item; onBack: () => v
         </div>
       </div>
 
-      <div className="flex shrink-0 gap-2 border-t border-line bg-surface p-3">
-        <SaveButton item={item} className="h-[52px]" />
-        {latest ? (
-          <a
-            href={latest.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="press flex h-[52px] flex-1 items-center justify-center gap-2 rounded-control bg-blue text-[16px] font-bold text-white shadow-[inset_0_0_0_1.5px_#15172b,3px_3px_0_#15172b]"
-          >
-            {unconfirmed ? "근거 원문 보기" : "원문 공지 보기"} <Icon name="arrow" size={20} />
-          </a>
-        ) : (
-          <span className="flex h-[52px] flex-1 items-center justify-center rounded-control bg-chip text-[16px] font-bold text-sub">
-            원문 확인 불가
-          </span>
-        )}
+      <div className="relative flex shrink-0 gap-2 border-t border-line bg-surface p-3">
+        <SaveButton item={item} className={`h-[52px] ${latest ? "" : "flex-1"}`} />
+        {latest &&
+          (unconfirmed ? (
+            // 주최 측 공지가 없으므로 주 단추 모양을 쓰지 않는다.
+            <a href={latest.url} target="_blank" rel="noopener noreferrer" className="flex h-[52px] flex-1 items-center justify-center gap-2 rounded-control bg-surface text-[16px] font-bold shadow-[inset_0_0_0_1.5px_#15172b]">
+              언급된 글 보기 <Icon name="arrow" size={20} />
+            </a>
+          ) : (
+            <a
+              href={latest.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="press flex h-[52px] flex-1 items-center justify-center gap-2 rounded-control bg-blue text-[16px] font-bold text-white shadow-[inset_0_0_0_1.5px_#15172b,3px_3px_0_#15172b]"
+            >
+              원문 공지 보기 <Icon name="arrow" size={20} />
+            </a>
+          ))}
       </div>
     </article>
   );

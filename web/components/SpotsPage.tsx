@@ -5,12 +5,13 @@ import { useEffect, useMemo, useState } from "react";
 import { useUser } from "@/lib/auth";
 import { addDays, todayKST } from "@/lib/dates";
 import { useRegion } from "@/lib/region";
-import { atSpot, usePrefs } from "@/lib/relevance";
+import { atSpot, refreshPrefs, usePrefs } from "@/lib/relevance";
 import { supabase } from "@/lib/supabase";
 import { ITEM_COLUMNS, type Item } from "@/lib/types";
 import DetailDrawer from "./DetailDrawer";
-import { StarSticker } from "./Icon";
-import { Badge, Band, Empty, Poster, isFree, mdw } from "./ui";
+import Icon, { StarSticker } from "./Icon";
+import SpotAdd from "./SpotAdd";
+import { Badge, Band, EmptyBox, ErrorLine, Poster, Skeleton, isFree, mdw } from "./ui";
 
 function Count({ label, n, hot = false }: { label: string; n: number; hot?: boolean }) {
   return (
@@ -29,6 +30,26 @@ export default function SpotsPage() {
   const today = todayKST();
   const [items, setItems] = useState<Item[] | null>(null);
   const [open, setOpen] = useState<Item | null>(null);
+  const [adding, setAdding] = useState(false);
+  const [fail, setFail] = useState("");
+  const regions = view.all.filter((r) => (view.mine.length ? view.mine : view.ids).includes(r.id));
+
+  async function remove(id: string) {
+    if (!user) return;
+    const { error } = await supabase().from("user_spot").delete().eq("user_id", user.id).eq("spot_id", id);
+    setFail(error ? "관심 스팟에서 빼지 못했어요. 잠시 뒤 다시 눌러 주세요." : "");
+    if (!error) refreshPrefs();
+  }
+  const addButton = (look: string) =>
+    user ? (
+      <button type="button" onClick={() => setAdding(true)} className={look}>
+        <Icon name="plus" size={18} /> 장소 추가
+      </button>
+    ) : (
+      <Link href="/me" className={look}>
+        로그인하고 고르기
+      </Link>
+    );
   const spots = prefs?.spots;
   const has = Boolean(spots?.length);
 
@@ -78,39 +99,41 @@ export default function SpotsPage() {
             </span>
           }
         >
-          <Link href="/me#spots" className="inline-flex h-11 items-center rounded-control bg-surface px-4 text-[16px] font-bold text-ink">
-            장소 추가
-          </Link>
+          <span className="on-dark">{addButton("inline-flex h-11 items-center gap-1.5 rounded-control bg-surface px-4 text-[16px] font-bold text-ink")}</span>
         </Band>
 
         <div className="mx-auto max-w-[1200px] px-4 py-4 lg:px-8 lg:py-6">
+          {fail && (
+            <div className="mb-3">
+              <ErrorLine>{fail}</ErrorLine>
+            </div>
+          )}
           {user === undefined ? (
-            <Empty>불러오는 중…</Empty>
-          ) : !user ? (
-            <Empty>
-              자주 가는 장소를 관심 스팟으로 골라 두면, 그곳의 행사만 모아 볼 수 있어요.
-              <br />
-              <Link href="/me" className="mt-3 inline-flex h-11 items-center rounded-control bg-ink px-4 font-bold text-white">
-                로그인하고 고르기
-              </Link>
-            </Empty>
-          ) : !has ? (
-            <Empty>
-              아직 고른 관심 스팟이 없어요.
-              <br />
-              <Link href="/me#spots" className="mt-3 inline-flex h-11 items-center rounded-control bg-ink px-4 font-bold text-white">
-                장소 찾아서 추가하기
-              </Link>
-            </Empty>
+            <Skeleton rows={2} />
+          ) : !user || !has ? (
+            <EmptyBox
+              icon={<StarSticker />}
+              title="관심 스팟이 아직 없어요"
+              action={addButton("press inline-flex h-12 items-center gap-1.5 rounded-control bg-blue px-4 text-[16px] font-bold text-white shadow-[inset_0_0_0_1.5px_#15172b]")}
+            >
+              자주 가는 장소를 넣어 두면 그곳의 새 행사를 모아 보여 줘요.
+            </EmptyBox>
           ) : (
             <ul className="grid gap-4 lg:grid-cols-2">
               {cards.map(({ spot, now, next, past, lead, upcoming }) => (
                 <li key={spot.id} className="rounded-card bg-surface p-3.5">
                   <div className="flex items-start gap-2">
                     <h2 className="min-w-0 flex-1 font-print text-[22px] font-extrabold leading-[1.2]">{spot.name}</h2>
-                    <span className="inline-flex h-9 shrink-0 items-center gap-1 rounded-control px-2.5 text-[14px] font-bold shadow-[inset_0_0_0_1px_#8a8fa3]">
+                    <button
+                      type="button"
+                      aria-pressed
+                      aria-label={`${spot.name}, 관심 스팟 해제`}
+                      title="누르면 관심 스팟에서 빠져요"
+                      onClick={() => remove(spot.id)}
+                      className="inline-flex h-11 shrink-0 items-center gap-1 rounded-control px-2.5 text-[14px] font-bold shadow-[inset_0_0_0_1px_#8a8fa3]"
+                    >
                       <StarSticker size={18} /> 관심
-                    </span>
+                    </button>
                   </div>
                   <div className="mt-3 grid grid-cols-3 gap-2">
                     <Count label="진행 중" n={now.length} hot={now.length > 0} />
@@ -118,7 +141,7 @@ export default function SpotsPage() {
                     <Count label="최근 종료" n={past.length} />
                   </div>
                   {items === null ? (
-                    <p className="mt-3 text-[15px] text-meta">불러오는 중…</p>
+                    <span className="bone mt-3 block h-[60px]" />
                   ) : lead ? (
                     <button type="button" onClick={() => setOpen(lead)} className="mt-3 flex w-full items-center gap-3 text-left">
                       <Poster item={lead} className="h-[60px] w-[60px]" />
@@ -167,6 +190,7 @@ export default function SpotsPage() {
         </div>
       </div>
       <DetailDrawer item={open} onClose={() => setOpen(null)} />
+      {adding && user && <SpotAdd userId={user.id} regions={regions} onClose={() => setAdding(false)} />}
     </div>
   );
 }

@@ -1,14 +1,17 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
+import { formatDateTime } from "@/lib/dates";
 import { supabase } from "@/lib/supabase";
+import { BTN_LINE, BTN_PRIMARY, BTN_QUIET, ErrorLine, Field } from "./ui";
 
 const KINDS = [
-  { key: "missing_event", label: "빠진 행사 알려주기", table: "report" },
-  { key: "wrong_info", label: "틀린 정보 신고", table: "report" },
-  { key: "correction", label: "주최 측: 정정 요청", table: "organizer_request" },
-  { key: "official_url", label: "주최 측: 공식 공지 주소 등록", table: "organizer_request" },
-  { key: "takedown", label: "주최 측: 게시 중단 요청", table: "organizer_request" },
+  { key: "missing_event", label: "제보", note: "빠진 행사·혜택을 알려요", table: "report" },
+  { key: "wrong_info", label: "틀린 정보 신고", note: "날짜·장소 등이 달라요", table: "report" },
+  { key: "correction", label: "정정 요청", note: "주최 측", table: "organizer_request" },
+  { key: "official_url", label: "공식 공지 등록", note: "주최 측", table: "organizer_request" },
+  { key: "takedown", label: "게시 중단 요청", note: "주최 측", table: "organizer_request" },
 ] as const;
 type KindKey = (typeof KINDS)[number]["key"];
 
@@ -22,14 +25,14 @@ export default function ReportForm() {
   const paramItem = params.get("item");
   const itemId = paramItem && UUID.test(paramItem) ? paramItem : null;
 
-  const [kind, setKind] = useState<KindKey>(
-    KINDS.some((x) => x.key === paramKind) ? (paramKind as KindKey) : "missing_event",
-  );
-  const [itemTitle, setItemTitle] = useState<string | null>(null);
+  const [kind, setKind] = useState<KindKey>(KINDS.some((x) => x.key === paramKind) ? (paramKind as KindKey) : "missing_event");
+  const [name, setName] = useState("");
   const [url, setUrl] = useState("");
   const [body, setBody] = useState("");
   const [contact, setContact] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [errors, setErrors] = useState<{ body?: string; url?: string; contact?: string }>({});
+  const [sentAt, setSentAt] = useState("");
 
   useEffect(() => {
     if (!itemId) return;
@@ -38,7 +41,7 @@ export default function ReportForm() {
       .select("title")
       .eq("id", itemId)
       .maybeSingle()
-      .then(({ data }) => setItemTitle(data?.title ?? null));
+      .then(({ data }) => data?.title && setName(data.title));
   }, [itemId]);
 
   const meta = KINDS.find((k) => k.key === kind)!;
@@ -47,111 +50,126 @@ export default function ReportForm() {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    const found = {
+      body: !needsUrl && !body.trim() ? "내용을 적어 주세요" : undefined,
+      url: needsUrl && !/^https?:\/\/\S+\.\S+/.test(url.trim()) ? "https:// 로 시작하는 주소를 적어 주세요" : undefined,
+      contact: isOrganizer && !contact.trim() ? "결과를 알릴 연락처를 적어 주세요" : undefined,
+    };
+    setErrors(found);
+    if (found.body || found.url || found.contact) return;
     setStatus("sending");
-    const text = [url.trim() ? `주소: ${url.trim()}` : "", body.trim()].filter(Boolean).join("\n");
+    // 항목과 이어지지 않은 제보는 적어 준 이름을 내용 앞에 붙인다.
+    const text = [name.trim() && !itemId ? `이름: ${name.trim()}` : "", body.trim()].filter(Boolean).join("\n");
     const row: Record<string, string | null> = isOrganizer
-      ? { item_id: itemId, kind, contact: contact.trim(), body: text }
-      : { item_id: itemId, kind, url: url.trim() || null, body: body.trim() || null };
+      ? { item_id: itemId, kind, contact: contact.trim(), body: [url.trim() ? `주소: ${url.trim()}` : "", text].filter(Boolean).join("\n") }
+      : { item_id: itemId, kind, url: url.trim() || null, body: text || null };
     const { error } = await supabase().from(meta.table).insert(row);
+    setSentAt(new Date().toISOString());
     setStatus(error ? "error" : "done");
+  }
+
+  function again() {
+    setBody("");
+    setUrl("");
+    setStatus("idle");
   }
 
   if (status === "done") {
     return (
-      <div className="rounded-lg border border-line bg-surface p-5">
-        <p className="font-semibold">접수했습니다.</p>
-        <p className="mt-1 text-sm text-muted">
+      <div className="rounded-card bg-surface p-5">
+        <span className="inline-flex h-11 -rotate-6 items-center rounded-cell bg-butter px-3 font-print text-[22px] font-extrabold shadow-[inset_0_0_0_2px_#15172b]">접수</span>
+        <h2 className="mt-4 text-[22px] font-extrabold">{kind === "missing_event" ? "제보를 보냈어요" : kind === "wrong_info" ? "신고를 보냈어요" : "요청을 보냈어요"}</h2>
+        <p className="mt-1.5 text-[16px] leading-[1.6] text-meta">
           {isOrganizer
-            ? "접수 후 24시간 안에 처리하고, 남기신 연락처로 결과를 알려 드립니다."
-            : "운영자가 원문을 다시 확인합니다. 틀린 정보는 24시간 안에 고칩니다."}
+            ? "접수 후 24시간 안에 처리하고, 남기신 연락처로 결과를 알려 드려요."
+            : "운영자가 원문을 다시 확인해요. 틀린 정보는 24시간 안에 고쳐요."}
         </p>
+        <dl className="mt-4 space-y-1 rounded-control bg-chip p-3.5 text-[15px]">
+          {(
+            [
+              ["종류", isOrganizer ? `주최 측 ${meta.label}` : meta.label],
+              ["대상", name.trim() || "적지 않음"],
+              ["보낸 때", formatDateTime(sentAt)],
+            ] as const
+          ).map(([k, v]) => (
+            <div key={k} className="grid grid-cols-[4.5rem_1fr] gap-2">
+              <dt className="text-sub">{k}</dt>
+              <dd className="font-semibold">{v}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-4 grid grid-cols-2 gap-2">
+          <Link href="/" className={BTN_LINE}>
+            지도로 돌아가기
+          </Link>
+          <button type="button" onClick={again} className={BTN_QUIET}>
+            하나 더 보내기
+          </button>
+        </div>
       </div>
     );
   }
 
-  const field = "mt-1 w-full rounded-md border border-line bg-surface px-3 py-2 text-sm";
+  const radio = (k: (typeof KINDS)[number], small = false) => {
+    const on = kind === k.key;
+    return (
+      <label
+        key={k.key}
+        className={`flex cursor-pointer gap-2.5 rounded-control p-3 has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue ${
+          on ? "bg-blue-soft shadow-[inset_0_0_0_1.5px_#15172b]" : "bg-surface shadow-[inset_0_0_0_1px_#8a8fa3]"
+        }`}
+      >
+        <input type="radio" name="kind" value={k.key} checked={on} onChange={() => setKind(k.key)} className="sr-only" />
+        <span aria-hidden="true" className={`mt-0.5 h-5 w-5 shrink-0 rounded-full bg-surface ${on ? "shadow-[inset_0_0_0_6px_#1d63ee]" : "shadow-[inset_0_0_0_1.5px_#8a8fa3]"}`} />
+        <span className="min-w-0">
+          <span className={`block font-bold ${small ? "text-[15px]" : "text-[16px]"}`}>{k.label}</span>
+          {!small && <span className="block text-[14px] leading-[1.45] text-meta">{k.note}</span>}
+        </span>
+      </label>
+    );
+  };
 
   return (
-    <form onSubmit={submit} className="space-y-4 rounded-lg border border-line bg-surface p-5">
-      <label className="block text-sm font-semibold">
-        무엇을 알려 주시나요?
-        <select value={kind} onChange={(e) => setKind(e.target.value as KindKey)} className={field}>
-          {KINDS.map((k) => (
-            <option key={k.key} value={k.key}>
-              {k.label}
-            </option>
-          ))}
-        </select>
-      </label>
+    <form onSubmit={submit} noValidate className="space-y-4 rounded-card bg-surface p-4 lg:p-5">
+      <fieldset>
+        <legend className="mb-1.5 text-[15px] font-bold">종류</legend>
+        <div className="grid grid-cols-2 gap-2">{KINDS.slice(0, 2).map((k) => radio(k))}</div>
+        <p className="mb-1.5 mt-3 text-[14px] text-sub">주최 측이신가요?</p>
+        <div className="grid gap-2 sm:grid-cols-3">{KINDS.slice(2).map((k) => radio(k, true))}</div>
+      </fieldset>
 
-      {itemId && (
-        <p className="rounded-md bg-paper px-3 py-2 text-sm">
-          대상 항목: {itemTitle ?? "불러오는 중…"}
-        </p>
-      )}
+      <Field label="행사·혜택 이름" optional={!itemId}>
+        <input value={name} onChange={(e) => setName(e.target.value)} readOnly={Boolean(itemId)} maxLength={100} className={`field ${itemId ? "bg-chip" : ""}`} />
+      </Field>
 
-      <label className="block text-sm font-semibold">
-        원문 주소 {needsUrl ? "" : "(있으면)"}
-        <input
-          type="url"
-          value={url}
-          onChange={(e) => setUrl(e.target.value)}
-          required={needsUrl}
-          placeholder="https://"
-          className={field}
-        />
-        {kind === "missing_event" && (
-          <span className="mt-1 block text-xs font-normal text-muted">
-            주최 측 공지나 안내 글의 주소를 적어 주세요. 주소가 없는 제보는 근거 없는 언급으로
-            다룹니다.
-          </span>
-        )}
-      </label>
-
-      <label className="block text-sm font-semibold">
-        내용
+      <Field label={kind === "missing_event" ? "어떤 행사·혜택인가요" : kind === "wrong_info" ? "무엇이 다른가요" : "요청 내용"} optional={needsUrl} error={errors.body}>
         <textarea
           value={body}
           onChange={(e) => setBody(e.target.value)}
-          required={!needsUrl}
-          rows={4}
           maxLength={2000}
-          placeholder={
-            kind === "wrong_info" ? "어디가 어떻게 다른지 적어 주세요. “다녀왔는데 달랐다”도 받습니다." : ""
-          }
-          className={field}
+          placeholder={kind === "wrong_info" ? "예) 종료 시간이 21시가 아니라 22시예요. “다녀왔는데 달랐다”도 받아요." : ""}
+          className={`field ${errors.body ? "field-error" : ""}`}
         />
-      </label>
+      </Field>
+
+      <Field
+        label="근거가 되는 주소"
+        optional={!needsUrl}
+        error={errors.url}
+        help={kind === "missing_event" ? "주최 측 공지나 안내 글의 주소를 적어 주세요. 주소가 없는 제보는 싣기 어려워요." : "주최 측 공지 주소가 있으면 확인이 빨라요."}
+      >
+        <input type="url" inputMode="url" value={url} onChange={(e) => setUrl(e.target.value)} placeholder="https://" className={`field ${errors.url ? "field-error" : ""}`} />
+      </Field>
 
       {isOrganizer && (
-        <label className="block text-sm font-semibold">
-          연락처 (기관 전화나 이메일)
-          <input
-            value={contact}
-            onChange={(e) => setContact(e.target.value)}
-            required
-            maxLength={200}
-            className={field}
-          />
-          <span className="mt-1 block text-xs font-normal text-muted">
-            처리 결과를 알리는 데만 쓰고, 화면에 공개하지 않습니다.
-          </span>
-        </label>
+        <Field label="연락처 (기관 전화나 이메일)" error={errors.contact} help="처리 결과를 알리는 데만 쓰고, 화면에 공개하지 않아요.">
+          <input value={contact} onChange={(e) => setContact(e.target.value)} maxLength={200} className={`field ${errors.contact ? "field-error" : ""}`} />
+        </Field>
       )}
 
-      <p className="text-xs text-muted">
-        주민등록번호, 계좌번호, 다른 사람의 개인정보는 적지 마세요.
-      </p>
-
-      {status === "error" && (
-        <p className="text-sm text-private">접수하지 못했습니다. 잠시 뒤 다시 시도해 주세요.</p>
-      )}
-
-      <button
-        type="submit"
-        disabled={status === "sending"}
-        className="rounded-md bg-ink px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
-      >
+      <p className="text-[14px] leading-[1.5] text-sub">주민등록번호, 계좌번호, 다른 사람의 개인정보는 적지 마세요.</p>
+      {status === "error" && <ErrorLine>보내지 못했어요. 잠시 뒤 다시 눌러 주세요.</ErrorLine>}
+      <button type="submit" disabled={status === "sending"} className={`${BTN_PRIMARY} w-full`}>
         {status === "sending" ? "보내는 중…" : "보내기"}
       </button>
     </form>

@@ -8,7 +8,7 @@ import { useRegion } from "@/lib/region";
 import { supabase } from "@/lib/supabase";
 import { ITEM_COLUMNS, type Item } from "@/lib/types";
 import DetailDrawer from "./DetailDrawer";
-import { Band, Chip, Empty, Poster, isFree, mdw } from "./ui";
+import { Band, Chip, ErrorBox, Poster, Skeleton, isFree, mdw } from "./ui";
 
 const DAYS = ["월", "화", "수", "목", "금", "토", "일"];
 const SHOW = 6; // 하루에 먼저 보이는 건수
@@ -193,8 +193,12 @@ export default function WeekCalendar() {
             })}
           </div>
           <div className="space-y-3 px-4 py-4">
-            {failed && <Empty>목록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</Empty>}
-            {items === null && <Empty>불러오는 중…</Empty>}
+            {failed && (
+              <ErrorBox title="목록을 불러오지 못했어요" onRetry={() => window.location.reload()}>
+                인터넷 연결을 확인하고 다시 시도해 주세요.
+              </ErrorBox>
+            )}
+            {items === null && !failed && <Skeleton />}
             <h2 className="text-[18px] font-bold">
               {day === today ? "오늘 " : day === addDays(today, 1) ? "내일 " : ""}
               {mdw(day)} · {byDay.get(day)?.length ?? 0}건
@@ -205,7 +209,11 @@ export default function WeekCalendar() {
 
         {/* PC: 요일 7칸 */}
         <div className="hidden overflow-x-auto px-8 py-6 lg:block">
-          {failed && <Empty>목록을 불러오지 못했어요. 잠시 뒤 다시 열어 주세요.</Empty>}
+          {failed && (
+              <ErrorBox title="목록을 불러오지 못했어요" onRetry={() => window.location.reload()}>
+                인터넷 연결을 확인하고 다시 시도해 주세요.
+              </ErrorBox>
+            )}
           <div className="grid min-w-[1120px] grid-cols-7 gap-3">
             {week.map((d, i) => {
               const isToday = d === today;
