@@ -1,0 +1,112 @@
+# 서울 도봉구 — spot 과 공식 채널 (2026-12-05 조사)
+# 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: seoul-dobong
+
+spots:
+  - id: dobong-changpowon
+    name: "서울창포원"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: ["창포원", "도봉 서울창포원"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: dobong-dobongsan
+    name: "도봉산 입구"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: ["도봉산", "도봉산역", "도봉산 만남의광장"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: dobong-ssangridan
+    name: "쌍리단길"
+    type: 거리
+    grade: 하
+    status: active
+    aliases: ["쌍문동 쌍리단길", "쌍문역"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: dobong-banghakcheon
+    name: "방학천 문화예술거리"
+    type: 거리
+    grade: 하
+    status: active
+    aliases: ["방학천", "방예리"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+promote:
+  - {name: "둘리뮤지엄", grade: 중}
+  - {name: "서울시립 사진미술관", grade: 중}
+  - {name: "씨드큐브 창동", grade: 중}
+  - {name: "평화문화진지", grade: 중}
+
+sources:
+  - id: dobong-gu
+    group: 자치단체
+    org: "도봉구청"
+    name: "구청 누리집 (공지·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: never
+    robots_status: disallowed
+    notes: "후보 주소 https://www.dobong.go.kr/ 는 미확인(2026-12-05). robots.txt 가 불허해 열지 않았다. 자동 수집하지 않는다. 사람이 확인해 주소를 채울 것."
+
+  - id: dobong-culture-foundation
+    group: 문화재단·시설
+    org: "도봉문화재단"
+    name: "재단 누리집 (공연·행사)"
+    url: https://www.dbfac.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '도봉문화재단'."
+
+  - id: dobong-library
+    group: 도서관
+    org: "도봉구 통합도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: https://www.unilib.dobong.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '도봉구통합도서관'."
+
+  - id: dobong-dooly
+    group: 문화재단·시설
+    org: "둘리뮤지엄"
+    name: "누리집 (전시·체험)"
+    url: https://www.doolymuseum.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '둘리뮤지엄'."

@@ -1,0 +1,117 @@
+# 서울 중랑구 — spot 과 공식 채널 (2026-12-05 조사)
+# 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: seoul-jungnang
+
+spots:
+  - id: jungnang-rose-park
+    name: "중랑장미공원"
+    type: 공원
+    grade: 상
+    status: active
+    aliases: ["중랑천 장미터널", "중랑 서울장미축제", "중화체육공원"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: jungnang-mangu-park
+    name: "망우역사문화공원"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: ["망우리공원", "망우산", "중랑망우공간"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: jungnang-yongma-fall
+    name: "용마폭포공원"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: ["용마폭포", "용마산"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: jungnang-camping
+    name: "중랑캠핑숲"
+    type: 공원
+    grade: 하
+    status: active
+    aliases: ["중랑 캠핑숲", "중랑가족캠핑장"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: jungnang-onggi-park
+    name: "봉화산 옹기테마공원"
+    type: 공원
+    grade: 하
+    status: active
+    aliases: ["옹기테마공원", "봉화산"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: jungnang-sangbong
+    name: "상봉역 일대"
+    type: 상권
+    grade: 하
+    status: active
+    aliases: ["상봉동", "상봉터미널", "망우역"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+promote:
+  - {name: "용마랜드", grade: 중}
+
+sources:
+  - id: jungnang-gu
+    group: 자치단체
+    org: "중랑구청"
+    name: "구청 누리집 (공지·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://www.jungnang.go.kr/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+
+  - id: jungnang-culture-foundation
+    group: 문화재단·시설
+    org: "중랑문화재단"
+    name: "재단 누리집 (공연·행사)"
+    url: https://www.jnfac.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '중랑문화재단'."
+
+  - id: jungnang-library
+    group: 도서관
+    org: "중랑구립도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: never
+    robots_status: disallowed
+    notes: "후보 주소 https://www.jungnanglib.seoul.kr/ 는 미확인(2026-12-05). robots.txt 가 불허해 열지 않았다. 자동 수집하지 않는다. 사람이 확인해 주소를 채울 것."

@@ -1,0 +1,149 @@
+# 서울 성북구 — spot 과 공식 채널 (2026-12-05 조사)
+# 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: seoul-seongbuk
+
+spots:
+  - id: seongbuk-seongbukdong
+    name: "성북동길"
+    type: 거리
+    grade: 중
+    status: active
+    aliases: ["성북동", "성북동 문화재 야행", "성북동 한양도성"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: seongbuk-seongbukcheon
+    name: "성북천"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: ["성북천 분수마루", "성북천 벚꽃길"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: seongbuk-jeongneung
+    name: "정릉"
+    type: 문화시설
+    grade: 중
+    status: active
+    aliases: ["서울 정릉", "정릉 숲길"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: seongbuk-sungshin-rodeo
+    name: "성신여대 로데오거리"
+    type: 거리
+    grade: 중
+    status: active
+    aliases: ["성신여대입구", "성신여대 하나로거리", "돈암동 성신여대"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: seongbuk-gilsangsa
+    name: "길상사"
+    type: 문화시설
+    grade: 하
+    status: active
+    aliases: ["성북동 길상사"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: seongbuk-anam
+    name: "안암동 고려대 앞"
+    type: 거리
+    grade: 하
+    status: active
+    aliases: ["안암역", "안암오거리", "고대 앞 참살이길"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+promote:
+  - {name: "간송미술관", grade: 중}
+  - {name: "성북구립미술관", grade: 중}
+  - {name: "삼청각", grade: 중}
+  - {name: "성북선잠박물관", grade: 중}
+  - {name: "서울연극창작센터", grade: 중}
+
+sources:
+  - id: seongbuk-gu
+    group: 자치단체
+    org: "성북구청"
+    name: "구청 누리집 (공지·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: later
+    robots_status: allowed
+    notes: "후보 주소 https://www.sb.go.kr/ 는 미확인(2026-12-05). 화면 제목을 읽지 못했다. 사람이 확인해 주소를 채울 것."
+
+  - id: seongbuk-culture-foundation
+    group: 문화재단·시설
+    org: "성북문화재단"
+    name: "재단 누리집 (공연·전시·행사)"
+    url: https://www.sbculture.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '성북문화재단'."
+
+  - id: seongbuk-library
+    group: 도서관
+    org: "성북구립도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: https://www.sblib.seoul.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '통합도서관 : 성북구립도서관'."
+
+  - id: seongbuk-museum-of-art
+    group: 문화재단·시설
+    org: "성북구립미술관"
+    name: "누리집 (전시·교육)"
+    url: https://sma.sbculture.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '성북구립미술관'."
+
+  - id: seongbuk-kansong
+    group: 민간 주체
+    org: "간송미술관"
+    name: "누리집 (전시)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://kansong.org/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."

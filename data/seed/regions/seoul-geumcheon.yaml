@@ -1,0 +1,97 @@
+# 서울 금천구 — spot 과 공식 채널 (2026-12-05 조사)
+# 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: seoul-geumcheon
+
+spots:
+  - id: geumcheon-gasan-outlet
+    name: "가산디지털단지 아울렛"
+    type: 상권
+    grade: 중
+    status: active
+    aliases: ["가산 아울렛", "마리오아울렛", "W몰", "현대시티아울렛 가산점", "가산디지털단지"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: geumcheon-anyangcheon
+    name: "금천 안양천"
+    type: 공원
+    grade: 하
+    status: active
+    aliases: ["안양천 금천구간", "금천한내", "안양천 벚꽃길"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: geumcheon-hoamsan
+    name: "호암산 숲길공원"
+    type: 공원
+    grade: 하
+    status: active
+    aliases: ["호암산", "호암늘솔길"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: geumcheon-gu-plaza
+    name: "금천구청 광장"
+    type: 광장
+    grade: 하
+    status: active
+    aliases: ["금천구청역", "금나래중앙공원"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+promote:
+  - {name: "금나래아트홀", grade: 중}
+  - {name: "금천예술공장", grade: 중}
+  - {name: "서울시립 서서울미술관", grade: 중}
+
+sources:
+  - id: geumcheon-gu
+    group: 자치단체
+    org: "금천구청"
+    name: "구청 누리집 (공지·행사)"
+    url: https://www.geumcheon.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '금천구청'."
+
+  - id: geumcheon-culture-foundation
+    group: 문화재단·시설
+    org: "금천문화재단"
+    name: "재단 누리집 (금나래아트홀 공연·행사)"
+    url: https://www.gcfac.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '금천문화재단'."
+
+  - id: geumcheon-library
+    group: 도서관
+    org: "금천구립도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: never
+    robots_status: disallowed
+    notes: "후보 주소 https://geumcheonlib.seoul.kr/ 는 미확인(2026-12-05). robots.txt 가 불허해 열지 않았다. 자동 수집하지 않는다. 사람이 확인해 주소를 채울 것."

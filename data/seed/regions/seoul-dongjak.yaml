@@ -1,0 +1,97 @@
+# 서울 동작구 — spot 과 공식 채널 (2026-12-05 조사)
+# 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: seoul-dongjak
+
+spots:
+  - id: dongjak-noryangjin-market
+    name: "노량진수산시장"
+    type: 상권
+    grade: 중
+    status: active
+    aliases: ["노량진 수산시장", "노량진수산물도매시장"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: dongjak-noryangjin-street
+    name: "노량진 컵밥거리"
+    type: 거리
+    grade: 하
+    status: active
+    aliases: ["노량진역", "노량진 학원가"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: dongjak-isu
+    name: "이수역 일대"
+    type: 상권
+    grade: 하
+    status: active
+    aliases: ["이수역", "총신대입구역", "남성사계시장"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: dongjak-yongyangbongjeojeong
+    name: "용양봉저정 공원"
+    type: 공원
+    grade: 하
+    status: active
+    aliases: ["용양봉저정", "용봉정 근린공원"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+promote:
+  - {name: "보라매공원", grade: 상}
+  - {name: "국립서울현충원", grade: 중}
+  - {name: "서울여성플라자", grade: 중}
+
+sources:
+  - id: dongjak-gu
+    group: 자치단체
+    org: "동작구청"
+    name: "구청 누리집 (공지·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: never
+    robots_status: disallowed
+    notes: "후보 주소 https://www.dongjak.go.kr/ 는 미확인(2026-12-05). robots.txt 가 불허해 열지 않았다. 자동 수집하지 않는다. 사람이 확인해 주소를 채울 것."
+
+  - id: dongjak-culture-foundation
+    group: 문화재단·시설
+    org: "동작문화재단"
+    name: "재단 누리집 (공연·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: later
+    robots_status: allowed
+    notes: "후보 주소 https://www.idfac.or.kr/ 는 미확인(2026-12-05). 화면 제목을 읽지 못했다. 사람이 확인해 주소를 채울 것."
+
+  - id: dongjak-library
+    group: 도서관
+    org: "동작구 통합도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: never
+    robots_status: disallowed
+    notes: "후보 주소 https://lib.dongjak.go.kr/ 는 미확인(2026-12-05). robots.txt 가 불허해 열지 않았다. 자동 수집하지 않는다. 사람이 확인해 주소를 채울 것."

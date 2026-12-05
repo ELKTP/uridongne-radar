@@ -1,0 +1,109 @@
+# 서울 강북구 — spot 과 공식 채널 (2026-12-05 조사)
+# 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: seoul-gangbuk
+
+spots:
+  - id: gangbuk-dream-forest
+    name: "북서울꿈의숲"
+    type: 공원
+    grade: 상
+    status: active
+    aliases: ["북서울 꿈의숲", "꿈의숲"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: gangbuk-uidong
+    name: "우이동 북한산 입구"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: ["우이동", "북한산우이역", "우이동 가족캠핑장"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: gangbuk-uicheon
+    name: "우이천"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: ["우이천 벚꽃길", "우이천 산책로"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: gangbuk-suyu-market
+    name: "수유전통시장"
+    type: 상권
+    grade: 하
+    status: active
+    aliases: ["수유시장", "수유재래시장"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: gangbuk-mia
+    name: "미아사거리역 일대"
+    type: 상권
+    grade: 하
+    status: active
+    aliases: ["미아사거리", "롯데백화점 미아점"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+promote:
+  - {name: "강북문화예술회관 강북진달래홀", grade: 중}
+  - {name: "꿈의숲아트센터", grade: 중}
+  - {name: "근현대사기념관", grade: 중}
+  - {name: "국립4·19민주묘지", grade: 중}
+
+sources:
+  - id: gangbuk-gu
+    group: 자치단체
+    org: "강북구청"
+    name: "구청 누리집 (공지·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://www.gangbuk.go.kr/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+
+  - id: gangbuk-culture-foundation
+    group: 문화재단·시설
+    org: "강북문화재단"
+    name: "재단 누리집 (공연·행사)"
+    url: https://www.gbcf.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '강북문화재단'."
+
+  - id: gangbuk-library
+    group: 도서관
+    org: "강북문화정보도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "주소 미확인(2026-12-05). 짐작한 주소는 없는 주소였다. 사람이 누리집 주소를 찾아 채울 것."

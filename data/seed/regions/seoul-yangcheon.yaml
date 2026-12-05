@@ -1,0 +1,129 @@
+# 서울 양천구 (목동) — spot 과 공식 채널 (2026-12-05 조사)
+# 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: seoul-yangcheon
+
+spots:
+  - id: yangcheon-omokgyo
+    name: "오목교역 일대"
+    type: 상권
+    grade: 중
+    status: active
+    aliases: ["오목교", "현대백화점 목동점", "목동 행복한백화점"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: yangcheon-paris-park
+    name: "파리공원"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: ["목동 파리공원"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: yangcheon-seoseoul-lake
+    name: "서서울호수공원"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: ["서서울 호수공원", "신월 서서울호수공원"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: yangcheon-park
+    name: "양천공원"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: ["양천공원 야외무대", "양천구청 앞 양천공원"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: yangcheon-mokdong-stadium
+    name: "목동종합운동장"
+    type: 문화시설
+    grade: 중
+    status: active
+    aliases: ["목동운동장", "목동아이스링크", "목동야구장"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: yangcheon-mokdong-rodeo
+    name: "목동 로데오거리"
+    type: 거리
+    grade: 하
+    status: active
+    aliases: ["목동로데오"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: yangcheon-anyangcheon
+    name: "양천 안양천"
+    type: 공원
+    grade: 하
+    status: active
+    aliases: ["안양천 양천구간", "안양천 실개천생태공원"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+promote:
+  - {name: "양천문화회관", grade: 중}
+  - {name: "KT체임버홀", grade: 중}
+
+sources:
+  - id: yangcheon-gu
+    group: 자치단체
+    org: "양천구청"
+    name: "구청 누리집 (공지·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: never
+    robots_status: disallowed
+    notes: "후보 주소 https://www.yangcheon.go.kr/ 는 미확인(2026-12-05). robots.txt 가 불허해 열지 않았다. 자동 수집하지 않는다. 사람이 확인해 주소를 채울 것."
+
+  - id: yangcheon-culture-foundation
+    group: 문화재단·시설
+    org: "양천문화재단"
+    name: "재단 누리집 (공연·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://www.yfac.kr/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+
+  - id: yangcheon-library
+    group: 도서관
+    org: "양천구립도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: never
+    robots_status: disallowed
+    notes: "후보 주소 https://lib.yangcheon.or.kr/ 는 미확인(2026-12-05). robots.txt 가 불허해 열지 않았다. 자동 수집하지 않는다. 사람이 확인해 주소를 채울 것."

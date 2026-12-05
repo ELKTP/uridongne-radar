@@ -1,0 +1,142 @@
+# 서울 강동구 — spot 과 공식 채널 (2026-12-05 조사)
+# 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: seoul-gangdong
+
+spots:
+  - id: gangdong-amsa
+    name: "서울 암사동 유적"
+    type: 문화시설
+    grade: 상
+    status: active
+    aliases: ["암사동 선사유적지", "암사동 유적", "암사동 선사주거지"]
+    alias_candidates: []
+    hashtags: []
+    site: https://sunsa.gangdong.go.kr/
+    dong: null
+
+  - id: gangdong-cheonho-rodeo
+    name: "천호 로데오거리"
+    type: 거리
+    grade: 중
+    status: active
+    aliases: ["천호동 로데오거리", "천호역"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: gangdong-kangfull
+    name: "강풀만화거리"
+    type: 거리
+    grade: 중
+    status: active
+    aliases: ["성내동 강풀만화거리", "성안마을 강풀만화거리"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: gangdong-gwangnaru
+    name: "광나루한강공원"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: ["광나루 한강공원", "한강 광나루"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: gangdong-ipark-theriver
+    name: "강동 아이파크 더리버"
+    type: 상권
+    grade: 중
+    status: active
+    aliases: ["이케아 강동점", "고덕비즈밸리"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: gangdong-gildong-ecopark
+    name: "길동생태공원"
+    type: 공원
+    grade: 하
+    status: active
+    aliases: ["길동 생태공원"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: gangdong-herb-park
+    name: "일자산 허브천문공원"
+    type: 공원
+    grade: 하
+    status: active
+    aliases: ["허브천문공원", "일자산"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+promote:
+  - {name: "강동아트센터", grade: 상}
+
+sources:
+  - id: gangdong-gu
+    group: 자치단체
+    org: "강동구청"
+    name: "구청 누리집 (공지·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: later
+    robots_status: allowed
+    notes: "후보 주소 https://www.gangdong.go.kr/ 는 미확인(2026-12-05). 화면 제목을 읽지 못했다. 사람이 확인해 주소를 채울 것."
+
+  - id: gangdong-culture-foundation
+    group: 문화재단·시설
+    org: "강동문화재단"
+    name: "재단 누리집 (강동아트센터 공연·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: never
+    robots_status: disallowed
+    notes: "후보 주소 https://www.gdfac.or.kr/ 는 미확인(2026-12-05). robots.txt 가 불허해 열지 않았다. 자동 수집하지 않는다. 사람이 확인해 주소를 채울 것."
+
+  - id: gangdong-library
+    group: 도서관
+    org: "강동구립도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: https://www.gdlibrary.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '통합도서관'."
+
+  - id: gangdong-amsa
+    group: 문화재단·시설
+    org: "서울 암사동 유적"
+    name: "누리집 (전시·체험·행사)"
+    url: https://sunsa.gangdong.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 'Home::서울 암사동 유적'."
