@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { supabase } from "./supabase";
 import type { Item } from "./types";
 
-// '나와의 관련' (docs/05 5·7장). 보이는 항목은 그대로 두고, 내 관심 장소·관심 분야와 맞는 것을 위로 올린다.
+// '나와의 관련' (docs/05 5·7장). 보이는 항목은 그대로 두고, 내 관심 스팟·관심 분야와 맞는 것을 위로 올린다.
 // 규칙으로만 계산한다. 프로필을 밖으로 보내지 않는다.
 
 export type Prefs = { spots: { id: string; name: string }[]; interests: string[] };
@@ -30,7 +30,7 @@ export async function refreshPrefs(): Promise<void> {
   window.dispatchEvent(new Event(EVENT));
 }
 
-/** 로그인한 사람의 관심 장소와 관심 분야. 로그인하지 않았으면 null. */
+/** 로그인한 사람의 관심 스팟과 관심 분야. 로그인하지 않았으면 null. */
 export function usePrefs(): Prefs | null {
   const [, bump] = useState(0);
   useEffect(() => {
@@ -60,14 +60,14 @@ export function atSpot(item: Item, spot: { id: string; name: string }): boolean 
 
 export type Relevance = { score: number; reasons: string[] };
 
-/** 이 항목이 나와 관련된 까닭. 관심 장소가 관심 분야보다 앞선다. */
+/** 이 항목이 나와 관련된 까닭. 관심 스팟이 관심 분야보다 앞선다. */
 export function relevance(item: Item, prefs: Prefs | null): Relevance {
   if (!prefs) return { score: 0, reasons: [] };
   // 장소 이름이 제목이나 장소 표기에 글자 그대로 있을 때만 맞는 것으로 본다. '삼청동·북촌'은 둘 다 본다.
   const spot = prefs.spots.find((s) => atSpot(item, s));
   const fields = (item.interests ?? []).filter((x) => prefs.interests.includes(x));
   const reasons = [
-    ...(spot ? [`관심 장소(${spot.name})`] : []),
+    ...(spot ? [`관심 스팟(${spot.name})`] : []),
     ...(fields.length ? [`관심 분야(${fields.join("·")})`] : []),
   ];
   return { score: (spot ? 2 : 0) + (fields.length ? 1 : 0), reasons };

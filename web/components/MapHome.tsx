@@ -7,8 +7,10 @@ import { useRegion } from "@/lib/region";
 import { atSpot, relevance, usePrefs } from "@/lib/relevance";
 import { supabase } from "@/lib/supabase";
 import { ITEM_COLUMNS, type Item } from "@/lib/types";
+import Icon, { StarSticker } from "./Icon";
 import ItemCard from "./ItemCard";
 import ItemRow from "./ItemRow";
+import { Chip, Empty, Poster, isFree, md, statusOf } from "./ui";
 import KakaoMap, { type Pin, type PinGroup, type Star } from "./KakaoMap";
 
 const PERIODS: { key: Period; label: string }[] = [
@@ -18,9 +20,9 @@ const PERIODS: { key: Period; label: string }[] = [
   { key: "pick", label: "날짜 선택" },
 ];
 const KINDS = [
-  { key: "all", label: "전체" },
-  { key: "public", label: "공공" },
-  { key: "private", label: "민간" },
+  { key: "all", label: "공공·민간" },
+  { key: "public", label: "공공만" },
+  { key: "private", label: "민간만" },
 ] as const;
 type Kind = (typeof KINDS)[number]["key"];
 
@@ -35,19 +37,19 @@ type Panel =
   | { kind: "mine"; id: string; name: string };
 const NONE: string[] = [];
 
-function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
-  return (
-    <button
-      type="button"
-      aria-pressed={on}
-      onClick={onClick}
-      className={`rounded-full border px-3 py-1.5 text-sm shadow-sm ${
-        on ? "border-ink bg-ink font-semibold text-white" : "border-line bg-surface text-ink"
-      }`}
-    >
-      {children}
-    </button>
-  );
+const ALL: Panel = { kind: "all" };
+
+/** PC 폭인가. 목록과 상세를 한 곳에만 그리려고 쓴다. */
+function useDesktop() {
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const q = window.matchMedia("(min-width: 1024px)");
+    const on = () => setWide(q.matches);
+    on();
+    q.addEventListener("change", on);
+    return () => q.removeEventListener("change", on);
+  }, []);
+  return wide;
 }
 
 /** 지도(홈): 지도 위 아이콘 → 왼쪽 목록 패널 → 상세 카드. */
@@ -57,6 +59,8 @@ export default function MapHome() {
   const [period, setPeriod] = useState<Period>("week");
   const [picked, setPicked] = useState(todayKST());
   const [kind, setKind] = useState<Kind>("all");
+  const [free, setFree] = useState(false);
+  const desktop = useDesktop();
   const [panel, setPanel] = useState<Panel | null>(null);
   const [open, setOpen] = useState<Item | null>(null);
   const view = useRegion();
@@ -97,7 +101,7 @@ export default function MapHome() {
     };
   }, [regionKey]);
 
-  // 내가 고른 관심 장소의 좌표 (지도에 별로 보인다). 장소 사전에 그 spot 으로 이어진 장소가 있을 때만.
+  // 내가 고른 관심 스팟의 좌표 (지도에 별로 보인다). 장소 사전에 그 spot 으로 이어진 장소가 있을 때만.
   const [stars, setStars] = useState<Star[]>([]);
   const spotKeys = (prefs?.spots ?? []).map((s) => s.id).join(",");
   useEffect(() => {
@@ -134,11 +138,12 @@ export default function MapHome() {
     return (items ?? []).filter((it) => {
       if (kind === "public" && isPrivate(it.category)) return false;
       if (kind === "private" && !isPrivate(it.category)) return false;
+      if (free && !isFree(it)) return false;
       const s = it.start_date ?? it.end_date;
       const e = it.end_date ?? it.start_date;
       return !!s && !!e && s <= to && e >= from;
     });
-  }, [items, kind, from, to]);
+  }, [items, kind, free, from, to]);
 
   const pins = useMemo<Pin[]>(() => {
     const by = new Map<string, Pin>();
@@ -166,7 +171,9 @@ export default function MapHome() {
 
   const noPlace = useMemo(() => shown.filter((it) => !it.place), [shown]);
 
+  const current = panel ?? (desktop ? ALL : null);
   const listed = useMemo(() => {
+    const panel = current;
     if (!panel) return [];
     const rows =
       panel.kind === "all"
@@ -188,17 +195,18 @@ export default function MapHome() {
         (a.start_date ?? "").localeCompare(b.start_date ?? "")
       );
     });
-  }, [panel, shown, noPlace, prefs]);
+  }, [current, shown, noPlace, prefs]);
 
-  const panelTitle = !panel
+  const panelTitle = !current
     ? ""
-    : panel.kind === "all"
+    : current.kind === "all"
       ? "전체 목록"
-      : panel.kind === "noplace"
+      : current.kind === "noplace"
         ? "지도에 없는 항목"
-        : panel.kind === "mine"
-          ? `★ ${panel.name}`
-          : panel.name;
+        : current.name;
+
+  // 지금 진행 중인 것 (모바일 지도 아래의 가로 줄)
+  const ongoing = useMemo(() => shown.filter((it) => statusOf(it)?.tone === "now").slice(0, 10), [shown]);
 
   const selectPlace = useCallback((group: PinGroup) => {
     setOpen(null);
@@ -217,148 +225,213 @@ export default function MapHome() {
 
   const rangeLabel = from === to ? formatDay(from) : `${formatDay(from)} ~ ${formatDay(to)}`;
 
-  return (
-    <div className="relative h-full overflow-hidden">
-      <KakaoMap
-        pins={pins}
-        selected={panel?.kind === "spots" ? panel.keys : NONE}
-        onSelect={selectPlace}
-        stars={stars}
-        onStar={selectStar}
-        fitKey={regionKey}
-        fallback={fallback}
-      />
+  const count = error ? error : items === null ? "불러오는 중…" : `${rangeLabel} · ${shown.length}건${partial}`;
 
-      {/* 시기·구분 단추 */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex flex-col gap-2 p-3">
-        <div className="pointer-events-auto flex flex-wrap items-center gap-1.5" role="group" aria-label="시기">
-          {PERIODS.map((p) => (
-            <Chip key={p.key} on={period === p.key} onClick={() => setPeriod(p.key)}>
-              {p.label}
-            </Chip>
-          ))}
-          {period === "pick" && (
-            <input
-              type="date"
-              value={picked}
-              min={todayKST()}
-              onChange={(e) => setPicked(e.target.value)}
-              aria-label="날짜"
-              className="rounded-full border border-line bg-surface px-3 py-1 text-sm shadow-sm"
-            />
-          )}
+  const chips = (
+    <div className="no-bar flex items-center gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible" role="group" aria-label="시기와 구분">
+      {PERIODS.map((p) => (
+        <Chip key={p.key} on={period === p.key} onClick={() => setPeriod(p.key)}>
+          {p.label}
+        </Chip>
+      ))}
+      {period === "pick" && (
+        <input
+          type="date"
+          value={picked}
+          min={todayKST()}
+          onChange={(e) => setPicked(e.target.value)}
+          aria-label="날짜"
+          className="h-11 shrink-0 rounded-control border border-input-line bg-surface px-2 text-[15px]"
+        />
+      )}
+      <Chip on={kind !== "all"} onClick={() => setKind(KINDS[(KINDS.findIndex((k) => k.key === kind) + 1) % KINDS.length].key)}>
+        {KINDS.find((k) => k.key === kind)?.label}
+      </Chip>
+      <Chip on={free} onClick={() => setFree(!free)}>
+        무료
+      </Chip>
+    </div>
+  );
+
+  // 고른 장소(또는 전체)의 머리 띠 + 카드 목록
+  const list = current && (
+    <>
+      <div className="flex items-center gap-3 rounded-card bg-blue px-4 py-3.5 text-white">
+        <div className="min-w-0 flex-1">
+          <p className="text-[13px] text-white/90">{rangeLabel}</p>
+          <h2 className="flex items-center gap-1.5 font-print text-[24px] font-extrabold leading-[1.2]">
+            {current.kind === "mine" ? <StarSticker size={26} className="shrink-0 rotate-[8deg]" /> : <Icon name="map" className="shrink-0" />}
+            <span className="min-w-0 break-words">{panelTitle}</span>
+          </h2>
+          <p className="mt-0.5 text-[15px]">행사 {listed.length}건</p>
         </div>
-        <div className="pointer-events-auto flex flex-wrap items-center gap-1.5" role="group" aria-label="구분">
-          {KINDS.map((k) => (
-            <Chip key={k.key} on={kind === k.key} onClick={() => setKind(k.key)}>
-              {k.label}
-            </Chip>
-          ))}
-        </div>
-      </div>
-
-      {/* 확인 수준 범례: 항상 보인다 */}
-      <div className="absolute bottom-16 right-3 z-10 rounded-lg border border-line bg-surface/95 px-3 py-2 text-xs shadow-sm sm:bottom-3">
-        <ul className="space-y-1.5">
-          <li className="flex items-center gap-2">
-            <span className="inline-block h-3.5 w-3.5 rounded-full bg-public" /> 공공
-          </li>
-          <li className="flex items-center gap-2">
-            <span className="inline-block h-3.5 w-3.5 rounded-[3px] bg-private" /> 민간
-          </li>
-          <li className="flex items-center gap-2">
-            <span className="inline-block h-3.5 w-3.5 rounded-full border-2 border-dashed border-ink" />
-            공지 확인불가 (점선)
-          </li>
-        </ul>
-      </div>
-
-      {/* 아래 요약 줄 */}
-      <div className="absolute inset-x-0 bottom-0 z-10 flex items-center gap-2 border-t border-line bg-surface/95 px-3 py-2 text-sm sm:inset-x-auto sm:bottom-3 sm:left-3 sm:rounded-lg sm:border">
-        <span className="min-w-0 flex-1 truncate">
-          {error
-            ? error
-            : items === null
-              ? "불러오는 중…"
-              : `${rangeLabel} · ${shown.length}건${partial}`}
-        </span>
-        <button
-          type="button"
-          onClick={() => {
-            setOpen(null);
-            setPanel({ kind: "all" });
-          }}
-          className="shrink-0 rounded-md bg-ink px-3 py-1.5 font-semibold text-white"
-        >
-          목록으로 보기
-        </button>
-        {noPlace.length > 0 && (
+        {panel && (
           <button
             type="button"
-            onClick={() => {
-              setOpen(null);
-              setPanel({ kind: "noplace" });
-            }}
-            className="shrink-0 rounded-md border border-line bg-surface px-3 py-1.5"
+            onClick={closePanel}
+            aria-label="목록 닫기"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-surface text-ink"
           >
-            지도에 없는 항목 {noPlace.length}
+            <Icon name="close" />
           </button>
         )}
       </div>
-
-      {/* 목록 패널: 휴대전화에서도 왼쪽에서 밀려 나온다 */}
-      <aside
-        aria-label="이벤트 목록"
-        aria-hidden={!panel}
-        className={`absolute inset-y-0 left-0 z-20 flex w-[min(100%,24rem)] flex-col border-r border-line bg-surface shadow-xl transition-transform duration-200 ${
-          panel ? "translate-x-0" : "-translate-x-full"
-        }`}
-      >
-        {panel &&
-          (open ? (
-            <ItemCard item={open} onBack={() => setOpen(null)} />
-          ) : (
-            <>
-              <div className="flex items-start gap-2 border-b border-line px-4 py-3">
-                <div className="min-w-0 flex-1">
-                  <h2 className="font-bold leading-snug">{panelTitle}</h2>
-                  <p className="text-sm text-muted">
-                    {rangeLabel} · {listed.length}건
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  onClick={closePanel}
-                  aria-label="목록 닫기"
-                  className="rounded-md px-2 py-1 text-lg leading-none text-muted hover:bg-paper"
-                >
-                  ×
-                </button>
-              </div>
-              <div className="min-h-0 flex-1 overflow-y-auto p-3">
-                {listed.length ? (
-                  <ul className="space-y-2">
-                    {listed.map((it) => (
-                      <ItemRow key={it.id} item={it} onOpen={setOpen} reasons={relevance(it, prefs).reasons} />
-                    ))}
-                  </ul>
-                ) : (
-                  <p className="p-3 text-sm text-muted">
-                    {panel.kind === "mine"
-                      ? "이 기간에는 이 관심 장소의 소식이 없습니다. 시기를 바꿔 보세요."
-                      : "이 기간에는 조건에 맞는 소식이 없습니다. 시기나 구분을 바꿔 보세요."}
-                  </p>
-                )}
-                {panel.kind === "noplace" && (
-                  <p className="mt-3 px-1 text-xs text-muted">
-                    장소 사전에 좌표가 없는 장소의 항목입니다. 지도에는 표시하지 않고 목록으로만
-                    보여 드립니다.
-                  </p>
-                )}
-              </div>
-            </>
+      {listed.length ? (
+        <ul className="mt-3 space-y-3">
+          {listed.map((it) => (
+            <ItemRow key={it.id} item={it} onOpen={setOpen} reasons={relevance(it, prefs).reasons} selected={open?.id === it.id} />
           ))}
-      </aside>
+        </ul>
+      ) : (
+        <div className="mt-3">
+          <Empty>
+            {items === null
+              ? "불러오는 중…"
+              : current.kind === "mine"
+                ? "이 기간에는 이 관심 스팟의 소식이 없어요. 시기를 바꿔 보세요."
+                : "이 기간에는 조건에 맞는 소식이 없어요. 시기나 구분을 바꿔 보세요."}
+          </Empty>
+        </div>
+      )}
+      {current.kind === "noplace" && (
+        <p className="mt-3 px-1 text-[14px] text-meta">
+          장소 사전에 좌표가 없는 장소의 항목입니다. 지도에는 표시하지 않고 목록으로만 보여 드립니다.
+        </p>
+      )}
+    </>
+  );
+
+  const extra = noPlace.length > 0 && (
+    <button
+      type="button"
+      onClick={() => {
+        setOpen(null);
+        setPanel({ kind: "noplace" });
+      }}
+      className="text-[14px] font-semibold text-blue-text underline"
+    >
+      지도에 없는 항목 {noPlace.length}건
+    </button>
+  );
+
+  return (
+    <div className="relative flex h-full flex-col overflow-hidden lg:flex-row">
+      {/* 머리글과 칩. PC 에서는 왼쪽 목록 칸의 맨 위가 된다. */}
+      <section className="shrink-0 bg-surface px-4 pb-2 pt-3 lg:flex lg:w-[420px] lg:flex-col lg:overflow-y-auto lg:bg-ground lg:px-5 lg:pb-6 lg:pt-6">
+        <p className="text-[14px] text-sub">
+          {view.label} · {count}
+        </p>
+        <h1 className="mb-3 mt-0.5 text-[22px] font-extrabold tracking-[-0.5px] lg:text-[26px]">
+          <span className="highlighter">지금</span> 근처에서 열리는 것
+        </h1>
+        {chips}
+        {desktop && (
+          <div className="mt-4">
+            {list}
+            <p className="mt-3">{extra}</p>
+          </div>
+        )}
+      </section>
+
+      <div className="relative min-h-0 flex-1">
+        <KakaoMap
+          pins={pins}
+          selected={panel?.kind === "spots" ? panel.keys : NONE}
+          onSelect={selectPlace}
+          stars={stars}
+          onStar={selectStar}
+          fitKey={regionKey}
+          fallback={fallback}
+        />
+        {/* 범례: 항상 보인다. 확인 수준은 색이 아니라 점선으로 구별한다. */}
+        <ul className="absolute left-3 top-3 z-10 flex items-center gap-3 rounded-control bg-surface px-3 py-2 text-[14px] font-semibold">
+          <li className="flex items-center gap-1.5">
+            <span className="inline-block h-3.5 w-3.5 rounded-full bg-blue" /> 공공
+          </li>
+          <li className="flex items-center gap-1.5">
+            <span className="inline-block h-3.5 w-3.5 rounded-full bg-apricot shadow-[0_0_0_1.5px_#15172b]" /> 민간
+          </li>
+          <li className="flex items-center gap-1.5">
+            <span className="inline-block h-3.5 w-3.5 rounded-full border-2 border-dashed border-ink" /> 공지 확인불가
+          </li>
+        </ul>
+        {/* PC: 지도 위에 떠 있는 상세 카드 */}
+        {desktop && open && (
+          <div className="absolute bottom-4 left-4 top-4 z-20 w-[372px] overflow-hidden rounded-[14px] bg-surface shadow-[0_0_0_1.5px_#15172b,6px_6px_0_rgb(21_23_43/0.16)]">
+            <ItemCard item={open} onBack={() => setOpen(null)} />
+          </div>
+        )}
+      </div>
+
+      {/* 모바일: 지금 진행 중인 것 */}
+      {!desktop && (
+        <section className="shrink-0 bg-surface px-4 pb-3 pt-3">
+          <div className="flex items-baseline gap-3">
+            <h2 className="min-w-0 flex-1 truncate text-[18px] font-bold">
+              {ongoing.length ? "지금 진행 중" : "이 기간의 행사"}
+            </h2>
+            {extra}
+            <button
+              type="button"
+              onClick={() => {
+                setOpen(null);
+                setPanel(ALL);
+              }}
+              className="shrink-0 text-[15px] font-bold text-blue-text"
+            >
+              전체 보기
+            </button>
+          </div>
+          {ongoing.length > 0 && (
+            <ul className="no-bar -mx-4 mt-2 flex gap-3 overflow-x-auto px-4 pb-1">
+              {ongoing.map((it) => (
+                <li key={it.id} className="w-[232px] shrink-0">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setPanel(ALL);
+                      setOpen(it);
+                    }}
+                    className="block w-full overflow-hidden rounded-control text-left shadow-[inset_0_0_0_1px_#e6e8ef]"
+                  >
+                    <span className="flex items-center gap-2.5 p-2.5">
+                      <Poster item={it} className="h-12 w-12" />
+                      <span className="min-w-0">
+                        <span className="block truncate text-[16px] font-bold">{it.title}</span>
+                        <span className="block truncate text-[14px] text-meta">{it.place?.name ?? it.place_text ?? "장소 확인되지 않음"}</span>
+                      </span>
+                    </span>
+                    <span className="tear flex items-center justify-between bg-butter px-3 py-1.5 text-[14px] font-bold">
+                      <span>
+                        <span className="font-print text-[17px] font-extrabold">{md(it.end_date ?? it.start_date)}</span>까지
+                      </span>
+                      {isFree(it) && <span>무료</span>}
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      )}
+
+      {/* 모바일 목록 패널: 왼쪽에서 밀려 나온다. 오른쪽 남는 곳은 가림 바탕. */}
+      {!desktop && (
+        <div
+          aria-hidden={!panel}
+          className={`absolute inset-0 z-20 flex transition-transform duration-200 ${panel ? "translate-x-0" : "-translate-x-full"}`}
+        >
+          <aside aria-label="행사 목록" className="flex h-full w-[min(100%-54px,26rem)] flex-col overflow-hidden rounded-r-card bg-ground">
+            {panel &&
+              (open ? (
+                <ItemCard item={open} onBack={() => setOpen(null)} />
+              ) : (
+                <div className="min-h-0 flex-1 overflow-y-auto p-3">{list}</div>
+              ))}
+          </aside>
+          <button type="button" aria-label="목록 닫기" onClick={closePanel} className="flex-1 bg-[#8e93a6]/70" />
+        </div>
+      )}
     </div>
   );
 }

@@ -1,18 +1,53 @@
 @import "tailwindcss";
 
+/* 디자인 값: design/radar-design-handoff/design-tokens.json (2026-12-05 인수인계) */
 @theme inline {
-  --color-paper: #f7f6f2;
+  --color-ink: #15172b;
   --color-surface: #ffffff;
-  --color-ink: #1b232c;
-  --color-muted: #5d6873;
-  --color-line: #dedbd2;
-  --color-public: #0f5c55;
-  --color-public-soft: #e2efec;
-  --color-private: #a3481f;
-  --color-private-soft: #f6e7dc;
-  --color-warn: #8a5a00;
-  --color-warn-soft: #fbf1d6;
-  --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  --color-ground: #f4f5f7;
+  --color-meta: #3f4459;
+  --color-sub: #5b6078;
+  --color-blue: #1d63ee;
+  --color-blue-text: #1750c4;
+  --color-blue-soft: #e8f0ff;
+  --color-butter: #ffd45c;
+  --color-butter-ink: #3a2a00;
+  --color-apricot: #ffb066;
+  --color-apricot-soft: #ffe8d6;
+  --color-apricot-ink: #8a3600;
+  --color-chip: #f3f4f8;
+  --color-line: #e6e8ef;
+  --color-input-line: #8a8fa3;
+  --color-dash: #c9cdd6;
+  --color-poster-public: #dde1ea;
+  --color-poster-private: #ffe1c7;
+  --color-poster-past: #d9dce3;
+
+  /* 예전 이름. 아직 옮기지 않은 화면이 새 색으로 보이게 이어 둔다. */
+  --color-paper: #f4f5f7;
+  --color-muted: #5b6078;
+  --color-public: #1750c4;
+  --color-public-soft: #e8f0ff;
+  --color-private: #8a3600;
+  --color-private-soft: #ffe8d6;
+  --color-warn: #3a2a00;
+  --color-warn-soft: #fff1c9;
+
+  --font-sans: var(--font-noto), "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-print: var(--font-hahmlet), "Noto Serif KR", serif;
+
+  --radius-poster: 6px;
+  --radius-tag: 8px;
+  --radius-cell: 10px;
+  --radius-control: 12px;
+  --radius-card: 16px;
+
+  /* 번지지 않는 그림자만 쓴다 */
+  --shadow-hard: 3px 3px 0 #15172b;
+  --shadow-hard-lg: 4px 4px 0 #15172b;
+  --shadow-hard-blue: 4px 4px 0 #1d63ee;
+  --shadow-hard-soft: 6px 6px 0 rgb(21 23 43 / 0.16);
+  --shadow-sticker: 0 0 0 3px #ffffff, 0 0 0 4.5px #15172b, 4px 7px 0 2px rgb(21 23 43 / 0.16);
 }
 
 html,
@@ -21,7 +56,7 @@ body {
 }
 
 body {
-  background: var(--color-paper);
+  background: var(--color-ground);
   color: var(--color-ink);
   font-family: var(--font-sans);
   word-break: keep-all;
@@ -29,54 +64,110 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-public);
+  outline: 2.5px solid var(--color-blue);
   outline-offset: 2px;
 }
 
-/* 지도 위 아이콘. 공공은 원, 민간은 네모. '공지 확인불가'는 점선 테두리 (색만으로 구별하지 않는다). */
+/* 가로로 미는 줄의 스크롤 막대는 숨긴다 (밀기는 그대로 된다) */
+.no-bar {
+  scrollbar-width: none;
+}
+.no-bar::-webkit-scrollbar {
+  display: none;
+}
+
+/* 무늬 */
+.highlighter {
+  background: linear-gradient(transparent 58%, var(--color-butter) 58%);
+}
+.hatch {
+  height: 12px;
+  background: repeating-linear-gradient(135deg, var(--color-dash) 0 2px, transparent 2px 10px);
+}
+.polka {
+  height: 28px;
+  background: #fff radial-gradient(var(--color-butter) 3px, transparent 3.5px) 0 0 / 14px 14px;
+  border-bottom: 2px dashed var(--color-ink);
+}
+.tear {
+  border-top: 2px dashed var(--color-ink);
+}
+
+/* 누르는 동안 눌린 것처럼 보이는 주 단추 */
+.press:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
+
+/* 지도 핀: 스티커 모양의 알약. 건수 배지 + 장소 이름. 공공은 파랑, 민간은 살구(ink 외곽선과 함께). */
 .pin {
-  display: grid;
-  place-items: center;
-  min-width: 34px;
-  height: 34px;
-  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 12px 0 4px;
   font-size: 14px;
   font-weight: 700;
   line-height: 1;
-  color: #fff;
-  border: 2px solid #fff;
-  box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+  white-space: nowrap;
+  color: var(--color-ink);
+  background: #fff;
+  border-radius: 99px;
+  box-shadow: var(--shadow-sticker);
   cursor: pointer;
+  transform: rotate(var(--tilt, -4deg));
+  transition: transform 0.15s;
 }
-.pin-public {
-  background: var(--color-public);
-  border-radius: 999px;
+.pin:hover {
+  transform: rotate(0deg) scale(1.05);
 }
-.pin-private {
-  background: var(--color-private);
-  border-radius: 6px;
+.pin-count {
+  display: grid;
+  place-items: center;
+  min-width: 32px;
+  height: 32px;
+  padding: 0 6px;
+  font-family: var(--font-print);
+  font-size: 14px;
+  font-weight: 800;
+  border-radius: 99px;
 }
-.pin-unconfirmed {
-  border-style: dashed;
-  border-color: var(--color-ink);
+.pin-public .pin-count {
+  color: #fff;
+  background: var(--color-blue);
 }
-.pin-active {
-  outline: 3px solid var(--color-ink);
+.pin-private .pin-count {
+  color: var(--color-ink);
+  background: var(--color-apricot);
+  box-shadow: 0 0 0 1.5px var(--color-ink);
+}
+/* '공지 확인불가'만 있는 곳: 배지 둘레를 점선으로 (색만으로 구별하지 않는다) */
+.pin-unconfirmed .pin-count {
+  outline: 2px dashed var(--color-ink);
   outline-offset: 1px;
 }
+.pin-dot {
+  padding: 0 4px;
+}
+.pin-active {
+  height: 46px;
+  color: #fff;
+  background: var(--color-blue);
+  transform: scale(1.1);
+}
+.pin-active .pin-count {
+  color: var(--color-blue-text);
+  background: #fff;
+  box-shadow: none;
+}
 
-/* 내가 고른 관심 장소 */
+/* 내가 고른 관심 스팟: 버터 별 스티커 */
 .pin-star {
   display: grid;
   place-items: center;
-  width: 26px;
-  height: 26px;
-  font-size: 15px;
-  line-height: 1;
-  color: #fff;
-  background: var(--color-ink);
-  border: 2px solid #fff;
-  border-radius: 999px;
-  box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+  width: 30px;
+  height: 30px;
   cursor: pointer;
+  transform: rotate(8deg);
+  filter: drop-shadow(2px 3px 0 rgb(21 23 43 / 0.2));
 }

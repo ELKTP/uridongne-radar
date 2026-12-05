@@ -6,13 +6,14 @@ import { useUser } from "@/lib/auth";
 import { downloadICS, googleCalendarUrl, icsDates } from "@/lib/ics";
 import { supabase } from "@/lib/supabase";
 import type { Item } from "@/lib/types";
+import Icon from "./Icon";
 
-const BUTTON = "rounded-md border border-line bg-surface px-3 py-2";
+const LINE = "inline-flex h-11 items-center gap-1.5 rounded-control border border-input-line bg-surface px-3 text-[15px] font-semibold";
 
 /** 캘린더 파일을 어디서 열 수 있는지의 안내. */
 export function CalendarHelp() {
   return (
-    <details className="mt-2 text-muted">
+    <details className="mt-2 text-[14px] text-meta">
       <summary className="cursor-pointer underline">캘린더 파일(.ics)은 어디서 여나요?</summary>
       <ul className="mt-1 list-disc space-y-1 pl-5">
         <li>여러 캘린더 앱이 함께 쓰는 일정 파일입니다. 받은 파일을 캘린더에 ‘가져오기’ 하면 일정이 들어갑니다.</li>
@@ -25,11 +26,11 @@ export function CalendarHelp() {
   );
 }
 
-/** 상세 카드의 저장 단추와 캘린더 파일 내려받기. 저장은 로그인한 사람만, 캘린더는 누구나. */
-export default function ItemActions({ item }: { item: Item }) {
+/** 찜 단추. 로그인한 사람만 찜할 수 있다. */
+export function SaveButton({ item, className = "" }: { item: Item; className?: string }) {
   const user = useUser();
   const [saved, setSaved] = useState(false);
-  const [note, setNote] = useState("");
+  const [failed, setFailed] = useState(false);
 
   useEffect(() => {
     if (!user) return;
@@ -50,39 +51,44 @@ export default function ItemActions({ item }: { item: Item }) {
     const { error } = saved
       ? await table.delete().eq("item_id", item.id).eq("user_id", user.id)
       : await table.insert({ user_id: user.id, item_id: item.id });
-    if (error) setNote("저장하지 못했습니다. 잠시 뒤 다시 눌러 주세요.");
-    else {
-      setSaved(!saved);
-      setNote("");
-    }
+    setFailed(Boolean(error));
+    if (!error) setSaved(!saved);
   }
 
-  const google = googleCalendarUrl(item, typeof window === "undefined" ? "" : window.location.origin);
-
+  const look = `inline-flex items-center justify-center gap-1.5 rounded-control px-4 text-[16px] font-bold shadow-[inset_0_0_0_1.5px_#15172b] ${
+    saved ? "bg-butter text-ink" : "bg-surface text-ink"
+  } ${className}`;
+  if (!user)
+    return (
+      <Link href="/me" className={look} title="로그인하면 찜할 수 있어요">
+        <Icon name="bookmark" /> 찜
+      </Link>
+    );
   return (
-    <div className="mt-3 text-sm">
-    <div className="flex flex-wrap items-center gap-2">
-      {user ? (
-        <button type="button" onClick={toggle} aria-pressed={saved} className={BUTTON}>
-          {saved ? "★ 저장됨 (누르면 해제)" : "☆ 저장"}
-        </button>
-      ) : (
-        <Link href="/me" className={BUTTON}>
-          ☆ 저장 (로그인)
-        </Link>
-      )}
-      {icsDates(item) && (
-        <button type="button" onClick={() => downloadICS([item], "radar-event")} className={BUTTON}>
-          캘린더 파일(.ics) 받기
-        </button>
-      )}
-      {google && (
-        <a href={google} target="_blank" rel="noopener noreferrer" className={BUTTON}>
-          Google 캘린더에 넣기 ↗
-        </a>
-      )}
-      {note && <span className="text-warn">{note}</span>}
-    </div>
+    <button type="button" onClick={toggle} aria-pressed={saved} className={look} title={failed ? "찜하지 못했습니다. 잠시 뒤 다시 눌러 주세요." : undefined}>
+      <Icon name="bookmark" fill={saved} /> {failed ? "다시 시도" : saved ? "찜함" : "찜"}
+    </button>
+  );
+}
+
+/** 캘린더로 내보내기 2종 (.ics 파일, Google 캘린더). 누구나 쓸 수 있다. */
+export default function ItemActions({ item }: { item: Item }) {
+  const google = googleCalendarUrl(item, typeof window === "undefined" ? "" : window.location.origin);
+  if (!icsDates(item) && !google) return null;
+  return (
+    <div>
+      <div className="flex flex-wrap items-center gap-2">
+        {icsDates(item) && (
+          <button type="button" onClick={() => downloadICS([item], "radar-event")} className={LINE}>
+            <Icon name="calendar" size={20} /> 캘린더 파일(.ics)
+          </button>
+        )}
+        {google && (
+          <a href={google} target="_blank" rel="noopener noreferrer" className={LINE}>
+            Google 캘린더에 넣기 <Icon name="arrow" size={18} />
+          </a>
+        )}
+      </div>
       {google && <CalendarHelp />}
     </div>
   );

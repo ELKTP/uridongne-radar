@@ -28,7 +28,7 @@ function Consent({ onAgree, label }: { onAgree: () => void; label: string }) {
     <section className="rounded-lg border border-line bg-paper p-4 text-sm leading-relaxed">
       <h2 className="font-bold">개인정보 수집·이용 동의</h2>
       <ul className="mt-2 list-disc space-y-1 pl-5">
-        <li>수집하는 것: 로그인 계정의 식별값과 이메일, 내가 고른 거주 지역·관심 지역·관심 장소·관심 분야, 저장한 항목, 내가 보낸 새 장소 제안</li>
+        <li>수집하는 것: 로그인 계정의 식별값과 이메일, 내가 고른 거주 지역·관심 지역·관심 스팟·관심 분야, 찜한 행사, 내가 보낸 새 장소 제안</li>
         <li>쓰는 곳: 내 화면을 맞추는 데 씁니다. 고른 지역과 장소의 ‘이름’은 새 행사를 찾는 검색에 쓰이지만, 누가 골랐는지는 어디에도 보내지 않습니다</li>
         <li>보관: 탈퇴(내 기록 지우기)할 때까지. 지우면 바로 삭제됩니다</li>
         <li>동의하지 않아도 지도·목록·상세 카드는 로그인 없이 볼 수 있습니다</li>
@@ -118,7 +118,7 @@ function Account({ user }: { user: User }) {
   }
 
   async function leave() {
-    if (!window.confirm("관심 장소, 관심 분야, 저장한 항목을 모두 지우고 로그아웃합니다. 계속할까요?")) return;
+    if (!window.confirm("관심 스팟, 관심 분야, 찜한 행사을 모두 지우고 로그아웃합니다. 계속할까요?")) return;
     const db = supabase();
     await db.from("user_spot").delete().eq("user_id", user.id);
     await db.from("saved_item").delete().eq("user_id", user.id);
@@ -269,13 +269,13 @@ function Account({ user }: { user: User }) {
       )}
 
       <section>
-        <h2 className="text-base font-bold">저장한 항목</h2>
+        <h2 className="text-base font-bold">찜한 행사</h2>
         <h3 className="mt-3 font-bold">진행 중·예정 ({coming.length})</h3>
         <p className="mt-1 text-muted">신청 마감이나 시작일이 가까운 순서입니다.</p>
         {coming.length === 0 ? (
           <p className="mt-3 text-muted">
             {saved.length === 0
-              ? "아직 저장한 항목이 없습니다. 상세 카드에서 ‘저장’을 누르세요."
+              ? "아직 찜한 행사이 없습니다. 행사 상세에서 ‘찜’을 누르세요."
               : "다가오는 항목이 없습니다."}
           </p>
         ) : (
@@ -298,7 +298,7 @@ function Account({ user }: { user: User }) {
       </section>
 
       <section>
-        <h2 className="text-base font-bold">관심 장소</h2>
+        <h2 className="text-base font-bold">관심 스팟</h2>
         <p className="mt-1 text-muted">
           고른 장소의 행사는 목록에서 먼저 보이고, 그 장소가 새 행사를 찾는 탐색 대상에 들어갑니다. 누가 골랐는지는 공개하지 않습니다.
         </p>
@@ -324,7 +324,7 @@ function Account({ user }: { user: User }) {
             </button>
           ))}
         </div>
-        <p className="mt-2 text-muted">관심 장소나 관심 분야와 맞는 항목은 목록 위쪽에 ★ 표시와 함께 먼저 보입니다. 다른 항목이 숨겨지지는 않습니다.</p>
+        <p className="mt-2 text-muted">관심 스팟이나 관심 분야와 맞는 항목은 목록 위쪽에 ★ 표시와 함께 먼저 보입니다. 다른 항목이 숨겨지지는 않습니다.</p>
       </section>
 
       <section className="border-t border-line pt-4">
@@ -332,7 +332,7 @@ function Account({ user }: { user: User }) {
           내 기록 모두 지우기 (탈퇴)
         </button>
         <p className="mt-1 text-muted">
-          관심 장소·관심 분야·저장한 항목이 바로 삭제됩니다. 로그인 계정 정보까지 지우려면 제보·신고로 요청해 주세요.
+          관심 스팟·관심 분야·찜한 행사이 바로 삭제됩니다. 로그인 계정 정보까지 지우려면 제보·신고로 요청해 주세요.
         </p>
       </section>
     </div>
@@ -354,7 +354,7 @@ export default function MyPage() {
       <div className="mx-auto max-w-2xl space-y-4 px-4 py-6">
         <h1 className="text-xl font-bold">로그인</h1>
         <p className="text-sm leading-relaxed">
-          로그인하면 항목을 저장하고, 관심 장소와 관심 분야를 정해 둘 수 있습니다. 지도·목록·상세 카드와 캘린더
+          로그인하면 행사를 찜하고, 관심 스팟과 관심 분야를 정해 둘 수 있습니다. 지도·목록·상세 카드와 캘린더
           파일 받기는 로그인 없이 쓸 수 있습니다.
         </p>
         <Consent

@@ -8,7 +8,7 @@ type Spot = { id: string; name: string; type: string | null; region_id: string }
 const COLUMNS = "id,name,type,region_id";
 const CHIP = "rounded-full border px-3 py-1.5";
 
-/** 관심 장소 고르기. 장소가 수천 곳이라 이름으로 찾아 고른다. 고른 장소는 위에 모아 보인다. */
+/** 관심 스팟 고르기. 장소가 수천 곳이라 이름으로 찾아 고른다. 고른 장소는 위에 모아 보인다. */
 export default function SpotPicker({
   userId,
   regions,
@@ -80,7 +80,7 @@ export default function SpotPicker({
         value={query}
         onChange={(e) => setQuery(e.target.value)}
         placeholder="장소 이름으로 찾기 (예: 국립극장, 도서관, 미술관)"
-        aria-label="관심 장소 찾기"
+        aria-label="관심 스팟 찾기"
         className="mt-3 w-full rounded-md border border-line bg-surface px-3 py-2"
       />
       <div className="mt-2 flex flex-wrap gap-2">

@@ -6,8 +6,11 @@ import { provinceLabel, useRegion } from "@/lib/region";
 import { relevance, usePrefs } from "@/lib/relevance";
 import { supabase } from "@/lib/supabase";
 import { ITEM_COLUMNS, type Item } from "@/lib/types";
-import ItemCard from "./ItemCard";
+import { isPrivate } from "@/lib/labels";
+import DetailDrawer from "./DetailDrawer";
+import { StarSticker } from "./Icon";
 import ItemRow from "./ItemRow";
+import { Band, Chip, Empty, Poster, mdw } from "./ui";
 
 const PAGE = 30;
 
@@ -104,110 +107,163 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
   }, [mode, regionKey]);
 
   const pages = Math.max(1, Math.ceil(total / PAGE));
+  const countLine = error ? "목록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요." : rows === null ? "불러오는 중…" : `${total.toLocaleString()}건`;
+
+  // 지난 행사는 끝난 달별로 묶는다.
+  const months: { key: string; items: Item[] }[] = [];
+  if (mode === "past")
+    for (const it of rows ?? []) {
+      const key = (it.end_date ?? it.start_date ?? "").slice(0, 7);
+      const last = months[months.length - 1];
+      if (last?.key === key) last.items.push(it);
+      else months.push({ key, items: [it] });
+    }
+
+  const finder = (
+    <form
+      className="flex gap-1.5"
+      onSubmit={(e) => {
+        e.preventDefault();
+        setSearch(query.trim());
+        setPage(0);
+      }}
+    >
+      <input
+        value={query}
+        onChange={(e) => setQuery(e.target.value)}
+        placeholder="이름으로 찾기"
+        aria-label="이름으로 찾기"
+        className="h-11 w-40 rounded-control border border-input-line bg-surface px-3 text-[16px]"
+      />
+      <button type="submit" className="h-11 rounded-control bg-surface px-3 text-[16px] font-bold shadow-[inset_0_0_0_1.5px_#15172b]">
+        찾기
+      </button>
+    </form>
+  );
 
   return (
     <div className="relative h-full overflow-hidden">
       <div className="h-full overflow-y-auto">
-        <div className="mx-auto max-w-2xl px-4 py-6">
-          <h1 className="text-xl font-bold">{mode === "benefits" ? "혜택" : "지난 행사"}</h1>
-          <p className="mt-1 text-sm text-muted">
-            {mode === "benefits"
-              ? "지원금이나 감면처럼 특정 장소가 없는 혜택입니다. 신청 마감이 가까운 순으로 보입니다. 대상 요건은 원문 문장을 그대로 옮긴 것이며, 받을 수 있는지를 판정하지 않습니다."
-              : `종료된 행사를 지우지 않고 보관합니다.${
-                  oldest ? ` 공공 API에서 실제로 도달한 가장 오래된 행사는 ${formatDay(oldest, true)}에 시작한 것입니다.` : ""
-                }`}
-          </p>
+        {mode === "benefits" ? (
+          <>
+            <Band kicker={`${view.label} · 장소와 상관없이 받는 것`} title="동네 혜택">
+              {finder}
+            </Band>
+            <div className="polka" />
+          </>
+        ) : (
+          <>
+            <Band kicker={`${view.label} · 끝난 행사도 지우지 않고 보관`} title="지난 행사">
+              {finder}
+            </Band>
+            <div className="hatch" />
+          </>
+        )}
 
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            {mode === "benefits" &&
-              scopes.map((s) => (
-                <button
+        <div className="mx-auto max-w-[1200px] px-4 py-4 lg:px-8 lg:py-6">
+          {mode === "benefits" && (
+            <div className="no-bar mb-3 flex items-center gap-2 overflow-x-auto pb-1" role="group" aria-label="범위">
+              {scopes.map((s) => (
+                <Chip
                   key={s}
-                  type="button"
-                  aria-pressed={pick === s}
+                  on={pick === s}
                   onClick={() => {
                     setPick(s);
                     setPage(0);
                   }}
-                  className={`rounded-full border px-3 py-1.5 text-sm ${
-                    pick === s
-                      ? "border-ink bg-ink font-semibold text-white"
-                      : "border-line bg-surface"
-                  }`}
                 >
                   {s === "local" ? view.label : provinceLabel(s)}
-                </button>
+                </Chip>
               ))}
-            <form
-              className="ml-auto flex gap-1"
-              onSubmit={(e) => {
-                e.preventDefault();
-                setSearch(query.trim());
-                setPage(0);
-              }}
-            >
-              <input
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="이름으로 찾기"
-                aria-label="이름으로 찾기"
-                className="w-40 rounded-md border border-line bg-surface px-3 py-1.5 text-sm"
-              />
-              <button type="submit" className="rounded-md border border-line bg-surface px-3 py-1.5 text-sm">
-                찾기
-              </button>
-            </form>
-          </div>
-
-          <p className="mt-4 text-sm text-muted">
-            {error
-              ? "목록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요."
-              : rows === null
-                ? "불러오는 중…"
-                : `${total.toLocaleString()}건`}
+            </div>
+          )}
+          <p className="text-[14px] text-meta">
+            {countLine}
+            {mode === "benefits"
+              ? " · 신청 마감이 가까운 순. 대상 요건은 원문 문장을 그대로 옮긴 것이며, 받을 수 있는지를 판정하지 않습니다."
+              : oldest
+                ? ` · 가장 오래된 기록은 ${formatDay(oldest, true)}에 시작한 행사`
+                : ""}
           </p>
 
           {picks.length > 0 && (
-            <section className="mt-3 rounded-lg border border-ink p-3">
-              <h2 className="text-sm font-bold">★ 내 관심 분야와 맞는 혜택</h2>
-              <ul className="mt-2 space-y-2">
+            <section className="mt-4 rounded-card p-3 shadow-[inset_0_0_0_1.5px_#15172b]">
+              <h2 className="flex items-center gap-1.5 text-[17px] font-bold">
+                <StarSticker size={22} className="rotate-[8deg]" /> 내 관심 분야와 맞는 혜택
+              </h2>
+              <ul className="mt-3 grid gap-3 lg:grid-cols-2">
                 {picks.map((it) => (
                   <ItemRow key={it.id} item={it} onOpen={setOpen} reasons={relevance(it, prefs).reasons} />
                 ))}
               </ul>
-              <p className="mt-2 text-xs text-muted">
+              <p className="mt-2 text-[14px] text-meta">
                 고르신 관심 분야로 먼저 모은 것입니다. 받을 수 있는지를 판정한 것이 아닙니다. 전체 목록은 아래에 이어집니다.
               </p>
             </section>
           )}
 
-          <ul className="mt-2 space-y-2">
-            {(rows ?? []).map((it) => (
-              <ItemRow key={it.id} item={it} onOpen={setOpen} reasons={relevance(it, prefs).reasons} />
-            ))}
-          </ul>
+          {mode === "benefits" ? (
+            <ul className="mt-4 grid gap-4 lg:grid-cols-2">
+              {(rows ?? []).map((it) => (
+                <ItemRow key={it.id} item={it} onOpen={setOpen} reasons={relevance(it, prefs).reasons} />
+              ))}
+            </ul>
+          ) : (
+            months.map((m) => (
+              <section key={m.key} className="mt-5">
+                <h2 className="flex items-baseline gap-2">
+                  <span className="font-print text-[22px] font-extrabold">{m.key ? `${Number(m.key.slice(5))}월` : "날짜 없음"}</span>
+                  <span className="text-[14px] text-meta">
+                    {m.key.slice(0, 4)}년 · 이 쪽에 {m.items.length}건
+                  </span>
+                </h2>
+                <ul className="mt-2 grid gap-2 lg:grid-cols-3">
+                  {m.items.map((it) => (
+                    <li key={it.id}>
+                      <button type="button" onClick={() => setOpen(it)} className="flex w-full items-center gap-3 rounded-card bg-surface p-2.5 text-left">
+                        <span className="relative shrink-0">
+                          <Poster item={it} past className="h-14 w-14" />
+                          <span className="absolute -bottom-1 -right-1 -rotate-[8deg] rounded-poster bg-surface px-1 text-[13px] font-bold shadow-[inset_0_0_0_1.5px_#15172b]">
+                            종료
+                          </span>
+                        </span>
+                        <span className="min-w-0 flex-1">
+                          <span className="block line-clamp-2 text-[16px] font-bold leading-[1.3]">{it.title}</span>
+                          <span className="block truncate text-[14px] text-meta">
+                            {mdw(it.end_date ?? it.start_date)} · {it.place_text ?? "장소 확인되지 않음"} · {isPrivate(it.category) ? "민간" : "공공"}
+                          </span>
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))
+          )}
           {rows?.length === 0 && !error && (
-            <p className="mt-4 text-sm text-muted">조건에 맞는 항목이 없습니다.</p>
+            <div className="mt-4">
+              <Empty>조건에 맞는 항목이 없어요.</Empty>
+            </div>
           )}
 
           {pages > 1 && (
-            <div className="mt-5 flex items-center justify-center gap-3 text-sm">
+            <div className="mt-6 flex items-center justify-center gap-3 text-[16px] font-bold">
               <button
                 type="button"
                 disabled={page === 0}
                 onClick={() => setPage(page - 1)}
-                className="rounded-md border border-line bg-surface px-3 py-1.5 disabled:opacity-40"
+                className="h-11 rounded-control bg-surface px-4 shadow-[inset_0_0_0_1.5px_#15172b] disabled:opacity-40"
               >
                 이전
               </button>
-              <span>
+              <span className="font-print">
                 {page + 1} / {pages}
               </span>
               <button
                 type="button"
                 disabled={page + 1 >= pages}
                 onClick={() => setPage(page + 1)}
-                className="rounded-md border border-line bg-surface px-3 py-1.5 disabled:opacity-40"
+                className="h-11 rounded-control bg-surface px-4 shadow-[inset_0_0_0_1.5px_#15172b] disabled:opacity-40"
               >
                 다음
               </button>
@@ -215,24 +271,7 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
           )}
         </div>
       </div>
-
-      {open && (
-        <button
-          type="button"
-          aria-label="상세 카드 닫기"
-          onClick={() => setOpen(null)}
-          className="absolute inset-0 z-10 bg-ink/30"
-        />
-      )}
-      <aside
-        aria-label="상세 카드"
-        aria-hidden={!open}
-        className={`absolute inset-y-0 left-0 z-20 w-[min(100%,24rem)] border-r border-line bg-surface shadow-xl transition-transform duration-200 ${
-          open ? "translate-x-0" : "-translate-x-full"
-        }`}
-      >
-        {open && <ItemCard item={open} onBack={() => setOpen(null)} />}
-      </aside>
+      <DetailDrawer item={open} onClose={() => setOpen(null)} />
     </div>
   );
 }

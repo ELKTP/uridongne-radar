@@ -21,7 +21,7 @@ export type Pin = {
 };
 
 export type PinGroup = { keys: string[]; name: string };
-/** 내가 고른 관심 장소. 지도에 별로 보인다. */
+/** 내가 고른 관심 스팟. 지도에 별로 보인다. */
 export type Star = { id: string; name: string; lat: number; lng: number };
 type Point = { lat: number; lng: number };
 const NO_STARS: Star[] = [];
@@ -30,7 +30,7 @@ const NO_POINTS: Point[] = [];
 type Cluster = Pin & { keys: string[]; x: number; y: number; places: number };
 
 const KEY = process.env.NEXT_PUBLIC_MAP_KEY;
-const MERGE_PX = 40; // 화면에서 이보다 가까운 아이콘은 하나로 묶는다
+const MERGE_PX = 64; // 화면에서 이보다 가까운 아이콘은 하나로 묶는다
 let sdk: Promise<void> | null = null;
 
 function loadSdk(): Promise<void> {
@@ -93,7 +93,8 @@ export default function KakaoMap({
       const clusters: Cluster[] = [];
       for (const p of [...pins].sort((a, b) => b.count - a.count)) {
         const pt = proj.containerPointFromCoords(new kakao.maps.LatLng(p.lat, p.lng));
-        const near = clusters.find((c) => Math.hypot(c.x - pt.x, c.y - pt.y) < MERGE_PX);
+        // 핀이 가로로 긴 알약이라 가로는 넓게, 세로는 좁게 본다.
+        const near = clusters.find((c) => Math.abs(c.x - pt.x) < MERGE_PX * 2.4 && Math.abs(c.y - pt.y) < MERGE_PX * 0.8);
         if (near) {
           near.keys.push(p.key);
           near.count += p.count;
@@ -117,7 +118,14 @@ export default function KakaoMap({
           c.allUnconfirmed ? "pin-unconfirmed" : "",
           active ? "pin-active" : "",
         ].join(" ");
-        el.textContent = String(c.count);
+        // 스티커 핀: 건수 배지 + 장소 이름. 살짝 기울여 붙인 모양 (선택된 핀은 바로 선다).
+        el.style.setProperty("--tilt", `${((c.name.length + c.count) % 2 ? -1 : 1) * (3 + (c.name.length % 3))}deg`);
+        const badge = document.createElement("span");
+        badge.className = "pin-count";
+        badge.textContent = `${c.count}건`;
+        const label = document.createElement("span");
+        label.textContent = name.length > 9 ? `${name.slice(0, 8)}…` : name;
+        el.append(badge, label);
         const note = c.unconfirmed ? ` (공지 확인불가 ${c.unconfirmed}건 포함)` : "";
         el.title = `${name} ${c.count}건${note}`;
         el.setAttribute("aria-label", `${name}, 항목 ${c.count}건${note}`);
@@ -136,14 +144,15 @@ export default function KakaoMap({
         const el = document.createElement("button");
         el.type = "button";
         el.className = "pin-star";
-        el.textContent = "★";
-        el.title = `관심 장소: ${s.name}`;
-        el.setAttribute("aria-label", `관심 장소 ${s.name}`);
+        el.innerHTML =
+          '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M12 2.8l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z" fill="#FFD45C" stroke="#15172B" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+        el.title = `관심 스팟: ${s.name}`;
+        el.setAttribute("aria-label", `관심 스팟 ${s.name}`);
         el.addEventListener("click", () => onStar?.(s));
         const overlay = new kakao.maps.CustomOverlay({
           position: new kakao.maps.LatLng(s.lat, s.lng),
           content: el,
-          yAnchor: 1.6,
+          yAnchor: 1.7,
           clickable: true,
           zIndex: 5,
         });
@@ -192,14 +201,14 @@ export default function KakaoMap({
   }, [ready, pins, selected, onSelect, stars, onStar, fitKey, fallback]);
 
   return (
-    <div className="relative h-full w-full bg-[#e9e7df]">
+    <div className="relative h-full w-full bg-[#e9ebf0]">
       <div ref={box} className="h-full w-full" />
       {error && (
-        <div className="absolute inset-0 grid place-items-center p-6 text-center text-sm text-muted">
+        <div className="absolute inset-0 grid place-items-center p-6 text-center text-[15px] text-meta">
           <p>
             {error}
             <br />
-            아래 ‘목록으로 보기’에서 모든 항목을 볼 수 있습니다.
+            ‘목록으로 보기’에서 모든 항목을 볼 수 있습니다.
           </p>
         </div>
       )}

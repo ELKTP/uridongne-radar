@@ -7,7 +7,7 @@ type Request = { id: string; region_id: string; name: string; status: "open" | "
 const STATUS = { open: "확인 중", approved: "추가됨", rejected: "받지 않음" } as const;
 const MAX_OPEN = 5;
 
-/** 새 관심 장소 제안. 운영자가 확인해 받아들이면 관심 장소 목록에 생긴다. */
+/** 새 관심 스팟 제안. 운영자가 확인해 받아들이면 관심 스팟 목록에 생긴다. */
 export default function SpotRequests({
   userId,
   regions,
@@ -48,17 +48,17 @@ export default function SpotRequests({
     if (error) return setNote("보내지 못했습니다. 잠시 뒤 다시 눌러 주세요.");
     setName("");
     setMemo("");
-    setNote("보냈습니다. 운영자가 확인한 뒤 관심 장소에 추가합니다.");
+    setNote("보냈습니다. 운영자가 확인한 뒤 관심 스팟에 추가합니다.");
     load();
   }
 
   if (rows === undefined || regions.length === 0) return null;
-  if (rows === null) return <p className="mt-4 text-muted">새 관심 장소 제안은 준비 중입니다.</p>;
+  if (rows === null) return <p className="mt-4 text-muted">새 관심 스팟 제안은 준비 중입니다.</p>;
   const regionName = (id: string) => regions.find((r) => r.id === id)?.name ?? id;
 
   return (
     <details className="mt-4">
-      <summary className="cursor-pointer underline">찾는 장소가 없나요? 새 관심 장소 제안</summary>
+      <summary className="cursor-pointer underline">찾는 장소가 없나요? 새 관심 스팟 제안</summary>
       <p className="mt-2 text-muted">
         광장, 공원, 시장, 상권, 문화시설처럼 누구나 갈 수 있는 곳만 받습니다. 개인의 집이나 사업장은 받지 않습니다.
         운영자가 확인한 뒤 추가하며, 추가되면 그 장소의 행사를 찾는 탐색이 시작됩니다.
