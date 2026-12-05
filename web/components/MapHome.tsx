@@ -188,7 +188,8 @@ export default function MapHome() {
 
   const noPlace = useMemo(() => shown.filter((it) => !it.place), [shown]);
 
-  const current = panel ?? (desktop ? ALL : null);
+  // 휴대전화에서 행사 주소(?item=…)로 바로 들어오면 고른 목록이 없다. 그때도 카드가 보이게 전체 목록을 바탕으로 삼는다.
+  const current = panel ?? (desktop || open ? ALL : null);
   const listed = useMemo(() => {
     const panel = current;
     if (!panel) return [];
@@ -487,11 +488,11 @@ export default function MapHome() {
       {/* 모바일 목록 패널: 왼쪽에서 밀려 나온다. 오른쪽 남는 곳은 가림 바탕. */}
       {!desktop && (
         <div
-          aria-hidden={!panel}
-          className={`absolute inset-0 z-20 flex transition-transform duration-200 ${panel ? "translate-x-0" : "-translate-x-full"}`}
+          aria-hidden={!current}
+          className={`absolute inset-0 z-20 flex transition-transform duration-200 ${current ? "translate-x-0" : "-translate-x-full"}`}
         >
           <aside aria-label="행사 목록" className="flex h-full w-[min(100%-54px,26rem)] flex-col overflow-hidden rounded-r-card bg-ground">
-            {panel &&
+            {current &&
               (open ? (
                 <ItemCard item={open} onBack={() => setOpen(null)} />
               ) : (
