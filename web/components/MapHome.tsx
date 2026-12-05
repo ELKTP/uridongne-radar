@@ -259,6 +259,18 @@ export default function MapHome() {
       <Chip on={free} onClick={() => setFree(!free)}>
         무료
       </Chip>
+      {(kind !== "all" || free) && (
+        <button
+          type="button"
+          onClick={() => {
+            setKind("all");
+            setFree(false);
+          }}
+          className="h-11 shrink-0 whitespace-nowrap px-2 text-[15px] font-semibold text-blue-text underline"
+        >
+          조건 풀기
+        </button>
+      )}
     </div>
   );
 
@@ -301,7 +313,11 @@ export default function MapHome() {
             <Skeleton />
           ) : (
             <EmptyBox icon={current.kind === "mine" ? <StarSticker /> : <Icon name="map" />} title="이 기간에는 열리는 행사가 없어요">
-              {current.kind === "mine" ? "이 관심 스팟의 소식이 없어요. 시기를 넓혀 보세요." : "시기나 구분을 바꾸면 다가오는 행사를 볼 수 있어요."}
+              {current.kind === "mine"
+                ? "이 관심 스팟의 소식이 없어요. 시기를 넓혀 보세요."
+                : kind !== "all" || free
+                  ? "고른 조건(구분·무료)에 맞는 행사가 없어요. 위의 ‘조건 풀기’를 눌러 보세요."
+                  : "시기를 바꾸면 다가오는 행사를 볼 수 있어요."}
             </EmptyBox>
           )}
         </div>
