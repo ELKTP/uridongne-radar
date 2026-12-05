@@ -26,8 +26,7 @@ SOURCE_ID = "api-culture-portal"
 BASE = "https://apis.data.go.kr/B553457/cultureinfo"
 PAGE, MAX_DETAILS, DAYS_AHEAD = 100, 250, 90
 AREA_HEAD = {"서울": "서울특별시", "경기": "경기도", "인천": "인천광역시"}
-# 공공이 운영하는 곳으로 볼 수 있는 장소 이름. 그 밖의 공연장·갤러리는 민간 행사(사유 공간)로 둔다.
-_PUBLIC_PLACE = re.compile(r"국립|시립|구립|군립|도립|공립|문화회관|문화예술회관|문예회관|박물관|도서관|세종문화회관|예술의전당")
+_PUBLIC_PLACE = n.PUBLIC_NAME
 
 
 def _items(xml_text: str) -> tuple[list[dict], int]:
@@ -96,7 +95,8 @@ def normalize(row: dict, *, today: date) -> dict | None:
         "region_id": region_id,
         "source_id": SOURCE_ID,
         "external_id": external_id,
-        "category": "public_event" if _PUBLIC_PLACE.search(place or "") else "private_private_space",
+        # 장소 이름이 전시실 이름뿐일 때가 있어 행사 이름의 기관 표기('[국립중앙박물관] …')도 함께 본다.
+        "category": "public_event" if _PUBLIC_PLACE.search(f"{place or ''} {title}") else "private_private_space",
         "subtype": n.clean(row.get("realmName")) or n.clean(row.get("serviceName")),
         "title": title,
         "start_date": start,

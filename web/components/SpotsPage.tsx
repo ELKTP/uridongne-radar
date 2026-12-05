@@ -7,6 +7,7 @@ import { addDays, todayKST } from "@/lib/dates";
 import { useRegion } from "@/lib/region";
 import { atSpot, refreshPrefs, usePrefs } from "@/lib/relevance";
 import { supabase } from "@/lib/supabase";
+import { useCard } from "@/lib/card";
 import { ITEM_COLUMNS, type Item } from "@/lib/types";
 import DetailDrawer from "./DetailDrawer";
 import Icon, { StarSticker } from "./Icon";
@@ -29,7 +30,7 @@ export default function SpotsPage() {
   const view = useRegion();
   const today = todayKST();
   const [items, setItems] = useState<Item[] | null>(null);
-  const [open, setOpen] = useState<Item | null>(null);
+  const [open, setOpen] = useCard();
   const [adding, setAdding] = useState(false);
   const [fail, setFail] = useState("");
   // 거주 지역이 맨 앞에 오게 (장소 제안 양식의 기본값이 된다)
@@ -147,7 +148,7 @@ export default function SpotsPage() {
                     <button type="button" onClick={() => setOpen(lead)} className="mt-3 flex w-full items-center gap-3 text-left">
                       <Poster item={lead} className="h-[60px] w-[60px]" />
                       <span className="min-w-0 flex-1">
-                        <span className="block line-clamp-1 text-[16px] font-bold">{lead.title}</span>
+                        <span className="line-clamp-1 text-[16px] font-bold">{lead.title}</span>
                         <span className="block text-[14px] text-meta">
                           {mdw(lead.end_date)}까지{isFree(lead) ? " · 무료" : ""}
                         </span>

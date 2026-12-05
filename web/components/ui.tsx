@@ -40,7 +40,7 @@ export function statusOf(item: Item, today = todayKST()): Status | null {
     const now = minutesNowKST();
     const hm = (m: number) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
     if (clock && now < clock[0]) return { label: `오늘 ${hm(clock[0])} 시작`, tone: "soon" };
-    if (clock && clock[1] !== null && now >= clock[1]) return { label: "오늘 끝남", tone: "past" };
+    if (clock && clock[1] !== null && now >= clock[1]) return { label: "오늘 끝났어요", tone: "past" };
     if (clock && clock[1] !== null) return { label: "진행 중", tone: "now" };
     return { label: "오늘", tone: "now" }; // 시각을 읽을 수 없으면 '진행 중'이라고 단정하지 않는다
   }

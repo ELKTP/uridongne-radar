@@ -250,3 +250,16 @@ def test_문화_환경_분야의_혜택은_이름에_문화_낱말이_있을_때
     assert gov_benefit.interests_of("문화·환경", "EM 발효액 무상 보급") == []
     assert gov_benefit.interests_of("문화·환경", "구립 미술관 관람료 감면") == ["문화"]
     assert gov_benefit.interests_of("보건·의료", "예방접종 지원") == ["건강"]
+
+
+def test_혜택의_지원_유형은_가운뎃점으로_이어_적는다():
+    assert gov_benefit.support_text("현금||현물") == "현금·현물"
+    assert gov_benefit.support_text("현금") == "현금"
+    assert gov_benefit.support_text(None) is None
+
+
+def test_기관이_기타인_서울시_문화행사는_이름과_장소로_공공_민간을_가른다():
+    assert seoul_culture.category_of("종로구", "행사", None) == "public_event"
+    assert seoul_culture.category_of("기타", "[국립중앙박물관] 그리스가 로마에게", "상설전시관") == "public_event"
+    assert seoul_culture.category_of("기타", "피아노 독주회", "세종문화회관 체임버홀") == "private_public_space"
+    assert seoul_culture.category_of("기타", "[대학로] 연극", "소극장") == "private_private_space"

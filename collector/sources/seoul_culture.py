@@ -25,6 +25,20 @@ _CULTCODE = re.compile(r"cultcode=(\d+)")
 _AGES = {"어린이/청소년 문화행사": "어린이·청소년", "어르신 문화행사": "어르신"}
 
 
+_HEAD = re.compile(r"^\s*\[([^\]]+)\]")
+
+
+def category_of(org: str | None, title: str, place: str | None) -> str:
+    """기관이 적혀 있으면 공공 행사. '기타'면 민간 행사인데, 이름 앞머리가 '[국립중앙박물관]' 같은 공공 기관이면
+    그 기관의 행사로 보고, 장소만 공공 시설이면 '공공 공간의 민간 행사'로 둔다."""
+    if org not in (None, "기타"):
+        return "public_event"
+    head = _HEAD.match(title or "")
+    if head and n.PUBLIC_NAME.search(head.group(1)):
+        return "public_event"
+    return "private_public_space" if n.PUBLIC_NAME.search(place or "") else "private_private_space"
+
+
 def fetch(fetcher: Fetcher) -> list[dict]:
     return seoul_rows(fetcher, SERVICE)
 
@@ -57,7 +71,7 @@ def normalize(row: dict, *, today: date) -> dict | None:
         "region_id": region_id,
         "source_id": SOURCE_ID,
         "external_id": external_id,
-        "category": "private_private_space" if is_other else "public_event",
+        "category": category_of(org, title, n.clean(row.get("PLACE"))),
         "subtype": codename,
         "title": title,
         "start_date": start,

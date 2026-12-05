@@ -3,12 +3,13 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useUser } from "@/lib/auth";
-import { addDays, shownTime, todayKST, weekday } from "@/lib/dates";
+import { addDays, opensWithin, shownTime, todayKST, weekday } from "@/lib/dates";
 import { isPrivate } from "@/lib/labels";
 import { mergeSame } from "@/lib/merge";
 import { useRegion } from "@/lib/region";
 import { relevance, usePrefs } from "@/lib/relevance";
 import { supabase } from "@/lib/supabase";
+import { rememberHere, useCard } from "@/lib/card";
 import { ITEM_COLUMNS, type Item } from "@/lib/types";
 import DetailDrawer from "./DetailDrawer";
 import Icon, { StarSticker } from "./Icon";
@@ -25,7 +26,7 @@ const spanDays = (it: Item) =>
 function onDay(items: Item[], day: string): Item[] {
   const span = (it: Item) => Date.parse(it.end_date ?? it.start_date ?? day) - Date.parse(it.start_date ?? it.end_date ?? day);
   return items
-    .filter((it) => (it.start_date ?? it.end_date ?? "") <= day && (it.end_date ?? it.start_date ?? "") >= day)
+    .filter((it) => (it.start_date ?? it.end_date ?? "") <= day && (it.end_date ?? it.start_date ?? "") >= day && opensWithin(it, day, day))
     .sort((a, b) => Number(b.start_date === day) - Number(a.start_date === day) || span(a) - span(b) || a.title.localeCompare(b.title));
 }
 
@@ -55,20 +56,17 @@ function DayCard({ item, day, today, onOpen }: { item: Item; day: string; today:
     >
       <Poster item={item} past={last < today} className="h-[72px] w-[72px] lg:h-12 lg:w-full" />
       <span className="min-w-0 flex-1">
-        <span className="flex gap-1 text-[14px] font-bold text-blue-text">
-          {/* 긴 시간 표기는 중간에서 자르지 않고 말줄임으로 보인다 (전체는 상세에서) */}
+        <span className="flex flex-wrap gap-x-1.5 text-[14px] font-bold text-blue-text">
+          {/* 시간과 상태가 한 줄에 안 들어가면 상태가 다음 줄로 내려간다. 시간은 제 줄을 넘칠 때만 말줄임 (전체는 상세에서) */}
           {time && (
-            <span className="truncate" title={time}>
+            <span className="max-w-full truncate" title={time}>
               {time}
             </span>
           )}
-          <span className="shrink-0">
-            {time ? "· " : ""}
-            {status}
-          </span>
+          <span className={`shrink-0 ${time ? "font-normal text-sub" : ""}`}>{status}</span>
         </span>
-        <span className="block line-clamp-2 text-[16px] font-bold leading-[1.3] tracking-[-0.3px]">{item.title}</span>
-        <span className="block line-clamp-1 text-[14px] text-meta">
+        <span className="line-clamp-2 text-[16px] font-bold leading-[1.3] tracking-[-0.3px]">{item.title}</span>
+        <span className="line-clamp-1 text-[14px] text-meta">
           {item.place_text ?? "장소 확인되지 않음"} · {isPrivate(item.category) ? "민간" : "공공"}
           {isFree(item) ? " · 무료" : ""}
           {item.verify_level === "unconfirmed" ? " · 공지 확인불가" : ""}
@@ -102,7 +100,7 @@ export default function WeekCalendar() {
   const [noLong, setNoLong] = useState(true);
   const [field, setField] = useState("");
   const [more, setMore] = useState<Set<string>>(new Set());
-  const [open, setOpen] = useState<Item | null>(null);
+  const [open, setOpen] = useCard();
 
   useEffect(() => {
     let alive = true;
@@ -186,8 +184,8 @@ export default function WeekCalendar() {
             <Icon name="bookmark" size={18} fill={on} /> 찜한 것만
           </button>
         ) : (
-          <Link href="/me" className={chip(false)} title="로그인하면 찜한 행사만 볼 수 있어요">
-            <Icon name="bookmark" size={18} /> 찜한 것만
+          <Link href="/me" onClick={rememberHere} className={chip(false)} title="로그인하면 찜한 행사만 볼 수 있어요">
+            <Icon name="bookmark" size={18} /> 찜한 것만 <span className="text-[13px] font-normal text-sub">로그인 필요</span>
           </Link>
         )}
         {user && (
@@ -359,7 +357,8 @@ export default function WeekCalendar() {
                 인터넷 연결을 확인하고 다시 시도해 주세요.
               </ErrorBox>
             )}
-          <div className="grid min-w-[1120px] grid-cols-7 gap-3">
+          {/* 폭 1024px 창에서도 일요일 칸까지 한 화면에 들어오게 한다 (옆으로 밀지 않아도 되게) */}
+          <div className="grid min-w-[920px] grid-cols-[repeat(7,minmax(0,1fr))] gap-2.5 xl:gap-3">
             {week.map((d, i) => {
               const isToday = d === today;
               return (

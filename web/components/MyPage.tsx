@@ -2,6 +2,7 @@
 
 import type { User } from "@supabase/supabase-js";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { PROVIDER, PROVIDER_LABEL, signIn, signOut, takeConsent, useUser } from "@/lib/auth";
 import { formatRange, todayKST } from "@/lib/dates";
@@ -9,6 +10,7 @@ import { downloadICS, icsDates } from "@/lib/ics";
 import { refreshMe, setRegion, shortName, useRegion } from "@/lib/region";
 import { refreshPrefs, usePrefs } from "@/lib/relevance";
 import { supabase } from "@/lib/supabase";
+import { takeBack, useCard } from "@/lib/card";
 import { ITEM_COLUMNS, type Item } from "@/lib/types";
 import Dialog from "./Dialog";
 import Icon, { StarSticker } from "./Icon";
@@ -103,6 +105,7 @@ function SignedOut() {
           {PROVIDER === "google" && <GoogleMark />}
           {busy ? "로그인 창을 여는 중…" : `${PROVIDER_LABEL}로 시작하기`}
         </button>
+        {!agreed && <p className="text-[14px] font-bold leading-[1.6] text-meta">위의 동의에 체크하면 단추가 눌려요.</p>}
         <p className="text-[14px] leading-[1.6] text-sub">계정에서는 이메일 주소와 계정 식별값만 받아요.</p>
       </section>
       <p className="px-1 text-[15px] leading-[1.6] text-meta">로그인하지 않아도 지도·캘린더·지난 행사·혜택은 모두 볼 수 있어요.</p>
@@ -112,11 +115,12 @@ function SignedOut() {
 }
 
 function Account({ user }: { user: User }) {
+  const router = useRouter();
   const [ready, setReady] = useState<boolean | null>(null); // 프로필(동의)이 있는가
   const [agreed, setAgreed] = useState(false);
   const [interests, setInterests] = useState<string[]>([]);
   const [saved, setSaved] = useState<Item[]>([]);
-  const [open, setOpen] = useState<Item | null>(null);
+  const [open, setOpen] = useCard();
   const [note, setNote] = useState("");
   const [done, setDone] = useState(0); // 저장할 때마다 올라간다. 잠깐 "저장했어요"를 띄운다
   const latest = useRef<string[]>([]); // 빠르게 이어 눌러도 앞의 선택을 덮어쓰지 않도록, 방금 고른 관심 분야
@@ -139,6 +143,8 @@ function Account({ user }: { user: User }) {
       profile = made.data;
     }
     setReady(Boolean(profile));
+    const back = profile ? takeBack() : null; // 찜하려다 로그인하러 온 사람은 보던 화면으로 돌려보낸다
+    if (back) router.replace(back);
     if (!profile) return;
     setInterests(profile.interests ?? []);
     latest.current = profile.interests ?? [];
@@ -148,7 +154,7 @@ function Account({ user }: { user: User }) {
     const items = ((v.data ?? []) as unknown as { item: Item | null }[]).flatMap((r) => (r.item ? [r.item] : []));
     const key = (i: Item) => i.apply_end ?? i.start_date ?? "9999";
     setSaved(items.sort((a, b) => key(a).localeCompare(key(b))));
-  }, [user.id]);
+  }, [user.id, router]);
 
   useEffect(() => {
     const timer = setTimeout(load, 0); // 화면을 그린 뒤에 불러온다

@@ -72,6 +72,8 @@ export default function KakaoMap({
   const overlays = useRef<any[]>([]);
   const fitted = useRef(false);
   const fitFor = useRef(fitKey);
+  const refit = useRef<() => void>(() => {}); // 마지막으로 맞춘 범위로 다시 맞춘다
+  const dragged = useRef(false); // 사용자가 지도를 끌어 옮겼는가 (옮긴 뒤에는 다시 맞추지 않는다)
   const latest = useRef({ pins, selected, onSelect, stars, onStar });
   const [ready, setReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -208,18 +210,45 @@ export default function KakaoMap({
     if (fitFor.current !== fitKey) {
       fitFor.current = fitKey;
       fitted.current = false;
+      dragged.current = false;
     }
     // 핀이 있으면 핀으로, 없으면 그 지역의 다른 좌표로 맞춘다. 관심 스팟은 다른 지역에 있을 수 있어 쓰지 않는다.
     const points: Point[] = pins.length ? pins : fallback;
     if (!fitted.current && points.length) {
       const bounds = new kakao.maps.LatLngBounds();
       points.forEach((p) => bounds.extend(new kakao.maps.LatLng(p.lat, p.lng)));
-      map.current.setBounds(bounds, 90, 40, 90, 40);
+      // 지도 칸이 작으면(휴대전화) 여백을 줄인다. 칸 크기를 다시 재고 맞춰야 핀이 아래로 잘리지 않는다.
+      refit.current = () => {
+        const small = (box.current?.clientHeight ?? 999) < 420;
+        map.current.relayout();
+        map.current.setBounds(bounds, small ? 56 : 90, 40, small ? 48 : 90, 40);
+      };
+      refit.current();
       fitted.current = true;
     }
     latest.current = { pins, selected, onSelect, stars, onStar };
     map.current.__draw();
   }, [ready, pins, selected, onSelect, stars, onStar, fitKey, fallback]);
+
+  // 지도 칸의 크기가 바뀌면(처음 그릴 때의 자리 잡기, 화면 돌리기, 주소창 접힘) 지도에 알리고,
+  // 사용자가 지도를 끌어 옮기기 전이면 핀이 모두 보이게 다시 맞춘다 (2026-12-05 2차 베타테스트: 390px 에서 핀이 아래로 잘림).
+  useEffect(() => {
+    if (!ready || !box.current) return;
+    const { kakao } = window;
+    const onDrag = () => {
+      dragged.current = true;
+    };
+    kakao.maps.event.addListener(map.current, "dragstart", onDrag);
+    const watch = new ResizeObserver(() => {
+      if (dragged.current) map.current.relayout();
+      else refit.current();
+    });
+    watch.observe(box.current);
+    return () => {
+      watch.disconnect();
+      kakao.maps.event.removeListener(map.current, "dragstart", onDrag);
+    };
+  }, [ready]);
 
   return (
     <div className="relative h-full w-full bg-[#e9ebf0]">

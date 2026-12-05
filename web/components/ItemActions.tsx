@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useUser } from "@/lib/auth";
+import { rememberHere } from "@/lib/card";
 import { downloadICS, googleCalendarUrl, icsDates } from "@/lib/ics";
 import { supabase } from "@/lib/supabase";
 import type { Item } from "@/lib/types";
@@ -30,6 +31,7 @@ export function SaveButton({ item, className = "" }: { item: Item; className?: s
   const user = useUser();
   const [saved, setSaved] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [ask, setAsk] = useState(false); // 로그인하지 않은 사람이 눌렀을 때의 안내
 
   useEffect(() => {
     if (!user) return;
@@ -59,9 +61,20 @@ export function SaveButton({ item, className = "" }: { item: Item; className?: s
   } ${className}`;
   if (!user)
     return (
-      <Link href="/me" className={look} aria-label="찜하기 (로그인이 필요해요)" title="로그인하면 찜할 수 있어요">
-        <Icon name="bookmark" /> 찜
-      </Link>
+      <>
+        {ask && (
+          <div role="status" className="absolute inset-x-3 bottom-full mb-2 rounded-control bg-ink px-4 py-3 text-[15px] leading-[1.5] text-surface">
+            찜은 로그인하면 쓸 수 있어요.{" "}
+            <Link href="/me" onClick={rememberHere} className="whitespace-nowrap font-bold underline">
+              로그인하러 가기
+            </Link>
+            <span className="block text-[13px] opacity-80">로그인하면 보던 화면으로 돌아와요</span>
+          </div>
+        )}
+        <button type="button" onClick={() => setAsk(!ask)} aria-expanded={ask} aria-label="찜하기 (로그인이 필요해요)" className={look}>
+          <Icon name="bookmark" /> 찜
+        </button>
+      </>
     );
   return (
     <>

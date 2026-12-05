@@ -5,6 +5,7 @@ import { formatDay } from "@/lib/dates";
 import { provinceLabel, useRegion } from "@/lib/region";
 import { relevance, usePrefs } from "@/lib/relevance";
 import { supabase } from "@/lib/supabase";
+import { useCard } from "@/lib/card";
 import { ITEM_COLUMNS, type Item } from "@/lib/types";
 import { isPrivate } from "@/lib/labels";
 import DetailDrawer from "./DetailDrawer";
@@ -33,7 +34,7 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
   const [total, setTotal] = useState(0);
   const [oldest, setOldest] = useState<string | null>(null);
   const [error, setError] = useState(false);
-  const [open, setOpen] = useState<Item | null>(null);
+  const [open, setOpen] = useCard();
   // 혜택: 내 관심 분야와 맞는 것을 목록 위에 따로 모아 보인다 (첫 쪽에서, 찾는 말이 없을 때).
   const [picks, setPicks] = useState<Item[]>([]);
   const fields = (prefs?.interests ?? []).join(",");
@@ -215,7 +216,7 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
                 <h2 className="flex items-baseline gap-2">
                   <span className="font-print text-[22px] font-extrabold">{m.key ? `${Number(m.key.slice(5))}월` : "날짜 없음"}</span>
                   <span className="text-[14px] text-meta">
-                    {m.key.slice(0, 4)}년 · 이 쪽에 {m.items.length}건
+                    {m.key.slice(0, 4)}년 · 이 페이지에 {m.items.length}건
                   </span>
                 </h2>
                 <ul className="mt-2 grid gap-2 lg:grid-cols-3">
@@ -229,7 +230,7 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
                           </span>
                         </span>
                         <span className="min-w-0 flex-1">
-                          <span className="block line-clamp-2 text-[16px] font-bold leading-[1.3]">{it.title}</span>
+                          <span className="line-clamp-2 text-[16px] font-bold leading-[1.3]">{it.title}</span>
                           <span className="block truncate text-[14px] text-meta">
                             {mdw(it.end_date ?? it.start_date)} · {it.place_text ?? "장소 확인되지 않음"} · {isPrivate(it.category) ? "민간" : "공공"}
                           </span>
@@ -255,9 +256,19 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
           )}
           {rows?.length === 0 && !error && (
             <div className="mt-4">
-              <EmptyBox icon={<Icon name="info" />} title="조건에 맞는 항목이 없어요">
-                범위나 구분을 바꿔 보세요.
-              </EmptyBox>
+              {search ? (
+                <EmptyBox icon={<Icon name="info" />} title={`‘${search}’(으)로 찾은 것이 없어요`}>
+                  {mode === "benefits" ? "다른 범위(우리 구·서울시·전국)에는 있을 수 있어요. 위에서 범위를 바꿔 보세요." : "낱말을 줄이거나 바꿔서 다시 찾아 보세요."}
+                </EmptyBox>
+              ) : mode === "benefits" ? (
+                <EmptyBox icon={<Icon name="info" />} title="이 범위에는 등록된 혜택이 없어요">
+                  위에서 범위(서울시·전국)를 바꿔 보세요.
+                </EmptyBox>
+              ) : (
+                <EmptyBox icon={<Icon name="info" />} title="아직 지난 행사가 없어요">
+                  이 지역은 행사를 모으기 시작한 지 얼마 안 됐어요. 지난 행사는 날이 지나면서 쌓입니다.
+                </EmptyBox>
+              )}
             </div>
           )}
 

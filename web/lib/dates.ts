@@ -89,3 +89,54 @@ export function shownTime(text: string | null | undefined): string | null {
 export function daysLeft(day: string): number {
   return Math.round((toUTC(day).getTime() - toUTC(todayKST()).getTime()) / 86400000);
 }
+
+const DAY_INDEX: Record<string, number> = { 일: 0, 월: 1, 화: 2, 수: 3, 목: 4, 금: 5, 토: 6 };
+const WEEKDAYS = new Set([1, 2, 3, 4, 5]);
+const WEEKEND = new Set([0, 6]);
+
+/**
+ * 이름·시간 표기에 요일이 분명히 적힌 행사가 여는 요일들 (0=일 … 6=토). 적히지 않았으면 null: 매일 여는 것으로 본다.
+ * 분명한 꼴만 읽는다. 이름 끝의 '-목', 이름의 '[평일…]'·'(주말)', 시간 표기 맨 앞의 '평일'·'주말'·'화-금'·'매주 토요일'.
+ * 다른 요일의 시간이 함께 적힌 표기('평일 19:30 주말 15:00')는 읽지 않는다.
+ * (2026-12-05 2차 베타테스트: 주말 목록에 '[평일/단체]', '…-목' 프로그램이 진행 중으로 섞임)
+ */
+export function openWeekdays(title: string, timeText: string | null | undefined): Set<number> | null {
+  const tail = /[-–]\s*([월화수목금토일])\s*$/.exec(title.trim());
+  if (tail) return new Set([DAY_INDEX[tail[1]]]);
+  if (/[[(]\s*평일/.test(title)) return WEEKDAYS;
+  if (/[[(]\s*주말/.test(title)) return WEEKEND;
+  const time = (timeText ?? "").trim();
+  if (!time || time.includes("\n")) return null;
+  const every = /^매주\s*([월화수목금토일])요일(.*)$/.exec(time);
+  const range = /^([월화수목금토일])(?:요일)?\s*[-~–]\s*([월화수목금토일])(?:요일)?(.*)$/.exec(time);
+  const word = /^(평일|주말)(.*)$/.exec(time);
+  const rest = (every?.[2] ?? range?.[3] ?? word?.[2] ?? "").replace(/\d+일/g, "");
+  if (/[월화수목금토일]요일|평일|주말|공휴일|[토일]/.test(rest)) return null; // 다른 요일도 함께 적혀 있다
+  if (every) return new Set([DAY_INDEX[every[1]]]);
+  if (word) return word[1] === "평일" ? WEEKDAYS : WEEKEND;
+  if (range) {
+    const days = new Set<number>();
+    for (let d = DAY_INDEX[range[1]]; ; d = (d + 1) % 7) {
+      days.add(d);
+      if (d === DAY_INDEX[range[2]]) break;
+    }
+    return days;
+  }
+  return null;
+}
+
+/** 이 기간(from~to) 안에 행사가 실제로 여는 날이 하루라도 있는가. 요일이 적히지 않은 행사는 기간만 본다. */
+export function opensWithin(
+  item: { title: string; time_text: string | null; start_date: string | null; end_date: string | null },
+  from: string,
+  to: string,
+): boolean {
+  const days = openWeekdays(item.title, item.time_text);
+  if (!days) return true;
+  const start = item.start_date ?? item.end_date ?? from;
+  const end = item.end_date ?? item.start_date ?? to;
+  let day = start > from ? start : from;
+  const last = end < to ? end : to;
+  for (let i = 0; i < 7 && day <= last; i++, day = addDays(day, 1)) if (days.has(weekday(day))) return true;
+  return false;
+}

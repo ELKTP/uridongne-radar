@@ -42,6 +42,12 @@ def interests_of(field: str | None, title: str | None) -> list[str]:
     return INTEREST_BY_FIELD.get(field, [])
 
 
+def support_text(value) -> str | None:
+    """지원 유형. 원본이 여러 유형을 '||' 로 이어 적는다 ('현금||현물' → '현금·현물')."""
+    text = n.clean(value)
+    return "·".join(p.strip() for p in text.split("||") if p.strip()) or None if text else None
+
+
 def fetch(fetcher: Fetcher) -> list[dict]:
     return odcloud_rows(fetcher, URL)
 
@@ -83,7 +89,7 @@ def normalize(row: dict, *, today: date) -> dict | None:
         "place_text": n.clean(row.get("접수기관")),
         "organizer": " ".join(t for t in (org, dept) if t) or None,
         "target_text": target or None,
-        "cost_text": n.clean(row.get("지원유형")),
+        "cost_text": support_text(row.get("지원유형")),
         "apply_start": None,
         "apply_end": apply_end,
         "apply_method": n.clean(row.get("신청방법")),

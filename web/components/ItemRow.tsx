@@ -62,10 +62,10 @@ export default function ItemRow({
         <span className="min-w-0 flex-1 py-0.5">
           {status && <Badge tone={status.tone}>{status.label}</Badge>}
           <span className="mt-1 block text-[17px] font-bold leading-[1.3] tracking-[-0.3px]">{item.title}</span>
-          <span className="mt-0.5 block line-clamp-1 text-[15px] text-meta">
+          <span className="mt-0.5 line-clamp-1 text-[15px] text-meta">
             {formatRange(item.start_date, item.end_date) || UNKNOWN}
           </span>
-          {item.place_text && <span className="block line-clamp-1 text-[15px] text-meta">{item.place_text}</span>}
+          {item.place_text && <span className="line-clamp-1 text-[15px] text-meta">{item.place_text}</span>}
           <span className="mt-1.5 block">
             <ItemBadges item={item} />
           </span>

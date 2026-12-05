@@ -4,14 +4,29 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import Icon, { Logo, type IconName } from "@/components/Icon";
-import { MINE, setRegion, useRegion } from "@/lib/region";
+import { MINE, setRegion, shortName, useRegion } from "@/lib/region";
 
 // 주 메뉴. PC 는 머리글에, 모바일은 화면 아래에 둔다.
 const MAIN: { href: string; label: string; icon: IconName; on: string }[] = [
   { href: "/", label: "지도", icon: "map", on: "bg-blue-soft text-blue-text" },
-  { href: "/calendar", label: "캘린더", icon: "calendar", on: "bg-butter text-ink" },
-  { href: "/spots", label: "관심 스팟", icon: "star", on: "bg-blue text-white" },
-  { href: "/past", label: "지난 행사", icon: "clock", on: "shadow-[inset_0_0_0_1.5px_var(--color-ink)] text-ink" },
+  {
+    href: "/calendar",
+    label: "캘린더",
+    icon: "calendar",
+    on: "bg-butter text-ink",
+  },
+  {
+    href: "/spots",
+    label: "관심 스팟",
+    icon: "star",
+    on: "bg-blue text-white",
+  },
+  {
+    href: "/past",
+    label: "지난 행사",
+    icon: "clock",
+    on: "shadow-[inset_0_0_0_1.5px_var(--color-ink)] text-ink",
+  },
 ];
 const SIDE: { href: string; label: string; icon: IconName }[] = [
   { href: "/benefits", label: "혜택", icon: "gift" },
@@ -27,12 +42,46 @@ function RegionSelect() {
   const view = useRegion();
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
+  const list = useRef<HTMLUListElement>(null);
+  const [q, setQ] = useState("");
   const home = view.limited ? view.mine[0] : null;
-  const current = view.options.find((o) => o.id === view.id)?.name.replace(" (시범)", "") ?? (view.all.length ? view.label : "지역");
+  // 지역이 많을 때(로그인 전에는 수도권 전체)는 시·도별로 묶고 이름으로 찾게 한다. 서울이 맨 앞.
+  const long = view.options.length > 12;
+  const word = q.trim();
+  const rows = view.options.filter((o) => !word || o.name.includes(word));
+  const PROVINCES = ["서울", "경기", "인천"];
+  const groups = long
+    ? [
+        ...PROVINCES.map((p) => ({
+          label: p,
+          rows: rows.filter((o) => o.name.startsWith(`${p} `)),
+        })),
+        {
+          label: "그 밖",
+          rows: rows.filter(
+            (o) => !PROVINCES.some((p) => o.name.startsWith(`${p} `)),
+          ),
+        },
+      ].filter((g) => g.rows.length)
+    : [{ label: "", rows }];
+
+  // 열면 지금 고른 지역이 보이는 자리에서 시작한다.
+  useEffect(() => {
+    const box = list.current;
+    const on = open
+      ? box?.querySelector<HTMLElement>('[aria-selected="true"]')
+      : null;
+    if (box && on)
+      box.scrollTop = on.offsetTop - box.clientHeight / 2 + on.clientHeight / 2;
+  }, [open]);
+  const current =
+    view.options.find((o) => o.id === view.id)?.name.replace(" (시범)", "") ??
+    (view.all.length ? view.label : "지역");
 
   useEffect(() => {
     if (!open) return;
-    const away = (e: PointerEvent) => !box.current?.contains(e.target as Node) && setOpen(false);
+    const away = (e: PointerEvent) =>
+      !box.current?.contains(e.target as Node) && setOpen(false);
     const key = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     window.addEventListener("pointerdown", away);
     window.addEventListener("keydown", key);
@@ -49,51 +98,105 @@ function RegionSelect() {
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={`지역 선택, 지금 ${current}`}
-        onClick={() => setOpen(!open)}
+        onClick={() => {
+          setQ("");
+          setOpen(!open);
+        }}
         className={`flex h-11 max-w-full items-center gap-1.5 rounded-control px-3 text-[16px] font-bold ${
-          open ? "bg-surface shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "bg-chip"
+          open
+            ? "bg-surface shadow-[inset_0_0_0_1.5px_var(--color-ink)]"
+            : "bg-chip"
         }`}
       >
         <Icon name="map" size={20} className="shrink-0 text-blue" />
         <span className="truncate">{current}</span>
-        <Icon name="chevron" size={18} className={`shrink-0 ${open ? "rotate-180" : ""}`} />
+        <Icon
+          name="chevron"
+          size={18}
+          className={`shrink-0 ${open ? "rotate-180" : ""}`}
+        />
       </button>
       {open && (
         <div className="absolute left-0 top-full z-40 mt-1.5 w-[264px] rounded-control bg-surface p-1.5 shadow-hard-soft ring-[1.5px] ring-ink lg:w-[280px]">
-          <ul role="listbox" aria-label="지역" className="max-h-[60vh] overflow-y-auto">
-            {view.options.map((o) => {
-              const on = o.id === view.id;
-              return (
-                <li key={o.id} role="option" aria-selected={on}>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setRegion(o.id);
-                      setOpen(false);
-                    }}
-                    className={`flex min-h-12 w-full items-center gap-2 rounded-tag px-3 py-1.5 text-left text-[16px] ${
-                      on ? "bg-blue-soft font-bold text-blue-text" : "font-semibold hover:bg-chip"
-                    }`}
-                  >
-                    <span className="min-w-0 flex-1">
-                      {o.name}
-                      {o.id === MINE && (
-                        <span className="block text-[13px] font-normal text-sub">거주 지역과 관심 지역 {view.mine.length - 1}곳</span>
+          {long && (
+            <input
+              type="search"
+              value={q}
+              onChange={(e) => setQ(e.target.value)}
+              placeholder="지역 이름 찾기"
+              aria-label="지역 이름 찾기"
+              className="field mb-1.5 w-full"
+            />
+          )}
+          <ul
+            ref={list}
+            role="listbox"
+            aria-label="지역"
+            className="relative max-h-[52vh] overflow-y-auto"
+          >
+            {rows.length === 0 && (
+              <li className="px-3 py-3 text-[15px] text-meta">
+                그런 이름의 지역이 없어요
+              </li>
+            )}
+            {groups.flatMap((g) => [
+              ...(g.label
+                ? [
+                    <li
+                      key={`g-${g.label}`}
+                      role="presentation"
+                      className="sticky top-0 z-10 bg-surface px-3 py-1.5 text-[13px] font-bold text-sub"
+                    >
+                      {g.label}
+                    </li>,
+                  ]
+                : []),
+              ...g.rows.map((o) => {
+                const on = o.id === view.id;
+                return (
+                  <li key={o.id} role="option" aria-selected={on}>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setRegion(o.id);
+                        setOpen(false);
+                      }}
+                      className={`flex min-h-12 w-full items-center gap-2 rounded-tag px-3 py-1.5 text-left text-[16px] ${
+                        on
+                          ? "bg-blue-soft font-bold text-blue-text"
+                          : "font-semibold hover:bg-chip"
+                      }`}
+                    >
+                      <span className="min-w-0 flex-1">
+                        {long ? shortName(o.name) : o.name}
+                        {o.id === MINE && (
+                          <span className="block text-[13px] font-normal text-sub">
+                            거주 지역과 관심 지역 {view.mine.length - 1}곳
+                          </span>
+                        )}
+                      </span>
+                      {o.id === home && (
+                        <span className="rounded-tag bg-chip px-1.5 py-0.5 text-[13px] font-semibold text-meta">
+                          거주
+                        </span>
                       )}
-                    </span>
-                    {o.id === home && <span className="rounded-tag bg-chip px-1.5 py-0.5 text-[13px] font-semibold text-meta">거주</span>}
-                    {view.browsing && o.id === view.id && (
-                      <span className="rounded-tag bg-surface px-1.5 py-0.5 text-[13px] font-semibold text-meta">둘러보는 중</span>
-                    )}
-                    {on && <Icon name="check" size={20} />}
-                  </button>
-                </li>
-              );
-            })}
+                      {view.browsing && o.id === view.id && (
+                        <span className="rounded-tag bg-surface px-1.5 py-0.5 text-[13px] font-semibold text-meta">
+                          둘러보는 중
+                        </span>
+                      )}
+                      {on && <Icon name="check" size={20} />}
+                    </button>
+                  </li>
+                );
+              }),
+            ])}
           </ul>
           {view.limited && (
             <label className="mt-1.5 block border-t border-line px-1.5 pt-2">
-              <span className="block px-1.5 text-[13px] text-sub">내 지역이 아닌 곳도 잠깐 볼 수 있어요</span>
+              <span className="block px-1.5 text-[13px] text-sub">
+                내 지역이 아닌 곳도 잠깐 볼 수 있어요
+              </span>
               <select
                 aria-label="다른 지역 둘러보기"
                 value=""
@@ -120,7 +223,9 @@ function RegionSelect() {
             onClick={() => setOpen(false)}
             className="mt-1.5 flex h-12 items-center border-t border-line px-3 text-[15px] font-semibold text-meta"
           >
-            <span className="flex-1">{view.limited ? "관심 지역 바꾸기" : "내 지역 정하기"}</span>
+            <span className="flex-1">
+              {view.limited ? "관심 지역 바꾸기" : "내 지역 정하기"}
+            </span>
             <Icon name="arrow" size={18} />
           </Link>
         </div>
@@ -134,14 +239,24 @@ export default function Header() {
   const me = isOn(path, "/me");
   return (
     <header className="z-30 flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-b-[1.5px] border-ink bg-surface px-3 py-2 md:px-5 lg:gap-x-4 lg:px-6">
-      <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="우리동네레이다 첫 화면" title="우리동네레이다">
+      <Link
+        href="/"
+        className="flex shrink-0 items-center gap-2"
+        aria-label="우리동네레이다 첫 화면"
+        title="우리동네레이다"
+      >
         <Logo />
-        <span className="hidden font-print text-[20px] font-black tracking-tight md:inline lg:text-[22px]">우리동네레이다</span>
+        <span className="hidden font-print text-[20px] font-black tracking-tight md:inline lg:text-[22px]">
+          우리동네레이다
+        </span>
       </Link>
       <RegionSelect />
 
       {/* 태블릿에서는 둘째 줄로 내려간다 */}
-      <nav className="order-last hidden w-full items-center gap-1 md:flex lg:order-none lg:ml-2 lg:w-auto" aria-label="주 메뉴">
+      <nav
+        className="order-last hidden w-full items-center gap-1 md:flex lg:order-none lg:ml-2 lg:w-auto"
+        aria-label="주 메뉴"
+      >
         {MAIN.map((n) => {
           const on = isOn(path, n.href);
           return (
@@ -150,7 +265,9 @@ export default function Header() {
               href={n.href}
               aria-current={on ? "page" : undefined}
               className={`flex h-11 items-center rounded-control px-4 text-[16px] ${
-                on ? `font-bold ${n.on}` : "font-semibold text-ink hover:bg-chip"
+                on
+                  ? `font-bold ${n.on}`
+                  : "font-semibold text-ink hover:bg-chip"
               }`}
             >
               {n.label}
@@ -194,7 +311,9 @@ export default function Header() {
           aria-current={me ? "page" : undefined}
           aria-label="내 정보"
           className={`flex h-11 min-w-11 items-center justify-center rounded-control bg-chip md:bg-surface md:px-3.5 md:text-[16px] ${
-            me ? "font-bold shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "font-semibold md:shadow-[inset_0_0_0_1px_var(--color-input-line)]"
+            me
+              ? "font-bold shadow-[inset_0_0_0_1.5px_var(--color-ink)]"
+              : "font-semibold md:shadow-[inset_0_0_0_1px_var(--color-input-line)]"
           }`}
         >
           <Icon name="user" size={22} className="md:hidden" />

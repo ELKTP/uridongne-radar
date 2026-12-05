@@ -1,12 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { type Period, formatDay, periodRange, todayKST } from "@/lib/dates";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type Period, formatDay, opensWithin, periodRange, todayKST } from "@/lib/dates";
 import { isPrivate } from "@/lib/labels";
 import { mergeSame } from "@/lib/merge";
 import { useRegion } from "@/lib/region";
 import { atSpot, relevance, usePrefs } from "@/lib/relevance";
 import { supabase } from "@/lib/supabase";
+import { useCard } from "@/lib/card";
 import { ITEM_COLUMNS, type Item } from "@/lib/types";
 import Icon, { StarSticker } from "./Icon";
 import ItemCard from "./ItemCard";
@@ -64,17 +65,15 @@ export default function MapHome() {
   const [free, setFree] = useState(false);
   const desktop = useDesktop();
   const [panel, setPanel] = useState<Panel | null>(null);
-  const [open, setOpen] = useState<Item | null>(null);
+  const [open, setOpen] = useCard();
+  const firstLoad = useRef(true);
   const view = useRegion();
   const prefs = usePrefs();
   const regionKey = view.ids.join(",");
   const items = loaded?.key === regionKey ? loaded.rows : null;
   const statuses = view.ids.map(view.status);
-  const partial = statuses.includes("waiting")
-    ? " · 공공기관이 등록한 행사만 보여요"
-    : statuses.includes("building")
-      ? " · 공공기관이 등록한 행사만 보여요"
-      : "";
+  // 직접 찾아보는 탐색을 아직 하지 않는 지역: 공공 자료(공공 API)로 받은 것만 있다. 그 자료에는 민간 공연장의 행사도 들어 있다.
+  const partial = statuses.some((s) => s === "waiting" || s === "building") ? " · 이 지역은 공공 자료로 받은 행사만 있어요" : "";
 
   useEffect(() => {
     let alive = true;
@@ -93,7 +92,8 @@ export default function MapHome() {
         if (alive) {
           setLoaded({ key: regionKey, rows: mergeSame((data as unknown as Item[]) ?? []) });
           setPanel(null);
-          setOpen(null);
+          if (!firstLoad.current) setOpen(null); // 주소로 바로 연 카드는 첫 불러오기에서 닫지 않는다
+          firstLoad.current = false;
         }
       } catch {
         if (alive) setError("항목을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.");
@@ -102,7 +102,7 @@ export default function MapHome() {
     return () => {
       alive = false;
     };
-  }, [regionKey]);
+  }, [regionKey, setOpen]);
 
   // 내가 고른 관심 스팟의 좌표 (지도에 별로 보인다). 장소 사전에 그 spot 으로 이어진 장소가 있을 때만.
   const [stars, setStars] = useState<Star[]>([]);
@@ -150,7 +150,7 @@ export default function MapHome() {
       if (free && !isFree(it)) return false;
       const s = it.start_date ?? it.end_date;
       const e = it.end_date ?? it.start_date;
-      return !!s && !!e && s <= to && e >= from;
+      return !!s && !!e && s <= to && e >= from && opensWithin(it, from, to); // 요일이 안 맞는 프로그램은 뺀다
     });
   }, [items, kind, free, from, to]);
 
@@ -220,12 +220,12 @@ export default function MapHome() {
   const selectPlace = useCallback((group: PinGroup) => {
     setOpen(null);
     setPanel({ kind: "spots", ...group });
-  }, []);
+  }, [setOpen]);
 
   const selectStar = useCallback((star: Star) => {
     setOpen(null);
     setPanel({ kind: "mine", id: star.id, name: star.name });
-  }, []);
+  }, [setOpen]);
 
   const closePanel = () => {
     setPanel(null);
@@ -335,7 +335,9 @@ export default function MapHome() {
           {view.label} · {count}
         </p>
         <h1 className="mb-3 mt-0.5 text-[22px] font-extrabold tracking-[-0.5px] lg:text-[26px]">
-          <span className="highlighter">지금</span> 근처에서 열리는 것
+          {/* 날짜를 따로 고르면 '지금'이 아니므로 제목을 그날에 맞춘다 */}
+          <span className="highlighter">{period === "pick" && picked !== todayKST() ? "그날" : "지금"}</span> 근처에서{" "}
+          {period === "pick" && picked < todayKST() ? "열린 것" : period === "pick" && picked > todayKST() ? "열릴 것" : "열리는 것"}
         </h1>
         {chips}
         {desktop && (
