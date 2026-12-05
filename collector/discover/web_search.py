@@ -51,6 +51,14 @@ def explored(spot: dict) -> bool:
             or spot.get("grade") in ("상", "중"))
 
 
+def in_order(spots: list[dict], limit: int = 0) -> list[dict]:
+    """탐색할 순서. 등급이 높은 곳, 관심 장소로 등록한 사람이 많은 곳, 탐색한 지 오래된 곳부터.
+    limit 이 있으면 그만큼만 고른다 (남은 곳은 차례가 그대로라 다음 실행에서 이어진다)."""
+    ordered = sorted(spots, key=lambda s: ("상중하".index(s["grade"]), -(s.get("registrant_count") or 0),
+                                           s.get("last_discovered_at") or "", s["id"]))
+    return ordered[:limit] if limit else ordered
+
+
 def spot_due(grade: str, last: date | None, today: date) -> bool:
     """이 등급의 spot 을 오늘 탐색할 차례인가."""
     return last is None or (today - last).days >= GRADE_DAYS.get(grade, 7)

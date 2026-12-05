@@ -139,6 +139,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--force", action="store_true", help="오늘 이미 탐색한 spot 도 다시")
     ap.add_argument("--max-queries", type=int, default=3, help="spot 하나의 검색어 수")
     ap.add_argument("--max-pages", type=int, default=5, help="검색어 하나에서 열어 볼 주소 수")
+    ap.add_argument("--max-spots", type=int, default=0, help="한 번 실행에 탐색할 spot 수 (0 이면 제한 없음)")
     args = ap.parse_args(argv)
     config.load_env()
     today = config.today_kst()
@@ -153,8 +154,11 @@ def main(argv: list[str] | None = None) -> int:
         spots = [s for s in spots if web_search.spot_due(
             s["grade"], datetime.fromisoformat(s["last_discovered_at"]).astimezone(config.KST).date()
             if s["last_discovered_at"] else None, today)]
-    # 등급이 높은 곳, 그 안에서는 관심 장소로 등록한 사람이 많은 곳부터 (월 상한에 닿으면 뒤쪽이 밀린다)
-    spots.sort(key=lambda s: ("상중하".index(s["grade"]), -s["registrant_count"], s["id"]))
+    # 등급이 높은 곳부터 (월 상한에 닿으면 뒤쪽이 밀린다). 한 번에 --max-spots 곳까지만.
+    due = len(spots)
+    spots = web_search.in_order(spots, args.max_spots)
+    if len(spots) < due:
+        print(f"탐색할 차례인 spot {due}곳 중 이번에 {len(spots)}곳만 합니다 (남은 곳은 다음 실행에서).")
     plan = [(s, q, key) for s in spots
             for q, key in list(zip(web_search.queries(s["name"], today), web_search.QUERY_WORDS))[: args.max_queries]
             if args.force or web_search.query_due((stats or {}).get((s["id"], key)), today)]

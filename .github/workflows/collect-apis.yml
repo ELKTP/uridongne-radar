@@ -52,7 +52,8 @@ jobs:
       # 기관 누리집(go.kr 등)은 여기서 열지 않고 사람 확인 과제로 보낸다.
       - name: 웹 검색 탐색
         if: ${{ env.ANTHROPIC_API_KEY != '' }}
-        run: python -m collector.jobs.discover_web
+        # 한 번에 30곳까지 (제한 시간 안에 끝나게). 남은 곳은 같은 날의 다음 실행이 이어 간다.
+        run: python -m collector.jobs.discover_web --max-spots 30
       - name: 새 지역의 첫 조사
         if: ${{ env.ANTHROPIC_API_KEY != '' }}
         run: python -m collector.jobs.onboard_regions

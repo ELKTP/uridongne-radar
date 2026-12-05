@@ -196,3 +196,13 @@ def test_지역_시드_파일이_있는_곳은_탐색을_시작한_지역으로_
     rows = {r["id"]: r["status"] for r in region_rows({"seoul-mapo", "incheon-yeonsu", "seoul-jongno"})}
     assert rows["seoul-mapo"] == "running" and rows["incheon-yeonsu"] == "running"
     assert rows["seoul-jongno"] == "pilot" and rows["seoul-yongsan"] == "building"
+
+
+def test_탐색_순서는_등급_등록자_오래된_순이고_제한만큼만_고른다():
+    from collector.discover.web_search import in_order
+    spots = [{"id": "a", "grade": "중", "registrant_count": 0, "last_discovered_at": "2026-12-03T09:00:00+09:00"},
+             {"id": "b", "grade": "상", "registrant_count": 0, "last_discovered_at": "2026-12-04T09:00:00+09:00"},
+             {"id": "c", "grade": "상", "registrant_count": 0, "last_discovered_at": None},
+             {"id": "d", "grade": "중", "registrant_count": 2, "last_discovered_at": "2026-12-04T09:00:00+09:00"}]
+    assert [s["id"] for s in in_order(spots)] == ["c", "b", "d", "a"]
+    assert [s["id"] for s in in_order(spots, 2)] == ["c", "b"]
