@@ -1,5 +1,5 @@
 # 서울 관악구 — 신림 일대의 spot 과 공식 채널 (2026-12-05 조사)
-# 관악구 가운데 신림 일대만 다룬다 (사용자 지정). 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+# 처음에는 신림 일대만 다뤘고(사용자 지정), 2026-12-05 저녁에 샤로수길·낙성대 등 구 전체로 넓혔다. 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
 
 region: seoul-gwanak
 
@@ -71,9 +71,59 @@ spots:
     dong: null
     notes: "관악구의 청년 공간. 지금도 같은 이름으로 운영하는지 미확인."
 
+  - id: gwanak-sharosu
+    name: 샤로수길
+    type: 상권
+    grade: 중
+    status: active
+    aliases: [서울대입구역 샤로수길, 샤로수길 상권]
+    alias_candidates: [관악로14길]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: gwanak-nakseongdae-park
+    name: 낙성대공원
+    type: 공원
+    grade: 중
+    status: active
+    aliases: [낙성대, 안국사]
+    alias_candidates: [강감찬 생가터]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: gwanak-s1472
+    name: 관천로 문화플랫폼 S1472
+    type: 문화시설
+    grade: 중
+    status: active
+    aliases: [문화플랫폼 S1472, S1472]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+    notes: "관악문화재단이 운영하는 신림동의 전시·공연 공간. 2026-12-05 탐색에서 '관악 아트페어' 장소로 나와 넣었다."
+
+  - id: gwanak-sinwon-market
+    name: 신원시장
+    type: 시장
+    grade: 하
+    status: active
+    aliases: [신림 신원시장]
+    alias_candidates: [서원동 상점가]
+    hashtags: []
+    site: null
+    dong: null
+
 promote:
   - {name: 관악중앙도서관, grade: 중}
   - {name: 서울대학교 미술관, grade: 중}
+  - {name: 서울시립미술관 남서울미술관, grade: 중}
+  - {name: 호림박물관 신림본관, grade: 중}
+  - {name: 서울대학교박물관, grade: 중}
+  - {name: 서울대학교문화관, grade: 중}
+  - {name: 관악문화관, grade: 중}
 
 sources:
   - id: gwanak-gu

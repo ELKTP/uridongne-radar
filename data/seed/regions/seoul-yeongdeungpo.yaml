@@ -81,11 +81,74 @@ spots:
     site: null
     dong: null
 
+  - id: ydp-saetgang
+    name: "여의도 샛강생태공원"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: ["샛강생태공원", "여의샛강생태공원"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: ydp-yeongdeungpo-park
+    name: "영등포공원"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: []
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: ydp-63
+    name: "63빌딩"
+    type: 문화시설
+    grade: 중
+    status: active
+    aliases: ["63스퀘어", "63아트"]
+    alias_candidates: ["퐁피두센터 한화"]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: ydp-yeongdeungpo-market
+    name: "영등포전통시장"
+    type: 시장
+    grade: 하
+    status: active
+    aliases: ["영등포시장"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: ydp-daerim-market
+    name: "대림중앙시장"
+    type: 시장
+    grade: 하
+    status: active
+    aliases: []
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
 promote:
   - {name: "영등포아트홀", grade: 중}
   - {name: "문래예술공장", grade: 중}
   - {name: "KBS홀", grade: 중}
   - {name: "IFC몰(서울국제금융센터)", grade: 중}
+  - {name: "여의도 물빛무대", grade: 중}
+  - {name: "영산아트홀", grade: 중}
+  - {name: "신영체임버홀", grade: 중}
+  - {name: "국회박물관", grade: 중}
+  - {name: "국회도서관", grade: 중}
+  - {name: "영등포문화원", grade: 중}
+  - {name: "SeMA 벙커", grade: 중}
+  - {name: "하자센터", grade: 중}
 
 sources:
   - id: ydp-gu
