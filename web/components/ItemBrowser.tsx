@@ -15,6 +15,8 @@ import Icon from "./Icon";
 import { Band, Chip, EmptyBox, ErrorBox, Poster, Skeleton, mdw } from "./ui";
 
 const PAGE = 30;
+// 혜택의 분야: 원문(공공서비스 목록)이 붙인 분류 그대로.
+const KINDS = ["생활안정", "고용·창업", "보건·의료", "보육·교육", "임신·출산", "보호·돌봄", "주거·자립", "문화·환경", "행정·안전", "농림축산어업"];
 
 /** 혜택 탭과 지난 행사 메뉴가 함께 쓰는 목록 화면. 누르면 왼쪽에서 상세 카드가 나온다. */
 export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
@@ -27,6 +29,7 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
   const [picked, setPick] = useState("local");
   const pick = scopes.includes(picked) ? picked : "local";
   const scopeKey = pick === "local" ? regionKey : pick;
+  const [kind, setKind] = useState("");
   const [query, setQuery] = useState("");
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(0);
@@ -41,7 +44,7 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
   useEffect(() => {
     let alive = true;
     (async () => {
-      if (mode !== "benefits" || !fields || page !== 0 || search) return alive && setPicks([]);
+      if (mode !== "benefits" || !fields || page !== 0 || search || kind) return alive && setPicks([]);
       const { data } = await supabase()
         .from("item")
         .select(ITEM_COLUMNS)
@@ -57,7 +60,7 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
     return () => {
       alive = false;
     };
-  }, [mode, fields, page, search, scopeKey]);
+  }, [mode, fields, page, search, kind, scopeKey]);
 
   useEffect(() => {
     let alive = true;
@@ -71,6 +74,7 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
           .in("state", ["active", "changed"])
           .order("apply_end", { ascending: true, nullsFirst: false })
           .order("title");
+        if (kind) q = q.eq("subtype", kind);
       } else {
         q = q
           .in("region_id", regionKey.split(","))
@@ -89,7 +93,7 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
     return () => {
       alive = false;
     };
-  }, [mode, scopeKey, regionKey, search, page]);
+  }, [mode, scopeKey, regionKey, search, kind, page]);
 
   useEffect(() => {
     if (mode !== "past") return;
@@ -140,6 +144,19 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
       <button type="submit" className="h-11 rounded-control bg-surface px-3 text-[16px] font-bold shadow-[inset_0_0_0_1.5px_var(--color-ink)]">
         찾기
       </button>
+      {search && (
+        <button
+          type="button"
+          onClick={() => {
+            setQuery("");
+            setSearch("");
+            setPage(0);
+          }}
+          className="h-11 whitespace-nowrap px-2 text-[15px] font-semibold underline"
+        >
+          지우기
+        </button>
+      )}
     </form>
   );
 
@@ -175,6 +192,22 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
                   }}
                 >
                   {s === "local" ? view.label : provinceLabel(s)}
+                </Chip>
+              ))}
+            </div>
+          )}
+          {mode === "benefits" && (
+            <div className="no-bar more-right mb-3 flex items-center gap-2 overflow-x-auto pb-1" role="group" aria-label="분야">
+              {["", ...KINDS].map((k) => (
+                <Chip
+                  key={k}
+                  on={kind === k}
+                  onClick={() => {
+                    setKind(k);
+                    setPage(0);
+                  }}
+                >
+                  {k || "모든 분야"}
                 </Chip>
               ))}
             </div>
@@ -261,8 +294,8 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
                   {mode === "benefits" ? "다른 범위(우리 구·서울시·전국)에는 있을 수 있어요. 위에서 범위를 바꿔 보세요." : "낱말을 줄이거나 바꿔서 다시 찾아 보세요."}
                 </EmptyBox>
               ) : mode === "benefits" ? (
-                <EmptyBox icon={<Icon name="info" />} title="이 범위에는 등록된 혜택이 없어요">
-                  위에서 범위(서울시·전국)를 바꿔 보세요.
+                <EmptyBox icon={<Icon name="info" />} title={kind ? `이 범위에는 ‘${kind}’ 혜택이 없어요` : "이 범위에는 등록된 혜택이 없어요"}>
+                  위에서 범위(서울시·전국){kind ? "나 분야" : ""}를 바꿔 보세요.
                 </EmptyBox>
               ) : (
                 <EmptyBox icon={<Icon name="info" />} title="아직 지난 행사가 없어요">
