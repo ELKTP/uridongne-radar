@@ -111,6 +111,8 @@ def one(table: str, row_id: str) -> dict | None:
 
 def list_page(note: str = "") -> str:
     tasks = db.select_all("review_task", "*", status="open")
+    waiting = [t for t in tasks if auto_only(t)]       # PC 작업이 자동으로 읽을 주소뿐인 과제는 사람 일이 아니다
+    tasks = [t for t in tasks if not auto_only(t)]
     tasks.sort(key=lambda t: (t["due_on"] or "9999", t["created_at"]))
     rows = "".join(
         f"<tr><td>{e(t['due_on'] or '-')}</td><td><a href='/task?id={e(t['id'])}'>{e(t['title'])}</a></td>"
@@ -119,8 +121,18 @@ def list_page(note: str = "") -> str:
     done = len(db.select_all("review_task", "id", status="done"))
     body = (f"<div class='ok'>{e(note)}</div>" if note else "") + (
         f"<p>열린 과제 {len(tasks)}건, 끝낸 과제 {done}건. 기한(신청 마감이나 시작일)이 가까운 순서입니다.</p>"
+        + (f"<p class='muted'>이 밖에 PC 작업(매일 09:30)이 자동으로 읽을 기관·공식 누리집 주소가 "
+           f"{sum(len(t['result']['urls']) for t in waiting)}건 있습니다. 직접 하실 일은 없습니다.</p>" if waiting else "")
+        +
         f"<table><tr><th>기한</th><th>과제</th><th>빠진 칸</th></tr>{rows}</table>")
     return page("사람 확인 과제", body)
+
+
+def auto_only(task: dict) -> bool:
+    """이 과제의 주소가 모두 PC 작업(read_deferred)이 자동으로 읽을 것인가."""
+    from collector.jobs import discover_web as dw
+    urls = (task.get("result") or {}).get("urls") or []
+    return bool(urls) and task.get("target_type") == "spot" and         all(u.get("reason") in (dw.DEFERRED, dw.OFFICIAL) for u in urls)
 
 
 def manual_label(name: str) -> str:

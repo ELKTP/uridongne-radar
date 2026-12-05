@@ -93,7 +93,7 @@ Python은 프로젝트 폴더의 가상 환경(`.venv`)을 쓴다. 처음 한 �
 
 - 웹 실행: `cd web` 후 `npm run dev` (빌드 확인은 `npm run build`)
 - 감시 목록·spot 적재: `.venv\Scripts\python -m collector.jobs.load_seed`
-- 수집기 실행: `.venv\Scripts\python -m collector.jobs.collect_apis` (공공 API 3종, 요청 약 45건·3분. `--dry-run`은 DB에 쓰지 않음, `--cache`는 받아 둔 응답 사용)
+- 수집기 실행: `.venv\Scripts\python -m collector.jobs.collect_apis` (공공 API 6종: 서울시 문화행사·공공서비스예약·세종문화회관 공연·관광공사 축제·문화포털 공연전시·혜택. 요청 약 100건에 처음 보는 행사의 상세가 더해져 5~25분. `--dry-run`은 DB에 쓰지 않음, `--cache`는 받아 둔 응답 사용, `--only <출처 id>`)
 - 게시판 수집(본인 PC 전용): `.venv\Scripts\python -m collector.jobs.collect_boards` (종로구립도서관. 요청 약 35건·3분. `--dry-run`, `--limit N`)
 - 도서관 좌표 적재: `.venv\Scripts\python -m collector.jobs.load_library_places`
 - 실사용 표본 받기: `.venv\Scripts\python -m collector.jobs.survey_fetch <채널 id> <저장 이름>=<주소>`
@@ -102,6 +102,7 @@ Python은 프로젝트 폴더의 가상 환경(`.venv`)을 쓴다. 처음 한 �
 - 미뤄 둔 기관 누리집 열기(유료, 본인 PC 전용): `.venv\Scripts\python -m collector.jobs.read_deferred` (정기 실행이 열지 않고 미룬 기관 누리집 주소를 열어 언급을 뽑고, 감시 목록 공식 채널의 글은 공지로 읽어 '공지확인' 항목으로 넣고, 과제를 닫음. 호스트당 3쪽·전체 30쪽까지, 밤에는 쉼, 차단 응답을 받은 호스트는 멈춤. 쪽당 약 0.003달러. `--dry-run`)
 - 본인 PC 하루 작업 묶음: `scripts\pc-daily.cmd` (게시판 수집 → LLM 추출 → 미뤄 둔 기관 누리집 열기. 기록은 `tmp\pc-daily.log`)
 - GitHub 실행 깨우기(본인 PC): `scripts\gh-trigger.cmd collect-apis.yml` 또는 `onboard.yml` (GitHub 의 예약 실행이 늦거나 빠져서, PC 의 작업 스케줄러가 대신 깨운다. 작업 이름: uridongne-radar-wake-collect(매일 08:50), uridongne-radar-wake-onboard(30분마다), uridongne-radar-daily(매일 09:30, PC 하루 작업). 기록은 `tmp\gh-trigger.log`)
+- 문화시설로 장소·관심 장소 채우기(무료): `.venv\Scripts\python -m collector.jobs.load_facilities` (한국문화정보원 문화시설 조회서비스. 수도권의 공연장·미술관·박물관·문화회관·도서관을 장소 사전과 spot 에 넣음. 한 번에 상세 400곳·약 20분, 이미 넣은 곳은 건너뛰므로 여러 번 나눠 돌림. `--limit N`, `--dry-run`)
 - 지표 집계(무료): `.venv\Scripts\python -m collector.jobs.metrics` (경로 지정률·가동률·사람 확인 대기·채널별 최종 점검일을 계산해 서비스 안내 화면에 공개. 관심 장소 등록자 수도 맞춤. 정기 실행에서 매일 돎. `--dry-run`)
 - 정답 채점(무료): `.venv\Scripts\python -m collector.jobs.score_golden` (`data/golden/` 의 확정된 정답과 DB 를 비교)
 - 새 지역의 첫 조사(유료): `.venv\Scripts\python -m collector.jobs.onboard_regions` (거주·관심 지역으로 고른 사람이 처음 생긴 지역에 spot 을 만들고 바로 탐색. 지역 하나에 검색 3~12회, 약 0.1~0.4달러. GitHub 에서 20분마다 돎. `--dry-run`)
