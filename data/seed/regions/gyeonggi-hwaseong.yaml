@@ -1,0 +1,122 @@
+# 경기 화성시 (동탄) — spot 과 공식 채널 (2026-12-05 조사)
+# 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: gyeonggi-hwaseong
+
+spots:
+  - id: hwaseong-dongtan-lake
+    name: "동탄호수공원"
+    type: 공원
+    grade: 상
+    status: active
+    aliases: ["동탄 호수공원", "동탄호수공원 루나쇼"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: hwaseong-dongtan-central-park
+    name: "동탄센트럴파크"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: ["동탄 센트럴파크"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: hwaseong-yunggeolleung
+    name: "융릉과 건릉"
+    type: 문화시설
+    grade: 중
+    status: active
+    aliases: ["융건릉", "화성 융릉과 건릉"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: hwaseong-jebudo
+    name: "제부도"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: ["제부도 해수욕장", "제부도 아트파크"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: hwaseong-jeongok-port
+    name: "전곡항"
+    type: 광장
+    grade: 하
+    status: active
+    aliases: ["전곡항 마리나", "화성 전곡항"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+promote:
+  - {name: "화성예술의전당", grade: 중}
+  - {name: "반석아트홀(동탄복합문화센터)", grade: 중}
+  - {name: "소다미술관", grade: 중}
+
+sources:
+  - id: hwaseong-si
+    group: 자치단체
+    org: "화성시청"
+    name: "시청 누리집 (공지·행사)"
+    url: https://www.hscity.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '화성시청'."
+
+  - id: hwaseong-culture-foundation
+    group: 문화재단·시설
+    org: "화성시문화관광재단"
+    name: "재단 누리집 (공연·전시·축제)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://www.hcf.or.kr/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+
+  - id: hwaseong-library
+    group: 도서관
+    org: "화성시립도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: https://www.hscitylib.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '화성시립도서관'."
+
+  - id: hwaseong-soda
+    group: 민간 주체
+    org: "소다미술관"
+    name: "누리집 (전시)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://museumsoda.org/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."

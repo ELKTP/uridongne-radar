@@ -1,0 +1,170 @@
+# 경기 부천시 — spot 과 공식 채널 (2026-12-05 조사)
+# 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: gyeonggi-bucheon
+
+spots:
+  - id: bucheon-city-hall-plaza
+    name: "부천시청 잔디광장"
+    type: 광장
+    grade: 상
+    status: active
+    aliases: ["부천시청 앞 잔디광장", "부천시청역"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: bucheon-jungang-park
+    name: "부천중앙공원"
+    type: 공원
+    grade: 상
+    status: active
+    aliases: ["부천 중앙공원"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: bucheon-sangdong-lake
+    name: "상동호수공원"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: ["부천 상동호수공원", "수피아"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: bucheon-maru-plaza
+    name: "부천역 마루광장"
+    type: 광장
+    grade: 중
+    status: active
+    aliases: ["부천마루광장", "부천역 북부광장", "부천역"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: bucheon-komacon
+    name: "한국만화영상진흥원"
+    type: 문화시설
+    grade: 중
+    status: active
+    aliases: ["만화영상진흥원", "부천영상문화단지"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: bucheon-nature-park
+    name: "부천자연생태공원"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: ["부천무릉도원수목원", "무릉도원수목원", "부천식물원"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: bucheon-rose-garden
+    name: "부천백만송이장미원"
+    type: 공원
+    grade: 하
+    status: active
+    aliases: ["백만송이장미원", "도당공원"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: bucheon-wonmisan
+    name: "원미산 진달래동산"
+    type: 공원
+    grade: 하
+    status: active
+    aliases: ["원미산", "진달래동산"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+promote:
+  - {name: "부천아트센터", grade: 중}
+  - {name: "한국만화박물관", grade: 중}
+  - {name: "복사골문화센터", grade: 중}
+  - {name: "부천시민회관", grade: 중}
+
+sources:
+  - id: bucheon-si
+    group: 자치단체
+    org: "부천시청"
+    name: "시청 누리집 (공지·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: later
+    robots_status: allowed
+    notes: "후보 주소 https://www.bucheon.go.kr/ 는 미확인(2026-12-05). 화면 제목을 읽지 못했다. 사람이 확인해 주소를 채울 것."
+
+  - id: bucheon-culture-foundation
+    group: 문화재단·시설
+    org: "부천문화재단"
+    name: "재단 누리집 (복사골문화센터 등 공연·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://www.bcf.or.kr/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+
+  - id: bucheon-library
+    group: 도서관
+    org: "부천시립도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: later
+    robots_status: allowed
+    notes: "후보 주소 https://www.bcl.go.kr/ 는 미확인(2026-12-05). 화면 제목을 읽지 못했다. 사람이 확인해 주소를 채울 것."
+
+  - id: bucheon-art-center
+    group: 문화재단·시설
+    org: "부천아트센터"
+    name: "누리집 (공연)"
+    url: https://www.bac.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '부천아트센터'."
+
+  - id: bucheon-komacon
+    group: 문화재단·시설
+    org: "한국만화영상진흥원"
+    name: "누리집 (한국만화박물관 전시·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: human
+    automate_at: later
+    robots_status: allowed
+    notes: "후보 주소 https://www.komacon.kr/ 는 미확인(2026-12-05). 접속하지 못했다. 사람이 확인해 주소를 채울 것."

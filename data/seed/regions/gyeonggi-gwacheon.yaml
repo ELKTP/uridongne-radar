@@ -1,0 +1,115 @@
+# 경기 과천시 — spot 과 공식 채널 (2026-12-05 조사)
+# 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: gyeonggi-gwacheon
+
+spots:
+  - id: gwacheon-science-museum
+    name: "국립과천과학관"
+    type: 문화시설
+    grade: 상
+    status: active
+    aliases: ["과천과학관"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: gwacheon-letsrun
+    name: "렛츠런파크 서울"
+    type: 문화시설
+    grade: 중
+    status: active
+    aliases: ["서울경마공원", "렛츠런파크"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: gwacheon-central-park
+    name: "과천중앙공원"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: ["과천 중앙공원"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+promote:
+  - {name: "과천 서울대공원", grade: 상}
+  - {name: "국립현대미술관 과천관", grade: 중}
+  - {name: "서울랜드", grade: 중}
+  - {name: "과천시민회관", grade: 중}
+
+sources:
+  - id: gwacheon-si
+    group: 자치단체
+    org: "과천시청"
+    name: "시청 누리집 (공지·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: never
+    robots_status: disallowed
+    notes: "후보 주소 https://www.gccity.go.kr/ 는 미확인(2026-12-05). robots.txt 가 불허해 열지 않았다. 자동 수집하지 않는다. 사람이 확인해 주소를 채울 것."
+
+  - id: gwacheon-library
+    group: 도서관
+    org: "과천시 도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: never
+    robots_status: disallowed
+    notes: "후보 주소 https://www.gclib.go.kr/ 는 미확인(2026-12-05). robots.txt 가 불허해 열지 않았다. 자동 수집하지 않는다. 사람이 확인해 주소를 채울 것."
+
+  - id: gwacheon-science-museum
+    group: 문화재단·시설
+    org: "국립과천과학관"
+    name: "누리집 (전시·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: never
+    robots_status: disallowed
+    notes: "후보 주소 https://www.sciencecenter.go.kr/ 는 미확인(2026-12-05). robots.txt 가 불허해 열지 않았다. 자동 수집하지 않는다. 사람이 확인해 주소를 채울 것."
+
+  - id: gwacheon-grand-park
+    group: 문화재단·시설
+    org: "서울대공원"
+    name: "누리집 (행사·프로그램)"
+    url: https://grandpark.seoul.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '서울대공원'."
+
+  - id: gwacheon-mmca
+    group: 문화재단·시설
+    org: "국립현대미술관"
+    name: "누리집 (과천관 전시·행사)"
+    url: https://www.mmca.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '국립현대미술관'."

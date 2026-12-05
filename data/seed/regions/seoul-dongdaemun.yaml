@@ -1,0 +1,120 @@
+# 서울 동대문구 — spot 과 공식 채널 (2026-12-05 조사)
+# 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: seoul-dongdaemun
+
+spots:
+  - id: dongdaemun-gyeongdong-market
+    name: "경동시장"
+    type: 상권
+    grade: 상
+    status: active
+    aliases: ["서울 경동시장", "경동시장 청년몰", "스타벅스 경동1960점"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: dongdaemun-yangnyeongsi
+    name: "서울약령시"
+    type: 상권
+    grade: 중
+    status: active
+    aliases: ["약령시", "제기동 약령시", "서울약령시장"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: dongdaemun-baebongsan
+    name: "배봉산 근린공원"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: ["배봉산", "배봉산 둘레길", "배봉산 열린광장"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: dongdaemun-jangan-cherry
+    name: "장안벚꽃길"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: ["중랑천 장안벚꽃길", "장안벚꽃안길"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: dongdaemun-hongneung
+    name: "홍릉숲"
+    type: 공원
+    grade: 하
+    status: active
+    aliases: ["홍릉수목원", "국립산림과학원 홍릉숲"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: dongdaemun-hoegi
+    name: "회기역 일대"
+    type: 거리
+    grade: 하
+    status: active
+    aliases: ["회기동", "경희대 앞", "회기역 파전골목"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+promote:
+  - {name: "답십리영화미디어아트센터", grade: 중}
+  - {name: "서울약령시한의약박물관", grade: 중}
+  - {name: "선농단역사문화관", grade: 중}
+  - {name: "경희대학교 평화의전당", grade: 중}
+
+sources:
+  - id: dongdaemun-gu
+    group: 자치단체
+    org: "동대문구청"
+    name: "구청 누리집 (공지·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: never
+    robots_status: disallowed
+    notes: "후보 주소 https://www.ddm.go.kr/ 는 미확인(2026-12-05). robots.txt 가 불허해 열지 않았다. 자동 수집하지 않는다. 사람이 확인해 주소를 채울 것."
+
+  - id: dongdaemun-culture-foundation
+    group: 문화재단·시설
+    org: "동대문문화재단"
+    name: "재단 누리집 (공연·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://www.ddmac.or.kr/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+
+  - id: dongdaemun-library
+    group: 도서관
+    org: "동대문구립도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: https://www.l4d.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '동대문구립도서관'."

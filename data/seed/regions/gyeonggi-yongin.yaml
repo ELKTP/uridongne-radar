@@ -1,0 +1,139 @@
+# 경기 용인시 — spot 과 공식 채널 (2026-12-05 조사)
+# 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: gyeonggi-yongin
+
+spots:
+  - id: yongin-folk-village
+    name: "한국민속촌"
+    type: 문화시설
+    grade: 상
+    status: active
+    aliases: ["용인 한국민속촌", "민속촌"]
+    alias_candidates: []
+    hashtags: []
+    site: https://www.koreanfolk.co.kr/
+    dong: null
+
+  - id: yongin-bojeong-cafe
+    name: "보정동 카페거리"
+    type: 거리
+    grade: 중
+    status: active
+    aliases: ["보정동카페거리", "죽전 카페거리"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: yongin-giheung-lake
+    name: "기흥호수공원"
+    type: 공원
+    grade: 하
+    status: active
+    aliases: ["기흥호수", "신갈저수지"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: yongin-farm-park
+    name: "용인농촌테마파크"
+    type: 공원
+    grade: 하
+    status: active
+    aliases: ["농촌테마파크"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: yongin-dongbaek-lake
+    name: "동백호수공원"
+    type: 공원
+    grade: 하
+    status: active
+    aliases: ["동백 호수공원"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+promote:
+  - {name: "에버랜드", grade: 상}
+  - {name: "백남준아트센터", grade: 중}
+  - {name: "경기도박물관", grade: 중}
+  - {name: "경기도어린이박물관", grade: 중}
+  - {name: "호암미술관", grade: 중}
+  - {name: "용인포은아트홀", grade: 중}
+
+sources:
+  - id: yongin-si
+    group: 자치단체
+    org: "용인시청"
+    name: "시청 누리집 (공지·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://www.yongin.go.kr/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+
+  - id: yongin-culture-foundation
+    group: 문화재단·시설
+    org: "용인문화재단"
+    name: "재단 누리집 (공연·전시)"
+    url: https://www.yicf.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '용인문화재단'."
+
+  - id: yongin-library
+    group: 도서관
+    org: "용인시 도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: https://lib.yongin.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '도서관사업소'."
+
+  - id: yongin-folk-village
+    group: 민간 주체
+    org: "한국민속촌"
+    name: "누리집 (행사·공연)"
+    url: https://www.koreanfolk.co.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '한국민속촌 │ 전통문화 테마파크 & 온라인 스토어'."
+
+  - id: yongin-njp
+    group: 문화재단·시설
+    org: "백남준아트센터"
+    name: "누리집 (전시·행사)"
+    url: https://njp.ggcf.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '백남준아트센터'."

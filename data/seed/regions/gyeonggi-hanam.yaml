@@ -1,0 +1,110 @@
+# 경기 하남시 — spot 과 공식 채널 (2026-12-05 조사)
+# 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: gyeonggi-hanam
+
+spots:
+  - id: hanam-starfield
+    name: "스타필드 하남"
+    type: 상권
+    grade: 상
+    status: active
+    aliases: ["하남 스타필드", "스타필드하남"]
+    alias_candidates: []
+    hashtags: []
+    site: https://www.starfield.co.kr/hanam/
+    dong: null
+
+  - id: hanam-misa-lake
+    name: "미사호수공원"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: ["미사 호수공원", "하남 미사호수공원"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: hanam-union-tower
+    name: "하남유니온타워"
+    type: 공원
+    grade: 하
+    status: active
+    aliases: ["유니온타워", "하남 유니온파크", "유니온파크"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: hanam-dangjeong
+    name: "당정뜰"
+    type: 공원
+    grade: 하
+    status: active
+    aliases: ["하남 당정뜰", "당정섬"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+promote:
+  - {name: "하남문화예술회관", grade: 중}
+  - {name: "미사경정공원", grade: 중}
+
+sources:
+  - id: hanam-si
+    group: 자치단체
+    org: "하남시청"
+    name: "시청 누리집 (공지·행사)"
+    url: https://www.hanam.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '하남시청'."
+
+  - id: hanam-culture-foundation
+    group: 문화재단·시설
+    org: "하남문화재단"
+    name: "재단 누리집 (하남문화예술회관 공연·전시)"
+    url: https://www.hnart.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '하남문화예술회관'."
+
+  - id: hanam-library
+    group: 도서관
+    org: "하남시 도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: https://www.hanamlib.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '하남시 도서관 홈페이지에 오신것을 환영합니다!'."
+
+  - id: hanam-starfield
+    group: 민간 주체
+    org: "스타필드 하남"
+    name: "누리집 (행사·팝업)"
+    url: https://www.starfield.co.kr/hanam/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '메인 | 스타필드 하남'."

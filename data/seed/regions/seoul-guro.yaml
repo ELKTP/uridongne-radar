@@ -1,0 +1,97 @@
+# 서울 구로구 — spot 과 공식 채널 (2026-12-05 조사)
+# 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: seoul-guro
+
+spots:
+  - id: guro-hangdong-railway
+    name: "항동철길"
+    type: 거리
+    grade: 중
+    status: active
+    aliases: ["항동 철길", "항동 기찻길"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: guro-pureun-arboretum
+    name: "푸른수목원"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: ["서울 푸른수목원", "항동 푸른수목원"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: guro-geori-park
+    name: "구로거리공원"
+    type: 공원
+    grade: 하
+    status: active
+    aliases: ["거리공원"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: guro-anyangcheon
+    name: "구로 안양천"
+    type: 공원
+    grade: 하
+    status: active
+    aliases: ["안양천 구로구간", "안양천 생태초화원"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+promote:
+  - {name: "고척스카이돔", grade: 상}
+  - {name: "구로아트밸리", grade: 중}
+  - {name: "G밸리산업박물관", grade: 중}
+
+sources:
+  - id: guro-gu
+    group: 자치단체
+    org: "구로구청"
+    name: "구청 누리집 (공지·행사)"
+    url: https://www.guro.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '구로구청 홈페이지에 오신것을 환영합니다.'."
+
+  - id: guro-culture-foundation
+    group: 문화재단·시설
+    org: "구로문화재단"
+    name: "재단 누리집 (구로아트밸리 공연·행사)"
+    url: https://www.guroartsvalley.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '메인 | 구로문화재단'."
+
+  - id: guro-library
+    group: 도서관
+    org: "구로구 통합도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: never
+    robots_status: disallowed
+    notes: "후보 주소 https://lib.guro.go.kr/ 는 미확인(2026-12-05). robots.txt 가 불허해 열지 않았다. 자동 수집하지 않는다. 사람이 확인해 주소를 채울 것."

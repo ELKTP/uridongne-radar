@@ -1,0 +1,122 @@
+# 서울 노원구 — spot 과 공식 채널 (2026-12-05 조사)
+# 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: seoul-nowon
+
+spots:
+  - id: nowon-gyeongchun-forest
+    name: "경춘선숲길"
+    type: 공원
+    grade: 상
+    status: active
+    aliases: ["경춘선 숲길", "공리단길", "화랑대 철도공원", "노원불빛정원"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: nowon-culture-street
+    name: "노원역 문화의거리"
+    type: 거리
+    grade: 중
+    status: active
+    aliases: ["노원 문화의거리", "노원역"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: nowon-seoul-science
+    name: "서울시립과학관"
+    type: 문화시설
+    grade: 중
+    status: active
+    aliases: ["서울시립 과학관"]
+    alias_candidates: []
+    hashtags: []
+    site: https://science.seoul.go.kr/
+    dong: null
+
+  - id: nowon-buramsan
+    name: "불암산 힐링타운"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: ["불암산 나비정원", "불암산 철쭉동산", "불암산"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: nowon-danghyeoncheon
+    name: "당현천"
+    type: 공원
+    grade: 하
+    status: active
+    aliases: ["당현천 산책로"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+promote:
+  - {name: "노원문화예술회관", grade: 중}
+  - {name: "서울시립미술관 북서울미술관", grade: 중}
+  - {name: "서울생활사박물관", grade: 중}
+
+sources:
+  - id: nowon-gu
+    group: 자치단체
+    org: "노원구청"
+    name: "구청 누리집 (공지·행사)"
+    url: https://www.nowon.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '노원구청 : 노원구청'."
+
+  - id: nowon-culture-foundation
+    group: 문화재단·시설
+    org: "노원문화재단"
+    name: "재단 누리집 (노원문화예술회관 공연·행사)"
+    url: https://www.nowonarts.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '노원문화재단 노원문화예술회관 노원어린이극장 - 노원문화재단 - 재단소개'."
+
+  - id: nowon-library
+    group: 도서관
+    org: "노원구립도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: https://www.nowonlib.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '노원구립도서관'."
+
+  - id: nowon-seoul-science
+    group: 문화재단·시설
+    org: "서울시립과학관"
+    name: "누리집 (전시·교육)"
+    url: https://science.seoul.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '서울시립과학관'."

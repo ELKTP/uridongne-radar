@@ -1,0 +1,129 @@
+# 인천 부평구 — spot 과 공식 채널 (2026-12-05 조사)
+# 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: incheon-bupyeong
+
+spots:
+  - id: bupyeong-culture-street
+    name: "부평 문화의거리"
+    type: 거리
+    grade: 상
+    status: active
+    aliases: ["부평문화의거리", "부평 테마의거리", "평리단길"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: bupyeong-station
+    name: "부평역 지하상가"
+    type: 상권
+    grade: 중
+    status: active
+    aliases: ["부평지하상가", "부평역 광장", "부평역"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: bupyeong-park
+    name: "부평공원"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: ["부평공원 야외무대"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: bupyeong-camp-market
+    name: "캠프마켓"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: ["부평 캠프마켓", "부평미군기지"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: bupyeong-samsan-gym
+    name: "삼산월드체육관"
+    type: 문화시설
+    grade: 중
+    status: active
+    aliases: ["인천삼산월드체육관"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: bupyeong-nabi-park
+    name: "인천나비공원"
+    type: 공원
+    grade: 하
+    status: active
+    aliases: ["부평숲 인천나비공원", "나비공원"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: bupyeong-gulpocheon
+    name: "굴포천"
+    type: 공원
+    grade: 하
+    status: active
+    aliases: ["굴포천 생태하천"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+promote:
+  - {name: "부평아트센터", grade: 중}
+  - {name: "부평역사박물관", grade: 중}
+
+sources:
+  - id: bupyeong-gu
+    group: 자치단체
+    org: "부평구청"
+    name: "구청 누리집 (공지·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: never
+    robots_status: disallowed
+    notes: "후보 주소 https://www.icbp.go.kr/ 는 미확인(2026-12-05). robots.txt 가 불허해 열지 않았다. 자동 수집하지 않는다. 사람이 확인해 주소를 채울 것."
+
+  - id: bupyeong-culture-foundation
+    group: 문화재단·시설
+    org: "부평구문화재단"
+    name: "재단 누리집 (부평아트센터 공연·행사)"
+    url: https://www.bpcf.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '부평구문화재단'."
+
+  - id: bupyeong-library
+    group: 도서관
+    org: "부평구립도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: https://www.bppl.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '부평구립도서관'."

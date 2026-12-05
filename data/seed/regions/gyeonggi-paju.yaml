@@ -1,0 +1,158 @@
+# 경기 파주시 — spot 과 공식 채널 (2026-12-05 조사)
+# 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: gyeonggi-paju
+
+spots:
+  - id: paju-heyri
+    name: "헤이리예술마을"
+    type: 문화시설
+    grade: 상
+    status: active
+    aliases: ["헤이리 예술마을", "헤이리마을", "헤이리"]
+    alias_candidates: []
+    hashtags: []
+    site: https://www.heyri.net/
+    dong: null
+
+  - id: paju-bookcity
+    name: "파주출판도시"
+    type: 문화시설
+    grade: 상
+    status: active
+    aliases: ["파주출판단지", "지혜의숲", "아시아출판문화정보센터"]
+    alias_candidates: []
+    hashtags: []
+    site: https://www.pajubookcity.org/
+    dong: null
+
+  - id: paju-imjingak
+    name: "임진각"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: ["임진각 평화누리", "평화누리공원", "임진각 평화누리공원"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: paju-unjeong-lake
+    name: "운정호수공원"
+    type: 공원
+    grade: 중
+    status: active
+    aliases: ["운정 호수공원"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: paju-premium-outlet
+    name: "파주 프리미엄 아울렛"
+    type: 상권
+    grade: 하
+    status: active
+    aliases: ["신세계사이먼 파주 프리미엄 아울렛", "파주 프리미엄아울렛"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: paju-provence
+    name: "프로방스마을"
+    type: 상권
+    grade: 하
+    status: active
+    aliases: ["파주 프로방스"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: paju-majang-lake
+    name: "마장호수"
+    type: 공원
+    grade: 하
+    status: active
+    aliases: ["마장호수 출렁다리"]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+promote:
+  - {name: "국립민속박물관 파주", grade: 중}
+  - {name: "미메시스 아트 뮤지엄", grade: 중}
+  - {name: "솔가람아트홀", grade: 중}
+
+sources:
+  - id: paju-si
+    group: 자치단체
+    org: "파주시청"
+    name: "시청 누리집 (공지·행사)"
+    url: https://www.paju.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '파주시청 - 평화도, 경제도, 파주로!'."
+
+  - id: paju-library
+    group: 도서관
+    org: "파주시 도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: https://lib.paju.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '파주시도서관 인트로'."
+
+  - id: paju-heyri
+    group: 문화재단·시설
+    org: "헤이리예술마을"
+    name: "누리집 (전시·행사)"
+    url: https://www.heyri.net/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '헤이리예술마을'."
+
+  - id: paju-bookcity
+    group: 문화재단·시설
+    org: "출판도시문화재단"
+    name: "누리집 (파주출판도시 행사)"
+    url: https://www.pajubookcity.org/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '출판도시문화재단'."
+
+  - id: paju-mimesis
+    group: 민간 주체
+    org: "미메시스 아트 뮤지엄"
+    name: "누리집 (전시)"
+    url: https://mimesisartmuseum.co.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 'mimesis art museum'."
