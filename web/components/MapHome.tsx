@@ -321,7 +321,7 @@ export default function MapHome() {
         setOpen(null);
         setPanel({ kind: "noplace" });
       }}
-      className="text-[14px] font-semibold text-blue-text underline"
+      className="-my-2.5 py-2.5 text-[14px] font-semibold text-blue-text underline"
     >
       위치를 모르는 행사 {noPlace.length}건
     </button>
@@ -402,7 +402,7 @@ export default function MapHome() {
                 setOpen(null);
                 setPanel(ALL);
               }}
-              className="shrink-0 text-[15px] font-bold text-blue-text"
+              className="-my-2.5 shrink-0 py-2.5 text-[15px] font-bold text-blue-text"
             >
               전체 보기
             </button>

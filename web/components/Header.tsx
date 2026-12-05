@@ -241,7 +241,7 @@ export default function Header() {
     <header className="z-30 flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-b-[1.5px] border-ink bg-surface px-3 py-2 md:px-5 lg:gap-x-4 lg:px-6">
       <Link
         href="/"
-        className="flex shrink-0 items-center gap-2"
+        className="-m-2 flex shrink-0 items-center gap-2 p-2"
         aria-label="우리동네레이다 첫 화면"
         title="우리동네레이다"
       >
