@@ -1,6 +1,6 @@
 // 여러 화면이 함께 쓰는 작은 부품: 배지, 칩, 포스터 자리, 항목의 상태 문구.
 import Link from "next/link";
-import { addDays, todayKST, weekday } from "@/lib/dates";
+import { addDays, clockRange, minutesNowKST, todayKST, weekday } from "@/lib/dates";
 import { VERIFY_LABEL, isPrivate } from "@/lib/labels";
 import type { Item } from "@/lib/types";
 import Icon from "./Icon";
@@ -34,7 +34,17 @@ export function statusOf(item: Item, today = todayKST()): Status | null {
   const e = item.end_date ?? item.start_date;
   if (!s || !e) return null;
   if (e < today) return { label: "종료", tone: "past" };
-  if (s <= today) return { label: e === today && s !== e ? "오늘 마지막 날" : "진행 중", tone: "now" };
+  if (s === e && s === today) {
+    // 오늘 하루짜리 행사: 시각이 '11:00~13:00' 처럼 깔끔하게 적혀 있으면 지금 시각과 견준다.
+    const clock = clockRange(item.time_text);
+    const now = minutesNowKST();
+    const hm = (m: number) => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, "0")}`;
+    if (clock && now < clock[0]) return { label: `오늘 ${hm(clock[0])} 시작`, tone: "soon" };
+    if (clock && clock[1] !== null && now >= clock[1]) return { label: "오늘 끝남", tone: "past" };
+    if (clock && clock[1] !== null) return { label: "진행 중", tone: "now" };
+    return { label: "오늘", tone: "now" }; // 시각을 읽을 수 없으면 '진행 중'이라고 단정하지 않는다
+  }
+  if (s <= today) return { label: e === today ? "오늘 마지막 날" : "진행 중", tone: "now" };
   if (s === addDays(today, 1)) return { label: "내일 시작", tone: "soon" };
   if (s <= addDays(today, 6)) return { label: `${DAYS[weekday(s)]}요일 시작`, tone: "soon" };
   return { label: `${md(s)} 시작`, tone: "soon" };
@@ -53,9 +63,11 @@ const TONE = {
   mine: "bg-surface text-ink shadow-[inset_0_0_0_1.5px_var(--color-ink)]",
 } as const;
 
-export function Badge({ tone, children }: { tone: keyof typeof TONE; children: React.ReactNode }) {
+export function Badge({ tone, children, wrap = false }: { tone: keyof typeof TONE; children: React.ReactNode; wrap?: boolean }) {
+  // wrap: 글이 길 수 있는 배지('관심 스팟(긴 이름) · 관심 분야')는 카드 밖으로 넘치지 않게 줄을 바꾼다.
+  const size = wrap ? "min-h-[26px] max-w-full py-0.5 text-left leading-[1.35]" : "h-[26px] whitespace-nowrap";
   return (
-    <span className={`inline-flex h-[26px] items-center whitespace-nowrap rounded-tag px-2 text-[13px] font-semibold ${TONE[tone]}`}>
+    <span className={`inline-flex items-center rounded-tag px-2 text-[13px] font-semibold ${size} ${TONE[tone]}`}>
       {children}
     </span>
   );
@@ -101,11 +113,12 @@ export function Chip({ on, onClick, children }: { on: boolean; onClick: () => vo
 export function Poster({ item, past = false, className = "" }: { item: Item; past?: boolean; className?: string }) {
   const priv = isPrivate(item.category);
   const tone = past ? "bg-poster-past text-sub" : priv ? "bg-poster-private text-apricot-ink" : "bg-poster-public text-blue-text";
-  const word = (item.subtype ?? "").split(/[\/·,\s(]/)[0].slice(0, 6) || (priv ? "민간 행사" : "공공 행사");
+  // 7자까지 ('서울형키즈카페'가 잘리지 않게). 좁은 칸에서는 두 줄로 나뉜다.
+  const word = (item.subtype ?? "").split(/[\/·,\s(]/)[0].slice(0, 7) || (priv ? "민간 행사" : "공공 행사");
   return (
     <span
       aria-hidden="true"
-      className={`grid shrink-0 place-items-center rounded-poster px-1 text-center text-[13px] font-bold leading-tight ${tone} ${className}`}
+      className={`grid shrink-0 place-items-center overflow-hidden break-all rounded-poster px-1 text-center text-[13px] font-bold leading-tight ${tone} ${className}`}
     >
       {word}
     </span>

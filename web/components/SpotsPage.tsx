@@ -32,7 +32,8 @@ export default function SpotsPage() {
   const [open, setOpen] = useState<Item | null>(null);
   const [adding, setAdding] = useState(false);
   const [fail, setFail] = useState("");
-  const regions = view.all.filter((r) => (view.mine.length ? view.mine : view.ids).includes(r.id));
+  // 거주 지역이 맨 앞에 오게 (장소 제안 양식의 기본값이 된다)
+  const regions = (view.mine.length ? view.mine : view.ids).flatMap((id) => view.all.filter((r) => r.id === id));
 
   async function remove(id: string) {
     if (!user) return;

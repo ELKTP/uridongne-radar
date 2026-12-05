@@ -3,15 +3,16 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useUser } from "@/lib/auth";
-import { addDays, todayKST, weekday } from "@/lib/dates";
+import { addDays, shownTime, todayKST, weekday } from "@/lib/dates";
 import { isPrivate } from "@/lib/labels";
+import { mergeSame } from "@/lib/merge";
 import { useRegion } from "@/lib/region";
 import { relevance, usePrefs } from "@/lib/relevance";
 import { supabase } from "@/lib/supabase";
 import { ITEM_COLUMNS, type Item } from "@/lib/types";
 import DetailDrawer from "./DetailDrawer";
 import Icon, { StarSticker } from "./Icon";
-import { BTN_LINE, Band, Chip, EmptyBox, ErrorBox, Poster, Skeleton, isFree, mdw } from "./ui";
+import { BTN_LINE, Band, Chip, EmptyBox, ErrorBox, Poster, Skeleton, isFree, mdw, statusOf } from "./ui";
 
 const DAYS = ["월", "화", "수", "목", "금", "토", "일"];
 const SHOW = 6; // 하루에 먼저 보이는 건수
@@ -29,7 +30,21 @@ function onDay(items: Item[], day: string): Item[] {
 }
 
 function DayCard({ item, day, today, onOpen }: { item: Item; day: string; today: string; onOpen: (i: Item) => void }) {
-  const status = day < today ? "종료" : day === today ? "진행 중" : item.start_date === day ? "시작" : "진행 예정";
+  // 칸의 날짜가 아니라 행사를 기준으로 적는다 (지난 요일 칸의 장기 행사를 '종료'로 적지 않는다).
+  const last = item.end_date ?? item.start_date ?? day;
+  const status =
+    last < today
+      ? "끝난 행사"
+      : day < today
+        ? "지금도 진행 중"
+        : day === today
+          ? (statusOf(item, today)?.label ?? "진행 중")
+          : item.start_date === day
+            ? "이날 시작"
+            : last === day
+              ? "이날 마지막"
+              : "기간 중";
+  const time = shownTime(item.time_text)?.split("\n")[0];
   return (
     <button
       type="button"
@@ -38,11 +53,19 @@ function DayCard({ item, day, today, onOpen }: { item: Item; day: string; today:
         item.verify_level === "unconfirmed" ? "outline-dashed outline-[1.5px] -outline-offset-1 outline-ink" : ""
       }`}
     >
-      <Poster item={item} past={day < today} className="h-[72px] w-[72px] lg:h-12 lg:w-full" />
+      <Poster item={item} past={last < today} className="h-[72px] w-[72px] lg:h-12 lg:w-full" />
       <span className="min-w-0 flex-1">
-        <span className="block text-[14px] font-bold text-blue-text">
-          {item.time_text ? `${item.time_text.split("\n")[0].slice(0, 16)} · ` : ""}
-          {status}
+        <span className="flex gap-1 text-[14px] font-bold text-blue-text">
+          {/* 긴 시간 표기는 중간에서 자르지 않고 말줄임으로 보인다 (전체는 상세에서) */}
+          {time && (
+            <span className="truncate" title={time}>
+              {time}
+            </span>
+          )}
+          <span className="shrink-0">
+            {time ? "· " : ""}
+            {status}
+          </span>
         </span>
         <span className="block line-clamp-2 text-[16px] font-bold leading-[1.3] tracking-[-0.3px]">{item.title}</span>
         <span className="block line-clamp-1 text-[14px] text-meta">
@@ -67,7 +90,7 @@ export default function WeekCalendar() {
   const week = useMemo(() => DAYS.map((_, i) => addDays(monday, i)), [monday]);
   const [picked, setPicked] = useState(today);
   const day = week.includes(picked) ? picked : week[0];
-  const [items, setItems] = useState<Item[] | null>(null);
+  const [loaded, setLoaded] = useState<{ key: string; rows: Item[] } | null>(null);
   const [failed, setFailed] = useState(false);
   const [saved, setSaved] = useState<Set<string>>(new Set());
   const [savedItems, setSavedItems] = useState<Item[]>([]); // 찜한 행사는 지역과 상관없이 보인다
@@ -75,7 +98,8 @@ export default function WeekCalendar() {
   const [savedOnly, setSavedOnly] = useState(false);
   const [mineOnly, setMineOnly] = useState(false);
   const [freeOnly, setFreeOnly] = useState(false);
-  const [noLong, setNoLong] = useState(false);
+  // 처음부터 켜 둔다: 몇 달씩 이어지는 전시가 매일 칸을 채워 하루 수백 건이 되기 때문 (2026-12-05 베타테스트).
+  const [noLong, setNoLong] = useState(true);
   const [field, setField] = useState("");
   const [more, setMore] = useState<Set<string>>(new Set());
   const [open, setOpen] = useState<Item | null>(null);
@@ -95,7 +119,7 @@ export default function WeekCalendar() {
         .limit(1000);
       if (!alive) return;
       setFailed(Boolean(error));
-      setItems((data as unknown as Item[]) ?? []);
+      setLoaded({ key: `${regionKey}|${monday}`, rows: (data as unknown as Item[]) ?? [] });
       setMore(new Set());
     })();
     return () => {
@@ -122,6 +146,11 @@ export default function WeekCalendar() {
 
   const KIND = { all: "공공·민간 전체", public: "공공만", private: "민간만" } as const;
   const on = Boolean(user) && savedOnly; // 로그아웃하면 '찜한 것만'은 풀린다
+  // 지역이나 주를 바꾸는 동안에는 옛 목록을 보이지 않는다. 다른 출처가 올린 같은 행사는 하나로 합친다.
+  const items = useMemo(
+    () => (loaded?.key === `${regionKey}|${monday}` ? mergeSame(loaded.rows, saved) : null),
+    [loaded, regionKey, monday, saved],
+  );
   const base = useMemo(() => (on ? savedItems : (items ?? [])), [on, savedItems, items]);
   const fields = useMemo(() => [...new Set(base.flatMap((it) => it.interests ?? []))].sort(), [base]);
   const shown = useMemo(
@@ -131,17 +160,18 @@ export default function WeekCalendar() {
           (kind === "all" || (kind === "private") === isPrivate(it.category)) &&
           (!mineOnly || relevance(it, prefs).score > 0) &&
           (!freeOnly || isFree(it)) &&
-          (!noLong || spanDays(it) <= LONG_DAYS) &&
+          (!noLong || on || spanDays(it) <= LONG_DAYS) && // 찜한 것만 볼 때는 장기 행사도 그대로 보인다
           (!field || (it.interests ?? []).includes(field)),
       ),
-    [base, kind, mineOnly, prefs, freeOnly, noLong, field],
+    [base, kind, mineOnly, prefs, freeOnly, noLong, on, field],
   );
-  const active = Number(on) + Number(mineOnly) + Number(freeOnly) + Number(noLong) + Number(Boolean(field)) + Number(kind !== "all");
-  const clear = () => {
+  // '장기 행사 제외'는 기본으로 켜져 있어 고른 조건으로 세지 않는다.
+  const active = Number(on) + Number(mineOnly) + Number(freeOnly) + Number(Boolean(field)) + Number(kind !== "all");
+  const clear = (everything = false) => {
     setSavedOnly(false);
     setMineOnly(false);
     setFreeOnly(false);
-    setNoLong(false);
+    if (everything) setNoLong(false);
     setField("");
     setKind("all");
   };
@@ -150,7 +180,7 @@ export default function WeekCalendar() {
   const chip = (isOn: boolean) => `${FILTER} ${isOn ? "bg-ink text-white" : "bg-chip text-ink"}`;
   const filters = (
     <div className="border-b border-line bg-surface">
-      <div className="no-bar mx-auto flex max-w-[1200px] items-center gap-2 overflow-x-auto px-4 py-2.5 lg:flex-wrap lg:px-8" role="group" aria-label="보기 조건">
+      <div className="no-bar more-right mx-auto flex max-w-[1200px] items-center gap-2 overflow-x-auto px-4 py-2.5 lg:flex-wrap lg:px-8" role="group" aria-label="보기 조건">
         {user ? (
           <button type="button" aria-pressed={on} onClick={() => setSavedOnly(!savedOnly)} className={chip(on)}>
             <Icon name="bookmark" size={18} fill={on} /> 찜한 것만
@@ -193,9 +223,9 @@ export default function WeekCalendar() {
           ))}
         </select>
         <span className="ml-auto shrink-0 whitespace-nowrap pl-2 text-[14px] text-meta">
-          이번 주 <b className="font-print text-[16px] text-ink">{weekTotal}</b>건
+          {offset === 0 ? "이번 주" : "이 주"} <b className="font-print text-[16px] text-ink">{weekTotal}</b>건
           {active > 0 && (
-            <button type="button" onClick={clear} className="ml-2 inline-flex h-11 items-center font-bold text-blue-text underline">
+            <button type="button" onClick={() => clear()} className="ml-2 inline-flex h-11 items-center font-bold text-blue-text underline">
               조건 지우기
             </button>
           )}
@@ -208,8 +238,8 @@ export default function WeekCalendar() {
       icon={on ? <Icon name="bookmark" /> : <Icon name="calendar" />}
       title={on ? "이 주에는 찜한 행사가 없어요" : "조건에 맞는 행사가 없어요"}
       action={
-        active > 0 ? (
-          <button type="button" onClick={clear} className={BTN_LINE}>
+        active > 0 || noLong ? (
+          <button type="button" onClick={() => clear(true)} className={BTN_LINE}>
             조건 지우고 모두 보기
           </button>
         ) : undefined
@@ -278,7 +308,7 @@ export default function WeekCalendar() {
                   key={d}
                   type="button"
                   aria-pressed={d === day}
-                  aria-label={`${mdw(d)} ${count}건`}
+                  aria-label={`${mdw(d)} ${count}건${stamped(d) ? ", 찜한 행사 있음" : ""}`}
                   onClick={() => setPicked(d)}
                   className={`relative flex h-[68px] flex-col items-center justify-center rounded-poster ${
                     isToday
@@ -292,8 +322,12 @@ export default function WeekCalendar() {
                   <span className={`font-print ${isToday ? "text-[24px] font-black" : "text-[18px] font-extrabold"}`}>{Number(d.slice(8))}</span>
                   {count > 0 && <span className="h-1.5 w-1.5 rounded-full bg-blue" />}
                   {stamped(d) && (
-                    <span className="absolute -bottom-2 -right-1 grid h-8 w-8 -rotate-[10deg] place-items-center rounded-full bg-surface text-[13px] font-bold text-blue-text shadow-[inset_0_0_0_1.5px_#1750c4]">
-                      찜
+                    // 좁은 칸에서 날짜 숫자를 가리지 않게, 오른쪽 위 모서리에 작은 책갈피로 찍는다.
+                    <span
+                      title="찜한 행사가 있는 날"
+                      className="absolute -right-1 -top-1.5 grid h-6 w-6 -rotate-[10deg] place-items-center rounded-full bg-surface text-blue-text shadow-[inset_0_0_0_1.5px_var(--color-blue-text)]"
+                    >
+                      <Icon name="bookmark" size={14} fill />
                     </span>
                   )}
                 </button>

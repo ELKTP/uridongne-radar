@@ -9,6 +9,7 @@ export type Place = { id: string; name: string; lat: number; lng: number };
 export type Item = {
   id: string;
   region_id: string;
+  source_id: string | null;
   category: Category;
   subtype: string | null;
   title: string;
@@ -42,7 +43,7 @@ export type ItemLink = { url: string; role: "latest" | "previous"; checked_at: s
 export type DetailLine = { ord: number; kind: string; sentence: string };
 
 export const ITEM_COLUMNS =
-  "id,region_id,category,subtype,title,start_date,end_date,time_text,place_id,spot_id,interests,place_text," +
+  "id,region_id,source_id,category,subtype,title,start_date,end_date,time_text,place_id,spot_id,interests,place_text," +
   "organizer,target_text,cost_text,apply_start,apply_end,apply_method,contact,verify_level," +
   "state,mention_count,caution,poster_path,poster_status,poster_source,manual_checked_on," +
   "last_verified_at";

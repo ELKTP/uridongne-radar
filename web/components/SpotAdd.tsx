@@ -30,10 +30,11 @@ export default function SpotAdd({ userId, regions, onClose, start = "find" }: {
     if (!regionKey) return;
     let alive = true;
     const timer = setTimeout(async () => {
-      const clean = word.replace(/[%_,()]/g, "");
+      const clean = word.replace(/[%_,(){}"\\]/g, "");
       let q = supabase().from("spot").select(COLUMNS).in("region_id", regionKey.split(","));
       // 찾는 말이 없으면 광장·상권처럼 운영자가 정한 주요 장소를 먼저 보인다. 문화시설 목록(kc-)은 찾아서 고른다.
-      q = clean ? q.ilike("name", `%${clean}%`) : q.not("id", "like", "kc-%");
+      // 이름에 들어 있거나, 별칭과 같은 장소 ('DDP' → 동대문디자인플라자)
+      q = clean ? q.or(`name.ilike.%${clean}%,aliases.cs.{"${clean}"}`) : q.not("id", "like", "kc-%");
       const { data, error } = await q.order("name").limit(30);
       if (!alive) return;
       setFound(error ? [] : ((data as Spot[]) ?? []).filter((s) => s.type !== "지역")); // 지역 전체를 가리키는 것은 고르지 않는다

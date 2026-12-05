@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { type Period, formatDay, periodRange, todayKST } from "@/lib/dates";
 import { isPrivate } from "@/lib/labels";
+import { mergeSame } from "@/lib/merge";
 import { useRegion } from "@/lib/region";
 import { atSpot, relevance, usePrefs } from "@/lib/relevance";
 import { supabase } from "@/lib/supabase";
@@ -20,7 +21,7 @@ const PERIODS: { key: Period; label: string }[] = [
   { key: "pick", label: "날짜 선택" },
 ];
 const KINDS = [
-  { key: "all", label: "공공·민간" },
+  { key: "all", label: "공공·민간 전체" },
   { key: "public", label: "공공만" },
   { key: "private", label: "민간만" },
 ] as const;
@@ -54,7 +55,8 @@ function useDesktop() {
 
 /** 지도(홈): 지도 위 아이콘 → 왼쪽 목록 패널 → 상세 카드. */
 export default function MapHome() {
-  const [items, setItems] = useState<Item[] | null>(null);
+  // 받아 온 행사와 그 지역. 지역을 바꾸면 새 자료가 올 때까지 옛 목록을 쓰지 않는다.
+  const [loaded, setLoaded] = useState<{ key: string; rows: Item[] } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [period, setPeriod] = useState<Period>("week");
   const [picked, setPicked] = useState(todayKST());
@@ -66,11 +68,12 @@ export default function MapHome() {
   const view = useRegion();
   const prefs = usePrefs();
   const regionKey = view.ids.join(",");
+  const items = loaded?.key === regionKey ? loaded.rows : null;
   const statuses = view.ids.map(view.status);
   const partial = statuses.includes("waiting")
-    ? " · 행사 정보는 준비 중 (혜택만 제공)"
+    ? " · 공공기관이 등록한 행사만 보여요"
     : statuses.includes("building")
-      ? " · 공공기관 등록 정보만 (탐색 준비 중)"
+      ? " · 공공기관이 등록한 행사만 보여요"
       : "";
 
   useEffect(() => {
@@ -88,7 +91,7 @@ export default function MapHome() {
           .limit(1000);
         if (error) throw error;
         if (alive) {
-          setItems((data as unknown as Item[]) ?? []);
+          setLoaded({ key: regionKey, rows: mergeSame((data as unknown as Item[]) ?? []) });
           setPanel(null);
           setOpen(null);
         }
@@ -118,7 +121,7 @@ export default function MapHome() {
   }, [spotKeys]);
 
   // 보일 행사가 없는 지역(경기·인천 등)에서는 그 지역의 문화시설 좌표로 지도를 옮긴다.
-  const [fallback, setFallback] = useState<{ lat: number; lng: number }[]>([]);
+  const [facilities, setFallback] = useState<{ lat: number; lng: number }[]>([]);
   const empty = items !== null && !items.some((it) => it.place);
   useEffect(() => {
     let alive = true;
@@ -131,6 +134,12 @@ export default function MapHome() {
       alive = false;
     };
   }, [empty, regionKey]);
+
+  // 고른 시기에 핀이 하나도 없으면, 이 지역의 다른 시기 행사 장소(없으면 문화시설)로 지도를 맞춘다.
+  const fallback = useMemo(() => {
+    const places = (items ?? []).flatMap((it) => (it.place ? [{ lat: it.place.lat, lng: it.place.lng }] : []));
+    return places.length ? places : facilities;
+  }, [items, facilities]);
 
   const [from, to] = periodRange(period, picked);
 
@@ -181,7 +190,7 @@ export default function MapHome() {
         : panel.kind === "noplace"
           ? noPlace
           : panel.kind === "mine"
-            ? shown.filter((it) => atSpot(it, panel))
+            ? shown.filter((it) => atSpot(it, prefs?.spots.find((s) => s.id === panel.id) ?? panel))
             : shown.filter((it) => panel.keys.includes(spotKey(it) ?? ""));
     const today = todayKST();
     // 나와 관련된 것 먼저 → 진행 중 → 예정 순
@@ -202,7 +211,7 @@ export default function MapHome() {
     : current.kind === "all"
       ? "전체 목록"
       : current.kind === "noplace"
-        ? "지도에 없는 항목"
+        ? "위치를 모르는 행사"
         : current.name;
 
   // 지금 진행 중인 것 (모바일 지도 아래의 가로 줄)
@@ -228,7 +237,7 @@ export default function MapHome() {
   const count = error ? error : items === null ? "불러오는 중…" : `${rangeLabel} · ${shown.length}건${partial}`;
 
   const chips = (
-    <div className="no-bar flex items-center gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible" role="group" aria-label="시기와 구분">
+    <div className="no-bar more-right flex items-center gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible" role="group" aria-label="시기와 구분">
       {PERIODS.map((p) => (
         <Chip key={p.key} on={period === p.key} onClick={() => setPeriod(p.key)}>
           {p.label}
@@ -261,7 +270,7 @@ export default function MapHome() {
           <p className="text-[13px] text-white/90">{rangeLabel}</p>
           <h2 className="flex items-center gap-1.5 font-print text-[24px] font-extrabold leading-[1.2]">
             {current.kind === "mine" ? <StarSticker size={26} className="shrink-0 rotate-[8deg]" /> : <Icon name="map" className="shrink-0" />}
-            <span className="min-w-0 break-words">{panelTitle}</span>
+            <span className="line-clamp-2 min-w-0 break-words" title={panelTitle}>{panelTitle}</span>
           </h2>
           <p className="mt-0.5 text-[15px]">행사 {listed.length}건</p>
         </div>
@@ -299,7 +308,7 @@ export default function MapHome() {
       )}
       {current.kind === "noplace" && (
         <p className="mt-3 px-1 text-[14px] text-meta">
-          장소 사전에 좌표가 없는 장소의 항목입니다. 지도에는 표시하지 않고 목록으로만 보여 드립니다.
+          받은 정보에 정확한 위치가 없는 행사예요. 지도에는 표시하지 않고 목록으로만 보여 드려요.
         </p>
       )}
     </>
@@ -314,7 +323,7 @@ export default function MapHome() {
       }}
       className="text-[14px] font-semibold text-blue-text underline"
     >
-      지도에 없는 항목 {noPlace.length}건
+      위치를 모르는 행사 {noPlace.length}건
     </button>
   );
 
@@ -344,7 +353,7 @@ export default function MapHome() {
           onSelect={selectPlace}
           stars={stars}
           onStar={selectStar}
-          fitKey={regionKey}
+          fitKey={loaded?.key ?? ""}
           fallback={fallback}
         />
         {/* 범례: 항상 보인다. 확인 수준은 색이 아니라 점선으로 구별한다. */}

@@ -138,9 +138,31 @@ select.field {
   }
 }
 
+/* 저장을 알리는 쪽지: 잠깐 보였다가 사라진다 */
+.saved-toast {
+  transform: translateX(-50%);
+  animation: saved-toast 2.4s ease-out forwards;
+}
+@keyframes saved-toast {
+  0%,
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 /* 가로로 미는 줄의 스크롤 막대는 숨긴다 (밀기는 그대로 된다) */
 .no-bar {
   scrollbar-width: none;
+}
+/* 좁은 화면에서 단추 줄이 오른쪽으로 더 이어진다는 표시: 오른쪽 끝을 흐리게 한다 */
+@media (max-width: 1023px) {
+  .more-right {
+    padding-right: 40px;
+    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+  }
 }
 .no-bar::-webkit-scrollbar {
   display: none;

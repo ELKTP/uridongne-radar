@@ -2,7 +2,7 @@
 
 import type { User } from "@supabase/supabase-js";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { PROVIDER, PROVIDER_LABEL, signIn, signOut, takeConsent, useUser } from "@/lib/auth";
 import { formatRange, todayKST } from "@/lib/dates";
 import { downloadICS, icsDates } from "@/lib/ics";
@@ -118,6 +118,8 @@ function Account({ user }: { user: User }) {
   const [saved, setSaved] = useState<Item[]>([]);
   const [open, setOpen] = useState<Item | null>(null);
   const [note, setNote] = useState("");
+  const [done, setDone] = useState(0); // 저장할 때마다 올라간다. 잠깐 "저장했어요"를 띄운다
+  const latest = useRef<string[]>([]); // 빠르게 이어 눌러도 앞의 선택을 덮어쓰지 않도록, 방금 고른 관심 분야
   const [home, setHome] = useState<string | null>(null); // 거주 지역 (profile.home_dong 에 지역 id 로 둔다)
   const [more, setMore] = useState<string[]>([]); // 관심 지역
   const [showPast, setShowPast] = useState(false);
@@ -139,6 +141,7 @@ function Account({ user }: { user: User }) {
     setReady(Boolean(profile));
     if (!profile) return;
     setInterests(profile.interests ?? []);
+    latest.current = profile.interests ?? [];
     setHome(profile.home_dong ?? null);
     setMore((profile.regions as string[]) ?? []);
     const v = await db.from("saved_item").select(`item:item_id(${ITEM_COLUMNS})`);
@@ -164,6 +167,7 @@ function Account({ user }: { user: User }) {
     setHome(id);
     setRegion(id);
     setNote("");
+    setDone((n) => n + 1);
     refreshMe();
   }
 
@@ -172,15 +176,23 @@ function Account({ user }: { user: User }) {
     if (error) return setNote(SAVE_FAIL);
     setMore(next);
     setNote("");
+    setDone((n) => n + 1);
     refreshMe();
   }
 
   async function toggleInterest(name: string) {
-    const next = interests.includes(name) ? interests.filter((x) => x !== name) : [...interests, name];
-    const { error } = await supabase().from("profile").update({ interests: next }).eq("user_id", user.id);
-    if (error) return setNote(SAVE_FAIL);
+    const now = latest.current;
+    const next = now.includes(name) ? now.filter((x) => x !== name) : [...now, name];
+    latest.current = next;
     setInterests(next);
+    const { error } = await supabase().from("profile").update({ interests: next }).eq("user_id", user.id);
+    if (error) {
+      latest.current = now;
+      setInterests(now);
+      return setNote(SAVE_FAIL);
+    }
     setNote("");
+    setDone((n) => n + 1);
     refreshPrefs();
   }
 
@@ -232,7 +244,7 @@ function Account({ user }: { user: User }) {
   const addable = regions.filter((r) => r.id !== home && !more.includes(r.id));
   const full = more.length >= MAX_REGIONS;
   const name = (user.email ?? "").split("@")[0] || "내 계정";
-  const myRegions = regions.filter((r) => view.mine.includes(r.id));
+  const myRegions = view.mine.flatMap((id) => regions.filter((r) => r.id === id)); // 거주 지역이 맨 앞
 
   const row = (i: Item, over: boolean) => {
     const status = statusOf(i);
@@ -267,6 +279,15 @@ function Account({ user }: { user: User }) {
         <div className="mb-3">
           <ErrorLine>{note}</ErrorLine>
         </div>
+      )}
+      {done > 0 && (
+        <p
+          key={done}
+          role="status"
+          className="saved-toast pointer-events-none fixed bottom-24 left-1/2 z-30 rounded-control bg-ink px-4 py-2.5 text-[15px] font-bold text-surface lg:bottom-8"
+        >
+          저장했어요
+        </p>
       )}
       <div className="grid gap-3 lg:grid-cols-[5fr_7fr] lg:items-start lg:gap-4">
         <div className="space-y-3 lg:space-y-4">

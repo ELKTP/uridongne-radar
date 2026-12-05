@@ -37,7 +37,7 @@ export default function ItemRow({
           {item.cost_text && <p className="mt-2 line-clamp-1 text-[16px] font-bold">{item.cost_text}</p>}
           {reasons.length > 0 && (
             <p className="mt-2">
-              <Badge tone="mine">
+              <Badge tone="mine" wrap>
               <StarSticker size={14} className="mr-1" />
               {reasons.join(" · ")}
             </Badge>
@@ -71,7 +71,7 @@ export default function ItemRow({
           </span>
           {reasons.length > 0 && (
             <span className="mt-1.5 block">
-              <Badge tone="mine">
+              <Badge tone="mine" wrap>
               <StarSticker size={14} className="mr-1" />
               {reasons.join(" · ")}
             </Badge>

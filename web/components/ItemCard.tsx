@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { formatDateTime, formatDay, formatRange, weekday } from "@/lib/dates";
+import { formatDateTime, formatDay, formatRange, shownTime, weekday } from "@/lib/dates";
 import { STATE_LABEL, UNKNOWN, isPrivate } from "@/lib/labels";
 import { relevance, usePrefs } from "@/lib/relevance";
 import { supabase } from "@/lib/supabase";
@@ -37,13 +37,16 @@ function TicketTop({ item }: { item: Item }) {
   let big: string;
   if (item.category === "benefit") {
     kicker = "신청 기한";
-    big = item.apply_end ? `${md(item.apply_end)}까지` : "기한 확인 필요";
+    // 기한 날짜가 없으면 원문의 기한 표기(예: '상시신청')가 짧을 때 그대로 크게 보인다.
+    const stated = (item.time_text ?? "").split(/\n/)[0].trim();
+    big = item.apply_end ? `${md(item.apply_end)}까지` : stated && stated.length <= 10 ? stated : "기한 확인 필요";
   } else if (s && e && days(s, e) > 60) {
     // 몇 달, 몇 해씩 이어지는 상설 행사는 끝나는 날을 크게 보인다.
     kicker = `${formatDay(s, true)}부터`;
     big = `${e.slice(0, 4) === s.slice(0, 4) ? "" : `${e.slice(2, 4)}.`}${md(e)}까지`;
   } else if (s && e) {
-    kicker = s === e ? `${DAYS[weekday(s)]}요일 · 하루` : `${DAYS[weekday(s)]}요일 ~ ${DAYS[weekday(e)]}요일 · ${days(s, e)}일간`;
+    // 한 주를 넘는 기간에 '화요일 ~ 목요일' 을 적으면 매주 화~목으로 읽혀서, 날수만 적는다.
+    kicker = s === e ? `${DAYS[weekday(s)]}요일 · 하루` : days(s, e) <= 7 ? `${DAYS[weekday(s)]}요일 ~ ${DAYS[weekday(e)]}요일 · ${days(s, e)}일간` : `${days(s, e)}일간`;
     big = s === e ? md(s) : `${md(s)} – ${md(e)}`;
   } else {
     kicker = "기간";
@@ -59,8 +62,11 @@ function TicketTop({ item }: { item: Item }) {
 
 /** 상세. 항목 한 건의 전체 정보 (docs/05 4장). */
 export default function ItemCard({ item, onBack }: { item: Item; onBack: () => void }) {
-  const [links, setLinks] = useState<ItemLink[]>([]);
-  const [lines, setLines] = useState<DetailLine[]>([]);
+  // 원문 주소와 상세 줄은 카드를 연 뒤에 받는다. 받기 전에는 '없다'고 적지 않고 불러오는 중으로 보인다.
+  const [extra, setExtra] = useState<{ id: string; links: ItemLink[]; lines: DetailLine[] } | null>(null);
+  const loading = extra?.id !== item.id;
+  const links = loading ? [] : extra.links;
+  const lines = loading ? [] : extra.lines;
   const reasons = relevance(item, usePrefs()).reasons;
 
   useEffect(() => {
@@ -72,8 +78,7 @@ export default function ItemCard({ item, onBack }: { item: Item; onBack: () => v
         db.from("detail_line").select("ord,kind,sentence").eq("item_id", item.id).order("ord"),
       ]);
       if (!alive) return;
-      setLinks((l.data as ItemLink[]) ?? []);
-      setLines((d.data as DetailLine[]) ?? []);
+      setExtra({ id: item.id, links: (l.data as ItemLink[]) ?? [], lines: (d.data as DetailLine[]) ?? [] });
     })();
     return () => {
       alive = false;
@@ -123,7 +128,9 @@ export default function ItemCard({ item, onBack }: { item: Item; onBack: () => v
                 </span>
               </p>
             ) : (
-              <p className="mt-1.5 text-[14px] leading-[1.5] text-meta">공지확인: 주최 측 공지나 공공기관 등록 정보와 일시·장소를 대조했어요</p>
+              <p className="mt-1.5 text-[14px] leading-[1.5] text-meta">
+                {isBenefit ? "공지확인: 공공기관이 등록한 혜택 정보예요" : "공지확인: 주최 측 공지나 공공기관 등록 정보와 일시·장소를 대조했어요"}
+              </p>
             )}
             {item.state !== "active" && <p className="mt-1 text-[14px] text-meta">상태: {STATE_LABEL[item.state]}</p>}
             {item.caution && (
@@ -131,7 +138,7 @@ export default function ItemCard({ item, onBack }: { item: Item; onBack: () => v
             )}
             {reasons.length > 0 && (
               <p className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-line pt-3">
-                <span className="mr-0.5 text-[14px] font-bold text-meta">나와의 관련</span>
+                <span className="mr-0.5 text-[14px] font-bold text-meta">내 관심과 맞아요</span>
                 {reasons.map((r) => (
                   <span key={r} className="inline-flex h-[26px] items-center gap-1 rounded-tag bg-chip px-2 text-[14px] font-bold">
                     {r.startsWith("관심 스팟") && <StarSticker size={16} />}
@@ -151,7 +158,7 @@ export default function ItemCard({ item, onBack }: { item: Item; onBack: () => v
                 <>
                   <Row label="일시">
                     {orUnknown(formatRange(item.start_date, item.end_date))}
-                    {item.time_text && `\n${item.time_text}`}
+                    {shownTime(item.time_text) && `\n${shownTime(item.time_text)}`}
                   </Row>
                   <Row label="장소">{orUnknown(item.place_text)}</Row>
                 </>
@@ -192,7 +199,11 @@ export default function ItemCard({ item, onBack }: { item: Item; onBack: () => v
 
           <section className="rounded-card bg-surface p-4">
             <h3 className="text-[17px] font-bold">상세 내용</h3>
-            {lines.length ? (
+            {loading ? (
+              <p className="mt-2 text-[16px] text-sub" role="status">
+                불러오는 중…
+              </p>
+            ) : lines.length ? (
               <ul className="mt-2 space-y-1 text-[16px] leading-[1.65]">
                 {lines.map((l) => (
                   <li key={l.ord}>{l.sentence}</li>
@@ -233,7 +244,7 @@ export default function ItemCard({ item, onBack }: { item: Item; onBack: () => v
                 틀린 정보 신고
               </Link>
             </p>
-            {!latest && <p className="mt-1">원문 주소: 확인되지 않음</p>}
+            {!loading && !latest && <p className="mt-1">원문 주소: 확인되지 않음</p>}
             {!isBenefit && (
               <p className="mt-1">
                 포스터: {item.poster_status === "missing" ? "미확인" : "원문에서 볼 수 있어요"}
@@ -258,7 +269,12 @@ export default function ItemCard({ item, onBack }: { item: Item; onBack: () => v
       </div>
 
       <div className="relative flex shrink-0 gap-2 border-t border-line bg-surface p-3">
-        <SaveButton item={item} className={`h-[52px] ${latest ? "" : "flex-1"}`} />
+        <SaveButton item={item} className={`h-[52px] ${latest || loading ? "" : "flex-1"}`} />
+        {loading && (
+          <span className="flex h-[52px] flex-1 items-center justify-center rounded-control bg-chip text-[15px] text-sub" role="status">
+            원문 주소 불러오는 중…
+          </span>
+        )}
         {latest &&
           (unconfirmed ? (
             // 주최 측 공지가 없으므로 주 단추 모양을 쓰지 않는다.

@@ -82,12 +82,39 @@ function RegionSelect() {
                       )}
                     </span>
                     {o.id === home && <span className="rounded-tag bg-chip px-1.5 py-0.5 text-[13px] font-semibold text-meta">거주</span>}
+                    {view.browsing && o.id === view.id && (
+                      <span className="rounded-tag bg-surface px-1.5 py-0.5 text-[13px] font-semibold text-meta">둘러보는 중</span>
+                    )}
                     {on && <Icon name="check" size={20} />}
                   </button>
                 </li>
               );
             })}
           </ul>
+          {view.limited && (
+            <label className="mt-1.5 block border-t border-line px-1.5 pt-2">
+              <span className="block px-1.5 text-[13px] text-sub">내 지역이 아닌 곳도 잠깐 볼 수 있어요</span>
+              <select
+                aria-label="다른 지역 둘러보기"
+                value=""
+                onChange={(e) => {
+                  if (!e.target.value) return;
+                  setRegion(e.target.value);
+                  setOpen(false);
+                }}
+                className="field mt-1 w-full"
+              >
+                <option value="">다른 지역 둘러보기</option>
+                {view.all
+                  .filter((r) => !view.mine.includes(r.id))
+                  .map((r) => (
+                    <option key={r.id} value={r.id}>
+                      {r.name}
+                    </option>
+                  ))}
+              </select>
+            </label>
+          )}
           <Link
             href={view.limited ? "/me#regions" : "/me"}
             onClick={() => setOpen(false)}
@@ -107,9 +134,9 @@ export default function Header() {
   const me = isOn(path, "/me");
   return (
     <header className="z-30 flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-b-[1.5px] border-ink bg-surface px-3 py-2 md:px-5 lg:gap-x-4 lg:px-6">
-      <Link href="/" className="hidden shrink-0 items-center gap-2 md:flex" aria-label="우리동네레이다 첫 화면">
+      <Link href="/" className="flex shrink-0 items-center gap-2" aria-label="우리동네레이다 첫 화면" title="우리동네레이다">
         <Logo />
-        <span className="font-print text-[20px] font-black tracking-tight lg:text-[22px]">우리동네레이다</span>
+        <span className="hidden font-print text-[20px] font-black tracking-tight md:inline lg:text-[22px]">우리동네레이다</span>
       </Link>
       <RegionSelect />
 
@@ -140,11 +167,25 @@ export default function Header() {
               key={n.href}
               href={n.href}
               aria-current={on ? "page" : undefined}
-              className={`h-11 items-center rounded-control px-3.5 text-[16px] ${n.href === "/about" ? "hidden md:flex" : "flex"} ${
-                on ? "bg-ink font-bold text-white" : "font-bold text-ink shadow-[inset_0_0_0_1.5px_var(--color-ink)] md:font-semibold md:shadow-none md:hover:bg-chip"
+              aria-label={n.label}
+              className={`flex h-11 items-center justify-center rounded-control text-[16px] ${
+                n.href === "/about" ? "min-w-11 md:px-3.5" : "px-3.5"
+              } ${
+                on
+                  ? "bg-ink font-bold text-white"
+                  : n.href === "/about"
+                    ? "bg-chip font-semibold text-ink md:bg-transparent md:hover:bg-chip"
+                    : "font-bold text-ink shadow-[inset_0_0_0_1.5px_var(--color-ink)] md:font-semibold md:shadow-none md:hover:bg-chip"
               }`}
             >
-              {n.label}
+              {n.href === "/about" ? (
+                <>
+                  <Icon name="info" size={22} className="md:hidden" />
+                  <span className="hidden md:inline">{n.label}</span>
+                </>
+              ) : (
+                n.label
+              )}
             </Link>
           );
         })}

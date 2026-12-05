@@ -4,7 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 import { REGION_ID, supabase } from "./supabase";
 
 // 지금 보고 있는 지역.
-// - 로그인한 사람: 거주 지역과 내가 더한 관심 지역만 고를 수 있다 (정보가 너무 많지 않게).
+// - 로그인한 사람: 목록에는 거주 지역과 내가 더한 관심 지역만 보인다 (정보가 너무 많지 않게).
+//   그 밖의 지역은 '다른 지역 둘러보기'로 잠깐 볼 수 있다 (2026-12-05 베타테스트 반영).
 // - 운영자와 로그인하지 않은 사람: 모든 지역을 고를 수 있다.
 // 항목은 모두 공개 정보라서 이 제한은 보안이 아니라 보기 편하게 하려는 것이다.
 
@@ -58,7 +59,8 @@ export type RegionView = {
   label: string;
   options: { id: string; name: string }[];
   all: Region[];
-  limited: boolean; // 내 지역만 고를 수 있는 상태인가
+  limited: boolean; // 목록에 내 지역만 보이는 상태인가
+  browsing: boolean; // 내 지역이 아닌 곳을 둘러보는 중인가
   mine: string[];
   status: (id: string) => Region["status"] | undefined;
 };
@@ -106,10 +108,16 @@ export function useRegion(): RegionView {
     const limited = Boolean(me && !me.operator && home);
     const name = (rid: string) => all.find((r) => r.id === rid)?.name ?? rid;
     let id = picked || home || REGION_ID;
-    if (limited && id !== MINE && !mine.includes(id)) id = home as string;
+    // 저장된 값이 없는 지역이면(지역 목록을 읽은 뒤에만 판단) 거주 지역으로 돌린다.
+    if (limited && id !== MINE && !mine.includes(id) && all.length && !all.some((r) => r.id === id)) id = home as string;
     if (id === MINE && mine.length < 2) id = home || REGION_ID;
+    const browsing = limited && all.length > 0 && id !== MINE && !mine.includes(id);
     const options = limited
-      ? [...(mine.length > 1 ? [{ id: MINE, name: "내 지역 모두" }] : []), ...mine.map((rid) => ({ id: rid, name: name(rid) }))]
+      ? [
+          ...(mine.length > 1 ? [{ id: MINE, name: "내 지역 모두" }] : []),
+          ...mine.map((rid) => ({ id: rid, name: name(rid) })),
+          ...(browsing ? [{ id, name: name(id) }] : []),
+        ]
       : all.map((r) => ({ id: r.id, name: r.name + (r.status === "pilot" ? " (시범)" : "") }));
     return {
       id,
@@ -118,6 +126,7 @@ export function useRegion(): RegionView {
       options,
       all,
       limited,
+      browsing,
       mine,
       status: (rid: string) => all.find((r) => r.id === rid)?.status,
     };

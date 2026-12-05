@@ -65,7 +65,7 @@ export default function KakaoMap({
   stars?: Star[];
   onStar?: (star: Star) => void;
   fitKey?: string; // 이 값이 바뀌면(지역을 바꾸면) 지도를 새 범위로 다시 맞춘다
-  fallback?: Point[]; // 보일 항목이 없을 때 지도를 맞출 좌표들 (그 지역의 문화시설)
+  fallback?: Point[]; // 핀이 없을 때 지도를 맞출 좌표들 (그 지역의 다른 행사 장소나 문화시설)
 }) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<any>(null);
@@ -209,7 +209,8 @@ export default function KakaoMap({
       fitFor.current = fitKey;
       fitted.current = false;
     }
-    const points: Point[] = pins.length || stars.length ? [...pins, ...stars] : fallback;
+    // 핀이 있으면 핀으로, 없으면 그 지역의 다른 좌표로 맞춘다. 관심 스팟은 다른 지역에 있을 수 있어 쓰지 않는다.
+    const points: Point[] = pins.length ? pins : fallback;
     if (!fitted.current && points.length) {
       const bounds = new kakao.maps.LatLngBounds();
       points.forEach((p) => bounds.extend(new kakao.maps.LatLng(p.lat, p.lng)));
