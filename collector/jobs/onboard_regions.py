@@ -56,6 +56,18 @@ def facility_spots(region: dict, facilities: list[dict], place_names: list[str])
             for i, (name, _) in enumerate(counts.most_common(MAX_FACILITIES))]
 
 
+def busy_spots(spots: list[dict], place_names: list[str], at_least: int = 2) -> list[dict]:
+    """이미 있는 spot 가운데 지금 행사가 at_least 건 이상 열리는 곳을 MAX_FACILITIES 곳까지."""
+    counts = Counter()
+    for s in spots:
+        key = squash(s["name"])
+        hits = sum(key in squash(p) for p in place_names) if len(key) >= 3 else 0
+        if hits >= at_least:
+            counts[s["id"]] = hits
+    by_id = {s["id"]: s for s in spots}
+    return [by_id[i] for i, _ in counts.most_common(MAX_FACILITIES)]
+
+
 def wanted_regions() -> set[str]:
     """누군가 거주 지역이나 관심 지역으로 고른 지역."""
     out: set[str] = set()
@@ -95,12 +107,17 @@ def main() -> int:
         region = all_regions[rid]
         rows = table("item").select("place_text").eq("region_id", rid).in_("state", ["active", "changed"]) \
             .neq("category", "benefit").execute().data
-        spots = [area_spot(region)] + facility_spots(region, facilities, [r["place_text"] or "" for r in rows])
+        texts = [r["place_text"] or "" for r in rows]
+        # 문화시설 목록에서 온 spot(kc-)이 이 지역에 있으면 그 가운데 지금 행사가 많은 곳을 쓴다(수도권 어디서나 된다).
+        local = db.select_all("spot", "id,name", region_id=rid, status="active")
+        busy = busy_spots([s for s in local if s["id"].startswith("kc-")], texts)
+        made = [area_spot(region)] + ([] if busy else facility_spots(region, facilities, texts))
+        spots = made + busy
         print(f"[{region['name']}] spot {len(spots)}곳: {[s['name'] for s in spots]} "
               f"(검색 {len(spots) * 3}회, 예상 비용 최대 ${len(spots) * 3 * 0.03:.2f})")
         if args.dry_run:
             continue
-        db.upsert("spot", spots, "id")
+        db.upsert("spot", made, "id")
         table("review_task").insert({
             "kind": "spot_approval", "target_type": "region", "target_id": rid,
             "title": f"새 지역 탐색을 시작함: {region['name']} (spot {len(spots)}곳을 자동으로 만듦. 빼거나 더할 곳 확인)",

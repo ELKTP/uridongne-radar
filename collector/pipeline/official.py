@@ -8,6 +8,7 @@
 from __future__ import annotations
 
 import hashlib
+import re
 import uuid
 from datetime import date
 
@@ -21,6 +22,8 @@ COLUMNS = {"title": "title", "start_date": "start_date", "end_date": "end_date",
            "cost": "cost_text", "apply_start": "apply_start", "apply_end": "apply_end",
            "apply_method": "apply_method", "contact": "contact"}
 REGION_WORDS = ("종로",)
+# 집회·시위는 싣지 않는다. 이런 말이 명칭이나 상세 내용에 있으면 자동으로 넣지 않고 사람 확인에 남긴다.
+_RALLY = re.compile(r"집회|시위|규탄|궐기|결의대회|총파업|농성|행진 ?투쟁|투쟁")
 
 
 def accept(data: dict | None, text: str, words: list[str], today: date) -> tuple[Checked | None, str, list[str]]:
@@ -34,6 +37,8 @@ def accept(data: dict | None, text: str, words: list[str], today: date) -> tuple
     problems = list(c.problems)
     if "place_text" not in v:
         problems.append("장소의 근거를 확인하지 못함")
+    if _RALLY.search(v.get("title", "") + " ".join(d["sentence"] for d in c.details)):
+        problems.append("집회 성격으로 보임 (사람 확인)")
     last = v.get("end_date") or v.get("start_date")
     if last and last < today.isoformat():
         problems.append("이미 끝난 행사")

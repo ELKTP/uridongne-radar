@@ -58,7 +58,11 @@ def fetch_new(fetcher: Fetcher, known: set[str], today: date | None = None) -> l
             break
         rows += got
         page += 1
-    fresh = [r for r in rows if region_of(r) and r.get("seq") and r["seq"] not in known]
+    local = [r for r in rows if region_of(r) and r.get("seq")]
+    # 이미 넣은 글의 기간이 바뀌었는지 볼 수 있게 목록의 날짜를 남긴다 (collect_apis 가 store.sync_dates 로 반영).
+    fetch_new.listed = {r["seq"]: (_ymd(r.get("startDate")), _ymd(r.get("endDate"))) for r in local}
+    fresh = [r for r in local if r["seq"] not in known]
+    fresh.sort(key=lambda r: region_of(r).startswith("seoul-"))    # 자료가 적은 경기·인천부터 받는다
     print(f"    문화포털: 전국 {len(rows)}건 중 수도권의 처음 보는 글 {len(fresh)}건 (이번에 상세 {min(len(fresh), MAX_DETAILS)}건)")
     out = []
     for r in fresh[:MAX_DETAILS]:

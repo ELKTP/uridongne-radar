@@ -66,6 +66,8 @@ def fetch_new(fetcher: Fetcher, known: set[str], today: date | None = None) -> l
             rows += got
             page += 1
     live = [r for r in rows if (r.get("eventenddate") or "") >= f"{today:%Y%m%d}" and region_of(r)]
+    fetch_new.listed = {r["contentid"]: (_ymd(r.get("eventstartdate")), _ymd(r.get("eventenddate")))
+                        for r in live if r.get("contentid")}
     fresh = [r for r in live if r.get("contentid") and r["contentid"] not in known]
     print(f"    TourAPI: 수도권 {len(rows)}건 중 끝나지 않은 것 {len(live)}건, 처음 보는 것 {len(fresh)}건 "
           f"(이번에 상세 {min(len(fresh), MAX_DETAILS)}건)")

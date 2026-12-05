@@ -111,6 +111,8 @@ def test_official_notice_is_added_only_when_everything_checks_out():
     assert of.accept(bad_day, NOTICE.replace("(토)", "(금)"), ["광화문광장"], TODAY)[0] is None   # 요일 불일치
     no_place = notice(place_text={"value": "세종로공원", "quote": "세종로공원"})
     assert "장소" in " ".join(of.accept(no_place, NOTICE, ["광화문광장"], TODAY)[2])
+    rally = notice(title={"value": "광화문 겨울 장터", "quote": "광화문 겨울 장터"}, details=[{"kind": "content", "text": "정부 규탄 결의대회", "quote": "주최: 서울시"}])
+    assert "집회" in " ".join(of.accept(rally, NOTICE, ["광화문광장"], TODAY)[2])
     item = {"title": "2026 광화문 겨울 장터", "start_date": "2026-12-10", "end_date": "2026-12-14"}
     assert of.same_item(c.values, [item]) is item
 
@@ -150,3 +152,10 @@ def test_golden_scoring():
     assert "판정" in score_group(group, rows, {"c1": {"status": "excluded"}})[0]
     rows[1]["candidate_id"] = "c2"
     assert "묶이지" in score_group(group, rows, {"c1": {}, "c2": {}})[0]
+
+
+def test_busy_existing_spots_are_picked_for_a_new_region():
+    from collector.jobs.onboard_regions import busy_spots
+    spots = [{"id": "kc-1", "name": "수원 SK아트리움"}, {"id": "kc-2", "name": "경기아트센터"}, {"id": "kc-3", "name": "홀"}]
+    places = ["경기아트센터 대극장", "경기아트센터 소극장", "수원 SK아트리움 대공연장", "어느 홀"]
+    assert [s["id"] for s in busy_spots(spots, places)] == ["kc-2"]

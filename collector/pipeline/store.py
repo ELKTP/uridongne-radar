@@ -100,6 +100,31 @@ def save_drafts(source_id: str, drafts: list[dict]) -> dict:
             "updated": len(items) - new_count, "kept": kept, "places": len(places)}
 
 
+def sync_dates(source_id: str, listed: dict[str, tuple]) -> int:
+    """목록에서 본 기간이 DB 와 다르면 고친다. 상세를 다시 부르지 않는 출처가 변경을 따라가는 방법이다.
+
+    listed: 고유 번호 → (시작일, 종료일). 바꾼 기록은 status_log 에 이전 값과 함께 남긴다.
+    """
+    if not listed:
+        return 0
+    table, moved = db.client().table, 0
+    now = config.now_kst().isoformat(timespec="seconds")
+    for old in db.select_all("item", "id,external_id,start_date,end_date,state", source_id=source_id):
+        new = listed.get(old["external_id"])
+        if not new or not new[0] or not new[1] or old["state"] in ("hidden", "cancelled"):
+            continue
+        start, end = new[0].isoformat(), new[1].isoformat()
+        if (start, end) == (old["start_date"], old["end_date"]):
+            continue
+        table("item").update({"start_date": start, "end_date": end, "state": "changed",
+                              "last_verified_at": now, "updated_at": now}).eq("id", old["id"]).execute()
+        table("status_log").insert({"target_type": "item", "target_id": old["id"], "from_state": old["state"],
+                                    "to_state": "changed", "basis": "공공 API 목록의 기간이 바뀜", "decided_by": "rule",
+                                    "old_values": {"start_date": old["start_date"], "end_date": old["end_date"]}}).execute()
+        moved += 1
+    return moved
+
+
 def protected(row: dict, filled: dict[str, set]) -> set[str]:
     """이번 수집 값으로 덮어쓰면 안 되는 칸.
 

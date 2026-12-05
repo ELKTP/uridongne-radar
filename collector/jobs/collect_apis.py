@@ -52,6 +52,10 @@ def main() -> int:
                         from collector.common import db
                         known = {r["external_id"] for r in db.select_all("item", "external_id", source_id=sid)}
                         rows = module.fetch_new(fetcher, known)
+                        if not args.dry_run:
+                            from collector.pipeline import store
+                            moved = store.sync_dates(sid, getattr(module.fetch_new, "listed", {}))
+                            print(f"    이미 넣은 글 가운데 기간이 바뀐 것 {moved}건을 고침")
                     else:
                         rows = module.fetch(fetcher)
                 finally:
