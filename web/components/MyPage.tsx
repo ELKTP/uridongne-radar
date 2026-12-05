@@ -17,6 +17,7 @@ import SpotRequests from "./SpotRequests";
 
 // 프로필에는 관심 spot 과 관심 분야만 받는다 (docs/06 3구간).
 const INTERESTS = ["문화", "교육", "독서", "육아", "청년", "건강", "일자리", "팝업"];
+const MAX_REGIONS = 5; // 지역마다 탐색 비용이 들어 개수를 둔다 (DB 에도 같은 제한: 0006)
 const BUTTON = "rounded-md border border-line bg-surface px-3 py-2 text-sm";
 const PRIMARY = "rounded-md bg-ink px-4 py-2 text-sm font-semibold text-white disabled:opacity-40";
 
@@ -27,8 +28,8 @@ function Consent({ onAgree, label }: { onAgree: () => void; label: string }) {
     <section className="rounded-lg border border-line bg-paper p-4 text-sm leading-relaxed">
       <h2 className="font-bold">개인정보 수집·이용 동의</h2>
       <ul className="mt-2 list-disc space-y-1 pl-5">
-        <li>수집하는 것: 로그인 계정의 식별값과 이메일, 내가 고른 관심 장소·관심 분야, 저장한 항목</li>
-        <li>쓰는 곳: 저장 목록과 관심 장소 설정을 보여 주는 데에만 씁니다. 외부에 보내지 않습니다</li>
+        <li>수집하는 것: 로그인 계정의 식별값과 이메일, 내가 고른 거주 지역·관심 지역·관심 장소·관심 분야, 저장한 항목, 내가 보낸 새 장소 제안</li>
+        <li>쓰는 곳: 내 화면을 맞추는 데 씁니다. 고른 지역과 장소의 ‘이름’은 새 행사를 찾는 검색에 쓰이지만, 누가 골랐는지는 어디에도 보내지 않습니다</li>
         <li>보관: 탈퇴(내 기록 지우기)할 때까지. 지우면 바로 삭제됩니다</li>
         <li>동의하지 않아도 지도·목록·상세 카드는 로그인 없이 볼 수 있습니다</li>
       </ul>
@@ -121,6 +122,7 @@ function Account({ user }: { user: User }) {
     const db = supabase();
     await db.from("user_spot").delete().eq("user_id", user.id);
     await db.from("saved_item").delete().eq("user_id", user.id);
+    await db.from("spot_request").delete().eq("user_id", user.id);
     await db.from("profile").delete().eq("user_id", user.id);
     await signOut();
   }
@@ -249,7 +251,7 @@ function Account({ user }: { user: User }) {
               <select
                 aria-label="관심 지역 추가"
                 value=""
-                onChange={(e) => e.target.value && saveMore([...more, e.target.value])}
+                onChange={(e) => e.target.value && (more.length >= MAX_REGIONS ? setNote(`관심 지역은 ${MAX_REGIONS}곳까지 더할 수 있습니다.`) : saveMore([...more, e.target.value]))}
                 className="mt-2 rounded-md border border-line bg-surface px-3 py-2"
               >
                 <option value="">＋ 지역 추가</option>

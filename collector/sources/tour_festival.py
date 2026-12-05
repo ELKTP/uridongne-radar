@@ -92,8 +92,8 @@ def normalize(row: dict, *, today: date) -> dict | None:
     region_id = region_of(row)
     start, end = _ymd(row.get("eventstartdate")), _ymd(row.get("eventenddate"))
     title, external_id = n.clean(row.get("title")), n.clean(row.get("contentid"))
-    found = _URL.search(row.get("homepage") or "") or _URL.search(row.get("eventhomepage") or "")
-    if not region_id or not title or not external_id or not start or not end or start > end or end < today or not found:
+    link = n.usable_link(*_URL.findall(row.get("homepage") or ""), *_URL.findall(row.get("eventhomepage") or ""))
+    if not region_id or not title or not external_id or not start or not end or start > end or end < today or not link:
         return None
     organizer = n.clean(row.get("sponsor1"))
     place = n.clean(row.get("eventplace")) or n.clean(row.get("addr1"))
@@ -120,7 +120,7 @@ def normalize(row: dict, *, today: date) -> dict | None:
         "poster_source": n.clean(row.get("firstimage")),
         "interests": ["문화"],
         "target_ages": [],
-        "_link": found.group(0),
+        "_link": link,
         "_place": n.place_draft(region_id, place, row.get("mapy"), row.get("mapx"), "public_data"),
         "_details": n.detail_lines([("content", row.get("overview")), ("content", row.get("program"))]),
         "_raw": row,

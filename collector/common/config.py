@@ -52,7 +52,8 @@ def supabase_secret_key() -> str:
 
 
 def run_env() -> str:
-    return optional("RUN_ENV", "pc")
+    # GitHub Actions 에서는 설정을 빠뜨려도 actions 로 본다 (기관 누리집을 열지 않는 규칙이 꺼지지 않게).
+    return optional("RUN_ENV", "actions" if os.environ.get("GITHUB_ACTIONS") == "true" else "pc")
 
 
 def now_kst() -> datetime:

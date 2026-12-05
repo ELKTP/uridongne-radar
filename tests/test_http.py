@@ -1,0 +1,74 @@
+"""요청 도구의 규칙 시험: 차단 기억, 넘겨질 때의 재검사, 열지 않을 호스트. 실제 요청은 하지 않는다."""
+
+import httpx
+import pytest
+
+from collector.common import http
+
+
+@pytest.fixture
+def fetcher(monkeypatch, tmp_path):
+    monkeypatch.setenv("COLLECTOR_NAME", "test-bot")
+    monkeypatch.setenv("COLLECTOR_CONTACT", "test@example.org")
+    monkeypatch.setattr(http, "GATE_DIR", tmp_path / "gate")
+    monkeypatch.setattr(http, "LOG_FILE", tmp_path / "fetch_log.jsonl")
+    monkeypatch.setattr(http.time, "sleep", lambda s: None)
+    f = http.Fetcher()
+    f._blocked = set()                                   # DB 를 읽지 않게
+    f.blocked_tasks = []
+    monkeypatch.setattr(f, "_block", lambda host, status: (f._blocked.add(host), f.blocked_tasks.append(host)))
+    f.sent = []
+
+    def send(req):
+        f.sent.append(str(req.url))
+        return f.replies.pop(0)
+
+    monkeypatch.setattr(f.client, "send", send)
+    monkeypatch.setattr(f, "robots_status", lambda url: "allowed")
+    yield f
+    f.client.close()
+
+
+def reply(status=200, location=None, url="https://a.kr/1"):
+    headers = {"location": location} if location else {}
+    return httpx.Response(status, headers=headers, request=httpx.Request("GET", url), text="ok")
+
+
+def test_blocked_host_is_remembered_and_not_requested_again(fetcher):
+    fetcher.replies = [reply(403)]
+    with pytest.raises(http.HostBlocked):
+        fetcher.get("https://www.a.kr/1")
+    assert fetcher.blocked_tasks == ["a.kr"]
+    with pytest.raises(http.HostBlocked):
+        fetcher.get("https://a.kr/2")                    # 다시 보내지 않는다
+    assert len(fetcher.sent) == 1
+
+
+def test_denied_host_is_never_requested_even_through_a_redirect(fetcher):
+    fetcher.deny_host = lambda host: "기관 누리집" if host.endswith("go.kr") else None
+    with pytest.raises(http.RobotsDisallowed):
+        fetcher.get("https://x.go.kr/1")
+    assert fetcher.sent == []
+    fetcher.replies = [reply(302, location="https://y.go.kr/2")]
+    with pytest.raises(http.RobotsDisallowed):
+        fetcher.get("https://a.kr/1")                    # 넘겨진 곳이 열지 않을 호스트
+    assert fetcher.sent == ["https://a.kr/1"]
+
+
+def test_redirect_within_allowed_hosts_is_followed_and_logged(fetcher):
+    fetcher.replies = [reply(301, location="/moved"), reply(200, url="https://a.kr/moved")]
+    assert fetcher.get("https://a.kr/1").status_code == 200
+    assert fetcher.sent == ["https://a.kr/1", "https://a.kr/moved"] and len(fetcher.log) == 2
+
+
+def test_host_gate_spaces_requests(monkeypatch, tmp_path):
+    slept = []
+    monkeypatch.setattr(http, "GATE_DIR", tmp_path / "gate")
+    monkeypatch.setattr(http.time, "sleep", slept.append)
+    with http.HostGate("a.kr"):
+        pass
+    with http.HostGate("a.kr"):                          # 바로 이어 나가면 3초 가까이 기다린다
+        pass
+    with http.HostGate("b.kr"):                          # 다른 호스트는 기다리지 않는다
+        pass
+    assert len(slept) == 1 and 2.5 < slept[0] <= 3.0

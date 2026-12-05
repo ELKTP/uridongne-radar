@@ -28,7 +28,8 @@ CHANNEL = "web_search"
 KIND = "extract-mention"
 EST_PER_SEARCH, EST_PER_PAGE = 0.015, 0.003
 # Actions 에서는 기관 누리집에 접속하지 않는다 (.claude/rules/collector.md). 이 꼬리의 호스트는 사람 확인으로 보낸다.
-INSTITUTION_TAILS = ("go.kr", "or.kr", "re.kr", "ac.kr", "seoul.kr", "korea.kr")
+INSTITUTION_TAILS = ("go.kr", "or.kr", "re.kr", "ac.kr", "seoul.kr", "korea.kr",
+                     "hs.kr", "ms.kr", "es.kr", "sc.kr", "kg.kr", "ne.kr", "mil.kr")
 DEFERRED = "기관 누리집: 본인 PC 에서 자동으로 엶 (read_deferred)"
 OFFICIAL = "감시 목록의 공식 채널 글: 본인 PC 에서 자동으로 읽어 공지로 넣음 (read_deferred)"
 LEAD_WHY = "다른 서비스가 모은 목록의 글입니다. 값은 옮기지 않고 단서로만 씁니다. 주최 측 공지를 찾으면 '새 항목 입력'으로 넣습니다"
@@ -236,6 +237,7 @@ def main(argv: list[str] | None = None) -> int:
                     "result": {"urls": unread}}).execute()
             table("spot").update({"last_discovered_at": config.now_kst().isoformat(timespec="seconds")}) \
                 .eq("id", spot["id"]).execute()
+            fetcher.flush()                         # 실행이 중간에 끊겨도 여기까지의 요청 기록은 남는다
     except (web_search.SearchCapReached, llm.CapReached) as e:
         table("review_task").insert({"kind": "cap_reached", "title": str(e)[:200]}).execute()
         print("중단:", e)

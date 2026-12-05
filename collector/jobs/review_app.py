@@ -154,6 +154,14 @@ def task_page(task: dict, errors=(), form: dict | None = None) -> str:
                          f"<tr><td><a href='{e(u.get('url'))}' target='_blank' rel='noreferrer'>"
                          f"{e(u.get('title') or u.get('url'))}</a><br><span class='muted'>"
                          f"{e(u.get('reason'))}</span></td></tr>" for u in urls) + "</table>")
+        if task.get("kind") == "blocked_host":
+            body = head + (
+                "<p>이 누리집이 우리 수집기의 접속을 거부했습니다(차단 응답). 이 과제가 열려 있는 동안에는 자동으로 열지 않습니다.</p>"
+                "<p class='muted'>그대로 두면 계속 열지 않습니다. 과제를 닫으면 다음 실행부터 다시 열어 봅니다. "
+                "차단을 피해 가는 방법은 쓰지 않으니, 닫기 전에 그 누리집이 수집을 허용하는지 먼저 확인해 주세요.</p>"
+                f"<form method='post' action='/task?id={e(task['id'])}'>{hidden()}"
+                "<button name='do' value='skip'>차단을 풀고 닫기</button></form>")
+            return page(task["title"], body)
         if task.get("target_type") == "host":
             body = head + messages(list(errors)) + (
                 "<p class='muted'>이 누리집이 행사를 여는 기관·운영자의 공식 누리집이면 이름을 적고 등록합니다. "

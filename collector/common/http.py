@@ -4,6 +4,7 @@
 - User-Agent 에 수집기 이름과 연락처를 밝힌다.
 - 누리집(kind="web")은 robots.txt 를 확인해 따른다. 확인되지 않으면 요청하지 않는다.
 - 호스트마다 요청 간격을 3초 이상 둔다. 동시에 여러 요청을 보내지 않는다.
+  수집 작업을 여러 개 함께 돌려도 지켜지게, 호스트별 잠금 파일(tmp/hostgate)로 차례를 맞춘다.
 - 차단 응답(403, 429)을 받으면 그 호스트의 요청을 멈춘다. 다시 시도하거나 우회하지 않는다.
 - 모든 요청의 시각, 주소, 응답 코드를 기록한다. 주소 안의 인증키는 가려서 남긴다.
   기록은 임시 파일에 쓰고, close() 에서 fetch_log 테이블에 넣는다.
@@ -13,6 +14,8 @@
 
 from __future__ import annotations
 
+import hashlib
+import os
 import re
 import json
 import time
@@ -28,6 +31,70 @@ MIN_INTERVAL_SEC = 3.0
 MAX_REDIRECTS = 5
 BLOCK_CODES = {403, 429}
 LOG_FILE = config.ROOT / "tmp" / "fetch_log.jsonl"   # DB 에 넣기 전의 임시 기록 (git 제외)
+
+
+GATE_DIR = config.ROOT / "tmp" / "hostgate"
+
+
+class HostGate:
+    """한 호스트에 한 번에 한 요청만, 앞 요청이 끝나고 3초 뒤에 나가게 한다 (같은 PC 의 모든 프로세스에 걸쳐).
+
+    잠금 파일을 쥔 동안 기다리고 요청하므로, 다른 프로세스는 그동안 줄을 선다.
+    파일에는 마지막 요청이 끝난 시각(벽시계)을 적는다.
+    """
+
+    def __init__(self, host: str, interval: float = MIN_INTERVAL_SEC):
+        GATE_DIR.mkdir(parents=True, exist_ok=True)
+        self.path = GATE_DIR / (hashlib.sha1(host.encode()).hexdigest()[:16] + ".lock")
+        self.interval = interval
+        self.file = None
+
+    def _lock(self) -> None:
+        self.file.seek(0)
+        if os.name == "nt":
+            import msvcrt
+            while True:
+                try:
+                    msvcrt.locking(self.file.fileno(), msvcrt.LK_NBLCK, 1)
+                    return
+                except OSError:
+                    time.sleep(0.2)
+                    self.file.seek(0)
+        else:
+            import fcntl
+            fcntl.flock(self.file.fileno(), fcntl.LOCK_EX)
+
+    def _unlock(self) -> None:
+        self.file.seek(0)
+        if os.name == "nt":
+            import msvcrt
+            msvcrt.locking(self.file.fileno(), msvcrt.LK_UNLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(self.file.fileno(), fcntl.LOCK_UN)
+
+    def __enter__(self) -> "HostGate":
+        self.file = open(self.path, "a+b")
+        self._lock()
+        self.file.seek(1)                      # 첫 바이트는 잠금 자리, 그 뒤에 시각을 적는다
+        try:
+            last = float(self.file.read().decode() or 0)
+        except ValueError:
+            last = 0.0
+        gap = time.time() - last
+        if 0 <= gap < self.interval:
+            time.sleep(self.interval - gap)
+        return self
+
+    def __exit__(self, *exc) -> None:
+        try:
+            self.file.seek(0)
+            self.file.truncate()
+            self.file.write(b" " + f"{time.time():.3f}".encode())
+            self.file.flush()
+        finally:
+            self._unlock()
+            self.file.close()
 
 
 class RobotsDisallowed(Exception):
@@ -51,7 +118,6 @@ class Fetcher:
             follow_redirects=False,
             limits=httpx.Limits(max_connections=1),
         )
-        self._last: dict[str, float] = {}
         self._robots: dict[str, RobotFileParser | None] = {}
         self._blocked: set[str] | None = None     # 처음 요청할 때 DB 의 열린 과제에서 읽는다
         self._saved = 0
@@ -63,13 +129,6 @@ class Fetcher:
         for s in self.secrets:
             text = text.replace(s, "***")
         return text
-
-    def _wait(self, host: str) -> None:
-        last = self._last.get(host)
-        if last is not None:
-            gap = time.monotonic() - last
-            if gap < MIN_INTERVAL_SEC:
-                time.sleep(MIN_INTERVAL_SEC - gap)
 
     def _record(self, url: str, status: int | None) -> None:
         row = {
@@ -94,7 +153,8 @@ class Fetcher:
             try:
                 rows = db.select_all("review_task", "target_id", kind="blocked_host", status="open")
                 self._blocked = {r["target_id"] for r in rows if r["target_id"]}
-            except Exception:                  # DB 를 못 읽어도 요청 도구는 돌아야 한다 (시험, 실사)
+            except Exception as e:             # DB 를 못 읽어도 요청 도구는 돌아야 한다 (시험, 실사)
+                print("경고: 차단된 호스트 목록을 읽지 못함 (", type(e).__name__, "). 이번 실행은 목록 없이 돈다")
                 self._blocked = set()
         return self._blocked
 
@@ -105,22 +165,20 @@ class Fetcher:
             db.client().table("review_task").insert({
                 "kind": "blocked_host", "target_type": "host", "target_id": host,
                 "title": f"차단 응답 {status}: {host} (이 과제를 닫을 때까지 자동으로 열지 않음)"}).execute()
-        except Exception:
-            pass
+        except Exception as e:
+            print("경고: 차단 과제를 남기지 못함 (", type(e).__name__, "):", host)
 
     def _send(self, url: str, params: dict | None) -> httpx.Response:
         host = urlsplit(url).netloc
         if self._host(url) in self._stopped():
             raise HostBlocked(host)
-        self._wait(host)
         req = self.client.build_request("GET", url, params=params)
-        try:
-            resp = self.client.send(req)
-        except httpx.HTTPError as e:
-            self._last[host] = time.monotonic()
-            self._record(str(req.url), None)
-            raise RuntimeError(f"요청 실패: {self._redact(str(req.url))} ({type(e).__name__})") from None
-        self._last[host] = time.monotonic()
+        with HostGate(self._host(url)):        # 다른 프로세스와도 차례를 맞춘다
+            try:
+                resp = self.client.send(req)
+            except httpx.HTTPError as e:
+                self._record(str(req.url), None)
+                raise RuntimeError(f"요청 실패: {self._redact(str(req.url))} ({type(e).__name__})") from None
         self._record(str(req.url), resp.status_code)
         if resp.status_code in BLOCK_CODES:
             self._block(self._host(url), resp.status_code)

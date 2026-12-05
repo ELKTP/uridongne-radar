@@ -85,11 +85,11 @@ def normalize(row: dict, *, today: date) -> dict | None:
     start, end = _ymd(row.get("startDate")), _ymd(row.get("endDate"))
     # 제목의 기호가 두 번 바뀌어 온다(&amp;lt;). 꼬리표 지우기를 쓰면 <작품 이름> 이 지워지므로 기호만 되돌린다.
     title = " ".join(html.unescape(html.unescape(row.get("title") or "")).split()) or None
-    link = n.clean(row.get("url")) or n.clean(row.get("placeUrl"))
+    link = n.usable_link(row.get("url"), row.get("placeUrl"))     # 예매처 주소면 공연장 누리집으로
     external_id = n.clean(row.get("seq"))
     if not region_id or not title or not external_id or not start or not end or start > end or end < today:
         return None
-    if not link or not link.startswith("http"):
+    if not link:
         return None
     place = n.clean(row.get("place"))
     draft = {

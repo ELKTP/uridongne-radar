@@ -12,6 +12,7 @@ import json
 import re
 from datetime import date
 
+from collector.common import config
 from collector.pipeline.extract import personal
 
 MAX_DETAIL_LINES = 7
@@ -112,13 +113,32 @@ def detail_lines(parts: list[tuple[str, str | None]]) -> list[dict]:
     return out
 
 
+def usable_link(*candidates) -> str | None:
+    """원문 링크로 쓸 첫 주소. 예매처·SNS 처럼 출처로 쓰지 않는 누리집(blocked_domains.txt)의 주소는 건너뛴다."""
+    from urllib.parse import urlsplit
+
+    lines = (config.SEED_DIR / "blocked_domains.txt").read_text(encoding="utf-8").splitlines()
+    blocked = [ln.strip() for ln in lines if ln.strip() and not ln.startswith("#")]
+    for url in candidates:
+        url = (url or "").strip()
+        host = urlsplit(url).netloc.lower().removeprefix("www.")
+        if url.startswith("http") and host and not any(host == d or host.endswith("." + d) for d in blocked):
+            return url
+    return None
+
+
+_MOBILE_ANY = _MOBILE
+TEXT_COLUMNS = ("time_text", "place_text", "organizer", "target_text", "cost_text", "apply_method")
+
+
 def drop_known(drafts: list[dict], items: list[dict], source_id: str) -> list[dict]:
     """다른 출처에 이미 있는 같은 행사(같은 지역, 이름이 같고 기간이 겹침)를 뺀다. items 는 DB 의 진행·예정 항목."""
     from collector.pipeline import candidates as cd
 
     by_region: dict[str, list[dict]] = {}
     for i in items:
-        if i["source_id"] != source_id:
+        # '공지 확인불가' 항목과 겹치는 것은 빼지 않는다: 공공 API 등록분이 들어와야 공지확인으로 올라간다.
+        if i["source_id"] != source_id and i.get("verify_level", "confirmed") == "confirmed":
             by_region.setdefault(i["region_id"], []).append(i)
     return [d for d in drafts if not any(
         cd.same_name(i["title"], d["title"])
@@ -133,7 +153,10 @@ def body_hash(row: dict) -> tuple[str, str]:
 
 
 def finish(draft: dict, *, today: date) -> dict:
-    """빈 값 표시, 만료 여부를 채워 초안을 마무리한다."""
+    """빈 값 표시, 만료 여부를 채워 초안을 마무리한다. 글자 칸에 섞인 휴대전화 번호는 가린다."""
+    for column in TEXT_COLUMNS:
+        if draft.get(column) and _MOBILE_ANY.search(draft[column]):
+            draft[column] = _MOBILE_ANY.sub("(개인 연락처 생략)", draft[column])
     draft["unknown_fields"] = [f for f in CHECK_UNKNOWN if not draft.get(f)]
     ended = draft.get("end_date") and draft["end_date"] < today
     closed = (draft.get("category") == "benefit" and draft.get("apply_end")

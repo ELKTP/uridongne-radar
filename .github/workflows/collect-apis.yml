@@ -10,8 +10,9 @@ on:
     - cron: "43 23 * * *"
   workflow_dispatch:
 
+# 두 작업이 같은 API 서버를 부르므로 함께 돌지 않게 한 줄로 세운다 (호스트당 요청 간격).
 concurrency:
-  group: collect-apis
+  group: radar-collect
   cancel-in-progress: false
 
 permissions:

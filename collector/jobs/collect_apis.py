@@ -72,7 +72,7 @@ def main() -> int:
                 before = len(drafts)
                 drafts = module.prepare(
                     drafts, db.select_all("place", "id,region_id,name,lat,lng,coord_source"),
-                    [i for i in db.select_all("item", "region_id,source_id,title,start_date,end_date,state")
+                    [i for i in db.select_all("item", "region_id,source_id,title,start_date,end_date,state,verify_level")
                      if i["state"] in ("active", "changed")])
                 print(f"    다른 출처에 이미 있어 뺀 것 {before - len(drafts)}건")
             if hasattr(module, "fetch_new") and not args.dry_run and not args.cache:

@@ -63,7 +63,7 @@ def seats(text: str | None) -> str | None:
 
 def normalize(row: dict, *, today: date) -> dict | None:
     start, end = _ymd(row.get("START_DATE")), _ymd(row.get("END_DATE"))
-    title, link = n.clean(row.get("TITLE")), n.clean(row.get("INFO_URL"))
+    title, link = n.clean(row.get("TITLE")), n.usable_link(row.get("INFO_URL"))
     external_id = n.clean(row.get("PERFORM_IDX"))
     where = venue(row.get("PLACE_LIST") or "")
     if not title or not link or not external_id or not start or not end or start > end or not where:
