@@ -77,6 +77,7 @@ function RegionSelect() {
   const current =
     view.options.find((o) => o.id === view.id)?.name.replace(" (시범)", "") ??
     (view.all.length ? view.label : "지역");
+  const head = PROVINCES.find((p) => current.startsWith(`${p} `));
 
   useEffect(() => {
     if (!open) return;
@@ -109,7 +110,11 @@ function RegionSelect() {
         }`}
       >
         <Icon name="map" size={20} className="shrink-0 text-blue" />
-        <span className="truncate">{current}</span>
+        <span className="truncate">
+          {/* 좁은 화면(360px 안팎)에서는 '서울 '·'경기 ' 를 빼고 구·시 이름만 보인다. */}
+          {head && <span className="max-[379px]:hidden">{head} </span>}
+          {head ? current.slice(head.length + 1) : current}
+        </span>
         <Icon
           name="chevron"
           size={18}
@@ -276,7 +281,7 @@ export default function Header() {
         })}
       </nav>
 
-      <nav className="ml-auto flex items-center gap-1.5" aria-label="보조 메뉴">
+      <nav className="ml-auto flex shrink-0 items-center gap-1.5 whitespace-nowrap" aria-label="보조 메뉴">
         {SIDE.map((n) => {
           const on = isOn(path, n.href);
           return (
