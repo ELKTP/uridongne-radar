@@ -119,7 +119,7 @@ export default function Metrics() {
               <tr key={`${c.org}/${c.name}`} className="border-b border-line">
                 <td className="py-3 pr-2">
                   <span className="block text-[16px] font-bold leading-[1.35]">
-                    {c.org} — {c.name}
+                    {c.org}: {c.name}
                   </span>
                   <span className="block text-[14px] text-meta lg:hidden">
                     {PATH_LABEL[c.path] ?? c.path} · {when(c)}

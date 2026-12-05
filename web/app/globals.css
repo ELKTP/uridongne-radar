@@ -56,6 +56,7 @@
 html,
 body {
   height: 100%;
+  overflow-x: clip;
 }
 
 body {
@@ -99,7 +100,7 @@ textarea:disabled,
   padding: 0 14px;
   font-size: 16px;
   color: var(--color-ink);
-  background: #fff;
+  background: var(--color-surface);
   border: 1px solid var(--color-input-line);
   border-radius: 12px;
 }
@@ -112,7 +113,7 @@ select.field {
   font-weight: 600;
   appearance: none;
   padding-right: 42px;
-  background: #fff
+  background: var(--color-surface)
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315172B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")
     no-repeat right 14px center / 20px;
 }
@@ -155,7 +156,7 @@ select.field {
 }
 .polka {
   height: 28px;
-  background: #fff radial-gradient(var(--color-butter) 3px, transparent 3.5px) 0 0 / 14px 14px;
+  background: var(--color-surface) radial-gradient(var(--color-butter) 3px, transparent 3.5px) 0 0 / 14px 14px;
   border-bottom: 2px dashed var(--color-ink);
 }
 .tear {
@@ -181,7 +182,7 @@ select.field {
   line-height: 1;
   white-space: nowrap;
   color: var(--color-ink);
-  background: #fff;
+  background: var(--color-surface);
   border-radius: 99px;
   box-shadow: var(--shadow-sticker);
   cursor: pointer;
@@ -203,7 +204,7 @@ select.field {
   border-radius: 99px;
 }
 .pin-public .pin-count {
-  color: #fff;
+  color: var(--color-surface);
   background: var(--color-blue);
 }
 .pin-private .pin-count {
@@ -221,13 +222,13 @@ select.field {
 }
 .pin-active {
   height: 48px;
-  color: #fff;
+  color: var(--color-surface);
   background: var(--color-blue);
   transform: scale(1.1);
 }
 .pin-active .pin-count {
   color: var(--color-blue-text);
-  background: #fff;
+  background: var(--color-surface);
   box-shadow: none;
 }
 
