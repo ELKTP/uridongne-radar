@@ -161,6 +161,23 @@ def test_문화포털_공연전시():
     assert kc.region_of({"area": "경기", "sigungu": "수원시"}) == "gyeonggi-suwon"
 
 
+def test_경기도_문화행사():
+    from collector.sources import gg_culture as gg
+    row = {"INST_NM": "경기문화재단", "TITLE": "짐 아비뇽 특별전", "CATEGORY_NM": "전시",
+           "URL": "https://ggc.ggcf.kr/cultureEvents/view/6aed84898a28bda54c97e344", "EVENT_TM_INFO": "10:00 ~ 18:00",
+           "PARTCPT_EXPN_INFO": "성인: 12,000원", "TELNO_INFO": "02-733-2798 (UNC갤러리)",
+           "HOST_INST_NM": "성남문화재단, UNC갤러리", "HMPG_URL": "https://example.org/exhibit/1",
+           "BEGIN_DE": "20261218", "END_DE": "20270321"}
+    d = gg.normalize(row, today=TODAY)
+    assert d["region_id"] == "gyeonggi-seongnam" and d["external_id"] == "6aed84898a28bda54c97e344"
+    assert d["_link"] == "https://example.org/exhibit/1" and d["category"] == "public_event" and d["place_text"] is None
+    assert (d["start_date"], d["end_date"]) == (date(2026, 12, 18), date(2027, 3, 21))
+    assert gg.normalize({**row, "HMPG_URL": None}, today=TODAY)["_link"] == row["URL"]   # 원문이 없으면 재단 안내 쪽
+    assert gg.region_of({"TITLE": "남양주시 전문가특강", "HOST_INST_NM": None}) == "gyeonggi-namyangju"
+    assert gg.region_of({"TITLE": "겨울 음악회", "HOST_INST_NM": "어느 갤러리"}) == "gyeonggi"    # 시군을 모르면 광역
+    assert gg.normalize({**row, "END_DE": "20261101"}, today=TODAY) is None
+
+
 def test_관광공사_축제():
     from collector.sources import tour_festival as tf
     row = {"contentid": "3439947", "title": "겨울 빛 축제", "addr1": "경기도 고양시 일산서구 킨텍스로 217-59",

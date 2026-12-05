@@ -15,7 +15,7 @@ ODCLOUD_PAGE = 500
 def api_fetcher(source_id: str) -> Fetcher:
     """인증키를 기록에서 가리도록 설정한 요청 도구."""
     secrets = [config.optional("SEOUL_OPENDATA_KEY"), config.optional("DATA_GO_KR_KEY"),
-               unquote(config.optional("DATA_GO_KR_KEY"))]
+               unquote(config.optional("DATA_GO_KR_KEY")), config.optional("GG_DATA_KEY")]
     return Fetcher(source_id=source_id, secrets=secrets)
 
 

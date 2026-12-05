@@ -28,6 +28,7 @@ jobs:
       SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
       SEOUL_OPENDATA_KEY: ${{ secrets.SEOUL_OPENDATA_KEY }}
       DATA_GO_KR_KEY: ${{ secrets.DATA_GO_KR_KEY }}
+      GG_DATA_KEY: ${{ secrets.GG_DATA_KEY }}
       COLLECTOR_NAME: ${{ secrets.COLLECTOR_NAME }}
       COLLECTOR_CONTACT: ${{ secrets.COLLECTOR_CONTACT }}
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}

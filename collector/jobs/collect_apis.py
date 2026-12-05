@@ -1,4 +1,4 @@
-"""공공 API 6종을 수집해 항목으로 넣고, 종료된 항목을 만료 처리한다.
+"""공공 API 7종을 수집해 항목으로 넣고, 종료된 항목을 만료 처리한다.
 
 실행: python -m collector.jobs.collect_apis            전체 (요청 약 100건 + 처음 보는 행사의 상세, 5~25분)
       python -m collector.jobs.collect_apis --dry-run   DB 에 쓰지 않고 건수만 본다
@@ -16,12 +16,12 @@ import sys
 from collections import Counter
 
 from collector.common import config
-from collector.sources import (gov_benefit, kcisa_culture, sejong_perform, seoul_culture,
+from collector.sources import (gg_culture, gov_benefit, kcisa_culture, sejong_perform, seoul_culture,
                                seoul_reservation, tour_festival)
 from collector.sources._fetch import api_fetcher
 
 # 순서가 뜻이 있다: 뒤의 출처는 앞의 출처에 이미 있는 행사를 대조해 뺀다.
-SOURCES = [seoul_culture, seoul_reservation, sejong_perform, tour_festival, kcisa_culture, gov_benefit]
+SOURCES = [seoul_culture, seoul_reservation, sejong_perform, tour_festival, kcisa_culture, gg_culture, gov_benefit]
 CACHE_DIR = config.ROOT / "tmp" / "api_cache"
 
 

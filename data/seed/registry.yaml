@@ -151,6 +151,19 @@ sources:
     automate_at: w1
     notes: "한국문화정보원 '한눈에보는문화정보'(B553457/cultureinfo). 2026-12-05 활용신청·실제 호출 확인. 수도권의 공연·전시만 넣음."
 
+  - id: api-gg-culture
+    group: 공공 API
+    org: "경기도"
+    name: "경기데이터드림 경기도 문화 행사 현황"
+    url: null
+    url_checked: false
+    path: [api]
+    path_now: api
+    cadence: "매일 1회"
+    env: actions
+    automate_at: w1
+    notes: "경기문화재단 등록분(openapi.gg.go.kr/GGCULTUREVENTSTUS). 2026-12-05 키 발급·실제 호출 확인. 장소·시군 칸이 없어 지역은 주최 이름으로 정함."
+
   - id: api-tourapi
     group: 공공 API
     org: "한국관광공사"
