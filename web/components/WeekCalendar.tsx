@@ -1,17 +1,24 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useUser } from "@/lib/auth";
 import { addDays, todayKST, weekday } from "@/lib/dates";
 import { isPrivate } from "@/lib/labels";
 import { useRegion } from "@/lib/region";
+import { relevance, usePrefs } from "@/lib/relevance";
 import { supabase } from "@/lib/supabase";
 import { ITEM_COLUMNS, type Item } from "@/lib/types";
 import DetailDrawer from "./DetailDrawer";
-import { Band, Chip, ErrorBox, Poster, Skeleton, isFree, mdw } from "./ui";
+import Icon, { StarSticker } from "./Icon";
+import { BTN_LINE, Band, Chip, EmptyBox, ErrorBox, Poster, Skeleton, isFree, mdw } from "./ui";
 
 const DAYS = ["월", "화", "수", "목", "금", "토", "일"];
 const SHOW = 6; // 하루에 먼저 보이는 건수
+const LONG_DAYS = 30; // 이보다 길게 이어지는 행사는 '장기 행사'로 본다
+const FILTER = "inline-flex h-11 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-control px-3 text-[16px] font-bold";
+const spanDays = (it: Item) =>
+  it.start_date && it.end_date ? Math.round((Date.parse(it.end_date) - Date.parse(it.start_date)) / 86400000) + 1 : 1;
 
 /** 그날 열리는 행사. 그날 시작하는 것이 앞, 그다음은 기간이 짧은 것. (몇 해씩 이어지는 상설 행사가 위를 덮지 않게) */
 function onDay(items: Item[], day: string): Item[] {
@@ -63,6 +70,13 @@ export default function WeekCalendar() {
   const [items, setItems] = useState<Item[] | null>(null);
   const [failed, setFailed] = useState(false);
   const [saved, setSaved] = useState<Set<string>>(new Set());
+  const [savedItems, setSavedItems] = useState<Item[]>([]); // 찜한 행사는 지역과 상관없이 보인다
+  const prefs = usePrefs();
+  const [savedOnly, setSavedOnly] = useState(false);
+  const [mineOnly, setMineOnly] = useState(false);
+  const [freeOnly, setFreeOnly] = useState(false);
+  const [noLong, setNoLong] = useState(false);
+  const [field, setField] = useState("");
   const [more, setMore] = useState<Set<string>>(new Set());
   const [open, setOpen] = useState<Item | null>(null);
 
@@ -94,20 +108,117 @@ export default function WeekCalendar() {
     let alive = true;
     supabase()
       .from("saved_item")
-      .select("item_id")
-      .then(({ data }) => alive && setSaved(new Set((data ?? []).map((r) => r.item_id as string))));
+      .select(`item:item_id(${ITEM_COLUMNS})`)
+      .then(({ data }) => {
+        if (!alive) return;
+        const rows = ((data ?? []) as unknown as { item: Item | null }[]).flatMap((r) => (r.item && r.item.category !== "benefit" ? [r.item] : []));
+        setSavedItems(rows);
+        setSaved(new Set(rows.map((r) => r.id)));
+      });
     return () => {
       alive = false;
     };
   }, [user]);
 
-  const shown = useMemo(
-    () => (items ?? []).filter((it) => kind === "all" || (kind === "private") === isPrivate(it.category)),
-    [items, kind],
-  );
-  const byDay = useMemo(() => new Map(week.map((d) => [d, onDay(shown, d)])), [week, shown]);
-  const stamped = (d: string) => (byDay.get(d) ?? []).some((it) => saved.has(it.id));
   const KIND = { all: "공공·민간 전체", public: "공공만", private: "민간만" } as const;
+  const on = Boolean(user) && savedOnly; // 로그아웃하면 '찜한 것만'은 풀린다
+  const base = useMemo(() => (on ? savedItems : (items ?? [])), [on, savedItems, items]);
+  const fields = useMemo(() => [...new Set(base.flatMap((it) => it.interests ?? []))].sort(), [base]);
+  const shown = useMemo(
+    () =>
+      base.filter(
+        (it) =>
+          (kind === "all" || (kind === "private") === isPrivate(it.category)) &&
+          (!mineOnly || relevance(it, prefs).score > 0) &&
+          (!freeOnly || isFree(it)) &&
+          (!noLong || spanDays(it) <= LONG_DAYS) &&
+          (!field || (it.interests ?? []).includes(field)),
+      ),
+    [base, kind, mineOnly, prefs, freeOnly, noLong, field],
+  );
+  const active = Number(on) + Number(mineOnly) + Number(freeOnly) + Number(noLong) + Number(Boolean(field)) + Number(kind !== "all");
+  const clear = () => {
+    setSavedOnly(false);
+    setMineOnly(false);
+    setFreeOnly(false);
+    setNoLong(false);
+    setField("");
+    setKind("all");
+  };
+  const byDay = useMemo(() => new Map(week.map((d) => [d, onDay(shown, d)])), [week, shown]);
+  const weekTotal = useMemo(() => new Set(week.flatMap((d) => (byDay.get(d) ?? []).map((it) => it.id))).size, [week, byDay]);
+  const chip = (isOn: boolean) => `${FILTER} ${isOn ? "bg-ink text-white" : "bg-chip text-ink"}`;
+  const filters = (
+    <div className="border-b border-line bg-surface">
+      <div className="no-bar mx-auto flex max-w-[1200px] items-center gap-2 overflow-x-auto px-4 py-2.5 lg:flex-wrap lg:px-8" role="group" aria-label="보기 조건">
+        {user ? (
+          <button type="button" aria-pressed={on} onClick={() => setSavedOnly(!savedOnly)} className={chip(on)}>
+            <Icon name="bookmark" size={18} fill={on} /> 찜한 것만
+          </button>
+        ) : (
+          <Link href="/me" className={chip(false)} title="로그인하면 찜한 행사만 볼 수 있어요">
+            <Icon name="bookmark" size={18} /> 찜한 것만
+          </Link>
+        )}
+        {user && (
+          <button type="button" aria-pressed={mineOnly} onClick={() => setMineOnly(!mineOnly)} className={chip(mineOnly)} title="내 관심 스팟·관심 분야와 맞는 행사">
+            <StarSticker size={18} /> 내 관심만
+          </button>
+        )}
+        <button type="button" aria-pressed={noLong} onClick={() => setNoLong(!noLong)} className={chip(noLong)} title={`${LONG_DAYS}일 넘게 이어지는 행사를 빼요`}>
+          장기 행사 제외
+        </button>
+        <button type="button" aria-pressed={freeOnly} onClick={() => setFreeOnly(!freeOnly)} className={chip(freeOnly)}>
+          무료
+        </button>
+        <button
+          type="button"
+          aria-pressed={kind !== "all"}
+          onClick={() => setKind(kind === "all" ? "public" : kind === "public" ? "private" : "all")}
+          className={chip(kind !== "all")}
+        >
+          {KIND[kind]}
+        </button>
+        <select
+          aria-label="분야"
+          value={field}
+          onChange={(e) => setField(e.target.value)}
+          className={`${chip(Boolean(field))} cursor-pointer appearance-none pr-3`}
+        >
+          <option value="">분야 전체</option>
+          {fields.map((f) => (
+            <option key={f} value={f}>
+              {f}
+            </option>
+          ))}
+        </select>
+        <span className="ml-auto shrink-0 whitespace-nowrap pl-2 text-[14px] text-meta">
+          이번 주 <b className="font-print text-[16px] text-ink">{weekTotal}</b>건
+          {active > 0 && (
+            <button type="button" onClick={clear} className="ml-2 inline-flex h-11 items-center font-bold text-blue-text underline">
+              조건 지우기
+            </button>
+          )}
+        </span>
+      </div>
+    </div>
+  );
+  const nothing = items !== null && !failed && weekTotal === 0 && (
+    <EmptyBox
+      icon={on ? <Icon name="bookmark" /> : <Icon name="calendar" />}
+      title={on ? "이 주에는 찜한 행사가 없어요" : "조건에 맞는 행사가 없어요"}
+      action={
+        active > 0 ? (
+          <button type="button" onClick={clear} className={BTN_LINE}>
+            조건 지우고 모두 보기
+          </button>
+        ) : undefined
+      }
+    >
+      {on ? "행사 상세에서 ‘찜’을 누르면 여기에 모여요. 다른 주로 넘겨 보거나 조건을 지워 보세요." : "조건을 줄이거나 다른 주로 넘겨 보세요."}
+    </EmptyBox>
+  );
+  const stamped = (d: string) => (byDay.get(d) ?? []).some((it) => saved.has(it.id));
 
   const dayList = (d: string, limit: number) => {
     const all = byDay.get(d) ?? [];
@@ -154,9 +265,6 @@ export default function WeekCalendar() {
           <Chip on={false} onClick={() => setOffset(offset + 1)}>
             다음 주
           </Chip>
-          <Chip on={kind !== "all"} onClick={() => setKind(kind === "all" ? "public" : kind === "public" ? "private" : "all")}>
-            {KIND[kind]}
-          </Chip>
         </Band>
 
         {/* 모바일: 요일 줄 + 고른 날의 목록 */}
@@ -192,6 +300,7 @@ export default function WeekCalendar() {
               );
             })}
           </div>
+          {filters}
           <div className="space-y-3 px-4 py-4">
             {failed && (
               <ErrorBox title="목록을 불러오지 못했어요" onRetry={() => window.location.reload()}>
@@ -203,12 +312,14 @@ export default function WeekCalendar() {
               {day === today ? "오늘 " : day === addDays(today, 1) ? "내일 " : ""}
               {mdw(day)} · {byDay.get(day)?.length ?? 0}건
             </h2>
-            {dayList(day, 10)}
+            {nothing || dayList(day, 10)}
           </div>
         </div>
 
         {/* PC: 요일 7칸 */}
+        <div className="hidden lg:block">{filters}</div>
         <div className="hidden overflow-x-auto px-8 py-6 lg:block">
+          {nothing && <div className="mb-4 max-w-[480px]">{nothing}</div>}
           {failed && (
               <ErrorBox title="목록을 불러오지 못했어요" onRetry={() => window.location.reload()}>
                 인터넷 연결을 확인하고 다시 시도해 주세요.
