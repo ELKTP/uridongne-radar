@@ -160,7 +160,7 @@ class Fetcher:
 
     @staticmethod
     def _host(url: str) -> str:
-        return urlsplit(url).netloc.lower().removeprefix("www.")
+        return (urlsplit(url).hostname or "").removeprefix("www.")      # 포트는 뗀다
 
     def _stopped(self) -> set[str]:
         if self._blocked is None:

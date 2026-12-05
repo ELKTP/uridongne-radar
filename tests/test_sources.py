@@ -194,16 +194,19 @@ def test_관광공사_축제():
                                "start_date": "2026-12-01", "end_date": "2026-12-31"}], "api-tourapi") == []
 
 
-def test_문의처에서_담당자_이름을_지운다():
+def test_문의처에는_기관_부서와_전화만_남긴다():
     from collector.sources import _normalize as n
-    assert n.org_phone("기획팀 홍길동 대리/02-123-4567") == "기획팀 /02-123-4567"
+    assert n.org_phone("기획팀 홍길동 대리/02-123-4567") == "기획팀 02-123-4567"
     assert n.org_phone("기술보호과 김철수 사무관 044-123-4567") == "기술보호과 044-123-4567"
-    assert n.org_phone("정책과 과장 02-123-4567") == "정책과 과장 02-123-4567"      # 부서 이름은 둔다
-    assert n.org_phone("기획팀 곽재원 대리/02-123-4567") == "기획팀 /02-123-4567"       # 이름이 '원' 으로 끝나도
+    assert n.org_phone("기획팀 곽재원 대리/02-123-4567") == "기획팀 02-123-4567"        # 이름이 '원' 으로 끝나도
     assert n.org_phone("기획팀 김정국 주무관 02-123-4567") == "기획팀 02-123-4567"
     assert n.org_phone("홍길동 주무관 02-123-4567") == "02-123-4567"
+    assert n.org_phone("김영관/02-123-4567") == "02-123-4567"                          # 직함이 없어도
+    assert n.org_phone("협력재단 우민수 사원/02-123-4567") == "협력재단 02-123-4567"
+    assert n.org_phone("중장년고용촉진팀 (최민수 책임컨설턴트)/02-123-4567") == "중장년고용촉진팀 02-123-4567"
+    assert n.org_phone("문의: 홍길동주무관 02-123-4567") == "02-123-4567"
     assert n.org_phone("한국개발연구원 044-123-4567") == "한국개발연구원 044-123-4567"   # 기관 이름은 둔다
-    assert n.org_phone("서울연구원/02-123-4567") == "서울연구원/02-123-4567"
-    assert n.org_phone("교육과장 02-123-4567") == "교육과장 02-123-4567"
+    assert n.org_phone("02-733-2798 (UNC갤러리)") == "02-733-2798"
+    assert n.org_phone("다산콜센터 120") == "다산콜센터 120"
+    assert n.org_phone("누리집 참고") is None
     assert n.usable_link("https://www.enticket.com:469/a", "https://example.org/b") == "https://example.org/b"
-    assert n.org_phone("02-733-2798 (UNC갤러리)") == "02-733-2798 (UNC갤러리)"

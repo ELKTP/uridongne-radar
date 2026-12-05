@@ -28,3 +28,4 @@ ticket.melon.com
 facebook.com
 # 2026-12-05 4차 점검: 옛 인터파크 티켓의 새 주소
 nol.yanolja.com
+playdb.co.kr

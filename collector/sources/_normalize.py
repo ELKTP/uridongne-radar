@@ -26,12 +26,10 @@ LNG_RANGE = (126.00, 127.95)
 _TAG = re.compile(r"<[^>]+>")
 _SPACE = re.compile(r"[ \t 　]+")
 _MOBILE = re.compile(r"01[016789][-.\s]?\d{3,4}[-.\s]?\d{4}")
-# 직함이 붙은 담당자 이름. 부서 이름('정책과 과장')은 건드리지 않게 과·팀·실 등으로 끝나는 낱말은 뺀다.
-_TITLE = r"(?:주무관|사무관|서기관|주사보?|대리|과장|차장|부장|팀장|주임|계장|실장|국장|연구원|연구사|매니저|선생님?|간사)님?"
-# 이름과 직함 사이에는 띄어쓰기가 있어야 한다 ('한국개발연구원', '교육과장' 은 기관·부서 이름이다).
-# 1) 앞에 부서 이름이 있으면 그 뒤의 낱말은 사람 이름으로 본다: '기획팀 홍길동 대리'
-# 2) 맨 앞에 오면 과·팀·실 등으로 끝나지 않을 때만 이름으로 본다: '홍길동 주무관' 은 지우고 '정책과 과장' 은 둔다
-_STAFF = re.compile(r"(?:(?<=[가-힣]\s)[가-힣]{2,4}|(?<![가-힣\s])(?<![가-힣]\s)[가-힣]{2,4}(?<![과팀실국부터단소원회청관]))\s+" + _TITLE)
+# 문의처에 남길 것: 전화번호와, 기관·부서 이름으로 볼 수 있는 낱말. 그 밖(사람 이름, 직함, 안내 문구)은 버린다.
+_PHONE = re.compile(r"(?:\(?0\d{1,2}\)?[-.\s]?)?\d{3,4}[-.]\d{4}|(?<![\d-])1\d{2,3}(?![\d-])")
+_WORD = re.compile(r"[가-힣A-Za-z]+")
+_JOB = re.compile(r"(?:주무관|사무관|서기관|주사보?|대리|과장|차장|부장|팀장|주임|계장|실장|국장|사원|컨설턴트|매니저|담당자?|책임|선임|수석|선생님?|간사)님?$")
 _DATE = re.compile(r"(20\d{2})[-.](\d{1,2})[-.](\d{1,2})")
 
 # "확인되지 않음"으로 표시할 수 있는 필드
@@ -75,13 +73,32 @@ def last_date(value) -> date | None:
     return found
 
 
+def _org_word(word: str) -> bool:
+    """기관·부서 이름으로 볼 낱말인가. 세 글자 이하는 사람 이름과 가를 수 없어 '과·팀·처·청'으로 끝날 때만 남긴다."""
+    if _JOB.search(word) and len(word) <= 8:          # '과장', '홍길동주무관', '책임컨설턴트'
+        return False
+    if len(word) >= 5:
+        return True
+    return len(word) >= 3 and word[-1] in "과팀처청" or word.endswith(("센터", "재단", "본부", "공단", "공사"))
+
+
 def org_phone(value) -> str | None:
-    """문의처는 기관·부서 전화만 싣는다. 휴대전화나 이메일이 섞여 있으면 싣지 않는다."""
+    """문의처는 기관·부서 이름과 전화번호만 싣는다. 휴대전화나 이메일이 섞여 있으면 싣지 않는다.
+
+    '기획팀 홍길동 대리/02-123-4567' → '기획팀 02-123-4567'. 담당자 이름을 골라 지우는 방식은 빠지는 꼴이 계속 나와,
+    남길 것만 고르는 방식으로 바꿨다 (2026-12-05). 네 글자 이하의 기관 이름이 함께 빠지는 것은 감수한다.
+    """
     text = clean(value)
     if not text or personal(text):
         return None
-    text = " ".join(_STAFF.sub("", text).split()).strip(" /,·")    # '기획팀 홍길동 대리/전화' → '기획팀 /전화'
-    return text or None
+    kept, at = [], 0
+    for m in _PHONE.finditer(text):
+        kept += [w for w in _WORD.findall(text[at:m.start()]) if _org_word(w)]
+        kept.append(m.group())
+        at = m.end()
+    if not any(_PHONE.fullmatch(k) for k in kept):
+        return None                                   # 전화번호가 없으면 문의처로 쓸 것이 없다
+    return " ".join(kept)
 
 
 def coords(lat, lng) -> tuple[float, float] | None:
