@@ -238,7 +238,7 @@ export default function Header() {
   const path = usePathname();
   const me = isOn(path, "/me");
   return (
-    <header className="z-30 flex shrink-0 flex-wrap items-center gap-x-2 gap-y-1 border-b-[1.5px] border-ink bg-surface px-3 py-2 md:px-5 lg:gap-x-4 lg:px-6">
+    <header className="z-30 flex shrink-0 flex-nowrap items-center md:flex-wrap gap-x-2 gap-y-1 border-b-[1.5px] border-ink bg-surface px-3 py-2 md:px-5 lg:gap-x-4 lg:px-6">
       <Link
         href="/"
         className="-m-2 flex shrink-0 items-center gap-2 p-2"
