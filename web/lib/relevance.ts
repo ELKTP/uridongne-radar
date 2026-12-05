@@ -48,16 +48,23 @@ export function usePrefs(): Prefs | null {
   return cache;
 }
 
+/** 이 항목이 그 장소의 행사인가: 연결된 spot 이거나, 장소 이름이 제목·장소 표기에 글자 그대로 있다. */
+export function atSpot(item: Item, spot: { id: string; name: string }): boolean {
+  if (item.spot_id === spot.id) return true;
+  const where = squash(item.title) + squash(item.place_text);
+  return spot.name.split("·").some((part) => {
+    const key = squash(part.replace("일대", ""));
+    return key.length >= 2 && where.includes(key);
+  });
+}
+
 export type Relevance = { score: number; reasons: string[] };
 
 /** 이 항목이 나와 관련된 까닭. 관심 장소가 관심 분야보다 앞선다. */
 export function relevance(item: Item, prefs: Prefs | null): Relevance {
   if (!prefs) return { score: 0, reasons: [] };
-  const where = squash(item.title) + squash(item.place_text);
   // 장소 이름이 제목이나 장소 표기에 글자 그대로 있을 때만 맞는 것으로 본다. '삼청동·북촌'은 둘 다 본다.
-  const spot = prefs.spots.find(
-    (s) => s.id === item.spot_id || s.name.split("·").some((part) => squash(part).length >= 2 && where.includes(squash(part.replace("일대", "")))),
-  );
+  const spot = prefs.spots.find((s) => atSpot(item, s));
   const fields = (item.interests ?? []).filter((x) => prefs.interests.includes(x));
   const reasons = [
     ...(spot ? [`관심 장소(${spot.name})`] : []),

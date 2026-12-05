@@ -64,3 +64,19 @@ body {
   outline: 3px solid var(--color-ink);
   outline-offset: 1px;
 }
+
+/* 내가 고른 관심 장소 */
+.pin-star {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  font-size: 15px;
+  line-height: 1;
+  color: #fff;
+  background: var(--color-ink);
+  border: 2px solid #fff;
+  border-radius: 999px;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.35);
+  cursor: pointer;
+}

@@ -21,6 +21,11 @@ export type Pin = {
 };
 
 export type PinGroup = { keys: string[]; name: string };
+/** 내가 고른 관심 장소. 지도에 별로 보인다. */
+export type Star = { id: string; name: string; lat: number; lng: number };
+type Point = { lat: number; lng: number };
+const NO_STARS: Star[] = [];
+const NO_POINTS: Point[] = [];
 
 type Cluster = Pin & { keys: string[]; x: number; y: number; places: number };
 
@@ -49,21 +54,30 @@ export default function KakaoMap({
   pins,
   selected,
   onSelect,
+  stars = NO_STARS,
+  onStar,
+  fitKey = "",
+  fallback = NO_POINTS,
 }: {
   pins: Pin[];
   selected: string[];
   onSelect: (group: PinGroup) => void;
+  stars?: Star[];
+  onStar?: (star: Star) => void;
+  fitKey?: string; // 이 값이 바뀌면(지역을 바꾸면) 지도를 새 범위로 다시 맞춘다
+  fallback?: Point[]; // 보일 항목이 없을 때 지도를 맞출 좌표들 (그 지역의 문화시설)
 }) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<any>(null);
   const overlays = useRef<any[]>([]);
   const fitted = useRef(false);
-  const latest = useRef({ pins, selected, onSelect });
+  const fitFor = useRef(fitKey);
+  const latest = useRef({ pins, selected, onSelect, stars, onStar });
   const [ready, setReady] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    latest.current = { pins, selected, onSelect };
+    latest.current = { pins, selected, onSelect, stars, onStar };
   });
 
   useEffect(() => {
@@ -71,7 +85,7 @@ export default function KakaoMap({
 
     const draw = () => {
       const { kakao } = window;
-      const { pins, selected, onSelect } = latest.current;
+      const { pins, selected, onSelect, stars, onStar } = latest.current;
       const proj = map.current.getProjection();
       overlays.current.forEach((o) => o.setMap(null));
 
@@ -118,6 +132,24 @@ export default function KakaoMap({
         overlay.setMap(map.current);
         return overlay;
       });
+      for (const s of stars) {
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className = "pin-star";
+        el.textContent = "★";
+        el.title = `관심 장소: ${s.name}`;
+        el.setAttribute("aria-label", `관심 장소 ${s.name}`);
+        el.addEventListener("click", () => onStar?.(s));
+        const overlay = new kakao.maps.CustomOverlay({
+          position: new kakao.maps.LatLng(s.lat, s.lng),
+          content: el,
+          yAnchor: 1.6,
+          clickable: true,
+          zIndex: 5,
+        });
+        overlay.setMap(map.current);
+        overlays.current.push(overlay);
+      }
     };
 
     loadSdk()
@@ -144,15 +176,20 @@ export default function KakaoMap({
   useEffect(() => {
     if (!ready) return;
     const { kakao } = window;
-    if (!fitted.current && pins.length) {
+    if (fitFor.current !== fitKey) {
+      fitFor.current = fitKey;
+      fitted.current = false;
+    }
+    const points: Point[] = pins.length || stars.length ? [...pins, ...stars] : fallback;
+    if (!fitted.current && points.length) {
       const bounds = new kakao.maps.LatLngBounds();
-      pins.forEach((p) => bounds.extend(new kakao.maps.LatLng(p.lat, p.lng)));
+      points.forEach((p) => bounds.extend(new kakao.maps.LatLng(p.lat, p.lng)));
       map.current.setBounds(bounds, 90, 40, 90, 40);
       fitted.current = true;
     }
-    latest.current = { pins, selected, onSelect };
+    latest.current = { pins, selected, onSelect, stars, onStar };
     map.current.__draw();
-  }, [ready, pins, selected, onSelect]);
+  }, [ready, pins, selected, onSelect, stars, onStar, fitKey, fallback]);
 
   return (
     <div className="relative h-full w-full bg-[#e9e7df]">

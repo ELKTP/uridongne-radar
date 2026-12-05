@@ -30,6 +30,29 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
   const [oldest, setOldest] = useState<string | null>(null);
   const [error, setError] = useState(false);
   const [open, setOpen] = useState<Item | null>(null);
+  // 혜택: 내 관심 분야와 맞는 것을 목록 위에 따로 모아 보인다 (첫 쪽에서, 찾는 말이 없을 때).
+  const [picks, setPicks] = useState<Item[]>([]);
+  const fields = (prefs?.interests ?? []).join(",");
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      if (mode !== "benefits" || !fields || page !== 0 || search) return alive && setPicks([]);
+      const { data } = await supabase()
+        .from("item")
+        .select(ITEM_COLUMNS)
+        .eq("category", "benefit")
+        .in("region_id", scopeKey.split(","))
+        .in("state", ["active", "changed"])
+        .overlaps("interests", fields.split(","))
+        .order("apply_end", { ascending: true, nullsFirst: false })
+        .order("title")
+        .limit(8);
+      if (alive) setPicks((data as unknown as Item[]) ?? []);
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [mode, fields, page, search, scopeKey]);
 
   useEffect(() => {
     let alive = true;
@@ -143,6 +166,20 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
                 ? "불러오는 중…"
                 : `${total.toLocaleString()}건`}
           </p>
+
+          {picks.length > 0 && (
+            <section className="mt-3 rounded-lg border border-ink p-3">
+              <h2 className="text-sm font-bold">★ 내 관심 분야와 맞는 혜택</h2>
+              <ul className="mt-2 space-y-2">
+                {picks.map((it) => (
+                  <ItemRow key={it.id} item={it} onOpen={setOpen} reasons={relevance(it, prefs).reasons} />
+                ))}
+              </ul>
+              <p className="mt-2 text-xs text-muted">
+                고르신 관심 분야로 먼저 모은 것입니다. 받을 수 있는지를 판정한 것이 아닙니다. 전체 목록은 아래에 이어집니다.
+              </p>
+            </section>
+          )}
 
           <ul className="mt-2 space-y-2">
             {(rows ?? []).map((it) => (

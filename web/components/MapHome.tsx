@@ -4,12 +4,12 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { type Period, formatDay, periodRange, todayKST } from "@/lib/dates";
 import { isPrivate } from "@/lib/labels";
 import { useRegion } from "@/lib/region";
-import { relevance, usePrefs } from "@/lib/relevance";
+import { atSpot, relevance, usePrefs } from "@/lib/relevance";
 import { supabase } from "@/lib/supabase";
 import { ITEM_COLUMNS, type Item } from "@/lib/types";
 import ItemCard from "./ItemCard";
 import ItemRow from "./ItemRow";
-import KakaoMap, { type Pin, type PinGroup } from "./KakaoMap";
+import KakaoMap, { type Pin, type PinGroup, type Star } from "./KakaoMap";
 
 const PERIODS: { key: Period; label: string }[] = [
   { key: "today", label: "오늘" },
@@ -28,7 +28,11 @@ type Kind = (typeof KINDS)[number]["key"];
 const spotKey = (it: Item) =>
   it.place ? `${it.place.lat.toFixed(4)},${it.place.lng.toFixed(4)}` : null;
 
-type Panel = { kind: "all" } | { kind: "noplace" } | ({ kind: "spots" } & PinGroup);
+type Panel =
+  | { kind: "all" }
+  | { kind: "noplace" }
+  | ({ kind: "spots" } & PinGroup)
+  | { kind: "mine"; id: string; name: string };
 const NONE: string[] = [];
 
 function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
@@ -93,6 +97,37 @@ export default function MapHome() {
     };
   }, [regionKey]);
 
+  // 내가 고른 관심 장소의 좌표 (지도에 별로 보인다). 장소 사전에 그 spot 으로 이어진 장소가 있을 때만.
+  const [stars, setStars] = useState<Star[]>([]);
+  const spotKeys = (prefs?.spots ?? []).map((s) => s.id).join(",");
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      if (!spotKeys) return alive && setStars([]);
+      const { data } = await supabase().from("place").select("spot_id,name,lat,lng").in("spot_id", spotKeys.split(","));
+      const rows = (data ?? []) as { spot_id: string; name: string; lat: number; lng: number }[];
+      if (alive) setStars(rows.map((r) => ({ id: r.spot_id, name: r.name, lat: r.lat, lng: r.lng })));
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [spotKeys]);
+
+  // 보일 행사가 없는 지역(경기·인천 등)에서는 그 지역의 문화시설 좌표로 지도를 옮긴다.
+  const [fallback, setFallback] = useState<{ lat: number; lng: number }[]>([]);
+  const empty = items !== null && !items.some((it) => it.place);
+  useEffect(() => {
+    let alive = true;
+    (async () => {
+      if (!empty) return alive && setFallback([]);
+      const { data } = await supabase().from("place").select("lat,lng").in("region_id", regionKey.split(",")).limit(80);
+      if (alive) setFallback((data as { lat: number; lng: number }[]) ?? []);
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [empty, regionKey]);
+
   const [from, to] = periodRange(period, picked);
 
   const shown = useMemo(() => {
@@ -138,7 +173,9 @@ export default function MapHome() {
         ? shown
         : panel.kind === "noplace"
           ? noPlace
-          : shown.filter((it) => panel.keys.includes(spotKey(it) ?? ""));
+          : panel.kind === "mine"
+            ? shown.filter((it) => atSpot(it, panel))
+            : shown.filter((it) => panel.keys.includes(spotKey(it) ?? ""));
     const today = todayKST();
     // 나와 관련된 것 먼저 → 진행 중 → 예정 순
     const score = new Map(rows.map((it) => [it.id, relevance(it, prefs).score]));
@@ -159,11 +196,18 @@ export default function MapHome() {
       ? "전체 목록"
       : panel.kind === "noplace"
         ? "지도에 없는 항목"
-        : panel.name;
+        : panel.kind === "mine"
+          ? `★ ${panel.name}`
+          : panel.name;
 
   const selectPlace = useCallback((group: PinGroup) => {
     setOpen(null);
     setPanel({ kind: "spots", ...group });
+  }, []);
+
+  const selectStar = useCallback((star: Star) => {
+    setOpen(null);
+    setPanel({ kind: "mine", id: star.id, name: star.name });
   }, []);
 
   const closePanel = () => {
@@ -179,6 +223,10 @@ export default function MapHome() {
         pins={pins}
         selected={panel?.kind === "spots" ? panel.keys : NONE}
         onSelect={selectPlace}
+        stars={stars}
+        onStar={selectStar}
+        fitKey={regionKey}
+        fallback={fallback}
       />
 
       {/* 시기·구분 단추 */}
@@ -296,7 +344,9 @@ export default function MapHome() {
                   </ul>
                 ) : (
                   <p className="p-3 text-sm text-muted">
-                    이 기간에는 조건에 맞는 소식이 없습니다. 시기나 구분을 바꿔 보세요.
+                    {panel.kind === "mine"
+                      ? "이 기간에는 이 관심 장소의 소식이 없습니다. 시기를 바꿔 보세요."
+                      : "이 기간에는 조건에 맞는 소식이 없습니다. 시기나 구분을 바꿔 보세요."}
                   </p>
                 )}
                 {panel.kind === "noplace" && (
