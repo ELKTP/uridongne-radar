@@ -210,3 +210,12 @@ def test_문의처에는_기관_부서와_전화만_남긴다():
     assert n.org_phone("다산콜센터 120") == "다산콜센터 120"
     assert n.org_phone("누리집 참고") is None
     assert n.usable_link("https://www.enticket.com:469/a", "https://example.org/b") == "https://example.org/b"
+
+
+def test_예약_글의_약관과_빈_제목은_상세에서_뺀다():
+    text = ("1. 공공시설 예약서비스 이용시 필수 준수사항 모든 서비스의 이용은 담당 기관의 규정에 따릅니다. "
+            "2. 시설예약 비회원일 경우에는 서울시 통합 회원에 가입 하시게 되면 혜택을 받으실 수 있습니다. "
+            "3. 상세내용 &crarr;<br>4. 주의사항<br>")
+    assert seoul_reservation._without_boilerplate(text) is None
+    kept = seoul_reservation._without_boilerplate(text.replace("&crarr;", "숲길을 걸으며 정원을 가꿉니다.") + "편한 신발을 신고 오세요.")
+    assert kept.splitlines() == ["숲길을 걸으며 정원을 가꿉니다.", "편한 신발을 신고 오세요."]

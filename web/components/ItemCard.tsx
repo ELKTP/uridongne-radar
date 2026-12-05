@@ -199,13 +199,31 @@ export default function ItemCard({ item, onBack }: { item: Item; onBack: () => v
                 ))}
               </ul>
             ) : (
-              <p className="mt-2 text-[16px] text-sub">{UNKNOWN}</p>
+              // 소개가 그림으로만 올라온 공지는 글로 옮길 내용이 없다. 지어내지 않고 원문으로 보낸다.
+              <p className="mt-2 text-[16px] leading-[1.6] text-sub">
+                {UNKNOWN}. 받은 정보에 소개 글이 없어요.
+                {latest && (
+                  <>
+                    {" "}
+                    <a href={latest.url} target="_blank" rel="noopener noreferrer" className="font-bold text-blue-text underline">
+                      {unconfirmed ? "언급된 글에서 보기" : "원문 공지에서 보기"}
+                    </a>
+                  </>
+                )}
+              </p>
             )}
           </section>
 
 
           <section className="px-1 text-[14px] text-meta">
-            <p className="font-bold text-ink">참여 전 원문을 확인하세요</p>
+            <p className="font-bold text-ink">
+              참여 전 원문을 확인하세요
+              {latest && (
+                <a href={latest.url} target="_blank" rel="noopener noreferrer" className="ml-2 text-blue-text underline">
+                  {unconfirmed ? "언급된 글 보기" : "원문 공지 보기"}
+                </a>
+              )}
+            </p>
             <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
               <span className="inline-flex items-center gap-1.5">
                 <Icon name="clock" size={18} /> 최종 확인 {formatDateTime(item.last_verified_at)}

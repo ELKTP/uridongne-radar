@@ -8,6 +8,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import date
 
 from collector.common import config, regions
@@ -20,12 +21,26 @@ SERVICE = "tvYeyakCOllect"
 EVENT_DIVS = {"문화행사": "문화", "교육": "교육"}
 
 
-# 모든 예약 글의 앞에 똑같이 붙는 이용 약관 문단. 행사 소개가 아니므로 상세 내용에서 뺀다.
-BOILERPLATE = "공공시설 예약서비스 이용시 필수 준수사항"
+# 모든 예약 글의 앞에 똑같이 붙는 이용 약관·회원 안내 문단. 행사 소개가 아니므로 상세 내용에서 뺀다.
+BOILERPLATE = ("공공시설 예약서비스 이용시 필수 준수사항", "서울시 통합 회원에 가입")
+# 글의 틀: '1. …준수사항  2. 시설예약  3. 상세내용  4. 주의사항'. 소개는 3번 뒤에 온다.
+_DETAIL_START = re.compile(r"3\.\s*상세\s*내용")
+_HEADING = re.compile(r"^\d+\.\s*(상세\s*내용|주의\s*사항|시설\s*예약)$")
+
+
+def _junk(line: str) -> bool:
+    """내용 없이 제목만 남은 줄('4. 주의사항')이나 약관 줄인가."""
+    line = line.replace("↵", "").strip()
+    return not line or bool(_HEADING.match(line)) or any(b in line for b in BOILERPLATE)
 
 
 def _without_boilerplate(text) -> str | None:
-    lines = [ln for ln in (n.clean(text) or "").split("\n") if BOILERPLATE not in ln]
+    """소개 글만 남긴다. 소개가 그림으로만 올라온 글은 남는 것이 없어 None 이 된다."""
+    text = n.clean(text) or ""
+    starts = list(_DETAIL_START.finditer(text))
+    if starts:
+        text = text[starts[-1].end():]
+    lines = [ln.replace("↵", "").strip() for ln in text.split("\n") if not _junk(ln)]
     return "\n".join(lines) or None
 
 
