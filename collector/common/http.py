@@ -105,7 +105,7 @@ class HostBlocked(Exception):
     """차단 응답을 받았다. 이 호스트의 수집을 멈추고 사람 확인 과제를 만든다."""
 
 
-_KEY_PARAM = re.compile(r"(?i)([?&](?:key|servicekey|apikey|api_key|token|access_token)=)[^&#\s]+")
+_KEY_PARAM = re.compile(r"(?i)([?&](?:key|servicekey|apikey|api_key|authkey|auth_key|crtfc_key|token|access_token|secret)=)[^&#\s\"']+")
 
 
 def _env_secrets() -> list[str]:

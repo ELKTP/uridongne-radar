@@ -34,7 +34,7 @@ def normalize_url(url: str) -> str:
 
 
 def host_of(url: str) -> str:
-    return urlsplit(url).netloc.lower().removeprefix("www.")
+    return (urlsplit(url).hostname or "").removeprefix("www.")
 
 
 def is_press(url: str, press_domains: set[str]) -> bool:

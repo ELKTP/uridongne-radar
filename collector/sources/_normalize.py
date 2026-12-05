@@ -27,8 +27,11 @@ _TAG = re.compile(r"<[^>]+>")
 _SPACE = re.compile(r"[ \t 　]+")
 _MOBILE = re.compile(r"01[016789][-.\s]?\d{3,4}[-.\s]?\d{4}")
 # 직함이 붙은 담당자 이름. 부서 이름('정책과 과장')은 건드리지 않게 과·팀·실 등으로 끝나는 낱말은 뺀다.
-_STAFF = re.compile(r"(?<![가-힣])[가-힣]{2,4}(?<![과팀실국부터단소원회청관])\s?"
-                    r"(?:주무관|사무관|서기관|주사보?|대리|과장|차장|부장|팀장|주임|계장|실장|국장|연구원|연구사|매니저|선생님?|간사)님?")
+_TITLE = r"(?:주무관|사무관|서기관|주사보?|대리|과장|차장|부장|팀장|주임|계장|실장|국장|연구원|연구사|매니저|선생님?|간사)님?"
+# 이름과 직함 사이에는 띄어쓰기가 있어야 한다 ('한국개발연구원', '교육과장' 은 기관·부서 이름이다).
+# 1) 앞에 부서 이름이 있으면 그 뒤의 낱말은 사람 이름으로 본다: '기획팀 홍길동 대리'
+# 2) 맨 앞에 오면 과·팀·실 등으로 끝나지 않을 때만 이름으로 본다: '홍길동 주무관' 은 지우고 '정책과 과장' 은 둔다
+_STAFF = re.compile(r"(?:(?<=[가-힣]\s)[가-힣]{2,4}|(?<![가-힣\s])(?<![가-힣]\s)[가-힣]{2,4}(?<![과팀실국부터단소원회청관]))\s+" + _TITLE)
 _DATE = re.compile(r"(20\d{2})[-.](\d{1,2})[-.](\d{1,2})")
 
 # "확인되지 않음"으로 표시할 수 있는 필드
@@ -125,7 +128,7 @@ def usable_link(*candidates) -> str | None:
     blocked = [ln.strip() for ln in lines if ln.strip() and not ln.startswith("#")]
     for url in candidates:
         url = (url or "").strip()
-        host = urlsplit(url).netloc.lower().removeprefix("www.")
+        host = (urlsplit(url).hostname or "").removeprefix("www.")      # 포트(:469)가 붙어 와도 같은 누리집이다
         if url.startswith("http") and host and not any(host == d or host.endswith("." + d) for d in blocked):
             return url
     return None
