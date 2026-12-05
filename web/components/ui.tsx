@@ -44,13 +44,13 @@ const TONE = {
   free: "bg-ink text-white",
   public: "bg-blue-soft text-blue-text",
   private: "bg-apricot-soft text-apricot-ink",
-  confirmed: "bg-surface text-ink shadow-[inset_0_0_0_1px_#15172b]",
+  confirmed: "bg-surface text-ink shadow-[inset_0_0_0_1px_var(--color-ink)]",
   unconfirmed: "bg-chip text-ink outline-dashed outline-[1.5px] -outline-offset-1 outline-ink",
   now: "bg-butter text-butter-ink",
   soon: "bg-chip text-ink",
   alert: "bg-ink text-butter",
   past: "bg-chip text-sub",
-  mine: "bg-surface text-ink shadow-[inset_0_0_0_1.5px_#15172b]",
+  mine: "bg-surface text-ink shadow-[inset_0_0_0_1.5px_var(--color-ink)]",
 } as const;
 
 export function Badge({ tone, children }: { tone: keyof typeof TONE; children: React.ReactNode }) {
@@ -75,7 +75,7 @@ export function ItemBadges({ item, status }: { item: Item; status?: Status | nul
         <Badge tone={isPrivate(item.category) ? "private" : "public"}>{isPrivate(item.category) ? "민간" : "공공"}</Badge>
       )}
       <Badge tone={item.verify_level}>
-        {item.verify_level === "confirmed" && "✓ "}
+        {item.verify_level === "confirmed" && <Icon name="check" size={14} className="mr-0.5" />}
         {VERIFY_LABEL[item.verify_level]}
       </Badge>
     </span>
@@ -142,16 +142,16 @@ export function Empty({ children }: { children: React.ReactNode }) {
 // ── 단추 모양 ──
 /** 주 단추: 화면에 하나만. 파랑 + 또렷한 그림자 */
 export const BTN_PRIMARY =
-  "press inline-flex h-[52px] items-center justify-center gap-2 rounded-control bg-blue px-5 text-[16px] font-bold text-white shadow-[inset_0_0_0_1.5px_#15172b,3px_3px_0_#15172b]";
+  "press inline-flex h-[52px] items-center justify-center gap-2 rounded-control bg-blue px-5 text-[16px] font-bold text-white shadow-[inset_0_0_0_1.5px_var(--color-ink),3px_3px_0_var(--color-ink)]";
 /** 보조 단추: 흰 바탕 + 먹색 테두리 */
 export const BTN_LINE =
-  "inline-flex h-12 items-center justify-center gap-1.5 rounded-control bg-surface px-4 text-[16px] font-bold text-ink shadow-[inset_0_0_0_1.5px_#15172b]";
+  "inline-flex h-12 items-center justify-center gap-1.5 rounded-control bg-surface px-4 text-[16px] font-bold text-ink shadow-[inset_0_0_0_1.5px_var(--color-ink)]";
 /** 조용한 단추: 흰 바탕 + 옅은 테두리 */
 export const BTN_QUIET =
   "inline-flex h-12 items-center justify-center gap-1.5 rounded-control border border-input-line bg-surface px-4 text-[15px] font-semibold text-ink";
 /** 위험 단추(테두리형) */
 export const BTN_DANGER =
-  "inline-flex h-12 items-center justify-center gap-1.5 rounded-control bg-surface px-4 text-[16px] font-bold text-danger shadow-[inset_0_0_0_1.5px_#c0301c]";
+  "inline-flex h-12 items-center justify-center gap-1.5 rounded-control bg-surface px-4 text-[16px] font-bold text-danger shadow-[inset_0_0_0_1.5px_var(--color-danger)]";
 
 /** 목록 화면이 아닌 화면의 흰 머리글 띠: 뒤로 단추 + 윗줄 + 제목 */
 export function PageHead({ title, kicker, back = "/", onBack, children }: {
@@ -186,7 +186,7 @@ export function EmptyBox({ icon, title, children, action }: {
 }) {
   return (
     <div className="rounded-card border-[1.5px] border-dashed border-dash bg-surface p-5">
-      <span className="grid h-14 w-14 place-items-center rounded-full bg-chip shadow-[inset_0_0_0_1px_#15172b]">{icon}</span>
+      <span className="grid h-14 w-14 place-items-center rounded-full bg-chip shadow-[inset_0_0_0_1px_var(--color-ink)]">{icon}</span>
       <p className="mt-4 text-[19px] font-bold">{title}</p>
       {children && <p className="mt-1.5 text-[16px] leading-[1.6] text-meta">{children}</p>}
       {action && <div className="mt-4">{action}</div>}

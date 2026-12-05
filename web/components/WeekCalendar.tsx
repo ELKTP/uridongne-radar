@@ -125,7 +125,7 @@ export default function WeekCalendar() {
           <button
             type="button"
             onClick={() => setMore(new Set([...more, d]))}
-            className="mt-2 h-11 w-full rounded-control bg-surface text-[15px] font-bold shadow-[inset_0_0_0_1px_#8a8fa3]"
+            className="mt-2 h-11 w-full rounded-control bg-surface text-[15px] font-bold shadow-[inset_0_0_0_1px_var(--color-input-line)]"
           >
             {all.length - rows.length}건 더 보기
           </button>
@@ -174,11 +174,11 @@ export default function WeekCalendar() {
                   onClick={() => setPicked(d)}
                   className={`relative flex h-[68px] flex-col items-center justify-center rounded-poster ${
                     isToday
-                      ? "-rotate-2 bg-surface shadow-[inset_0_0_0_1.5px_#15172b,3px_3px_0_#15172b]"
+                      ? "-rotate-2 bg-surface shadow-[inset_0_0_0_1.5px_var(--color-ink),3px_3px_0_var(--color-ink)]"
                       : d < today
                         ? ""
                         : "bg-surface"
-                  } ${d === day && !isToday ? "shadow-[inset_0_0_0_2px_#15172b]" : ""}`}
+                  } ${d === day && !isToday ? "shadow-[inset_0_0_0_2px_var(--color-ink)]" : ""}`}
                 >
                   <span className="text-[13px] font-semibold">{isToday ? "오늘" : DAYS[i]}</span>
                   <span className={`font-print ${isToday ? "text-[24px] font-black" : "text-[18px] font-extrabold"}`}>{Number(d.slice(8))}</span>
@@ -221,7 +221,7 @@ export default function WeekCalendar() {
                 <section key={d} aria-label={mdw(d)}>
                   <h2
                     className={`relative mb-3 flex items-center gap-2 rounded-cell px-3 ${
-                      isToday ? "h-14 -rotate-2 bg-surface shadow-[inset_0_0_0_1.5px_#15172b,4px_4px_0_#15172b]" : "h-11"
+                      isToday ? "h-14 -rotate-2 bg-surface shadow-[inset_0_0_0_1.5px_var(--color-ink),4px_4px_0_var(--color-ink)]" : "h-11"
                     }`}
                   >
                     <span className="text-[15px] font-bold">{isToday ? "오늘" : DAYS[i]}</span>

@@ -54,7 +54,7 @@ export function SaveButton({ item, className = "" }: { item: Item; className?: s
     if (!error) setSaved(!saved);
   }
 
-  const look = `inline-flex items-center justify-center gap-1.5 rounded-control px-4 text-[16px] font-bold shadow-[inset_0_0_0_1.5px_#15172b] ${
+  const look = `inline-flex items-center justify-center gap-1.5 rounded-control px-4 text-[16px] font-bold shadow-[inset_0_0_0_1.5px_var(--color-ink)] ${
     saved ? "bg-butter text-ink" : "bg-surface text-ink"
   } ${className}`;
   if (!user)
@@ -128,7 +128,7 @@ export function ExportMenu({ item }: { item: Item }) {
         aria-expanded={open}
         onClick={() => setOpen(!open)}
         className={`inline-flex h-11 items-center gap-1.5 rounded-control bg-surface px-3 text-[15px] font-semibold ${
-          open ? "shadow-[inset_0_0_0_1.5px_#15172b]" : "shadow-[inset_0_0_0_1px_#8a8fa3]"
+          open ? "shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "shadow-[inset_0_0_0_1px_var(--color-input-line)]"
         }`}
       >
         <Icon name="calendar" size={18} /> 캘린더로 내보내기

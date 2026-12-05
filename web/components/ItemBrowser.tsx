@@ -136,7 +136,7 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
         aria-label="이름으로 찾기"
         className="h-11 w-40 rounded-control border border-input-line bg-surface px-3 text-[16px]"
       />
-      <button type="submit" className="h-11 rounded-control bg-surface px-3 text-[16px] font-bold shadow-[inset_0_0_0_1.5px_#15172b]">
+      <button type="submit" className="h-11 rounded-control bg-surface px-3 text-[16px] font-bold shadow-[inset_0_0_0_1.5px_var(--color-ink)]">
         찾기
       </button>
     </form>
@@ -188,7 +188,7 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
           </p>
 
           {picks.length > 0 && (
-            <section className="mt-4 rounded-card p-3 shadow-[inset_0_0_0_1.5px_#15172b]">
+            <section className="mt-4 rounded-card p-3 shadow-[inset_0_0_0_1.5px_var(--color-ink)]">
               <h2 className="flex items-center gap-1.5 text-[17px] font-bold">
                 <StarSticker size={22} className="rotate-[8deg]" /> 내 관심 분야와 맞는 혜택
               </h2>
@@ -224,7 +224,7 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
                       <button type="button" onClick={() => setOpen(it)} className="flex w-full items-center gap-3 rounded-card bg-surface p-2.5 text-left">
                         <span className="relative shrink-0">
                           <Poster item={it} past className="h-14 w-14" />
-                          <span className="absolute -bottom-1 -right-1 -rotate-[8deg] rounded-poster bg-surface px-1 text-[13px] font-bold shadow-[inset_0_0_0_1.5px_#15172b]">
+                          <span className="absolute -bottom-1 -right-1 -rotate-[8deg] rounded-poster bg-surface px-1 text-[13px] font-bold shadow-[inset_0_0_0_1.5px_var(--color-ink)]">
                             종료
                           </span>
                         </span>
@@ -267,7 +267,7 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
                 type="button"
                 disabled={page === 0}
                 onClick={() => setPage(page - 1)}
-                className="h-11 rounded-control bg-surface px-4 shadow-[inset_0_0_0_1.5px_#15172b] disabled:opacity-40"
+                className="h-11 rounded-control bg-surface px-4 shadow-[inset_0_0_0_1.5px_var(--color-ink)] disabled:opacity-40"
               >
                 이전
               </button>
@@ -278,7 +278,7 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
                 type="button"
                 disabled={page + 1 >= pages}
                 onClick={() => setPage(page + 1)}
-                className="h-11 rounded-control bg-surface px-4 shadow-[inset_0_0_0_1.5px_#15172b] disabled:opacity-40"
+                className="h-11 rounded-control bg-surface px-4 shadow-[inset_0_0_0_1.5px_var(--color-ink)] disabled:opacity-40"
               >
                 다음
               </button>

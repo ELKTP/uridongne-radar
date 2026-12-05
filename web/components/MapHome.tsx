@@ -353,7 +353,7 @@ export default function MapHome() {
             <span className="inline-block h-3.5 w-3.5 rounded-full bg-blue" /> 공공
           </li>
           <li className="flex items-center gap-1.5">
-            <span className="inline-block h-3.5 w-3.5 rounded-full bg-apricot shadow-[0_0_0_1.5px_#15172b]" /> 민간
+            <span className="inline-block h-3.5 w-3.5 rounded-full bg-apricot shadow-[0_0_0_1.5px_var(--color-ink)]" /> 민간
           </li>
           <li className="flex items-center gap-1.5">
             <span className="inline-block h-3.5 w-3.5 rounded-full border-2 border-dashed border-ink" /> 공지 확인불가
@@ -371,7 +371,7 @@ export default function MapHome() {
         </ul>
         {/* PC: 지도 위에 떠 있는 상세 카드 */}
         {desktop && open && (
-          <div className="absolute bottom-4 left-4 top-4 z-20 w-[372px] overflow-hidden rounded-[14px] bg-surface shadow-[0_0_0_1.5px_#15172b,6px_6px_0_rgb(21_23_43/0.16)]">
+          <div className="absolute bottom-4 left-4 top-4 z-20 w-[372px] overflow-hidden rounded-[14px] bg-surface shadow-[0_0_0_1.5px_var(--color-ink),6px_6px_0_rgb(21_23_43/0.16)]">
             <ItemCard item={open} onBack={() => setOpen(null)} />
           </div>
         )}

@@ -98,7 +98,7 @@ function SignedOut() {
           type="button"
           disabled={!agreed || busy}
           onClick={start}
-          className="press flex h-14 w-full items-center justify-center gap-2.5 rounded-control bg-surface text-[17px] font-bold shadow-[inset_0_0_0_1.5px_#15172b,3px_3px_0_#15172b]"
+          className="press flex h-14 w-full items-center justify-center gap-2.5 rounded-control bg-surface text-[17px] font-bold shadow-[inset_0_0_0_1.5px_var(--color-ink),3px_3px_0_var(--color-ink)]"
         >
           {PROVIDER === "google" && <GoogleMark />}
           {busy ? "로그인 창을 여는 중…" : `${PROVIDER_LABEL}로 시작하기`}
@@ -271,7 +271,7 @@ function Account({ user }: { user: User }) {
       <div className="grid gap-3 lg:grid-cols-[5fr_7fr] lg:items-start lg:gap-4">
         <div className="space-y-3 lg:space-y-4">
           <section className={`${CARD} flex items-center gap-3`}>
-            <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-blue-soft font-print text-[20px] font-extrabold text-blue-text shadow-[inset_0_0_0_1.5px_#15172b]">
+            <span aria-hidden="true" className="grid h-12 w-12 shrink-0 place-items-center rounded-full bg-blue-soft font-print text-[20px] font-extrabold text-blue-text shadow-[inset_0_0_0_1.5px_var(--color-ink)]">
               {name[0]}
             </span>
             <div className="min-w-0 flex-1">
@@ -283,7 +283,7 @@ function Account({ user }: { user: User }) {
             </button>
           </section>
 
-          <section className={`${CARD} ${home ? "" : "shadow-[inset_0_0_0_1.5px_#15172b]"}`} id="regions">
+          <section className={`${CARD} ${home ? "" : "shadow-[inset_0_0_0_1.5px_var(--color-ink)]"}`} id="regions">
             <h2 className={H2}>지역</h2>
             <label className="mt-3 block">
               <span className="mb-1.5 block text-[15px] font-bold">거주 지역</span>
@@ -504,7 +504,7 @@ function Account({ user }: { user: User }) {
             <button type="button" data-autofocus onClick={() => setLeaving(false)} className={BTN_LINE}>
               그만두기
             </button>
-            <button type="button" onClick={leave} className="inline-flex h-12 items-center justify-center rounded-control bg-danger text-[16px] font-bold text-white shadow-[inset_0_0_0_1.5px_#15172b]">
+            <button type="button" onClick={leave} className="inline-flex h-12 items-center justify-center rounded-control bg-danger text-[16px] font-bold text-white shadow-[inset_0_0_0_1.5px_var(--color-ink)]">
               모두 지우기
             </button>
           </div>

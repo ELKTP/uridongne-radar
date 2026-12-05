@@ -1,5 +1,6 @@
 "use client";
 
+import { StarSticker } from "./Icon";
 import { daysLeft, formatRange } from "@/lib/dates";
 import { UNKNOWN } from "@/lib/labels";
 import type { Item } from "@/lib/types";
@@ -21,7 +22,7 @@ export default function ItemRow({
   const isBenefit = item.category === "benefit";
   const left = item.apply_end ? daysLeft(item.apply_end) : null;
   const frame = selected
-    ? "rounded-control shadow-[inset_0_0_0_1.5px_#15172b,4px_4px_0_#1d63ee]"
+    ? "rounded-control shadow-[inset_0_0_0_1.5px_var(--color-ink),4px_4px_0_var(--color-blue)]"
     : unconfirmed
       ? "rounded-card outline-dashed outline-[1.5px] -outline-offset-1 outline-ink"
       : "rounded-card";
@@ -36,7 +37,10 @@ export default function ItemRow({
           {item.cost_text && <p className="mt-2 line-clamp-1 text-[16px] font-bold">{item.cost_text}</p>}
           {reasons.length > 0 && (
             <p className="mt-2">
-              <Badge tone="mine">★ {reasons.join(" · ")}</Badge>
+              <Badge tone="mine">
+              <StarSticker size={14} className="mr-1" />
+              {reasons.join(" · ")}
+            </Badge>
             </p>
           )}
           <span className="mt-3 flex flex-wrap items-center gap-2 border-t-2 border-dashed border-dash pt-3">
@@ -67,7 +71,10 @@ export default function ItemRow({
           </span>
           {reasons.length > 0 && (
             <span className="mt-1.5 block">
-              <Badge tone="mine">★ {reasons.join(" · ")}</Badge>
+              <Badge tone="mine">
+              <StarSticker size={14} className="mr-1" />
+              {reasons.join(" · ")}
+            </Badge>
             </span>
           )}
         </span>

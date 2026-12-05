@@ -112,7 +112,7 @@ export default function ItemCard({ item, onBack }: { item: Item; onBack: () => v
         <div className="-mt-8 space-y-3 px-3 pb-4">
           <section className="relative rounded-card bg-surface p-4">
             <ItemBadges item={item} status={statusOf(item)} />
-            <h2 className="mt-2 text-[22px] font-extrabold leading-[1.3] tracking-[-0.5px] lg:text-[23px]">{item.title}</h2>
+            <h2 className="mt-2 text-[22px] font-extrabold leading-[1.3] tracking-[-0.5px]">{item.title}</h2>
             {unconfirmed ? (
               // 점선 = 아직 확정되지 않았다는 뜻. 색이 아니라 테두리와 문구로 알린다.
               <p className="mt-3 flex items-start gap-2 rounded-control border-[1.5px] border-dashed border-ink px-3 py-2.5 text-[15px] font-semibold leading-[1.5]">
@@ -123,7 +123,7 @@ export default function ItemCard({ item, onBack }: { item: Item; onBack: () => v
                 </span>
               </p>
             ) : (
-              <p className="mt-1.5 text-[14px] leading-[1.5] text-meta">✓ 공지확인 = 주최 측 공지나 공공기관 등록 정보와 일시·장소를 대조했어요</p>
+              <p className="mt-1.5 text-[14px] leading-[1.5] text-meta">공지확인: 주최 측 공지나 공공기관 등록 정보와 일시·장소를 대조했어요</p>
             )}
             {item.state !== "active" && <p className="mt-1 text-[14px] text-meta">상태: {STATE_LABEL[item.state]}</p>}
             {item.caution && (
@@ -244,7 +244,7 @@ export default function ItemCard({ item, onBack }: { item: Item; onBack: () => v
         {latest &&
           (unconfirmed ? (
             // 주최 측 공지가 없으므로 주 단추 모양을 쓰지 않는다.
-            <a href={latest.url} target="_blank" rel="noopener noreferrer" className="flex h-[52px] flex-1 items-center justify-center gap-2 rounded-control bg-surface text-[16px] font-bold shadow-[inset_0_0_0_1.5px_#15172b]">
+            <a href={latest.url} target="_blank" rel="noopener noreferrer" className="flex h-[52px] flex-1 items-center justify-center gap-2 rounded-control bg-surface text-[16px] font-bold shadow-[inset_0_0_0_1.5px_var(--color-ink)]">
               언급된 글 보기 <Icon name="arrow" size={20} />
             </a>
           ) : (
@@ -252,7 +252,7 @@ export default function ItemCard({ item, onBack }: { item: Item; onBack: () => v
               href={latest.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="press flex h-[52px] flex-1 items-center justify-center gap-2 rounded-control bg-blue text-[16px] font-bold text-white shadow-[inset_0_0_0_1.5px_#15172b,3px_3px_0_#15172b]"
+              className="press flex h-[52px] flex-1 items-center justify-center gap-2 rounded-control bg-blue text-[16px] font-bold text-white shadow-[inset_0_0_0_1.5px_var(--color-ink),3px_3px_0_var(--color-ink)]"
             >
               원문 공지 보기 <Icon name="arrow" size={20} />
             </a>

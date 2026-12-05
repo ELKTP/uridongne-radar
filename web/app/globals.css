@@ -190,7 +190,7 @@ select.field {
   transition: transform 0.15s;
 }
 .pin:hover {
-  transform: rotate(0deg) scale(1.05);
+  transform: rotate(0deg);
 }
 .pin-count {
   display: grid;

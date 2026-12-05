@@ -99,7 +99,7 @@ export default function SpotsPage() {
             </span>
           }
         >
-          <span className="on-dark">{addButton("inline-flex h-11 items-center gap-1.5 rounded-control bg-surface px-4 text-[16px] font-bold text-ink")}</span>
+          {user && has && <span className="on-dark">{addButton("inline-flex h-11 items-center gap-1.5 rounded-control bg-surface px-4 text-[16px] font-bold text-ink")}</span>}
         </Band>
 
         <div className="mx-auto max-w-[1200px] px-4 py-4 lg:px-8 lg:py-6">
@@ -114,7 +114,7 @@ export default function SpotsPage() {
             <EmptyBox
               icon={<StarSticker />}
               title="관심 스팟이 아직 없어요"
-              action={addButton("press inline-flex h-12 items-center gap-1.5 rounded-control bg-blue px-4 text-[16px] font-bold text-white shadow-[inset_0_0_0_1.5px_#15172b]")}
+              action={addButton("press inline-flex h-12 items-center gap-1.5 rounded-control bg-blue px-4 text-[16px] font-bold text-white shadow-[inset_0_0_0_1.5px_var(--color-ink)]")}
             >
               자주 가는 장소를 넣어 두면 그곳의 새 행사를 모아 보여 줘요.
             </EmptyBox>
@@ -130,7 +130,7 @@ export default function SpotsPage() {
                       aria-label={`${spot.name}, 관심 스팟 해제`}
                       title="누르면 관심 스팟에서 빠져요"
                       onClick={() => remove(spot.id)}
-                      className="inline-flex h-11 shrink-0 items-center gap-1 rounded-control px-2.5 text-[14px] font-bold shadow-[inset_0_0_0_1px_#8a8fa3]"
+                      className="inline-flex h-11 shrink-0 items-center gap-1 rounded-control px-2.5 text-[14px] font-bold shadow-[inset_0_0_0_1px_var(--color-input-line)]"
                     >
                       <StarSticker size={18} /> 관심
                     </button>

@@ -11,7 +11,7 @@ const MAIN: { href: string; label: string; icon: IconName; on: string }[] = [
   { href: "/", label: "지도", icon: "map", on: "bg-blue-soft text-blue-text" },
   { href: "/calendar", label: "캘린더", icon: "calendar", on: "bg-butter text-ink" },
   { href: "/spots", label: "관심 스팟", icon: "star", on: "bg-blue text-white" },
-  { href: "/past", label: "지난 행사", icon: "clock", on: "shadow-[inset_0_0_0_1.5px_#15172b] text-ink" },
+  { href: "/past", label: "지난 행사", icon: "clock", on: "shadow-[inset_0_0_0_1.5px_var(--color-ink)] text-ink" },
 ];
 const SIDE: { href: string; label: string; icon: IconName }[] = [
   { href: "/benefits", label: "혜택", icon: "gift" },
@@ -51,7 +51,7 @@ function RegionSelect() {
         aria-label={`지역 선택, 지금 ${current}`}
         onClick={() => setOpen(!open)}
         className={`flex h-11 max-w-full items-center gap-1.5 rounded-control px-3 text-[16px] font-bold ${
-          open ? "bg-surface shadow-[inset_0_0_0_1.5px_#15172b]" : "bg-chip"
+          open ? "bg-surface shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "bg-chip"
         }`}
       >
         <Icon name="map" size={20} className="shrink-0 text-blue" />
@@ -141,7 +141,7 @@ export default function Header() {
               href={n.href}
               aria-current={on ? "page" : undefined}
               className={`h-11 items-center rounded-control px-3.5 text-[16px] ${n.href === "/about" ? "hidden md:flex" : "flex"} ${
-                on ? "bg-ink font-bold text-white" : "font-bold text-ink shadow-[inset_0_0_0_1.5px_#15172b] md:font-semibold md:shadow-none md:hover:bg-chip"
+                on ? "bg-ink font-bold text-white" : "font-bold text-ink shadow-[inset_0_0_0_1.5px_var(--color-ink)] md:font-semibold md:shadow-none md:hover:bg-chip"
               }`}
             >
               {n.label}
@@ -153,7 +153,7 @@ export default function Header() {
           aria-current={me ? "page" : undefined}
           aria-label="내 정보"
           className={`flex h-11 min-w-11 items-center justify-center rounded-control bg-chip md:bg-surface md:px-3.5 md:text-[16px] ${
-            me ? "font-bold shadow-[inset_0_0_0_1.5px_#15172b]" : "font-semibold md:shadow-[inset_0_0_0_1px_#8a8fa3]"
+            me ? "font-bold shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "font-semibold md:shadow-[inset_0_0_0_1px_var(--color-input-line)]"
           }`}
         >
           <Icon name="user" size={22} className="md:hidden" />

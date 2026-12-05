@@ -12,7 +12,7 @@ export default function DetailDrawer({ item, onClose }: { item: Item | null; onC
     >
       <aside
         aria-label="상세"
-        className="h-full w-[min(100%-54px,26rem)] overflow-hidden rounded-r-card bg-ground shadow-[1.5px_0_0_#15172b]"
+        className="h-full w-[min(100%-54px,26rem)] overflow-hidden rounded-r-card bg-ground shadow-[1.5px_0_0_var(--color-ink)]"
       >
         {item && <ItemCard item={item} onBack={onClose} />}
       </aside>

@@ -77,7 +77,7 @@ export default function ReportForm() {
   if (status === "done") {
     return (
       <div className="rounded-card bg-surface p-5">
-        <span className="inline-flex h-11 -rotate-6 items-center rounded-cell bg-butter px-3 font-print text-[22px] font-extrabold shadow-[inset_0_0_0_2px_#15172b]">접수</span>
+        <span className="inline-flex h-11 -rotate-6 items-center rounded-cell bg-butter px-3 font-print text-[22px] font-extrabold shadow-[inset_0_0_0_2px_var(--color-ink)]">접수</span>
         <h2 className="mt-4 text-[22px] font-extrabold">{kind === "missing_event" ? "제보를 보냈어요" : kind === "wrong_info" ? "신고를 보냈어요" : "요청을 보냈어요"}</h2>
         <p className="mt-1.5 text-[16px] leading-[1.6] text-meta">
           {isOrganizer
@@ -116,11 +116,11 @@ export default function ReportForm() {
       <label
         key={k.key}
         className={`flex cursor-pointer gap-2.5 rounded-control p-3 has-[:focus-visible]:outline has-[:focus-visible]:outline-[3px] has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-blue ${
-          on ? "bg-blue-soft shadow-[inset_0_0_0_1.5px_#15172b]" : "bg-surface shadow-[inset_0_0_0_1px_#8a8fa3]"
+          on ? "bg-blue-soft shadow-[inset_0_0_0_1.5px_var(--color-ink)]" : "bg-surface shadow-[inset_0_0_0_1px_var(--color-input-line)]"
         }`}
       >
         <input type="radio" name="kind" value={k.key} checked={on} onChange={() => setKind(k.key)} className="sr-only" />
-        <span aria-hidden="true" className={`mt-0.5 h-5 w-5 shrink-0 rounded-full bg-surface ${on ? "shadow-[inset_0_0_0_6px_#1d63ee]" : "shadow-[inset_0_0_0_1.5px_#8a8fa3]"}`} />
+        <span aria-hidden="true" className={`mt-0.5 h-5 w-5 shrink-0 rounded-full bg-surface ${on ? "shadow-[inset_0_0_0_6px_var(--color-blue)]" : "shadow-[inset_0_0_0_1.5px_var(--color-input-line)]"}`} />
         <span className="min-w-0">
           <span className={`block font-bold ${small ? "text-[15px]" : "text-[16px]"}`}>{k.label}</span>
           {!small && <span className="block text-[14px] leading-[1.45] text-meta">{k.note}</span>}

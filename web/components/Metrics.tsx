@@ -77,7 +77,7 @@ export default function Metrics() {
     !c.last ? (
       <span className={`${TAG} bg-chip text-sub`}>아직 없음</span>
     ) : c.last.slice(0, 10) >= fresh ? (
-      <span className={`${TAG} bg-surface shadow-[inset_0_0_0_1px_#15172b]`}>정상</span>
+      <span className={`${TAG} bg-surface shadow-[inset_0_0_0_1px_var(--color-ink)]`}>정상</span>
     ) : (
       <span className={`${TAG} bg-butter text-butter-ink`}>늦어짐</span>
     );

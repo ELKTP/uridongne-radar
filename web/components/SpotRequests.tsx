@@ -45,7 +45,7 @@ export default function SpotRequests({ regions, reload = 0 }: { regions: { id: s
           </div>
           {r.status === "open" && <span className={`${tag} bg-butter text-butter-ink`}>검토 중</span>}
           {r.status === "approved" && (
-            <span className={`${tag} bg-surface shadow-[inset_0_0_0_1px_#15172b]`}>
+            <span className={`${tag} bg-surface shadow-[inset_0_0_0_1px_var(--color-ink)]`}>
               <Icon name="check" size={14} /> 승인
             </span>
           )}
