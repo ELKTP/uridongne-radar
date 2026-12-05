@@ -44,6 +44,13 @@ def queries(spot_name: str, today: date) -> list[str]:
     return [f"{spot_name} {when} {words}" for words in QUERY_WORDS]
 
 
+def explored(spot: dict) -> bool:
+    """정기 탐색 대상인가. 문화시설 목록에서 온 곳(kc-)은 수천 곳이라, 관심 장소로 고른 사람이 있거나
+    운영자가 등급을 올린 곳(상·중)만 탐색한다. 그 밖의 spot 은 모두 탐색한다."""
+    return (not spot["id"].startswith("kc-") or (spot.get("registrant_count") or 0) > 0
+            or spot.get("grade") in ("상", "중"))
+
+
 def spot_due(grade: str, last: date | None, today: date) -> bool:
     """이 등급의 spot 을 오늘 탐색할 차례인가."""
     return last is None or (today - last).days >= GRADE_DAYS.get(grade, 7)

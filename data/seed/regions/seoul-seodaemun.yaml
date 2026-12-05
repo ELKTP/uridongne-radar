@@ -1,0 +1,156 @@
+# 서울 서대문구 — spot 과 공식 채널 (2026-12-05 조사)
+#
+# 칸의 뜻은 ../spots.yaml 과 ../registry.yaml 의 머리말을 따른다.
+#   spots    새로 만드는 spot. site 는 확인한 주소만 적는다 (모르면 null)
+#   promote  이미 있는 spot(문화시설 목록에서 온 곳)의 등급만 올린다. 이름이 글자 그대로 같아야 한다
+#   sources  공식 채널. 주소는 본인 PC 에서 수집 도구로 첫 화면을 열어 확인한 것만 url_checked: true
+
+region: seoul-seodaemun
+
+spots:
+  - id: sdm-sinchon-yonsei-ro
+    name: 신촌 연세로
+    type: 거리
+    grade: 상
+    status: active
+    aliases: [연세로, 신촌 스타광장]
+    alias_candidates: [신촌 차 없는 거리, 신촌 명물거리]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: sdm-hongje-falls
+    name: 홍제폭포
+    type: 공원
+    grade: 상
+    status: active
+    aliases: [서대문 홍제폭포, 홍제천 폭포, 카페폭포]
+    alias_candidates: [홍제천 인공폭포]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: sdm-yeonhui-dong
+    name: 연희동
+    type: 상권
+    grade: 중
+    status: active
+    aliases: []
+    alias_candidates: [연희맛로]
+    hashtags: []
+    site: null
+    dong: null
+    notes: "인천 서구에도 같은 이름의 동이 있다. 다른 도시의 글이 섞이면 이름을 '서대문 연희동' 으로 바꿀 것."
+
+  - id: sdm-culture-sports-hall
+    name: 서대문문화체육회관
+    type: 문화시설
+    grade: 중
+    status: active
+    aliases: [서대문문화회관]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: sdm-ansan-trail
+    name: 안산자락길
+    type: 공원
+    grade: 하
+    status: active
+    aliases: [안산 자락길, 서대문 안산]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+promote:
+  - {name: 서대문형무소역사관, grade: 중}
+  - {name: 서대문독립공원, grade: 중}
+  - {name: 서대문 자연사박물관, grade: 중}
+  - {name: 신촌문화발전소, grade: 중}
+
+sources:
+  - id: seodaemun-gu
+    group: 자치단체
+    org: "서대문구청"
+    name: "구청 누리집 (공지·행사)"
+    url: https://www.sdm.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '서대문구'."
+
+  - id: seodaemun-facilities
+    group: 문화재단·시설
+    org: "서대문구도시관리공단"
+    name: "공단 누리집 (문화체육회관·시설 행사)"
+    url: https://www.sscmc.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '서대문구도시관리공단 |'."
+
+  - id: seodaemun-prison-hall
+    group: 문화재단·시설
+    org: "서대문형무소역사관"
+    name: "역사관 누리집 (행사·교육)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: human
+    automate_at: never
+    robots_status: disallowed
+    notes: "후보 주소 https://sphh.sscmc.or.kr/ 는 미확인(2026-12-05). robots.txt 가 불허해 열지 않았다. 자동 수집하지 않는다. 사람이 확인해 주소를 채울 것."
+
+  - id: seodaemun-natural-history
+    group: 문화재단·시설
+    org: "서대문자연사박물관"
+    name: "박물관 누리집 (행사·교육)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: human
+    automate_at: never
+    robots_status: disallowed
+    notes: "후보 주소 https://namu.sdm.go.kr/ 는 미확인(2026-12-05). robots.txt 가 불허해 열지 않았다. 자동 수집하지 않는다. 사람이 확인해 주소를 채울 것."
+
+  - id: seodaemun-library
+    group: 도서관
+    org: "서대문구립도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: https://lib.sdm.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '서대문구립도서관'."
+
+  - id: seodaemun-sinchon-arts
+    group: 문화재단·시설
+    org: "신촌문화발전소"
+    name: "누리집 (공연·전시)"
+    url: https://www.scas.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '신촌문화발전소 | scas.or.kr'."

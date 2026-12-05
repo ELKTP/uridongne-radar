@@ -1,0 +1,226 @@
+# 인천 연수구 — 송도 일대의 spot 과 공식 채널 (2026-12-05 조사)
+# 연수구 가운데 송도국제도시만 다룬다 (사용자 지정). 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: incheon-yeonsu
+
+spots:
+  - id: songdo-central-park
+    name: 송도 센트럴파크
+    type: 공원
+    grade: 상
+    status: active
+    aliases: [송도센트럴파크, 센트럴파크 송도]
+    alias_candidates: [송도 한옥마을]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: songdo-convensia
+    name: 송도컨벤시아
+    type: 문화시설
+    grade: 상
+    status: active
+    aliases: [송도 컨벤시아]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: songdo-area
+    name: 송도국제도시
+    type: 상권
+    grade: 중
+    status: active
+    aliases: [인천 송도, 송도동]
+    alias_candidates: [송도]
+    hashtags: []
+    site: null
+    dong: null
+    notes: "'송도' 만으로는 부산 송도·포항 송도와 섞여 별칭으로 확정하지 않았다."
+
+  - id: songdo-triple-street
+    name: 트리플스트리트
+    type: 상권
+    grade: 중
+    status: active
+    aliases: [송도 트리플스트리트]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: songdo-hyundai-outlet
+    name: 현대프리미엄아울렛 송도점
+    type: 상권
+    grade: 하
+    status: active
+    aliases: [현대프리미엄아울렛 송도, 현대아울렛 송도]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: songdo-moonlight-park
+    name: 송도달빛축제공원
+    type: 공원
+    grade: 하
+    status: active
+    aliases: [달빛축제공원, 송도 달빛축제공원]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: songdo-haedoji-park
+    name: 송도 해돋이공원
+    type: 공원
+    grade: 하
+    status: active
+    aliases: [해돋이공원]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: songdo-canal-walk
+    name: 송도 커낼워크
+    type: 상권
+    grade: 하
+    status: active
+    aliases: [커낼워크]
+    alias_candidates: [NC큐브 커낼워크]
+    hashtags: []
+    site: null
+    dong: null
+
+promote:
+  - {name: 아트센터 인천, grade: 중}
+  - {name: 트라이보울, grade: 중}
+  - {name: 국립세계문자박물관, grade: 중}
+
+sources:
+  - id: yeonsu-gu
+    group: 자치단체
+    org: "연수구청"
+    name: "구청 누리집 (공지·행사)"
+    url: https://www.yeonsu.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '인천광역시 연수구'."
+
+  - id: yeonsu-culture-foundation
+    group: 문화재단·시설
+    org: "연수문화재단"
+    name: "재단 누리집 (공연·행사)"
+    url: https://www.ysfac.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '연수문화재단'."
+
+  - id: yeonsu-library
+    group: 도서관
+    org: "연수구립도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: never
+    robots_status: disallowed
+    notes: "후보 주소 https://www.yspubliclib.go.kr/ 는 미확인(2026-12-05). robots.txt 가 불허해 열지 않았다. 자동 수집하지 않는다. 사람이 확인해 주소를 채울 것."
+
+  - id: yeonsu-art-center-incheon
+    group: 문화재단·시설
+    org: "아트센터인천"
+    name: "누리집 (공연)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://www.aci.or.kr/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+
+  - id: yeonsu-ifez
+    group: 자치단체
+    org: "인천경제자유구역청"
+    name: "누리집 (송도 행사·소식)"
+    url: https://www.ifez.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '인천경제자유구역청'."
+
+  - id: yeonsu-world-writing-museum
+    group: 문화재단·시설
+    org: "국립세계문자박물관"
+    name: "누리집 (전시·행사)"
+    url: https://www.mow.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '국립세계문자박물관'."
+
+  - id: yeonsu-tribowl
+    group: 문화재단·시설
+    org: "트라이보울"
+    name: "누리집 (공연·전시)"
+    url: https://www.tribowl.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '트라이보울'."
+
+  - id: yeonsu-convensia
+    group: 문화재단·시설
+    org: "송도컨벤시아"
+    name: "누리집 (전시·박람회 일정)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://songdoconvensia.visitincheon.or.kr/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+
+  - id: yeonsu-incheon-facilities
+    group: 문화재단·시설
+    org: "인천시설공단"
+    name: "누리집 (송도 센트럴파크·해돋이공원 등 공원 행사)"
+    url: https://www.insiseol.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '인천시설공단'."

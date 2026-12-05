@@ -1,0 +1,192 @@
+# 서울 마포구 — spot 과 공식 채널 (2026-12-05 조사)
+# 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: seoul-mapo
+
+spots:
+  - id: mapo-hongdae-red-road
+    name: 홍대 레드로드
+    type: 거리
+    grade: 상
+    status: active
+    aliases: [레드로드, 홍대 걷고싶은거리, 홍대입구]
+    alias_candidates: [홍대 앞, 홍대 놀이터]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: mapo-gyeongui-forest
+    name: 경의선숲길
+    type: 공원
+    grade: 상
+    status: active
+    aliases: [경의선 숲길, 연트럴파크, 경의선책거리]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: mapo-culture-tank
+    name: 문화비축기지
+    type: 문화시설
+    grade: 중
+    status: active
+    aliases: [마포 문화비축기지]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: mapo-worldcup-park
+    name: 월드컵공원
+    type: 공원
+    grade: 중
+    status: active
+    aliases: [하늘공원, 노을공원, 평화의공원]
+    alias_candidates: [난지천공원]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: mapo-mangwon
+    name: 망원동
+    type: 상권
+    grade: 중
+    status: active
+    aliases: [망리단길, 망원시장]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: mapo-yeonnam
+    name: 연남동
+    type: 상권
+    grade: 중
+    status: active
+    aliases: []
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: mapo-sangsangmadang
+    name: KT&G 상상마당 홍대
+    type: 문화시설
+    grade: 하
+    status: active
+    aliases: [상상마당 홍대, KT&G 상상마당]
+    alias_candidates: []
+    hashtags: []
+    site: https://www.sangsangmadang.com/
+    dong: null
+
+  - id: mapo-sangam-dmc
+    name: 상암 DMC
+    type: 거리
+    grade: 하
+    status: active
+    aliases: [디지털미디어시티, 상암문화광장]
+    alias_candidates: [DMC 문화공원]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: mapo-mangwon-hangang
+    name: 망원한강공원
+    type: 공원
+    grade: 하
+    status: active
+    aliases: [한강공원 망원지구]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+promote:
+  - {name: 마포아트센터, grade: 중}
+
+sources:
+  - id: mapo-gu
+    group: 자치단체
+    org: "마포구청"
+    name: "구청 누리집 (공지·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: never
+    robots_status: disallowed
+    notes: "후보 주소 https://www.mapo.go.kr/ 는 미확인(2026-12-05). robots.txt 가 불허해 열지 않았다. 자동 수집하지 않는다. 사람이 확인해 주소를 채울 것."
+
+  - id: mapo-culture-foundation
+    group: 문화재단·시설
+    org: "마포문화재단"
+    name: "재단 누리집 (마포아트센터 공연·행사)"
+    url: https://www.mfac.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '메인 | 마포문화재단'."
+
+  - id: mapo-library
+    group: 도서관
+    org: "마포구립도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: https://mplib.mapo.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '마포구립도서관'."
+
+  - id: mapo-culture-tank
+    group: 문화재단·시설
+    org: "문화비축기지"
+    name: "누리집 (행사·전시)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: human
+    automate_at: later
+    robots_status: allowed
+    notes: "후보 주소 https://parks.seoul.go.kr/culturetank 는 미확인(2026-12-05). 응답 404 (이 주소에 화면이 없음). 사람이 확인해 주소를 채울 것."
+
+  - id: mapo-sangsangmadang
+    group: 민간 주체
+    org: "KT&G 상상마당"
+    name: "누리집 (공연·전시)"
+    url: https://www.sangsangmadang.com/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 'KT&G상상마당'."
+
+  - id: mapo-book-street
+    group: 문화재단·시설
+    org: "경의선책거리"
+    name: "누리집 (행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://gbookst.or.kr/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."

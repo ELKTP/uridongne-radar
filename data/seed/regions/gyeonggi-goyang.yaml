@@ -1,0 +1,137 @@
+# 경기 고양시 — 덕양구의 spot 과 공식 채널 (2026-12-05 조사)
+# 고양시 가운데 덕양구만 다룬다 (사용자 지정). 일산의 장소(호수공원·킨텍스 등)는 넣지 않았다.
+# 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: gyeonggi-goyang
+
+spots:
+  - id: deogyang-hwajeong-plaza
+    name: 화정역 문화광장
+    type: 광장
+    grade: 상
+    status: active
+    aliases: [화정역 광장, 화정문화광장]
+    alias_candidates: [화정 문화의거리, 화정 로데오거리]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: deogyang-starfield
+    name: 스타필드 고양
+    type: 상권
+    grade: 상
+    status: active
+    aliases: [스타필드고양, 고양 스타필드]
+    alias_candidates: []
+    hashtags: []
+    site: https://www.starfield.co.kr/goyang/
+    dong: null
+
+  - id: deogyang-haengju
+    name: 행주산성
+    type: 공원
+    grade: 중
+    status: active
+    aliases: [행주산성 역사공원]
+    alias_candidates: [행주산성 역사누리길]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: deogyang-gu
+    name: 고양시 덕양구
+    type: 지역
+    grade: 중
+    status: active
+    aliases: [덕양구]
+    alias_candidates: [화정동, 행신동, 삼송동, 원흥동, 향동동]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: deogyang-royal-tombs
+    name: 서오릉·서삼릉
+    type: 공원
+    grade: 하
+    status: active
+    aliases: [고양 서오릉, 고양 서삼릉]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+promote:
+  - {name: 고양어울림누리, grade: 중}
+  - {name: 고양 어린이박물관, grade: 중}
+  - {name: 고양시립화정도서관, grade: 중}
+
+sources:
+  - id: goyang-si
+    group: 자치단체
+    org: "고양특례시청"
+    name: "시청 누리집 (공지·행사, 덕양구청 포함)"
+    url: https://www.goyang.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 첫 화면이 /www/index.do 로 넘김. 그 화면의 제목이 '고양특례시청'."
+
+  - id: goyang-culture-foundation
+    group: 문화재단·시설
+    org: "고양문화재단"
+    name: "재단 누리집 (고양어울림누리 공연·행사)"
+    url: https://www.artgy.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 첫 화면이 m.artgy.or.kr 로 넘김. 그 화면의 제목이 '고양문화재단 티켓'."
+
+  - id: goyang-library
+    group: 도서관
+    org: "고양시도서관센터"
+    name: "도서관 누리집 (화정도서관 등 행사·강좌)"
+    url: https://www.goyanglib.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '고양시도서관센터'."
+
+  - id: goyang-children-museum
+    group: 문화재단·시설
+    org: "고양어린이박물관"
+    name: "누리집 (전시·교육)"
+    url: https://www.goyangcm.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '고양어린이박물관'."
+
+  - id: goyang-starfield
+    group: 민간 주체
+    org: "스타필드 고양"
+    name: "누리집 (행사·팝업)"
+    url: https://www.starfield.co.kr/goyang/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '메인 | 스타필드 고양'."

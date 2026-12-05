@@ -1,0 +1,183 @@
+# 경기 성남시 — 판교 일대의 spot 과 공식 채널 (2026-12-05 조사)
+# 성남시 가운데 판교 일대(분당구 삼평동·백현동·판교동)만 다룬다 (사용자 지정).
+# 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: gyeonggi-seongnam
+
+spots:
+  - id: pangyo-station-square
+    name: 판교역 광장
+    type: 광장
+    grade: 상
+    status: active
+    aliases: [판교역]
+    alias_candidates: [판교역 일대]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: pangyo-hyundai
+    name: 현대백화점 판교점
+    type: 상권
+    grade: 상
+    status: active
+    aliases: [현대백화점 판교, 더현대 판교]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: pangyo-area
+    name: 판교
+    type: 상권
+    grade: 중
+    status: active
+    aliases: [판교동, 성남 판교]
+    alias_candidates: [삼평동, 백현동]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: pangyo-technovalley
+    name: 판교테크노밸리
+    type: 상권
+    grade: 중
+    status: active
+    aliases: [판교 테크노밸리, 유스페이스 광장]
+    alias_candidates: [판교제1테크노밸리, 판교 유스페이스]
+    hashtags: []
+    site: https://www.pangyotechnovalley.org/
+    dong: null
+
+  - id: pangyo-alphadom
+    name: 알파돔시티
+    type: 상권
+    grade: 중
+    status: active
+    aliases: [판교 알파돔, 알파돔 광장]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: pangyo-baekhyeon-cafe-street
+    name: 백현동 카페거리
+    type: 상권
+    grade: 중
+    status: active
+    aliases: [판교 카페거리, 백현동 카페문화거리]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: pangyo-avenue-france
+    name: 아브뉴프랑 판교
+    type: 상권
+    grade: 하
+    status: active
+    aliases: [판교 아브뉴프랑]
+    alias_candidates: [아브뉴프랑]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: pangyo-hwarang-park
+    name: 판교 화랑공원
+    type: 공원
+    grade: 하
+    status: active
+    aliases: []
+    alias_candidates: [화랑공원, 판교환경생태학습원]
+    hashtags: []
+    site: null
+    dong: null
+    notes: "'화랑공원' 은 다른 도시에도 있어 별칭으로 확정하지 않았다."
+
+promote:
+  - {name: 현대어린이책미술관, grade: 중}
+
+sources:
+  - id: seongnam-si
+    group: 자치단체
+    org: "성남시청"
+    name: "시청 누리집 (공지·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://www.seongnam.go.kr/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+
+  - id: seongnam-culture-foundation
+    group: 문화재단·시설
+    org: "성남문화재단"
+    name: "재단 누리집 (공연·전시·행사)"
+    url: https://www.snart.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '성남문화재단'."
+
+  - id: seongnam-library
+    group: 도서관
+    org: "성남시 도서관"
+    name: "도서관 누리집 (판교도서관 등 행사·강좌)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: never
+    robots_status: disallowed
+    notes: "후보 주소 https://www.snlib.go.kr/ 는 미확인(2026-12-05). robots.txt 가 불허해 열지 않았다. 자동 수집하지 않는다. 사람이 확인해 주소를 채울 것."
+
+  - id: seongnam-pangyo-technovalley
+    group: 문화재단·시설
+    org: "판교테크노밸리"
+    name: "누리집 (행사·소식)"
+    url: https://www.pangyotechnovalley.org/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '판교테크노밸리'."
+
+  - id: seongnam-hmoka
+    group: 민간 주체
+    org: "현대어린이책미술관"
+    name: "누리집 (전시·교육)"
+    url: https://www.hmoka.org/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '현대어린이책미술관'."
+
+  - id: seongnam-youth
+    group: 문화재단·시설
+    org: "성남시청소년청년재단"
+    name: "재단 누리집 (판교청소년수련관 등 행사)"
+    url: https://www.snyouth.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '성남시청소년청년재단'."

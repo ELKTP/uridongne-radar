@@ -92,7 +92,7 @@
 Python은 프로젝트 폴더의 가상 환경(`.venv`)을 쓴다. 처음 한 번: `python -m venv .venv` 후 `.venv\Scripts\pip install -r requirements.txt`.
 
 - 웹 실행: `cd web` 후 `npm run dev` (빌드 확인은 `npm run build`)
-- 감시 목록·spot 적재: `.venv\Scripts\python -m collector.jobs.load_seed`
+- 감시 목록·spot 적재: `.venv\Scripts\python -m collector.jobs.load_seed` (시범 지역은 `data/seed/registry.yaml`·`spots.yaml`, 그 밖의 지역은 `data/seed/regions/<지역 id>.yaml` 한 파일에 spot·등급 올림(promote)·공식 채널. 지역 파일이 있는 곳은 상태가 running 으로 올라감)
 - 수집기 실행: `.venv\Scripts\python -m collector.jobs.collect_apis` (공공 API 7종: 서울시 문화행사·공공서비스예약·세종문화회관 공연·관광공사 축제·문화포털 공연전시·경기도 문화 행사·혜택. 요청 약 100건에 처음 보는 행사의 상세가 더해져 5~25분. `--dry-run`은 DB에 쓰지 않음, `--cache`는 받아 둔 응답 사용, `--only <출처 id>`)
 - 게시판 수집(본인 PC 전용): `.venv\Scripts\python -m collector.jobs.collect_boards` (종로구립도서관. 요청 약 35건·3분. `--dry-run`, `--limit N`)
 - 도서관 좌표 적재: `.venv\Scripts\python -m collector.jobs.load_library_places`

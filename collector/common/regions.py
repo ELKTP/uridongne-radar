@@ -4,6 +4,7 @@
   pilot     시범 지역(종로구). 모든 기능
   building  서울의 다른 자치구. 공공 API 의 행사와 혜택
   waiting   경기·인천의 시군구. 혜택만 (행사 API 를 아직 붙이지 못함)
+  running   대표 장소 탐색과 공식 채널 확인을 시작한 지역 (data/seed/regions/<지역 id>.yaml 이 있는 곳)
 광역 단위(seoul, gyeonggi, incheon)와 전국(kr)은 혜택의 범위 구분에 쓴다.
 """
 

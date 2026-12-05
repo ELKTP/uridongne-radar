@@ -1,0 +1,254 @@
+# 서울 중구 — spot 과 공식 채널 (2026-12-05 조사)
+# 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: seoul-jung
+
+spots:
+  - id: jung-ddp
+    name: 동대문디자인플라자
+    type: 문화시설
+    grade: 상
+    status: active
+    aliases: [DDP]
+    alias_candidates: [동대문역사문화공원]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: jung-myeongdong
+    name: 명동
+    type: 상권
+    grade: 중
+    status: active
+    aliases: [명동거리]
+    alias_candidates: [명동예술극장 앞]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: jung-namsangol-hanok
+    name: 남산골한옥마을
+    type: 문화시설
+    grade: 중
+    status: active
+    aliases: [남산골 한옥마을]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: jung-seoul284
+    name: 문화역서울284
+    type: 문화시설
+    grade: 중
+    status: active
+    aliases: [문화역서울 284]
+    alias_candidates: [옛 서울역사]
+    hashtags: []
+    site: https://www.seoul284.org/
+    dong: null
+
+  - id: jung-seoullo
+    name: 서울로7017
+    type: 공원
+    grade: 중
+    status: active
+    aliases: [서울로 7017]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: jung-deoksugung-jeongdong
+    name: 덕수궁·정동길
+    type: 거리
+    grade: 중
+    status: active
+    aliases: [덕수궁 돌담길]
+    alias_candidates: [정동]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: jung-euljiro
+    name: 을지로
+    type: 상권
+    grade: 하
+    status: active
+    aliases: [힙지로]
+    alias_candidates: [을지로3가, 세운상가]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: jung-namdaemun-market
+    name: 남대문시장
+    type: 시장
+    grade: 하
+    status: active
+    aliases: []
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+promote:
+  - {name: 서울광장, grade: 상}
+  - {name: 국립극장, grade: 중}
+  - {name: 충무아트센터, grade: 중}
+  - {name: 서울시립미술관 서소문본관, grade: 중}
+
+sources:
+  - id: junggu-gu
+    group: 자치단체
+    org: "중구청"
+    name: "구청 누리집 (공지·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://www.junggu.seoul.kr/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+
+  - id: junggu-culture-foundation
+    group: 문화재단·시설
+    org: "중구문화재단"
+    name: "재단 누리집 (충무아트센터 공연·행사)"
+    url: https://www.caci.or.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '중구문화재단'."
+
+  - id: junggu-library
+    group: 도서관
+    org: "중구구립도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://www.e-junggulib.or.kr/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+
+  - id: junggu-ddp
+    group: 문화재단·시설
+    org: "서울디자인재단"
+    name: "동대문디자인플라자(DDP) 누리집"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://ddp.or.kr/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+
+  - id: junggu-national-theater
+    group: 문화재단·시설
+    org: "국립극장"
+    name: "누리집 (공연·행사)"
+    url: https://www.ntok.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 첫 화면이 /ntok/main.do 로 넘김. 그 화면의 제목이 '국립극장'."
+
+  - id: junggu-jeongdong-theater
+    group: 문화재단·시설
+    org: "국립정동극장"
+    name: "누리집 (공연·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: human
+    automate_at: never
+    robots_status: disallowed
+    notes: "후보 주소 https://www.jeongdong.or.kr/ 는 미확인(2026-12-05). robots.txt 가 불허해 열지 않았다. 자동 수집하지 않는다. 사람이 확인해 주소를 채울 것."
+
+  - id: junggu-namsangol
+    group: 문화재단·시설
+    org: "남산골한옥마을"
+    name: "누리집 (행사·체험)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://www.hanokmaeul.or.kr/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+
+  - id: junggu-seoul284
+    group: 문화재단·시설
+    org: "문화역서울284"
+    name: "누리집 (전시·행사)"
+    url: https://www.seoul284.org/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '문화역서울284'."
+
+  - id: junggu-sema
+    group: 문화재단·시설
+    org: "서울시립미술관"
+    name: "누리집 (전시·행사)"
+    url: https://sema.seoul.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 'SeMA'."
+
+  - id: junggu-seoul-library
+    group: 도서관
+    org: "서울도서관"
+    name: "누리집 (행사·강좌)"
+    url: https://lib.seoul.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '서울도서관'."
+
+  - id: junggu-seoul-plaza
+    group: 문화재단·시설
+    org: "서울특별시"
+    name: "서울광장 누리집 (광장 행사 일정)"
+    url: https://plaza.seoul.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '서울광장 | 서울특별시'."

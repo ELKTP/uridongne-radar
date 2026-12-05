@@ -1,0 +1,147 @@
+# 서울 관악구 — 신림 일대의 spot 과 공식 채널 (2026-12-05 조사)
+# 관악구 가운데 신림 일대만 다룬다 (사용자 지정). 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: seoul-gwanak
+
+spots:
+  - id: sillim-station
+    name: 신림역 일대
+    type: 상권
+    grade: 상
+    status: active
+    aliases: [신림동, 신림 상권]
+    alias_candidates: [순대타운, 포도몰]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: sillim-byeolbit-naerincheon
+    name: 별빛내린천
+    type: 공원
+    grade: 상
+    status: active
+    aliases: [도림천, 별빛내린천 수변무대]
+    alias_candidates: [신림교 수변무대]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: sillim-byeolbit-sinsari
+    name: 별빛신사리
+    type: 상권
+    grade: 중
+    status: active
+    aliases: [별빛신사리 상권]
+    alias_candidates: [서원동 상점가]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: sillim-gwanaksan-park
+    name: 관악산공원
+    type: 공원
+    grade: 중
+    status: active
+    aliases: [관악산 으뜸공원, 관악산 입구]
+    alias_candidates: [관악산 자연공원]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: sillim-gwanak-art-hall
+    name: 관악아트홀
+    type: 문화시설
+    grade: 중
+    status: active
+    aliases: [관악문화관]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: sillim-three-room
+    name: 신림동쓰리룸
+    type: 문화시설
+    grade: 하
+    status: active
+    aliases: [신림동 쓰리룸]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+    notes: "관악구의 청년 공간. 지금도 같은 이름으로 운영하는지 미확인."
+
+promote:
+  - {name: 관악중앙도서관, grade: 중}
+  - {name: 서울대학교 미술관, grade: 중}
+
+sources:
+  - id: gwanak-gu
+    group: 자치단체
+    org: "관악구청"
+    name: "구청 누리집 (공지·행사)"
+    url: https://www.gwanak.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '관악구청'."
+
+  - id: gwanak-culture-foundation
+    group: 문화재단·시설
+    org: "관악문화재단"
+    name: "재단 누리집 (관악아트홀 공연·행사)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://www.gfac.or.kr/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+
+  - id: gwanak-library
+    group: 도서관
+    org: "관악구립도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: human
+    automate_at: never
+    robots_status: disallowed
+    notes: "후보 주소 https://lib.gwanak.go.kr/ 는 미확인(2026-12-05). robots.txt 가 불허해 열지 않았다. 자동 수집하지 않는다. 사람이 확인해 주소를 채울 것."
+
+  - id: gwanak-snu-moa
+    group: 문화재단·시설
+    org: "서울대학교 미술관"
+    name: "누리집 (전시)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://www.snumoa.org/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+
+  - id: gwanak-horim
+    group: 민간 주체
+    org: "호림박물관"
+    name: "누리집 (전시)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: human
+    automate_at: never
+    robots_status: disallowed
+    notes: "후보 주소 https://www.horimmuseum.org/ 는 미확인(2026-12-05). robots.txt 가 불허해 열지 않았다. 자동 수집하지 않는다. 사람이 확인해 주소를 채울 것."

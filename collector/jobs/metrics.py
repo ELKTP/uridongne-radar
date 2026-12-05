@@ -15,6 +15,7 @@ from collections import Counter
 from datetime import datetime, timedelta
 
 from collector.common import config, db
+from collector.discover import web_search
 
 FRESH_HOURS = 48           # 이 시간 안에 성공했으면 '주기대로 수행됨'으로 본다 (매일 도는 채널 기준)
 AUTO_PATHS = ("api", "feed", "crawl", "inbox")
@@ -35,9 +36,7 @@ def compute(sources: list[dict], spots: list[dict], tasks: list[dict], items: li
             now: datetime) -> dict[str, tuple[float, dict | list | None]]:
     """지표 이름 → (값, 덧붙일 내용)."""
     auto = [s for s in sources if s["path_now"] in AUTO_PATHS]
-    # 탐색 대상인 spot 만 센다: 문화시설 목록에서 온 곳(kc-)은 고른 사람이 있을 때만 탐색한다.
-    active = [s for s in spots if s["status"] == "active"
-              and (not s["id"].startswith("kc-") or s.get("registrant_count", 0) > 0)]
+    active = [s for s in spots if s["status"] == "active" and web_search.explored(s)]   # 탐색 대상만 센다
     live = [i for i in items if i["state"] in ("active", "changed")]
     open_tasks = [t for t in tasks if t["status"] == "open"]
     channels = [{"org": s["org"], "name": s["name"], "path": s["path_now"],

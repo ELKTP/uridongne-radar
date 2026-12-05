@@ -144,11 +144,10 @@ def main(argv: list[str] | None = None) -> int:
     today = config.today_kst()
 
     spots = [s for s in db.select_all("spot", "*", status="active") if not args.spot or s["id"] == args.spot]
-    # 문화시설 목록에서 온 장소(kc-)는 수천 곳이라, 관심 장소로 고른 사람이 있는 곳만 탐색한다.
     picked = Counter(r["spot_id"] for r in db.select_all("user_spot", "spot_id"))
     for s in spots:
         s["registrant_count"] = picked.get(s["id"], 0)
-    spots = [s for s in spots if args.spot or not s["id"].startswith("kc-") or s["registrant_count"] > 0]
+    spots = [s for s in spots if args.spot or web_search.explored(s)]
     stats = web_search.load_stats()
     if not args.force:                          # 등급별 주기가 아직 안 된 spot 은 건너뛴다 (상: 매일)
         spots = [s for s in spots if web_search.spot_due(

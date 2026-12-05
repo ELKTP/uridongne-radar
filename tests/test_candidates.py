@@ -159,3 +159,40 @@ def test_busy_existing_spots_are_picked_for_a_new_region():
     spots = [{"id": "kc-1", "name": "수원 SK아트리움"}, {"id": "kc-2", "name": "경기아트센터"}, {"id": "kc-3", "name": "홀"}]
     places = ["경기아트센터 대극장", "경기아트센터 소극장", "수원 SK아트리움 대공연장", "어느 홀"]
     assert [s["id"] for s in busy_spots(spots, places)] == ["kc-2"]
+
+
+def test_문화시설_목록의_장소는_고른_사람이_있거나_등급을_올렸을_때만_탐색한다():
+    from collector.discover.web_search import explored
+    assert explored({"id": "sdm-hongje-falls", "grade": "하", "registrant_count": 0})
+    assert not explored({"id": "kc-1", "grade": "하", "registrant_count": 0})
+    assert explored({"id": "kc-1", "grade": "하", "registrant_count": 2})
+    assert explored({"id": "kc-1", "grade": "중", "registrant_count": 0})
+
+
+def test_등급_올림은_같은_지역의_같은_이름을_찾고_운영자가_만든_곳을_먼저_고른다():
+    from collector.jobs.load_seed import promote_targets
+    existing = [{"id": "kc-9", "region_id": "seoul-jung", "name": "서울도서관"},
+                {"id": "seoul-jung-f2", "region_id": "seoul-jung", "name": "서울도서관"},
+                {"id": "kc-3", "region_id": "seoul-mapo", "name": "마포아트센터"},
+                {"id": "kc-4", "region_id": "seoul-jongno", "name": "마포아트센터"}]
+    promotes = [{"region": "seoul-jung", "name": "서울도서관", "grade": "중"},
+                {"region": "seoul-mapo", "name": "마포아트센터", "grade": "상"},
+                {"region": "seoul-mapo", "name": "없는 곳", "grade": "중"}]
+    found, missing = promote_targets(promotes, existing)
+    assert found == [("seoul-jung-f2", "중"), ("kc-3", "상")]
+    assert missing == ["seoul-mapo 없는 곳"]
+
+
+def test_시드_파일은_모든_지역에서_문제가_없다():
+    from collector.jobs.check_registry import all_spots, check
+    problems, summary = check()
+    assert problems == []
+    assert summary["rate"] == 1.0
+    assert {"seoul-jongno", "seoul-mapo", "incheon-yeonsu"} <= {s["region"] for s in all_spots()}
+
+
+def test_지역_시드_파일이_있는_곳은_탐색을_시작한_지역으로_올린다():
+    from collector.jobs.load_seed import region_rows
+    rows = {r["id"]: r["status"] for r in region_rows({"seoul-mapo", "incheon-yeonsu", "seoul-jongno"})}
+    assert rows["seoul-mapo"] == "running" and rows["incheon-yeonsu"] == "running"
+    assert rows["seoul-jongno"] == "pilot" and rows["seoul-yongsan"] == "building"

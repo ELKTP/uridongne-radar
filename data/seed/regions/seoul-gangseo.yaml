@@ -1,0 +1,151 @@
+# 서울 강서구 — 마곡 일대의 spot 과 공식 채널 (2026-12-05 조사)
+# 강서구 가운데 마곡 일대만 다룬다 (사용자 지정). 칸의 뜻은 seoul-seodaemun.yaml 의 머리말과 같다.
+
+region: seoul-gangseo
+
+spots:
+  - id: magok-botanic-park
+    name: 서울식물원
+    type: 공원
+    grade: 상
+    status: active
+    aliases: [마곡 서울식물원]
+    alias_candidates: [마곡문화관]
+    hashtags: []
+    site: https://botanicpark.seoul.go.kr/
+    dong: null
+
+  - id: magok-coex
+    name: 코엑스 마곡
+    type: 문화시설
+    grade: 상
+    status: active
+    aliases: [코엑스마곡, COEX 마곡]
+    alias_candidates: [코엑스 마곡 컨벤션센터]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: magok-area
+    name: 마곡
+    type: 상권
+    grade: 중
+    status: active
+    aliases: [마곡지구, 마곡나루, 마곡동]
+    alias_candidates: [발산역, 마곡역]
+    hashtags: []
+    site: null
+    dong: null
+
+  - id: magok-culture-street
+    name: 마곡문화거리
+    type: 거리
+    grade: 하
+    status: active
+    aliases: [마곡 문화의 거리]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+    notes: "이름 표기를 확인할 것 (구청 자료에서 '마곡문화거리' 와 '마곡 문화의 거리' 중 어느 쪽을 쓰는지 미확인)."
+
+  - id: magok-one-grove
+    name: 원그로브
+    type: 상권
+    grade: 하
+    status: active
+    aliases: [원그로브몰, 마곡 원그로브]
+    alias_candidates: []
+    hashtags: []
+    site: null
+    dong: null
+
+promote:
+  - {name: 마곡광장, grade: 중}
+  - {name: LG아트센터 서울, grade: 중}
+  - {name: 코오롱스페이스K 서울, grade: 중}
+
+sources:
+  - id: gangseo-gu
+    group: 자치단체
+    org: "강서구청"
+    name: "구청 누리집 (공지·행사)"
+    url: https://www.gangseo.seoul.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '강서구청'."
+
+  - id: gangseo-library
+    group: 도서관
+    org: "강서구립도서관"
+    name: "도서관 누리집 (행사·강좌)"
+    url: https://lib.gangseo.seoul.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '강서구립도서관'."
+
+  - id: gangseo-botanic-park
+    group: 문화재단·시설
+    org: "서울식물원"
+    name: "누리집 (행사·전시·교육)"
+    url: https://botanicpark.seoul.go.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 2회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '서울식물원'."
+
+  - id: gangseo-lg-arts-center
+    group: 민간 주체
+    org: "LG아트센터 서울"
+    name: "누리집 (공연)"
+    url: https://www.lgart.com/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 'LG아트센터'."
+
+  - id: gangseo-space-k
+    group: 민간 주체
+    org: "스페이스K 서울"
+    name: "누리집 (전시)"
+    url: https://www.spacek.co.kr/
+    url_checked: true
+    path: [crawl, manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 'Space K'."
+
+  - id: gangseo-coex-magok
+    group: 민간 주체
+    org: "코엑스 마곡"
+    name: "누리집 (전시·박람회 일정)"
+    url: null
+    url_checked: false
+    path: [manual]
+    path_now: manual
+    cadence: "주 1회"
+    env: human
+    automate_at: later
+    robots_status: unknown
+    notes: "후보 주소 https://www.coexmagok.co.kr/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
