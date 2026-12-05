@@ -123,5 +123,9 @@ def normalize(row: dict, *, today: date) -> dict | None:
     return n.finish(draft, today=today)
 
 
+def row_id(row: dict) -> str | None:
+    return row.get("seq")
+
+
 def prepare(drafts: list[dict], places: list[dict], items: list[dict]) -> list[dict]:
     return n.drop_known(drafts, items, SOURCE_ID)

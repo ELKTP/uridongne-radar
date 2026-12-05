@@ -51,6 +51,8 @@ def main() -> int:
                     if hasattr(module, "fetch_new"):   # 상세를 따로 불러야 하는 출처: 처음 보는 글만 받는다
                         from collector.common import db
                         known = {r["external_id"] for r in db.select_all("item", "external_id", source_id=sid)}
+                        # 받아 봤지만 넣지 않기로 한 글(원문 주소 없음, 다른 출처와 겹침)도 다시 받지 않는다.
+                        known |= {r["target_id"] for r in db.select_all("status_log", "target_id", target_type=f"skip:{sid}")}
                         rows = module.fetch_new(fetcher, known)
                         if not args.dry_run:
                             from collector.pipeline import store
@@ -73,6 +75,14 @@ def main() -> int:
                     [i for i in db.select_all("item", "region_id,source_id,title,start_date,end_date,state")
                      if i["state"] in ("active", "changed")])
                 print(f"    다른 출처에 이미 있어 뺀 것 {before - len(drafts)}건")
+            if hasattr(module, "fetch_new") and not args.dry_run and not args.cache:
+                from collector.common import db
+                kept = {d["external_id"] for d in drafts}
+                passed = [{"target_type": f"skip:{sid}", "target_id": i, "to_state": "skipped",
+                           "basis": "원문 주소가 없거나 다른 출처에 이미 있음", "decided_by": "rule"}
+                          for i in sorted({module.row_id(r) for r in rows} - kept) if i]
+                if passed:
+                    db.upsert_plain("status_log", passed)
             states = Counter(d["state"] for d in drafts)
             print(f"[{sid}] 받은 행 {len(rows)}건 → 항목 {len(drafts)}건 "
                   f"(진행·예정 {states['active']}, 만료 {states['expired']})")
