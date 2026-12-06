@@ -239,6 +239,16 @@ class Fetcher:
             parser: RobotFileParser | None = None
             try:
                 resp = self._send(origin + "/robots.txt", None)
+                # 규칙 파일이 같은 누리집의 다른 주소(http↔https, www 유무)로 넘겨지면 따라가서 읽는다
+                # (로봇 배제 표준 RFC 9309 는 넘김을 5번까지 따르라고 한다). 다른 누리집으로 넘겨지면 따르지 않는다.
+                for _ in range(MAX_REDIRECTS):
+                    if resp.status_code not in (301, 302, 303, 307, 308) or "location" not in resp.headers:
+                        break
+                    target = urljoin(str(resp.url), resp.headers["location"])
+                    # '//robots.txt' 처럼 빗금이 겹친 주소로 넘기는 서버가 있다 (DDP).
+                    if self._host(target) != self._host(origin) or re.sub(r"/+", "/", urlsplit(target).path) != "/robots.txt":
+                        break
+                    resp = self._send(target, None)
                 if resp.status_code == 200 and re.search(r"<\s*(html|div|br|p)\b", resp.text, re.I):
                     # 규칙 파일 대신 화면이 오거나 규칙이 HTML 로 깨져 있다.
                     # 읽을 수 없으니 '확인하지 못함'으로 두고 요청하지 않는다.

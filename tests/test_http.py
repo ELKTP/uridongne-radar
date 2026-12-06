@@ -107,3 +107,22 @@ def test_crawl_delay_from_robots_sets_the_interval(fetcher):
     assert fetcher._interval("https://none.kr/a") == http.MIN_INTERVAL_SEC
     assert fetcher._interval("https://bad.kr/a") == http.MIN_INTERVAL_SEC       # 규칙을 못 읽은 곳
     assert fetcher._interval("https://new.kr/a") == http.MIN_INTERVAL_SEC       # 아직 읽지 않은 곳
+
+
+def test_robots_redirect_is_followed_only_within_the_same_site(fetcher, monkeypatch):
+    f = fetcher
+    monkeypatch.setattr(f, "robots_status", http.Fetcher.robots_status.__get__(f))   # 진짜 robots 확인을 쓴다
+    rules = httpx.Response(200, request=httpx.Request("GET", "https://a.kr/robots.txt"),
+                           text="\n".join(["User-agent: *", "Disallow: /private"]))
+    # http 의 규칙 파일이 같은 누리집의 https 로 넘겨진다 → 따라가서 읽는다
+    f.replies = [reply(301, "http://www.a.kr//robots.txt", url="http://a.kr/robots.txt"),      # 빗금이 겹친 주소로 넘기는 서버도 있다
+                 reply(301, "https://a.kr/robots.txt", url="http://www.a.kr//robots.txt"), rules]
+    assert f.robots_status("http://a.kr/list") == "allowed" and f.robots_status("http://a.kr/private/1") == "disallowed"
+    assert f.sent == ["http://a.kr/robots.txt", "http://www.a.kr//robots.txt", "https://a.kr/robots.txt"]
+    # 다른 누리집으로 넘겨지면 따르지 않고 '확인하지 못함'
+    f.replies = [reply(301, "https://other.kr/robots.txt", url="https://b.kr/robots.txt")]
+    assert f.robots_status("https://b.kr/list") == "unknown"
+    # 규칙 파일이 아닌 화면(첫 화면 등)으로 넘겨져도 따르지 않는다
+    f.replies = [reply(302, "https://c.kr/main.do", url="https://c.kr/robots.txt")]
+    assert f.robots_status("https://c.kr/list") == "unknown"
+    assert len(f.sent) == 5
