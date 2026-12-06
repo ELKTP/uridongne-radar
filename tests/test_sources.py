@@ -345,3 +345,26 @@ def test_sema_education_and_event():
 
     assert sema.branch_of("서울시립미술관 서소문본관 지하1층 세마홀")[0] == "seoul-jung"
     assert sema.branch_of("서울시립 북서울미술관")[0] == "seoul-nowon" and sema.branch_of("온라인") is None
+
+
+def test_seodaemun_culture_hall_list_and_detail():
+    from pathlib import Path
+    from collector.sources import seodaemun_culture_hall as hall
+
+    d = Path(__file__).parent / "fixtures" / "seodaemun-culture-hall"
+    read = lambda name: (d / name).read_text(encoding="utf-8")
+    rows = hall.list_rows(read("show-list.html"))
+    assert len(rows) == 8 and rows[0] == ("16601.0", date(2026, 12, 25))
+    assert sum(end >= date(2026, 12, 6) for _, end in rows) == 1          # 나머지 7건은 끝난 공연
+    assert hall.list_rows(read("show-list-page1.html")) == rows           # 쪽 번호가 붙은 주소(링크 뒤에 &page=1)도 같게 읽는다
+
+    x = hall.normalize(read("show-detail-16601.html"), "16601.0", today=date(2026, 12, 6))
+    assert x["title"] == "발레뮤지컬 <호두까기 인형>"
+    assert (x["start_date"], x["end_date"]) == (date(2026, 12, 24), date(2026, 12, 25))
+    assert x["time_text"] == "12.24.(목) 19:30 / 12.25.(금) 14시, 17시"
+    assert x["place_text"] == "서대문문화체육회관 대극장"                  # 본문의 '장 소:' 줄
+    assert x["target_text"] == "5세 이상 관람가" and x["cost_text"] == "유료 전석 3만원(서대문구민 20%할인)"
+    assert x["apply_method"] == "예매처 결제 (※장당 수수료 있음)"         # '온라인 예매 보기' 단추 글자는 뺀다
+    assert x["contact"] == "360-8664" and x["region_id"] == "seoul-seodaemun"
+    assert "<호두까기 인형>" in x["_raw"]["body"]                         # 꺾쇠 제목이 지워지지 않는다
+    assert x["_link"] == "https://cs.sscmc.or.kr/sdmcs/11?action=read&action-value=16601.0"

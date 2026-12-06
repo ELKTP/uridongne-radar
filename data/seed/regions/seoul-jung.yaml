@@ -126,7 +126,8 @@ sources:
     env: pc
     automate_at: later
     robots_status: allowed
-    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '중구문화재단'."
+    survey: done-2026-12-06
+    notes: "2026-12-06 실사. 공연·전시(/product/performance)와 문화·교육(/academy/course) 목록은 화면이 뜬 뒤 스크립트가 따로 불러와 채우는 방식이라 받은 HTML 에 글이 없음. 그 내부 호출 주소는 공개 문서가 없는 것이라 쓰지 않음. 충무아트센터 공연은 문화포털 API 로 일부 들어옴. 사람 확인 유지."
 
   - id: junggu-library
     group: 도서관
@@ -256,4 +257,5 @@ sources:
     env: pc
     automate_at: later
     robots_status: allowed
-    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '서울광장 | 서울특별시'."
+    survey: done-2026-12-06
+    notes: "2026-12-06 실사. 행사 일정은 '서울광장 주간사용일정' 글로 올라오는데 가장 최근 글이 '2026.11.9.~2027.4.22.' 한 건(겨울 동안 스케이트장 운영 기간)이라 지금은 받을 행사가 없음. 봄에 주간 글이 다시 올라오면 본문 표의 구조를 보고 수집기를 만든다. 그때까지 사람 확인."

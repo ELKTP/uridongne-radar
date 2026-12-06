@@ -88,16 +88,17 @@ sources:
   - id: seodaemun-facilities
     group: 문화재단·시설
     org: "서대문구도시관리공단"
-    name: "공단 누리집 (문화체육회관·시설 행사)"
-    url: https://www.sscmc.or.kr/
+    name: "서대문문화체육회관 공연안내"
+    url: https://cs.sscmc.or.kr/sdmcs/11
     url_checked: true
     path: [crawl, manual]
-    path_now: manual
-    cadence: "주 1회"
+    path_now: crawl
+    cadence: "매일 1회"
     env: pc
-    automate_at: later
+    automate_at: now
     robots_status: allowed
-    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '서대문구도시관리공단 |'."
+    survey: done-2026-12-06
+    notes: "2026-12-06 실사 후 자동 수집 시작 (collector/sources/seodaemun_culture_hall.py). 공단 본 누리집(www.sscmc.or.kr)은 robots.txt 가 게시판(/bbs/)을 불허해 열지 않고, 허용인 문화체육회관 누리집(cs.sscmc.or.kr)의 공연안내 목록에서 끝나지 않은 글만 상세를 읽음. 첫 실행 1건(발레뮤지컬 호두까기 인형). 서대문문화체육회관이 장소 사전에 없어 지도에는 찍히지 않음(사람이 운영 화면에서 장소 추가). 강좌안내는 학기 단위 표라 받지 않음."
 
   - id: seodaemun-prison-hall
     group: 문화재단·시설
