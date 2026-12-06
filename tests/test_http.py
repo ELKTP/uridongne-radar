@@ -93,3 +93,17 @@ def test_host_gate_waits_in_full_when_the_clock_went_back(monkeypatch, tmp_path)
     with http.HostGate("a.kr"):
         pass
     assert slept and slept[-1] == 3.0
+
+
+def test_crawl_delay_from_robots_sets_the_interval(fetcher):
+    from urllib.robotparser import RobotFileParser
+    slow, huge, none = RobotFileParser(), RobotFileParser(), RobotFileParser()
+    slow.parse(["User-agent: *", "Crawl-delay: 10", "Allow: /"])
+    huge.parse(["User-agent: *", "Crawl-delay: 600"])
+    none.parse(["User-agent: *", "Allow: /"])
+    fetcher._robots = {"https://slow.kr": slow, "https://huge.kr": huge, "https://none.kr": none, "https://bad.kr": None}
+    assert fetcher._interval("https://slow.kr/a") == 10.0
+    assert fetcher._interval("https://huge.kr/a") == http.MAX_INTERVAL_SEC      # 너무 긴 값은 상한까지만
+    assert fetcher._interval("https://none.kr/a") == http.MIN_INTERVAL_SEC
+    assert fetcher._interval("https://bad.kr/a") == http.MIN_INTERVAL_SEC       # 규칙을 못 읽은 곳
+    assert fetcher._interval("https://new.kr/a") == http.MIN_INTERVAL_SEC       # 아직 읽지 않은 곳

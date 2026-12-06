@@ -4,6 +4,7 @@
 - User-Agent 에 수집기 이름과 연락처를 밝힌다.
 - 누리집(kind="web")은 robots.txt 를 확인해 따른다. 확인되지 않으면 요청하지 않는다.
 - 호스트마다 요청 간격을 3초 이상 둔다. 동시에 여러 요청을 보내지 않는다.
+  robots.txt 가 더 긴 간격(Crawl-delay)을 적어 두었으면 그 간격을 따른다 (최대 60초).
   수집 작업을 여러 개 함께 돌려도 지켜지게, 호스트별 잠금 파일(tmp/hostgate)로 차례를 맞춘다.
 - 차단 응답(403, 429)을 받으면 그 호스트의 요청을 멈춘다. 다시 시도하거나 우회하지 않는다.
 - 모든 요청의 시각, 주소, 응답 코드를 기록한다. 주소 안의 인증키는 가려서 남긴다.
@@ -28,6 +29,7 @@ from urllib.parse import urljoin
 from collector.common import config
 
 MIN_INTERVAL_SEC = 3.0
+MAX_INTERVAL_SEC = 60.0      # Crawl-delay 가 이보다 길면 이 값으로 기다린다
 MAX_REDIRECTS = 5
 BLOCK_CODES = {403, 429}
 LOG_FILE = config.ROOT / "tmp" / "fetch_log.jsonl"   # DB 에 넣기 전의 임시 기록 (git 제외)
@@ -188,7 +190,7 @@ class Fetcher:
         if self._host(url) in self._stopped():
             raise HostBlocked(host)
         req = self.client.build_request("GET", url, params=params)
-        with HostGate(self._host(url)):        # 다른 프로세스와도 차례를 맞춘다
+        with HostGate(self._host(url), self._interval(url)):   # 다른 프로세스와도 차례를 맞춘다
             try:
                 resp = self.client.send(req)
             except httpx.HTTPError as e:
@@ -199,6 +201,18 @@ class Fetcher:
             self._block(self._host(url), resp.status_code)
             raise HostBlocked(f"{host} 응답 {resp.status_code}")
         return resp
+
+    def _interval(self, url: str) -> float:
+        """이 호스트에 둘 요청 간격. robots.txt 를 이미 읽었고 Crawl-delay 가 있으면 그 값을 따른다."""
+        parts = urlsplit(url)
+        parser = self._robots.get(f"{parts.scheme}://{parts.netloc}")
+        delay = None
+        if parser is not None:
+            try:
+                delay = parser.crawl_delay(self.user_agent)
+            except Exception:
+                delay = None
+        return min(max(MIN_INTERVAL_SEC, float(delay or 0)), MAX_INTERVAL_SEC)
 
     def _robots_for(self, url: str) -> RobotFileParser | None:
         parts = urlsplit(url)

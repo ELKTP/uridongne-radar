@@ -241,7 +241,7 @@ sources:
     env: pc
     automate_at: w2
     robots_status: unknown
-    notes: "피드 게시판 번호 bbsNo=277. 피드가 실제로 작동하는지 먼저 확인. 열린데이터광장의 '서울시 고시공고 정보' 데이터셋은 종료 예정이므로 쓰지 않는다."
+    notes: "피드 게시판 번호 bbsNo=277. 피드 호스트(seoulboard.seoul.go.kr)는 robots.txt 가 전부 불허라 쓰지 않는다(2026-12-06 확인). 목록 화면은 허용이나 글이 대부분 행정예고·위탁 공고다. 열린데이터광장의 '서울시 고시공고 정보' 데이터셋은 종료 예정이므로 쓰지 않는다."
 
   - id: seoul-press
     group: 서울시
@@ -255,7 +255,7 @@ sources:
     env: pc
     automate_at: w2
     robots_status: unknown
-    notes: "피드 게시판 번호 bbsNo=158."
+    notes: "피드 게시판 번호 bbsNo=158. 피드 호스트(seoulboard.seoul.go.kr)는 robots.txt 가 전부 불허라 쓰지 않는다(2026-12-06 확인)."
 
   - id: seoul-district-news
     group: 서울시
@@ -367,7 +367,7 @@ sources:
     automate_at: w2
     robots_status: allowed
     survey: done-2026-12-01
-    notes: "Crawl-delay 10초. 주소의 ;CUSTOM_SESSION= 은 제거. 첨부 내려받기 경로는 불허."
+    notes: "Crawl-delay 10초. 주소의 ;CUSTOM_SESSION= 은 제거. 첨부 내려받기 경로는 불허. 글의 출처가 서울문화포털(이미 API 로 받음)과 대학로티켓닷컴(예매처)이라 수집기를 만들지 않았다(2026-12-06, 표본 27건 중 23건이 이미 DB 에 있음)."
 
   - id: jongno-library
     group: 종로구 하위·산하
@@ -397,7 +397,7 @@ sources:
     automate_at: w2
     robots_status: allowed
     survey: done-2026-12-01
-    notes: "/site/main/program/ 허용, /site/main/board/ 와 /site/main/file/(첨부)은 불허."
+    notes: "/site/main/program/ 허용, /site/main/board/ 와 /site/main/file/(첨부)은 불허. 목록은 perf_all_list·educ_all_list, 상세는 ..._list_view?pgIdx=. 2026-12-06 저녁에는 프로그램 화면이 모두 503 이어서 구조를 확인하지 못했다."
 
   - id: jongno-ijongno
     group: 종로구 하위·산하
@@ -412,7 +412,7 @@ sources:
     automate_at: w2
     robots_status: allowed
     survey: done-2026-12-01
-    notes: "전부 허용. 글 주소가 해시값(action-value)이라 구조 확인이 더 필요하다."
+    notes: "전부 허용. 글 주소가 해시값(action-value). 글이 달마다의 접수 안내·강사 모집·입찰 공고라 규칙으로 읽을 수 없어 사람 확인 경로로 둔다(2026-12-06)."
 
   # ── 6. 종로구청 본 누리집·구의회 ───────────────────────────────────
   - id: jongno-main

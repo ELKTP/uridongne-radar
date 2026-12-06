@@ -1,0 +1,31 @@
+User-agent: *
+Disallow: /
+
+Allow: /$
+Allow: /main
+Allow: /seoul
+Allow: /eventreqst
+Allow: /realmnews
+Allow: /thismteventfstvl
+Allow: /news
+Allow: /helper
+Allow: /citizen
+Allow: /service
+Allow: /festival
+Allow: /storyw
+Allow: /story
+Allow: /member
+Allow: /homepageCorrect
+Allow: /event
+Allow: /gov/futurelab
+Allow: /sitemap.xml
+Allow: /policy
+Allow: /myseoulstory
+Allow: /sos
+Allow: /festa
+Allow: /welcome2026
+Allow: /func/seoulsibo/
+
+Sitemap: https://www.seoul.go.kr/sitemap.xml
+
+#DaumWebMasterTool:e1814b37adf73fe449ede84093221671ed23a9ec202df75f78fe3578bc033d5a:Z1sDHiFp/naRimWdsgS5Tg==
