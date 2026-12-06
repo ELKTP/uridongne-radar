@@ -293,3 +293,27 @@ def test_seodaemun_library_list_and_detail():
     assert y["title"] == "[2026 2기 특강] 경제상식 다지기" and y["cost_text"] == "무료"   # '0원 / 1주'
     assert y["place_text"] == "천연동 자치회관 강의실" and y["time_text"] == "10:00~12:00"
     assert "서규찬" not in str(y["_raw"]["fields"])
+
+
+def test_seoul_library_list_and_detail():
+    from pathlib import Path
+    from collector.sources import seoul_library as lib
+
+    d = Path(__file__).parent / "fixtures" / "junggu-seoul-library"
+    read = lambda name: (d / name).read_text(encoding="utf-8")
+    rows = lib.list_rows(read("lecture-list-cpp20.html"))
+    assert len(rows) == 20 and rows[0] == ("7681", date(2026, 12, 9))
+    assert rows[14] == ("7402", date(2026, 11, 28))                      # '2026/10/10 ~ 2026/11/28' 은 끝나는 날을 읽는다
+    assert sum(end >= date(2026, 12, 6) for _, end in rows) == 4          # 나머지 16건은 끝난 강좌
+
+    x = lib.normalize(read("lecture-detail-7681.html"), "7681", today=date(2026, 12, 6))
+    assert x["title"] == "토닥토닥 북콘서트 -(강원석) 수고한 오늘, 빛날 내일"
+    assert (x["start_date"], x["end_date"]) == (date(2026, 12, 9), date(2026, 12, 9))
+    assert (x["apply_start"], x["apply_end"]) == (date(2026, 12, 3), date(2026, 12, 9))
+    assert x["place_text"] == "서울도서관 생각마루" and x["time_text"] == "수요일 18:30 ~ 21:00"
+    assert x["target_text"] == "서울도서관 회원" and x["cost_text"] == "무료" and x["contact"] == "02-2133-0238"
+    assert x["apply_method"] == "서울도서관 누리집에서 온라인 선착순 접수"
+    assert x["external_id"] == "lecture-7681" and x["state"] == "active" and x["region_id"] == "seoul-jung"
+    # 포스터는 robots.txt 가 막은 경로(/apload/)에 있어 싣지 않는다.
+    assert x["poster_status"] == "missing" and x["poster_source"] is None and "apload" not in str(x)
+    assert "​" not in str(x["_details"])

@@ -5,7 +5,8 @@
     python -m collector.jobs.collect_boards --limit 5            게시판마다 상세 글을 5건만 받음 (시험용)
     python -m collector.jobs.collect_boards --only <출처 id>      한 게시판만
 
-게시판: 종로구립도서관(달력 2쪽 + 상세 30~40건), 서대문구립도서관(목록 2~6쪽 + 끝나지 않은 글의 상세 10~30건).
+게시판: 종로구립도서관(달력 2쪽 + 상세 30~40건), 서대문구립도서관(목록 2~6쪽 + 끝나지 않은 글의 상세 10~30건),
+서울도서관(목록 1~3쪽 + 끝나지 않은 글의 상세 5~20건).
 호스트당 3초 간격이라 게시판 하나에 2~3분 걸린다. 한 곳이 실패해도 다른 곳은 계속한다.
 """
 
@@ -17,10 +18,10 @@ from collections import Counter
 
 from collector.common import config, db
 from collector.common.http import Fetcher, HostBlocked, RobotsDisallowed
-from collector.sources import jongno_library, seodaemun_library
+from collector.sources import jongno_library, seodaemun_library, seoul_library
 
 # 게시판 모듈의 약속: SOURCE_ID, REGION_ID, fetch_drafts(fetcher, today=, limit=) -> (초안들, 읽지 못한 글 수)
-BOARDS = [jongno_library, seodaemun_library]
+BOARDS = [jongno_library, seodaemun_library, seoul_library]
 
 
 def _key(name: str | None) -> str:

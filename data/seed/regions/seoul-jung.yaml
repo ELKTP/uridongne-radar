@@ -229,15 +229,16 @@ sources:
     group: 도서관
     org: "서울도서관"
     name: "누리집 (행사·강좌)"
-    url: https://lib.seoul.go.kr/
+    url: https://lib.seoul.go.kr/lecture/applyList
     url_checked: true
     path: [crawl, manual]
-    path_now: manual
-    cadence: "주 1회"
+    path_now: crawl
+    cadence: "매일 1회"
     env: pc
-    automate_at: later
+    automate_at: now
     robots_status: allowed
-    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '서울도서관'."
+    survey: done-2026-12-06
+    notes: "2026-12-06 실사 후 자동 수집 시작 (collector/sources/seoul_library.py). 강좌·행사 신청 목록에서 끝나지 않은 글만 상세를 읽음. 포스터는 robots.txt 가 막은 경로(/apload/)라 싣지 않음. 첫 실행 4건."
 
   - id: junggu-seoul-plaza
     group: 문화재단·시설
