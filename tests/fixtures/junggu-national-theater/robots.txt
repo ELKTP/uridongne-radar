@@ -1,0 +1,10 @@
+User-agent: Yeti
+User-agent: Googlebot
+User-Agent: Daumoa
+User-agent: NaverBot
+Disallow: /Down/
+Disallow: /editor/
+Disallow: /srch/
+Disallow: /trans/
+Disallow: /upload/
+Allow: /sasc/portal

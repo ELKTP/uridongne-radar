@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /main/searchBrief
+Disallow: /search/
+Disallow: /searchS/
+Disallow: /apload/
+Disallow: /dnload/
+Disallow: /dl_image/
+Allow: /

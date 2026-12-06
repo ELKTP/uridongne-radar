@@ -263,3 +263,33 @@ def test_기관이_기타인_서울시_문화행사는_이름과_장소로_공�
     assert seoul_culture.category_of("기타", "[국립중앙박물관] 그리스가 로마에게", "상설전시관") == "public_event"
     assert seoul_culture.category_of("기타", "피아노 독주회", "세종문화회관 체임버홀") == "private_public_space"
     assert seoul_culture.category_of("기타", "[대학로] 연극", "소극장") == "private_private_space"
+
+
+def test_seodaemun_library_list_and_detail():
+    from pathlib import Path
+    from collector.sources import seodaemun_library as lib
+
+    d = Path(__file__).parent / "fixtures" / "seodaemun-library"
+    read = lambda name: (d / name).read_text(encoding="utf-8")
+    rows = lib.list_rows(read("event-list.html"), "event")
+    assert len(rows) == 10 and rows[0] == ("199820", date(2026, 12, 18))
+    old = lib.list_rows(read("event-list-p2.html"), "event")
+    assert len(old) == 10 and sum(end >= date(2026, 12, 6) for _, end in old) == 3   # 2쪽에도 오래 여는 행사가 남아 있다
+    assert len(lib.list_rows(read("lecture-list.html"), "lecture")) == 4
+
+    x = lib.normalize(read("event-detail-199820.html"), "event", "199820", today=date(2026, 12, 6))
+    assert x["title"] == "[도담 개관행사] 몰입독서의 날 '도서관 쉬는 날, 책 읽으러 올 사람?!'"
+    assert (x["start_date"], x["end_date"]) == (date(2026, 12, 18), date(2026, 12, 18))
+    assert (x["apply_start"], x["apply_end"]) == (date(2026, 11, 30), date(2026, 12, 14))
+    assert x["place_text"] == "홍은도담도서관 2층 종합자료실(독서공간) / 3층 다목적실(휴게공간)"
+    assert x["time_text"] == "11:00~17:00" and x["target_text"] == "성인 10명" and x["cost_text"] == "무료"
+    assert x["contact"] == "02-360-8602" and x["apply_method"] == "서대문구립도서관 누리집에서 접수"
+    assert x["external_id"] == "event-199820" and x["state"] == "active" and x["_library"] == "도담"
+    assert x["_link"].endswith("eventDetail.do?eventIdx=199820")
+    # 담당자 이름은 어디에도 남기지 않는다.
+    assert "김미현" not in str(x) and "담당자" not in x["_raw"]["fields"]
+
+    y = lib.normalize(read("lecture-detail-198850.html"), "lecture", "198850", today=date(2026, 12, 6))
+    assert y["title"] == "[2026 2기 특강] 경제상식 다지기" and y["cost_text"] == "무료"   # '0원 / 1주'
+    assert y["place_text"] == "천연동 자치회관 강의실" and y["time_text"] == "10:00~12:00"
+    assert "서규찬" not in str(y["_raw"]["fields"])

@@ -1,0 +1,1833 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="서대문구립도서관">
+<meta name="description" content="서대문구립도서관 정보 및 도서검색 제공">
+<meta name="generator" content="jnet co. ltd.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="서대문구립도서관">
+<meta property="og:description" content="서대문구립도서관 정보 및 도서검색 제공">
+<meta property="og:image" content="/include/image/common/og.jpg">
+<meta property="og:url" content="https://lib.sdm.or.kr/">
+<link rel="canonical" href="https://lib.sdm.or.kr/">
+<title>서대문구립도서관</title>
+<link rel="shortcut icon" href="/include/image/common/ico_sns_favicon.png">
+<link rel="stylesheet" href="/include/js/jquery-ui.min.css">
+<link rel="stylesheet" href="/include/css/sub.css">
+<link rel="stylesheet" href="/include/js/swiper.min.css">
+<script src="/include/js/jquery-3.7.1.min.js"></script>
+<script src="/include/js/jquery-ui.min.js"></script>
+<script src="/include/js/jquery.tab.js"></script>
+<script src="/include/js/swiper.min.js"></script>
+<script src="/include/js/json2.min.js"></script>
+<script src="/include/js/gnb.js"></script>
+<script src="/include/js/default.js"></script>
+<script src="/include/js/layerPop.js"></script>
+<script src="/include/js/moment.min.js"></script>
+<script src="/include/js/moment-ko.js"></script>
+<script src="/include/booksearch/js/ui.js"></script>
+<!-- <script src="/include/js/jquery.newsticker.js"></script> -->
+<script src="/include/js/common.js"></script>
+<script src="https://developers.kakao.com/sdk/js/kakao.min.js"></script>
+
+	
+	
+		<script>
+			$(function(){
+				eval("initMenu(4,2,0,0,0)");
+			});
+		</script>
+	
+
+
+<script>
+	$(function(){
+		//바인딩
+		$("#searchKeyword").keypress(fnSearchEnter);
+		$("#searchBtn").click(fnSearch);
+	});
+
+	function fnSearchEnter(e){
+		if((e.keyCode || e.which) == 13){
+			fnSearch();
+			e.preventDefault();
+		}
+	}
+
+	function fnSearch() {
+		var form = document.searchForm;
+		form.action = "/sdmlib/menu/10091/program/30025/eventList.do";
+		form.submit();
+	}
+
+	function fnList(page){
+		var form = document.paramForm;
+		form.currentPageNo.value = page;
+		form.action = "/sdmlib/menu/10091/program/30025/eventList.do";
+		form.submit();
+	}
+
+	function fnDetail(idx){
+		var form = document.paramForm;
+		form.eventIdx.value = idx;
+		form.action = "/sdmlib/menu/10091/program/30025/eventDetail.do";
+		form.submit();
+	}
+
+</script>
+</head>
+<body>
+<form name="paramForm" id="paramForm" method="get">
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--  default param -->
+<input type="hidden" name="currentPageNo" value="1">
+
+
+
+
+
+
+
+
+
+
+
+	<input type="hidden" id="searchOnlineStatusCd" name="searchOnlineStatusCd" value=""/>
+	<input type="hidden" id="manageCd" name="manageCd" value=""/>
+	<input type="hidden" id="eventIdx" name="eventIdx" value="0"/>
+</form>
+<!-- skip -->
+<ul class="skip">
+	<li><a href="#contentGroup">본문 바로가기</a></li>
+	<li><a href="#container">하위메뉴 바로가기</a></li>
+</ul>
+<!-- //skip -->
+<!-- wrap -->
+<div id="wrap">
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+<header id="header">
+	<a href="#back" id="blackBG"><span class="blind">이전으로 돌아가기</span></a>
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- SNS 공유하기 -->
+<div class="snsFarmSubWrap">
+	<div class="snsFarmSub">
+		<p>공유하기</p>
+		<div id="snsGroupSub" class="snsListSub clearfix">
+			<a href="#sns1" id="mobileSnsShortUrl" onclick="fnShorturlCopy();" title="단축URL 복사하기" class="snsUrl"><span class="blind">단축URL</span></a>
+			<a href="#sns3" id="mobileSns3" onclick="javascript:fnShareTwitter('https://lib.sdm.or.kr/sdmlib/menu/10091/program/30025/eventList.do'); return false;" title="트위터에 공유하기 새창열림" class="snsTwitter"><span class="blind">트위터</span></a>
+			<a href="#sns4" id="mobileSns4" onclick="javascript:fnShareFaceBook('https://lib.sdm.or.kr/sdmlib/menu/10091/program/30025/eventList.do'); return false;" title="페이스북에 공유하기 새창열림" class="snsFacebook"><span class="blind">페이스북</span></a>
+		</div>
+		<a href="#" id="snscloseBtn" class="closeBtn"><span class="blind">닫기</span></a>
+	</div>
+</div>
+<!-- //SNS 공유하기 -->
+
+<div id="snb">
+	<div class="snb-siteLink">
+		<div>
+			<a href="/sdmlib/index.do" class="site-item item01 on"><span>서대문구립도서관</span></a>
+			<a href="/sdmebook/index.do" target="_blank" rel="noopener noreferrer" rel="noopener noreferrer" title="새창열림" class="site-item item02"><span>서대문구 전자도서관</span></a>
+<!-- 			<a href="/sdmebook/archive.do" target="_blank" rel="noopener noreferrer" title="새창열림" class="site-item item03"><span>서대문구 마을아카이브</span></a> -->
+		</div>
+	</div>
+
+	<div class="siteUtilGroup">
+		<div id="siteMenu" class="siteMenu clearfix">
+			<ul class="clearfix">
+				
+					
+						<li class="login"><a href="/sdmlib/program/memberLogin.do?returnUrl=aHR0cHM6Ly9saWIuc2RtLm9yLmtyL3NkbWxpYi9tZW51LzEwMDkxL3Byb2dyYW0vMzAwMjUvZXZlbnRMaXN0LmRv">로그인</a></li>
+						<li class="joinus"><a href="/sdmlib/program/memberJoinIntro.do">회원가입</a></li>
+					
+					
+				
+				<li class="sitemap"><a href="/sdmlib/program/siteMap.do">사이트맵</a></li>
+			</ul>
+		</div>
+	</div>
+</div>
+	<div class="headerInner clearfix">
+		<h1 id="logo"><a href="/sdmlib/index.do"><span class="blind">서대문구립도서관</span></a></h1>
+		<a href="#topSearchForm" id="btnSearchTop" style="display: block;"><span class="blind">검색창열기</span></a>
+		<a href="#open" id="mobileIndexOpen" title="메뉴 열기"><span><i></i><i></i><i></i></span></a>
+	</div>
+	<nav id="gnbNav" class="gnbNav">
+		<div id="mobileIndexClose"><a href="#close"><span class="blind">메뉴 닫기</span></a></div>
+		<ul id="gnb" class="gnb">
+			<li id="gnb1">
+		<a href="/sdmlib/menu/10003/program/30001/searchSimple.do" ><span>자료검색</span></a>
+		<p class="gnbTit">자료검색</p>
+		<ul>
+				<li id="gnb1_1">
+						<a href="/sdmlib/menu/10003/program/30001/searchSimple.do" ><span>통합자료검색</span></a>
+						<ul class="MkSub">
+								<li id="gnb1_1_1">
+										<a href="/sdmlib/menu/10003/program/30001/searchSimple.do" ><span>통합검색</span></a>
+										</li>
+								<li id="gnb1_1_2">
+										<a href="/sdmlib/menu/10004/program/30002/searchDetail.do" ><span>상세검색</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb1_2">
+						<a href="/sdmlib/menu/10006/program/30003/searchKdc.do" ><span>자료탐색</span></a>
+						<ul class="MkSub">
+								<li id="gnb1_2_1">
+										<a href="/sdmlib/menu/10006/program/30003/searchKdc.do" ><span>KDC분류검색</span></a>
+										</li>
+								<li id="gnb1_2_2">
+										<a href="/sdmlib/menu/10007/program/30004/searchBookstore.do" ><span>카테고리별검색</span></a>
+										</li>
+								<li id="gnb1_2_3">
+										<a href="/sdmlib/menu/10009/program/30005/magazineList.do" ><span>정기간행물</span></a>
+										<ul class="MkTab">
+												<li id="gnb1_2_3_1"><a href="/sdmlib/menu/10009/program/30005/magazineList.do" ><span>간행물</span></a></li>
+												<li id="gnb1_2_3_2"><a href="/sdmlib/menu/10010/program/30006/newspaperList.do" ><span>신문</span></a></li>
+												</ul>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb1_3">
+						<a href="/sdmlib/menu/10011/program/30007/accessionBookList.do" ><span>신착자료검색</span></a>
+						</li>
+				<li id="gnb1_4">
+						<a href="/sdmlib/menu/10013/program/30008/popularBookMonthList.do" ><span>인기도서</span></a>
+						<ul class="MkSub">
+								<li id="gnb1_4_1">
+										<a href="/sdmlib/menu/10013/program/30008/popularBookMonthList.do" ><span>월별 인기도서</span></a>
+										</li>
+								<li id="gnb1_4_2">
+										<a href="/sdmlib/menu/10014/program/30009/popularBookSubjectList.do" ><span>주제별 인기도서</span></a>
+										</li>
+								<li id="gnb1_4_3">
+										<a href="/sdmlib/menu/10015/program/30010/popularBookAgeList.do" ><span>연령별 인기도서</span></a>
+										</li>
+								<li id="gnb1_4_4">
+										<a href="/sdmlib/menu/10016/program/30011/libraryPopularBookList.do" ><span>공공도서관 인기도서</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb1_5">
+						<a href="/sdmlib/menu/10018/program/30012/recommendOrganList.do" ><span>추천도서</span></a>
+						<ul class="MkSub">
+								<li id="gnb1_5_1">
+										<a href="/sdmlib/menu/10018/program/30012/recommendOrganList.do" ><span>기관 추천도서</span></a>
+										</li>
+								<li id="gnb1_5_2">
+										<a href="/sdmlib/menu/10020/program/30013/recommendAwardList.do?gubun=0" ><span>문학수상작</span></a>
+										<ul class="MkTab">
+												<li id="gnb1_5_2_1"><a href="/sdmlib/menu/10020/program/30013/recommendAwardList.do?gubun=0" ><span>국내수상작</span></a></li>
+												<li id="gnb1_5_2_2"><a href="/sdmlib/menu/10021/program/30013/recommendAwardList.do?gubun=1" ><span>국외수상작</span></a></li>
+												</ul>
+										</li>
+								<li id="gnb1_5_3">
+										<a href="/sdmlib/menu/10022/program/30014/curationList.do" ><span>사서 추천도서</span></a>
+										</li>
+								<li id="gnb1_5_4">
+										<a href="/sdmlib/menu/10214/bbs/20014/bbsPostList.do" ><span>독서동아리 추천도서</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb1_6">
+						<a href="https://lib.sdm.or.kr/sdmebook/index.do" ><span>전자도서관</span></a>
+						<ul class="MkSub">
+								<li id="gnb1_6_1">
+										<a href="https://lib.sdm.or.kr/sdmebook/menu/10180/contents/40048/contents.do" ><span>구독형 전자책</span></a>
+										</li>
+								<li id="gnb1_6_2">
+										<a href="https://lib.sdm.or.kr/sdmebook/menu/10181/contents/40049/contents.do" ><span>소장형 전자책</span></a>
+										</li>
+								<li id="gnb1_6_3">
+										<a href="https://lib.sdm.or.kr/sdmebook/menu/10198/contents/40058/contents.do" ><span>전자도서관</span></a>
+										</li>
+								<li id="gnb1_6_4">
+										<a href="https://lib.sdm.or.kr/sdmebook/menu/10182/contents/40050/contents.do" ><span>오디오북</span></a>
+										</li>
+								<li id="gnb1_6_5">
+										<a href="/sdmlib/menu/10026/contents/40003/contents.do" ><span>원문서비스</span></a>
+										</li>
+								<li id="gnb1_6_6">
+										<a href="https://lib.sdm.or.kr/sdmebook/menu/10184/contents/40052/contents.do" ><span>프레젠테이션 콘텐츠</span></a>
+										</li>
+								</ul>
+						</li>
+				</ul>
+		</li>
+<li id="gnb2">
+		<a href="/sdmlib/menu/10033/contents/40005/contents.do" ><span>이용안내</span></a>
+		<p class="gnbTit">이용안내</p>
+		<ul>
+				<li id="gnb2_1">
+						<a href="/sdmlib/menu/10033/contents/40005/contents.do" ><span>도서관소개</span></a>
+						<ul class="MkSub">
+								<li id="gnb2_1_1">
+										<a href="/sdmlib/menu/10033/contents/40005/contents.do" ><span>인사말</span></a>
+										</li>
+								<li id="gnb2_1_2">
+										<a href="/sdmlib/menu/10034/contents/40006/contents.do" ><span>미션·전략</span></a>
+										</li>
+								<li id="gnb2_1_3">
+										<a href="/sdmlib/menu/10035/contents/40007/contents.do" ><span>연혁</span></a>
+										</li>
+								<li id="gnb2_1_4">
+										<a href="/sdmlib/menu/10036/program/30015/organChart.do" ><span>조직/직원정보</span></a>
+										</li>
+								<li id="gnb2_1_5">
+										<a href="/sdmlib/menu/10037/contents/40008/contents.do" ><span>도서관지도</span></a>
+										</li>
+								<li id="gnb2_1_6">
+										<a href="/sdmlib/menu/10038/contents/40009/contents.do" ><span>협력도서관</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb2_2">
+						<a href="/sdmlib/menu/10041/contents/40010/contents.do" ><span>회원서비스</span></a>
+						<ul class="MkSub">
+								<li id="gnb2_2_1">
+										<a href="/sdmlib/menu/10041/contents/40010/contents.do" ><span>회원가입</span></a>
+										<ul class="MkTab">
+												<li id="gnb2_2_1_1"><a href="/sdmlib/menu/10041/contents/40010/contents.do" ><span>일반회원가입</span></a></li>
+												<li id="gnb2_2_1_2"><a href="/sdmlib/menu/10215/contents/40066/contents.do" ><span>아동회원가입</span></a></li>
+												<li id="gnb2_2_1_3"><a href="/sdmlib/menu/10042/contents/40011/contents.do" ><span>책이음서비스가입</span></a></li>
+												<li id="gnb2_2_1_4"><a href="/sdmlib/menu/10043/contents/40012/contents.do" ><span>서울온가입</span></a></li>
+												<li id="gnb2_2_1_5"><a href="/sdmlib/menu/10044/contents/40013/contents.do" ><span>SNS가입</span></a></li>
+												</ul>
+										</li>
+								<li id="gnb2_2_2">
+										<a href="/sdmlib/menu/10045/contents/40014/contents.do" ><span>대출/반납/예약</span></a>
+										</li>
+								<li id="gnb2_2_3">
+										<a href="/sdmlib/menu/10046/contents/40015/contents.do" ><span>모바일서비스</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb2_3">
+						<a href="/sdmlib/menu/10049/contents/40016/contents.do" ><span>구립도서관</span></a>
+						<ul class="MkSub">
+								<li id="gnb2_3_1">
+										<a href="/sdmlib/menu/10049/contents/40016/contents.do" ><span>이진아기념도서관</span></a>
+										<ul class="MkTab">
+												<li id="gnb2_3_1_1"><a href="/sdmlib/menu/10049/contents/40016/contents.do" ><span>도서관정보</span></a></li>
+												<li id="gnb2_3_1_2"><a href="/sdmlib/menu/10050/program/30016/dataStatus.do?manageCd=MA" ><span>소장자료</span></a></li>
+												<li id="gnb2_3_1_3"><a href="/sdmlib/menu/10051/contents/40017/contents.do" ><span>위치 및 연락처</span></a></li>
+												</ul>
+										</li>
+								<li id="gnb2_3_2">
+										<a href="/sdmlib/menu/10053/contents/40018/contents.do" ><span>남가좌새롬어린이도서관</span></a>
+										<ul class="MkTab">
+												<li id="gnb2_3_2_1"><a href="/sdmlib/menu/10053/contents/40018/contents.do" ><span>도서관정보</span></a></li>
+												<li id="gnb2_3_2_2"><a href="/sdmlib/menu/10054/program/30016/dataStatus.do?manageCd=MB" ><span>소장자료</span></a></li>
+												<li id="gnb2_3_2_3"><a href="/sdmlib/menu/10055/contents/40019/contents.do" ><span>위치 및 연락처</span></a></li>
+												</ul>
+										</li>
+								<li id="gnb2_3_3">
+										<a href="/sdmlib/menu/10057/contents/40020/contents.do" ><span>홍은도담도서관</span></a>
+										<ul class="MkTab">
+												<li id="gnb2_3_3_1"><a href="/sdmlib/menu/10057/contents/40020/contents.do" ><span>도서관정보</span></a></li>
+												<li id="gnb2_3_3_2"><a href="/sdmlib/menu/10058/program/30016/dataStatus.do?manageCd=MC" ><span>소장자료</span></a></li>
+												<li id="gnb2_3_3_3"><a href="/sdmlib/menu/10059/contents/40021/contents.do" ><span>위치 및 연락처</span></a></li>
+												</ul>
+										</li>
+								<li id="gnb2_3_4">
+										<a href="/sdmlib/menu/10225/contents/40067/contents.do" ><span>해담는도서관</span></a>
+										<ul class="MkTab">
+												<li id="gnb2_3_4_1"><a href="/sdmlib/menu/10225/contents/40067/contents.do" ><span>도서관정보</span></a></li>
+												<li id="gnb2_3_4_2"><a href="/sdmlib/menu/10227/program/30016/dataStatus.do?manageCd=MG" ><span>소장자료</span></a></li>
+												<li id="gnb2_3_4_3"><a href="/sdmlib/menu/10226/contents/40068/contents.do" ><span>위치 및 연락처</span></a></li>
+												</ul>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb2_4">
+						<a href="/sdmlib/menu/10060/program/30017/smallLibList.do" ><span>작은도서관</span></a>
+						</li>
+				<li id="gnb2_5">
+						<a href="/sdmlib/menu/10062/contents/40022/contents.do" ><span>스마트도서관</span></a>
+						<ul class="MkSub">
+								<li id="gnb2_5_1">
+										<a href="/sdmlib/menu/10062/contents/40022/contents.do" ><span>스마트도서관 이용안내</span></a>
+										</li>
+								</ul>
+						</li>
+				</ul>
+		</li>
+<li id="gnb3">
+		<a href="/sdmlib/menu/10066/contents/40023/contents.do" ><span>도서관서비스</span></a>
+		<p class="gnbTit">도서관서비스</p>
+		<ul>
+				<li id="gnb3_1">
+						<a href="/sdmlib/menu/10066/contents/40023/contents.do" ><span>상호대차서비스</span></a>
+						<ul class="MkSub">
+								<li id="gnb3_1_1">
+										<a href="/sdmlib/menu/10066/contents/40023/contents.do" ><span>책두레</span></a>
+										</li>
+								<li id="gnb3_1_2">
+										<a href="/sdmlib/menu/10067/contents/40024/contents.do" ><span>책바다</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb3_2">
+						<a href="/sdmlib/menu/10068/contents/40025/contents.do" ><span>희망도서 신청</span></a>
+						</li>
+				<li id="gnb3_3">
+						<a href="/sdmlib/menu/10072/contents/40026/contents.do" ><span>재택서비스</span></a>
+						<ul class="MkSub">
+								<li id="gnb3_3_1">
+										<a href="/sdmlib/menu/10072/contents/40026/contents.do" ><span>책나래</span></a>
+										</li>
+								<li id="gnb3_3_2">
+										<a href="/sdmlib/menu/10074/contents/40027/contents.do" ><span>서대문 책이요</span></a>
+										<ul class="MkTab">
+												<li id="gnb3_3_2_1"><a href="/sdmlib/menu/10074/contents/40027/contents.do" ><span>신청안내</span></a></li>
+												<li id="gnb3_3_2_2"><a href="/sdmlib/menu/10075/program/30020/bookDeliveryCalendar.do" ><span>서대문 책이요 신청</span></a></li>
+												</ul>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb3_4">
+						<a href="/sdmlib/menu/10077/contents/40028/contents.do" ><span>북스타트</span></a>
+						<ul class="MkTab">
+								<li id="gnb3_4_1">
+										<a href="/sdmlib/menu/10077/contents/40028/contents.do" ><span>신청안내</span></a>
+										</li>
+								<li id="gnb3_4_2">
+										<a href="/sdmlib/menu/10078/program/30021/bookstartApply.do" ><span>꾸러미신청</span></a>
+										</li>
+								<li id="gnb3_4_3">
+										<a href="/sdmlib/menu/10079/program/30022/bookstartPlayCalendar.do" ><span>책놀이신청</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb3_5">
+						<a href="/sdmlib/menu/10081/contents/40029/contents.do" ><span>동화버스붕붕이</span></a>
+						<ul class="MkTab">
+								<li id="gnb3_5_1">
+										<a href="/sdmlib/menu/10081/contents/40029/contents.do" ><span>신청안내</span></a>
+										</li>
+								<li id="gnb3_5_2">
+										<a href="/sdmlib/menu/10082/program/30023/storyCalendar.do" ><span>신청하기</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb3_6">
+						<a href="/sdmlib/menu/10205/contents/40060/contents.do" ><span>대학도서관 서비스</span></a>
+						<ul class="MkSub">
+								<li id="gnb3_6_1">
+										<a href="/sdmlib/menu/10205/contents/40060/contents.do" ><span>이용안내</span></a>
+										</li>
+								<li id="gnb3_6_2">
+										<a href="/sdmlib/menu/10206/contents/40061/contents.do" ><span>대학도서관 방문이용</span></a>
+										</li>
+								<li id="gnb3_6_3">
+										<a href="/sdmlib/menu/10207/bbs/20012/bbsPostList.do" ><span>서식자료실</span></a>
+										</li>
+								</ul>
+						</li>
+				</ul>
+		</li>
+<li id="gnb4">
+		<a href="/sdmlib/menu/10085/bbs/20004/bbsPostList.do" ><span>참여마당</span></a>
+		<p class="gnbTit">참여마당</p>
+		<ul>
+				<li id="gnb4_1">
+						<a href="/sdmlib/menu/10085/bbs/20004/bbsPostList.do" ><span>문화강좌</span></a>
+						<ul class="MkSub">
+								<li id="gnb4_1_1">
+										<a href="/sdmlib/menu/10085/bbs/20004/bbsPostList.do" ><span>문화강좌소식</span></a>
+										</li>
+								<li id="gnb4_1_2">
+										<a href="/sdmlib/menu/10088/program/30024/lectureList.do" ><span>문화강좌신청</span></a>
+										</li>
+								<li id="gnb4_1_3">
+										<a href="/sdmlib/menu/10090/contents/40032/contents.do" ><span>문화강좌 강사지원</span></a>
+										</li>
+								<li id="gnb4_1_4">
+										<a href="/sdmlib/menu/10230/contents/40071/contents.do" ><span>문화강좌 이용안내</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb4_2">
+						<a href="/sdmlib/menu/10091/program/30025/eventList.do" ><span>도서관행사신청</span></a>
+						</li>
+				<li id="gnb4_3">
+						<a href="/sdmlib/menu/10095/program/30027/readingClubChart.do?manageCd=MA" ><span>독서동아리</span></a>
+						<ul class="MkSub">
+								<li id="gnb4_3_1">
+										<a href="/sdmlib/menu/10095/program/30027/readingClubChart.do?manageCd=MA" ><span>동아리안내</span></a>
+										<ul class="MkTab">
+												<li id="gnb4_3_1_1"><a href="/sdmlib/menu/10095/program/30027/readingClubChart.do?manageCd=MA" ><span>이진아기념도서관</span></a></li>
+												<li id="gnb4_3_1_2"><a href="/sdmlib/menu/10096/program/30027/readingClubChart.do?manageCd=MB" ><span>남가좌새롬어린이도서관</span></a></li>
+												<li id="gnb4_3_1_3"><a href="/sdmlib/menu/10097/program/30027/readingClubChart.do?manageCd=MC" ><span>홍은도담도서관</span></a></li>
+												<li id="gnb4_3_1_4"><a href="/sdmlib/menu/10231/program/30027/readingClubChart.do?manageCd=MG" ><span>해담는도서관</span></a></li>
+												<li id="gnb4_3_1_5"><a href="/sdmlib/menu/10172/program/30027/readingClubChart.do?manageCd=QQ" ><span>작은도서관</span></a></li>
+												</ul>
+										</li>
+								<li id="gnb4_3_2">
+										<a href="/sdmlib/menu/10093/program/30026/readingClubList.do" ><span>동아리행사신청</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb4_4">
+						<a href="/sdmlib/menu/10106/contents/40035/contents.do" ><span>대관신청</span></a>
+						<ul class="MkSub">
+								<li id="gnb4_4_1">
+										<a href="/sdmlib/menu/10106/contents/40035/contents.do" ><span>스튜디오 대관</span></a>
+										<ul class="MkTab">
+												<li id="gnb4_4_1_1"><a href="/sdmlib/menu/10106/contents/40035/contents.do" ><span>스튜디오진아</span></a></li>
+												<li id="gnb4_4_1_2"><a href="/sdmlib/menu/10107/program/30030/facilityCalendar.do" ><span>신청하기</span></a></li>
+												</ul>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb4_5">
+						<a href="/sdmlib/menu/10109/contents/40036/contents.do" ><span>서대문 책으로 축제</span></a>
+						<ul class="MkTab">
+								<li id="gnb4_5_1">
+										<a href="/sdmlib/menu/10109/contents/40036/contents.do" ><span>축제안내</span></a>
+										</li>
+								<li id="gnb4_5_2">
+										<a href="/sdmlib/menu/10110/program/30031/bookFestivalList.do" ><span>프로그램목록</span></a>
+										</li>
+								<li id="gnb4_5_3">
+										<a href="/sdmlib/menu/10111/bbs/20005/bbsPostList.do" ><span>축제갤러리</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb4_6">
+						<a href="/sdmlib/menu/10112/program/30032/oneBookCurationDetail.do" ><span>한 도서관 한 책 읽기</span></a>
+						<ul class="MkSub">
+								<li id="gnb4_6_1">
+										<a href="/sdmlib/menu/10178/bbs/20008/bbsPostList.do" ><span>한 책 감상평</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb4_7">
+						<a href="/sdmlib/menu/10103/contents/40034/contents.do" ><span>도서관견학</span></a>
+						<ul class="MkSub">
+								<li id="gnb4_7_1">
+										<a href="/sdmlib/menu/10103/contents/40034/contents.do" ><span>견학신청</span></a>
+										<ul class="MkTab">
+												<li id="gnb4_7_1_1"><a href="/sdmlib/menu/10103/contents/40034/contents.do" ><span>견학안내</span></a></li>
+												</ul>
+										</li>
+								</ul>
+						</li>
+				</ul>
+		</li>
+<li id="gnb5">
+		<a href="/sdmlib/menu/10115/bbs/20001/bbsPostList.do" ><span>정보마당</span></a>
+		<p class="gnbTit">정보마당</p>
+		<ul>
+				<li id="gnb5_1">
+						<a href="/sdmlib/menu/10115/bbs/20001/bbsPostList.do" ><span>도서관소식</span></a>
+						<ul class="MkSub">
+								<li id="gnb5_1_1">
+										<a href="/sdmlib/menu/10115/bbs/20001/bbsPostList.do" ><span>공지사항</span></a>
+										</li>
+								<li id="gnb5_1_2">
+										<a href="/sdmlib/menu/10116/program/30033/calendar.do" ><span>도서관일정</span></a>
+										</li>
+								<li id="gnb5_1_3">
+										<a href="/sdmlib/menu/10117/bbs/20007/bbsPostList.do" ><span>도서관TV</span></a>
+										</li>
+								<li id="gnb5_1_4">
+										<a href="/sdmlib/menu/10119/program/30034/publishDataNewsList.do" ><span>발간자료</span></a>
+										<ul class="MkTab">
+												<li id="gnb5_1_4_1"><a href="/sdmlib/menu/10119/program/30034/publishDataNewsList.do" ><span>연차보고서</span></a></li>
+												<li id="gnb5_1_4_2"><a href="/sdmlib/menu/10120/program/30035/publishDataEtcList.do" ><span>기타자료</span></a></li>
+												</ul>
+										</li>
+								<li id="gnb5_1_5">
+										<a href="/sdmlib/menu/10122/contents/40037/contents.do" ><span>관련법규</span></a>
+										<ul class="MkTab">
+												<li id="gnb5_1_5_1"><a href="/sdmlib/menu/10122/contents/40037/contents.do" ><span>도서관인윤리선언</span></a></li>
+												<li id="gnb5_1_5_2"><a href="/sdmlib/menu/10123/contents/40038/contents.do" ><span>이용서비스헌장</span></a></li>
+												<li id="gnb5_1_5_3"><a href="/sdmlib/menu/10124/contents/40039/contents.do" ><span>운영법규</span></a></li>
+												<li id="gnb5_1_5_4"><a href="/sdmlib/menu/10125/contents/40040/contents.do" ><span>관련법규</span></a></li>
+												</ul>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb5_2">
+						<a href="/sdmlib/menu/10126/bbs/20002/bbsPostList.do?searchCategory=1490" ><span>자주묻는질문</span></a>
+						</li>
+				<li id="gnb5_3">
+						<a href="/sdmlib/menu/10128/bbs/20003/bbsPostList.do" ><span>이용자마당</span></a>
+						<ul class="MkSub">
+								<li id="gnb5_3_1">
+										<a href="/sdmlib/menu/10128/bbs/20003/bbsPostList.do" ><span>자유게시판</span></a>
+										</li>
+								<li id="gnb5_3_2">
+										<a href="https://www.nl.go.kr/NL/contents/N30502000000.do"  target="_blank" title="새창열림"><span>사서에게물어보세요</span></a>
+										</li>
+								<li id="gnb5_3_3">
+										<a href="/sdmlib/menu/10220/bbs/20015/bbsPostList.do" ><span>설문조사</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb5_4">
+						<a href="/sdmlib/menu/10221/bbs/20016/bbsPostList.do" ><span>마을 아카이브</span></a>
+						<ul class="MkSub">
+								<li id="gnb5_4_1">
+										<a href="/sdmlib/menu/10221/bbs/20016/bbsPostList.do" ><span>서대문 사진기록</span></a>
+										</li>
+								<li id="gnb5_4_2">
+										<a href="/sdmlib/menu/10222/bbs/20017/bbsPostList.do" ><span>서대문 책자기록</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb5_5">
+						<a href="https://booktown.or.kr/" ><span>관련 사이트</span></a>
+						<ul class="MkSub">
+								<li id="gnb5_5_1">
+										<a href="https://booktown.or.kr/"  target="_blank" title="새창열림"><span>지역서점 서점ON</span></a>
+										</li>
+								</ul>
+						</li>
+				</ul>
+		</li>
+<li id="gnb6">
+		<a href="/sdmlib/menu/10133/program/30037/mypage/myInfo.do" ><span>나의도서관</span></a>
+		<p class="gnbTit">나의도서관</p>
+		<ul>
+				<li id="gnb6_1">
+						<a href="/sdmlib/menu/10133/program/30037/mypage/myInfo.do" ><span>내서재</span></a>
+						<ul class="MkSub">
+								<li id="gnb6_1_1">
+										<a href="/sdmlib/menu/10133/program/30037/mypage/myInfo.do" ><span>나의정보</span></a>
+										</li>
+								<li id="gnb6_1_2">
+										<a href="/sdmlib/menu/10134/program/30038/mypage/bookcaseMain.do" ><span>관심도서목록</span></a>
+										</li>
+								<li id="gnb6_1_3">
+										<a href="/sdmlib/menu/10135/program/30019/mypage/hopeBookList.do" ><span>희망도서 신청조회</span></a>
+										</li>
+								<li id="gnb6_1_4">
+										<a href="/sdmlib/menu/10136/program/30020/mypage/bookDeliveryApplyList.do" ><span>서대문책이요 신청조회</span></a>
+										</li>
+								<li id="gnb6_1_5">
+										<a href="/sdmlib/menu/10138/program/30021/mypage/bookstartApplyList.do" ><span>북스타트 신청조회</span></a>
+										<ul class="MkTab">
+												<li id="gnb6_1_5_1"><a href="/sdmlib/menu/10138/program/30021/mypage/bookstartApplyList.do" ><span>책꾸러미 신청내역</span></a></li>
+												<li id="gnb6_1_5_2"><a href="/sdmlib/menu/10139/program/30022/mypage/bookstartPlayApplyList.do" ><span>책놀이 신청내역</span></a></li>
+												</ul>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb6_2">
+						<a href="/sdmlib/menu/10141/program/30039/mypage/loanStatusList.do" ><span>도서이용정보</span></a>
+						<ul class="MkTab">
+								<li id="gnb6_2_1">
+										<a href="/sdmlib/menu/10141/program/30039/mypage/loanStatusList.do" ><span>대출현황</span></a>
+										</li>
+								<li id="gnb6_2_2">
+										<a href="/sdmlib/menu/10142/program/30040/mypage/reservationStatusList.do" ><span>예약현황</span></a>
+										</li>
+								<li id="gnb6_2_3">
+										<a href="/sdmlib/menu/10143/program/30041/mypage/mutualLoanList.do" ><span>상호대차</span></a>
+										</li>
+								<li id="gnb6_2_4">
+										<a href="/sdmlib/menu/10144/program/30042/mypage/loanHistoryList.do" ><span>대출이력</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb6_3">
+						<a href="/sdmlib/menu/10146/program/30024/mypage/lectureApplyList.do" ><span>강좌/행사 신청조회</span></a>
+						<ul class="MkSub">
+								<li id="gnb6_3_1">
+										<a href="/sdmlib/menu/10146/program/30024/mypage/lectureApplyList.do" ><span>문화강좌</span></a>
+										</li>
+								<li id="gnb6_3_2">
+										<a href="/sdmlib/menu/10147/program/30025/mypage/eventApplyList.do" ><span>도서관행사</span></a>
+										</li>
+								<li id="gnb6_3_3">
+										<a href="/sdmlib/menu/10148/program/30026/mypage/readingClubApplyList.do" ><span>동아리행사</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb6_4">
+						<a href="/sdmlib/menu/10150/program/30028/mypage/volunteerApplyList.do" ><span>참여 신청조회</span></a>
+						<ul class="MkSub">
+								<li id="gnb6_4_1">
+										<a href="/sdmlib/menu/10150/program/30028/mypage/volunteerApplyList.do" ><span>자원봉사</span></a>
+										</li>
+								<li id="gnb6_4_2">
+										<a href="/sdmlib/menu/10151/program/30030/mypage/facilityApplyList.do" ><span>공간대관</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb6_5">
+						<a href="/sdmlib/menu/10153/bbs/20003/mypage/bbsPostList.do" ><span>나의게시글</span></a>
+						<ul class="MkSub">
+								<li id="gnb6_5_1">
+										<a href="/sdmlib/menu/10153/bbs/20003/mypage/bbsPostList.do" ><span>자유게시판</span></a>
+										</li>
+								</ul>
+						</li>
+				</ul>
+		</li>
+<li id="gnb7">
+		<a href="/sdmlib/menu/10156/program/30043/memberLogin.do" ><span>통합회원서비스</span></a>
+		<p class="gnbTit">통합회원서비스</p>
+		<ul>
+				<li id="gnb7_1">
+						<a href="/sdmlib/menu/10156/program/30043/memberLogin.do" ><span>로그인</span></a>
+						</li>
+				<li id="gnb7_2">
+						<a href="/sdmlib/menu/10157/program/30044/memberJoinIntro.do" ><span>회원가입</span></a>
+						</li>
+				<li id="gnb7_3">
+						<a href="/sdmlib/menu/10159/program/30045/memberFindId.do" ><span>아이디찾기</span></a>
+						<ul class="MkTab">
+								<li id="gnb7_3_1">
+										<a href="/sdmlib/menu/10159/program/30045/memberFindId.do" ><span>개인정보로 찾기</span></a>
+										</li>
+								<li id="gnb7_3_2">
+										<a href="/sdmlib/menu/10160/program/30046/memberFindIdCertify.do" ><span>본인인증으로 찾기</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb7_4">
+						<a href="/sdmlib/menu/10161/program/30047/memberFindPwd.do" ><span>비밀번호찾기</span></a>
+						</li>
+				</ul>
+		</li>
+<li id="gnb8">
+		<a href="/sdmlib/menu/10163/program/30048/memberModify.do" ><span>통합회원서비스</span></a>
+		<p class="gnbTit">통합회원서비스</p>
+		<ul>
+				<li id="gnb8_1">
+						<a href="/sdmlib/menu/10163/program/30048/memberModify.do" ><span>개인정보수정</span></a>
+						</li>
+				<li id="gnb8_2">
+						<a href="/sdmlib/menu/10164/program/30049/memberPwdModify.do" ><span>비밀번호변경</span></a>
+						</li>
+				<li id="gnb8_3">
+						<a href="/sdmlib/menu/10165/program/30050/memberLibraryOneAgree.do" ><span>책이음회원전환</span></a>
+						</li>
+				<li id="gnb8_4">
+						<a href="/sdmlib/menu/10166/program/30051/memberWithdraw.do" ><span>회원탈퇴</span></a>
+						</li>
+				</ul>
+		</li>
+<li id="gnb9">
+		<a href="/sdmlib/menu/10168/program/30052/siteMap.do" ><span>홈페이지이용안내</span></a>
+		<p class="gnbTit">홈페이지이용안내</p>
+		<ul>
+				<li id="gnb9_1">
+						<a href="/sdmlib/menu/10168/program/30052/siteMap.do" ><span>사이트맵</span></a>
+						</li>
+				<li id="gnb9_2">
+						<a href="/sdmlib/menu/10169/contents/40041/contents.do" ><span>이용약관</span></a>
+						</li>
+				<li id="gnb9_3">
+						<a href="https://www.sscmc.or.kr/page/intro/sub6_5_8_1.php"  target="_blank" title="새창열림"><span>개인정보처리방침</span></a>
+						</li>
+				<li id="gnb9_4">
+						<a href="/sdmlib/menu/10171/contents/40043/contents.do" ><span>이메일수집거부</span></a>
+						</li>
+				</ul>
+		</li>
+
+		</ul>
+		
+			
+				<script>
+					$("#gnb8").remove();
+				</script>
+			
+			
+		
+	</nav>
+	<div id="submenuArea"></div>
+	<div id="gnbblackBG"></div>
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+	$(document).ready(function(e) {
+		$("#topSearchKeyword").keypress(function (e){
+			if((e.keyCode || e.which) == 13){
+				fnTopSearch();
+				e.preventDefault();
+			}
+		});
+		$("#topSearchBtn").click(fnTopSearch);
+
+		$("#topSearchBestKeyword").load("/sdmlib/include/topSearchBestKeyword.do");
+	});
+
+	function fnTopSearch() {
+		var form = document.topSearchForm;
+		if(isEmpty(form.searchKeyword.value)){
+			alert("검색어를 입력하세요.");
+			form.searchKeyword.focus();
+			return false;
+		}
+		form.action="/sdmlib/program/searchResultList.do";
+		form.submit();
+	}
+
+	function fnTopSearchBestKeyword(){
+		$("#topSearchBestKeyword").load("/sdmlib/include/topSearchBestKeyword.do");
+	}
+
+	function fnTopSearchBest(keyword){
+		var form = document.topSearchForm;
+		form.searchKeyword.value = keyword;
+		fnTopSearch();
+		e.preventDefault();
+	}
+</script>
+<form name="topSearchForm" id="topSearchForm" method="post">
+	<input type="hidden" name="searchType" value="SIMPLE">
+	<input type="hidden" name="searchManageCode" value="ALL" />
+	
+	<fieldset>
+		<legend>통합자료 검색영역</legend>
+		<div id="searchBox" class="searchBoxWrap">
+			<div class="searchBoxInner">
+				<span class="schTit mobileHide"><strong>자료검색</strong></span>
+				<div class="searchBox" tabindex="0">
+					<select id="topSearchType" name="topSearchType" title="검색유형 선택">
+						<option selected="selected">서명</option>
+						<option>ISBN</option>
+					</select>
+					<div class="keywordInput">
+						<label for="topSearchKeyword" class="blind">검색어 입력</label>
+						<input type="text" title="검색어 입력" id="topSearchKeyword" name="searchKeyword" autocomplete="off">
+						<a href="#search" id="topSearchBtn" class="btnSearch"><span class="blind">검색</span></a>
+					</div>
+				</div>
+				<div id="topSearchBestKeyword"></div>
+				<a href="#searchTopClose" id="searchTopClose"><span class="blind">검색창닫기</span></a>
+			</div>
+		</div>
+	</fieldset>
+</form>
+
+
+</header>
+	<div id="container" class="sub">
+		
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="navWrap mobileHide">
+	<div class="navGroup">
+		<div id="lnb" class="navArea clearfix"></div>
+		<!-- SNS 공유하기 -->
+		<div class="snsFarm">
+			<ul class="snsBtnArea clearfix">
+				<li>
+					<a href="#snsGroup" id="sns" title="SNS 공유하기" class="snsShare"><span class="blind">SNS 공유하기</span></a>
+					<div id="snsGroup" class="snsList clearfix">
+						<a href="#sns1" id="snsShortUrl" title="단축URL 복사하기" onclick="fnShareUrl('copy');" class="snsUrl"><span class="blind">단축URL</span></a>
+						<a href="#sns2" id="sns2" title="QR코드 레이어팝업 열림" class="snsQr" data-tooltip="chartSns" onclick="fnShareUrl('qrcode');"><span class="blind">QR코드</span></a>
+						<a href="#sns4" id="sns4" onclick="javascript:fnShareTwitter('https://lib.sdm.or.kr/sdmlib/menu/10091/program/30025/eventList.do'); return false;" title="트위터에 공유하기 새창열림" class="snsTwitter"><span class="blind">트위터</span></a>
+						<a href="#sns5" id="sns5" onclick="javascript:fnShareFaceBook('https://lib.sdm.or.kr/sdmlib/menu/10091/program/30025/eventList.do'); return false;" title="페이스북에 공유하기 새창열림" class="snsFacebook"><span class="blind">페이스북</span></a>
+					</div>
+				</li>
+				<li class="mobileHide"><a href="#print" id="pprint" onclick="javascript:fnPrintPopup('sdmlib'); return false;" title="새창에서 열림" class="snsPrint"><span class="blind">현재화면 프린트</span></a></li>
+			</ul>
+		</div>
+		<!-- //SNS 공유하기 -->
+	</div>
+</div>
+
+<!-- 레이어팝업 -->
+<div class="chartSns" tabindex="0" data-tooltip-con="chartSns" data-focus="chartSns" data-focus-prev="chartSns-close">
+	<div class="inner">
+		<p class="title">QR코드</p>
+		<div class="qrimg" id="qrcodeImg"></div>
+		<div class="conTxt">
+			<p><strong>QR코드 이미지 저장</strong></p>
+			QR코드 &gt; 우측 클릭 &gt; 저장 &gt; 확장자 변경(png, jpg) 후 저장
+		</div>
+		<a href="#close" class="tooltip-close chart-close" data-focus="chartSns-close" data-focus-next="chartSns"><span class="blind">닫기</span></a>
+	</div>
+</div>
+<!-- //레이어팝업 -->
+<script src="/include/js/clipboard.min.js"></script>
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+<script src="/include/js/jquery-qrcode-0.18.0.min.js"></script>
+<script>
+	function fnShareUrl(site){
+		const shareUrl = "https://lib.sdm.or.kr/sdmlib/menu/10091/program/30025/eventList.do";
+		$("#qrcodeImg").append("<span class='blind'>QR코드 URL경로: "+shareUrl+"</span>");
+		if (site == 'copy'){
+			$("#snsShortUrl").attr('data-clipboard-text', shareUrl);
+			new ClipboardJS('#snsShortUrl');
+			alert('주소가 복사되었습니다.');
+			setTimeout(function(){
+				$("#snsShortUrl").focus();
+			});
+			return;
+		}else if (site == 'qrcode'){
+			$("canvas").remove();
+			var qrOptions = {
+				render: 'canvas',
+				minVersion: 1,
+				maxVersion: 40,
+				size: 120,
+				text: shareUrl
+			}
+			$("#qrcodeImg").qrcode(qrOptions);
+			$(".chartSns").css("display", "flex").focus();
+			return false;
+		}
+	}
+
+</script>
+
+
+		<div id="contentGroup">
+			
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="naviandtitle">
+	<h3>도서관행사신청</h3>
+	<a href="#snsGroup" id="snsSub" title="SNS 공유하기" class="snsShareSub"><span class="blind">SNS 공유하기</span></a>
+</div>
+
+			<div id="contents" class="contentArea">
+				
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="tabNav">
+	<!-- <div class="virtSelect"><a href="#script">탭메뉴</a></div> -->
+	<div class="tabNavInner">
+		<ul class="tnb clearfix">
+			<li></li>
+		</ul>
+	</div>
+</div>
+<script>
+
+
+
+
+</script>
+				<!--Real Contents Start-->
+				<div class="summaryDesc">
+					<div class="innerBox">
+						<div class="img icoEvent"></div>
+						<div class="desc">
+							<p>서대문구립도서관에서는 도서관 주간, 독서의 달, 한 도서관 한 책 읽기, 독서교실을 중심으로 다양한 도서관행사를 운영하여 이용자 여러분과 함께하고 있습니다. 많은 참여 바랍니다.</p>
+						</div>
+					</div>
+				</div>
+				<!-- 동아리행사 검색 -->
+				<form name="searchForm" id="searchForm" method="get">
+					<fieldset>
+						<legend class="blind">게시물 검색 영역</legend>
+						<div class="pageSearch">
+							<!-- 모바일 .fxWid1 1개 .fxWid2 2개 .fxWid1 3개 .fxWidfull 100% -->
+							<div class="fxcellBox">
+								<select id="searchOnlineStatusCd" name="searchOnlineStatusCd" title="접수상태 선택" class="fxcell fxWid2" style="width:240px;">
+									<option value="">상태</option>
+									<option value="ready" >접수예정</option>
+									<option value="apply" >접수중</option>
+									<option value="finish" >접수마감</option>
+									<option value="wait" >대기자접수</option>
+									<option value="end" >종료</option>
+									<option value="online" >온라인마감</option>
+								</select>
+								<select name="manageCd" id="manageCd" title="도서관 선택" class="fxcell fxWid2" style="width:240px;">
+									<option value="ALL">전체도서관</option>
+									
+										<option value="MA" >이진아</option>
+									
+										<option value="MB" >새롬</option>
+									
+										<option value="MC" >도담</option>
+									
+										<option value="MG" >해담는</option>
+									
+									<option value="QQ" >작은</option>
+								</select>
+								<div class="fxMerge">
+									<select name="searchCondition" id="searchCondition" title="검색방법 선택" class="fxcell">
+										<option value="title" >행사명</option>
+										<option value="contents" >행사내용</option>
+									</select>
+									<input type="text" title="검색어 입력" name="searchKeyword" id="searchKeyword" value=""  class="fxauto">
+									<a href="#btn" id="searchBtn" class="btnSearch"><span class="blind">검색</span></a>
+								</div>
+							</div>
+						</div>
+					</fieldset>
+				</form>
+				<!-- //동아리행사 검색 -->
+
+				<!-- 동아리행사 목록 -->
+				<div class="articleWrap">
+					
+						
+							
+								<div class="article-list">
+									<div class="numBox">939</div>
+									<div class="infoBox">
+										<div class="title">
+											
+											
+											
+												
+													
+												
+												
+												
+											
+											<span class="lib MC">도담</span>
+											<a href="#none" onclick="fnDetail('199820');">[도담 개관행사] 몰입독서의 날 &#039;도서관 쉬는 날, 책 읽으러 올 사람?!&#039;</a>
+										</div>
+										<div class="info">
+											<span>대상 : 성인 10명</span>
+											<span>행사기간 :
+											
+											2026.12.18(Fri)
+											~
+											
+											2026.12.18(Fri)
+											</span>
+											<span>11:00~17:00</span>
+											<span>수강료 :
+												
+													
+														무료
+													
+													
+												
+											</span>
+											<span>모집기간 :
+											
+											2026.11.30(Mon)
+											~
+											
+											2026.12.14(Mon)
+											</span>
+										</div>
+									</div>
+									<div class="stateBox">
+										<span>온라인: 5/10 (대기: 0/10)</span><br><span>오프라인: 0/0 (대기: 0/0)</span>
+									</div>
+									<div class="statusBox">
+										<span class="status sapply">
+											
+												
+												
+												
+												
+												접수중
+												
+											
+										</span>
+									</div>
+								</div>
+							
+								<div class="article-list">
+									<div class="numBox">938</div>
+									<div class="infoBox">
+										<div class="title">
+											
+											
+											
+												
+													
+												
+												
+												
+											
+											<span class="lib MB">새롬</span>
+											<a href="#none" onclick="fnDetail('199819');">남가좌새롬어린이도서관 크리스마스 센터피스 만들기 &lt;메리 미리 크리스마스&gt;</a>
+										</div>
+										<div class="info">
+											<span>대상 : 초등 1~2학년 12명</span>
+											<span>행사기간 :
+											
+											2026.12.06(Sun)
+											~
+											
+											2026.12.06(Sun)
+											</span>
+											<span>14:00~16:00</span>
+											<span>수강료 :
+												
+													
+														무료
+													
+													
+												
+											</span>
+											<span>모집기간 :
+											
+											2026.11.27(Fri)
+											~
+											
+											2026.12.04(Fri)
+											</span>
+										</div>
+									</div>
+									<div class="stateBox">
+										<span>온라인: 12/12 (대기: 4/5)</span><br><span>오프라인: 0/0 (대기: 0/0)</span>
+									</div>
+									<div class="statusBox">
+										<span class="status sfinish">
+											
+												
+												
+												
+												접수마감
+												
+												
+											
+										</span>
+									</div>
+								</div>
+							
+								<div class="article-list">
+									<div class="numBox">937</div>
+									<div class="infoBox">
+										<div class="title">
+											
+											
+											
+												
+													
+												
+												
+												
+											
+											<span class="lib MA">이진아</span>
+											<a href="#none" onclick="fnDetail('199699');">[12/04(금) 오후 7시 신청] 2026년 동화버스 붕붕이 특별 공연(낭독극) 운영</a>
+										</div>
+										<div class="info">
+											<span>대상 : 주민 누구나</span>
+											<span>행사기간 :
+											
+											2026.12.04(Fri)
+											~
+											
+											2026.12.04(Fri)
+											</span>
+											<span>19:00~20:00</span>
+											<span>수강료 :
+												
+													
+														무료
+													
+													
+												
+											</span>
+											<span>모집기간 :
+											
+											2026.11.18(Wed)
+											~
+											
+											2026.12.04(Fri)
+											</span>
+										</div>
+									</div>
+									<div class="stateBox">
+										<span>온라인: 22/60 (대기: 0/0)</span><br><span>오프라인: 0/0 (대기: 0/0)</span>
+									</div>
+									<div class="statusBox">
+										<span class="status send">
+											
+												
+												종료
+												
+												
+												
+												
+											
+										</span>
+									</div>
+								</div>
+							
+								<div class="article-list">
+									<div class="numBox">936</div>
+									<div class="infoBox">
+										<div class="title">
+											
+											
+											
+												
+													
+												
+												
+												
+											
+											<span class="lib MA">이진아</span>
+											<a href="#none" onclick="fnDetail('199696');">[12/4(금) 오후 4시 신청] 2026년 동화버스 붕붕이 특별 공연(낭독극) 운영</a>
+										</div>
+										<div class="info">
+											<span>대상 : 주민 누구나</span>
+											<span>행사기간 :
+											
+											2026.12.04(Fri)
+											~
+											
+											2026.12.04(Fri)
+											</span>
+											<span>16:00~17:00</span>
+											<span>수강료 :
+												
+													
+														무료
+													
+													
+												
+											</span>
+											<span>모집기간 :
+											
+											2026.11.18(Wed)
+											~
+											
+											2026.12.04(Fri)
+											</span>
+										</div>
+									</div>
+									<div class="stateBox">
+										<span>온라인: 20/60 (대기: 0/0)</span><br><span>오프라인: 0/0 (대기: 0/0)</span>
+									</div>
+									<div class="statusBox">
+										<span class="status send">
+											
+												
+												종료
+												
+												
+												
+												
+											
+										</span>
+									</div>
+								</div>
+							
+								<div class="article-list">
+									<div class="numBox">935</div>
+									<div class="infoBox">
+										<div class="title">
+											
+											
+											
+												
+													
+												
+												
+												
+											
+											<span class="lib MG">해담는</span>
+											<a href="#none" onclick="fnDetail('199689');">[해담는도서관 연말 프로그램] 손 끝으로 뜨는 겨울 (성인)</a>
+										</div>
+										<div class="info">
+											<span>대상 : 성인 12명</span>
+											<span>행사기간 :
+											
+											2026.12.13(Sun)
+											~
+											
+											2026.12.13(Sun)
+											</span>
+											<span>14:00~16:00</span>
+											<span>수강료 :
+												
+													
+														무료
+													
+													
+												
+											</span>
+											<span>모집기간 :
+											
+											2026.11.23(Mon)
+											~
+											
+											2026.12.07(Mon)
+											</span>
+										</div>
+									</div>
+									<div class="stateBox">
+										<span>온라인: 11/12 (대기: 4/4)</span><br><span>오프라인: 0/0 (대기: 0/0)</span>
+									</div>
+									<div class="statusBox">
+										<span class="status sfinish">
+											
+												
+												
+												
+												접수마감
+												
+												
+											
+										</span>
+									</div>
+								</div>
+							
+								<div class="article-list">
+									<div class="numBox">934</div>
+									<div class="infoBox">
+										<div class="title">
+											
+											
+											
+												
+													
+												
+												
+												
+											
+											<span class="lib MG">해담는</span>
+											<a href="#none" onclick="fnDetail('199687');">[해담는도서관 연말 프로그램] 손 끝으로 뜨는 겨울 (초등 3~6학년)</a>
+										</div>
+										<div class="info">
+											<span>대상 : 초등 3~6학년 12명</span>
+											<span>행사기간 :
+											
+											2026.12.12(Sat)
+											~
+											
+											2026.12.12(Sat)
+											</span>
+											<span>14:00~16:00</span>
+											<span>수강료 :
+												
+													
+														무료
+													
+													
+												
+											</span>
+											<span>모집기간 :
+											
+											2026.11.23(Mon)
+											~
+											
+											2026.12.07(Mon)
+											</span>
+										</div>
+									</div>
+									<div class="stateBox">
+										<span>온라인: 10/12 (대기: 4/4)</span><br><span>오프라인: 0/0 (대기: 0/0)</span>
+									</div>
+									<div class="statusBox">
+										<span class="status sfinish">
+											
+												
+												
+												
+												접수마감
+												
+												
+											
+										</span>
+									</div>
+								</div>
+							
+								<div class="article-list">
+									<div class="numBox">933</div>
+									<div class="infoBox">
+										<div class="title">
+											
+											
+											
+												
+													
+												
+												
+												
+											
+											<span class="lib MC">도담</span>
+											<a href="#none" onclick="fnDetail('199467');">[도담_개관행사] 크리스마스 플라워백 만들기</a>
+										</div>
+										<div class="info">
+											<span>대상 : 성인 12명</span>
+											<span>행사기간 :
+											
+											2026.12.05(Sat)
+											~
+											
+											2026.12.05(Sat)
+											</span>
+											<span>14:00~16:00</span>
+											<span>수강료 :
+												
+													
+														무료
+													
+													
+												
+											</span>
+											<span>모집기간 :
+											
+											2026.11.10(Tue)
+											~
+											
+											2026.11.30(Mon)
+											</span>
+										</div>
+									</div>
+									<div class="stateBox">
+										<span>온라인: 12/12 (대기: 1/5)</span><br><span>오프라인: 0/0 (대기: 0/0)</span>
+									</div>
+									<div class="statusBox">
+										<span class="status send">
+											
+												
+												종료
+												
+												
+												
+												
+											
+										</span>
+									</div>
+								</div>
+							
+								<div class="article-list">
+									<div class="numBox">932</div>
+									<div class="infoBox">
+										<div class="title">
+											
+											
+											
+												
+													
+												
+												
+												
+											
+											<span class="lib MC">도담</span>
+											<a href="#none" onclick="fnDetail('199464');">[도담_개관행사] 주민과 함께하는 &#039;송년음악회&#039;</a>
+										</div>
+										<div class="info">
+											<span>대상 : 도서관 이용자 20명</span>
+											<span>행사기간 :
+											
+											2026.12.13(Sun)
+											~
+											
+											2026.12.13(Sun)
+											</span>
+											<span>14:00~15:00</span>
+											<span>수강료 :
+												
+													
+														무료
+													
+													
+												
+											</span>
+											<span>모집기간 :
+											
+											2026.11.10(Tue)
+											~
+											
+											2026.12.04(Fri)
+											</span>
+										</div>
+									</div>
+									<div class="stateBox">
+										<span>온라인: 18/20 (대기: 10/10)</span><br><span>오프라인: 0/0 (대기: 0/0)</span>
+									</div>
+									<div class="statusBox">
+										<span class="status sfinish">
+											
+												
+												
+												
+												접수마감
+												
+												
+											
+										</span>
+									</div>
+								</div>
+							
+								<div class="article-list">
+									<div class="numBox">931</div>
+									<div class="infoBox">
+										<div class="title">
+											
+											
+											
+												
+													
+												
+												
+												
+											
+											<span class="lib MA">이진아</span>
+											<a href="#none" onclick="fnDetail('199054');">서대문구립도서관 × 한국외대 특교원 협업 인문·어학 특강 &lt;책장을 넘어 특별한 여행&gt;</a>
+										</div>
+										<div class="info">
+											<span>대상 : 청소년, 대학생, 성인 50명</span>
+											<span>행사기간 :
+											
+											2026.11.04(Wed)
+											~
+											
+											2026.11.25(Wed)
+											</span>
+											<span>10:00~12:00</span>
+											<span>수강료 :
+												
+													
+														무료
+													
+													
+												
+											</span>
+											<span>모집기간 :
+											
+											2026.10.20(Tue)
+											~
+											
+											2026.11.03(Tue)
+											</span>
+										</div>
+									</div>
+									<div class="stateBox">
+										<span>온라인: 44/50 (대기: 0/20)</span><br><span>오프라인: 0/0 (대기: 0/0)</span>
+									</div>
+									<div class="statusBox">
+										<span class="status send">
+											
+												
+												종료
+												
+												
+												
+												
+											
+										</span>
+									</div>
+								</div>
+							
+								<div class="article-list">
+									<div class="numBox">930</div>
+									<div class="infoBox">
+										<div class="title">
+											
+											
+											
+												
+													
+												
+												
+												
+											
+											<span class="lib MA">이진아</span>
+											<a href="#none" onclick="fnDetail('199050');">그림책 READ·TALK·PLAY: 읽고, 질문하고, 놀이하는 그림책의 시간</a>
+										</div>
+										<div class="info">
+											<span>대상 : 양육자 및 그림책 교육에 관심있는 성인 15명</span>
+											<span>행사기간 :
+											
+											2026.11.06(Fri)
+											~
+											
+											2026.11.27(Fri)
+											</span>
+											<span>10:00~12:00</span>
+											<span>수강료 :
+												
+													
+														무료
+													
+													
+												
+											</span>
+											<span>모집기간 :
+											
+											2026.10.19(Mon)
+											~
+											
+											2026.11.03(Tue)
+											</span>
+										</div>
+									</div>
+									<div class="stateBox">
+										<span>온라인: 14/15 (대기: 5/5)</span><br><span>오프라인: 0/0 (대기: 0/0)</span>
+									</div>
+									<div class="statusBox">
+										<span class="status send">
+											
+												
+												종료
+												
+												
+												
+												
+											
+										</span>
+									</div>
+								</div>
+							
+						
+						
+					
+				</div>
+				<!-- //동아리행사 목록 -->
+
+				<!-- 페이징 -->
+				<div class="pagingWrap">
+					
+						<p class="paging">
+							<a href="javascript:fnList(1);" class="btn-paging first"><span class="blind">맨 첫 페이지로 가기</span></a>
+<a href="javascript:fnList(1);" class="btn-paging prev"><span class="blind">이전 10개 보기</span></a>
+<span class="current">1</span>
+<a href="javascript:fnList(2);">2</a>
+<a href="javascript:fnList(3);">3</a>
+<a href="javascript:fnList(4);">4</a>
+<a href="javascript:fnList(5);">5</a>
+<a href="javascript:fnList(6);">6</a>
+<a href="javascript:fnList(7);">7</a>
+<a href="javascript:fnList(8);">8</a>
+<a href="javascript:fnList(9);">9</a>
+<a href="javascript:fnList(10);">10</a>
+<a href="javascript:fnList(11);" class="btn-paging next"><span class="blind">다음 10개 보기</span></a>
+<a href="javascript:fnList(94);" class="btn-paging last"><span class="blind">맨 마지막 페이지로 가기</span></a>
+
+
+						</p>
+					
+				</div>
+				<!-- //페이징 -->
+				<!-- End Of the Real Contents-->
+			</div>
+		</div>
+	</div>
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 담당자 -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- //담당자 -->
+
+<!-- footer -->
+<footer id="footer">
+	<div class="fnbWrap">
+		<div class="footerInner clearfix">
+			<ul class="fnb clearfix">
+				<li><a href="/sdmlib/menu/10169/contents/40041/contents.do">이용약관</a></li>
+				<li><a href="https://www.sscmc.or.kr/page/intro/sub6_5_8_1.php" title="새창열림" target="_blank" rel="noopener noreferrer"><span>개인정보처리방침</span></a></li>
+				<li><a href="/sdmlib/menu/10171/contents/40043/contents.do">이메일무단수집거부</a></li>
+			</ul>
+			<div class="familySite mobileHide">
+				<a href="#open">관련사이트</a>
+				<ul>
+					<li><a href="https://www.sscmc.or.kr/" title="새창열림" target="_blank" rel="noopener noreferrer">서대문구도시관리공단 </a></li>
+					<li><a href="https://www.sdm.go.kr/index.do" title="새창열림" target="_blank" rel="noopener noreferrer">서대문구청</a></li>
+					<li><a href="https://www.nl.go.kr/" title="새창열림" target="_blank" rel="noopener noreferrer">국립중앙도서관 </a></li>
+					<li><a href="https://www.nanet.go.kr/main.do" title="새창열림" target="_blank" rel="noopener noreferrer">국회도서관 </a></li>
+					<li><a href="https://lib.seoul.go.kr/" title="새창열림" target="_blank" rel="noopener noreferrer">서울도서관 </a></li>
+					<li><a href="https://books.nl.go.kr/" title="새창열림" target="_blank" rel="noopener noreferrer">공공도서관지원서비스 </a></li>
+					<li><a href="https://cn.nld.go.kr/index.do" title="새창열림" target="_blank" rel="noopener noreferrer">책나래</a></li>
+				</ul>
+			</div>
+		</div>
+	</div>
+	<div class="faddWrap">
+		<div class="footerInner clearfix">
+			<div class="fAdd">
+				<cite>Copyright (C) 2022 by 서대문구립도서관. <br class="webHide">All right reserved.</cite>
+			</div>
+		</div>
+	</div>
+
+	<div>
+		<p id="post-result"></p>
+	</div>
+</footer>
+<a href="#body" id="btnTopScroll" title="상단으로 이동"><p><span>TOP</span></p></a>
+<!-- //footer -->
+<input type="hidden" name="pbInitNo1" id="pbInitNo1" value="" />
+<input type="hidden" name="pbInitNo2" id="pbInitNo2" value="" />
+<input type="hidden" name="pbInitNo3" id="pbInitNo3" value="" />
+<input type="hidden" name="pbInitNo4" id="pbInitNo4" value="" />
+<input type="hidden" name="pbInitNo5" id="pbInitNo5" value="" />
+<iframe name="hiddenFrame" id="hiddenFrame" title="빈프레임" style="display:none;"></iframe>
+<script>
+	// 관련사이트 바로가기
+	$(function(){
+		$(".familySite > a").on("click", function(){
+			var $dropdownNav = $(this).siblings("ul");
+			if($dropdownNav.css("display") == "none"){
+				$(".dropdown > ul").hide();
+				$dropdownNav.slideDown();
+			}else{
+				$dropdownNav.slideUp();
+			}
+			return false;
+		});
+	});
+</script>
+<script>
+(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+ga('create', 'UA-96845699-1', 'auto');
+ga('send', 'pageview');
+</script>
+<script>
+(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+ga('create', 'UA-59148253-1', 'auto');
+ga('send', 'pageview');
+</script>
+</div>
+<!-- //wrap -->
+</body>
+</html>

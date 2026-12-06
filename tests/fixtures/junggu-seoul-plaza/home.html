@@ -1,0 +1,804 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+	<title>서울광장 |  서울특별시</title>
+	<meta name="description" content="서울광장 소개, 사용신고 안내, 행사일정, 광장소식, 광장토크 정보 제공">
+	<meta property="og:type" content="website">
+	<meta property="og:title" content="서울광장">
+	<meta property="og:description" content="서울광장 소개, 사용신고 안내, 행사일정, 광장소식, 광장토크 정보 제공">
+	<meta property="og:image" content="https://plaza.seoul.go.kr/wp-content/themes/seoul_slogan_2026.jpg">
+	<meta property="og:url" content="https://plaza.seoul.go.kr">
+	<link rel="canonical" href="https://plaza.seoul.go.kr">
+	
+	<link rel="stylesheet" type="text/css" media="all" href="/wp-content/themes/seoul_B/css/base.css" />
+	<link rel="stylesheet" type="text/css" media="all" href="/wp-content/themes/seoul_plaza/css/jquery.custom-scrollbar.css" />
+	<link rel="stylesheet" type="text/css" media="all" href="/wp-content/themes/seoul_plaza/css/main.css?ver2026050811" />
+	<script src="/wp-content/themes/seoul_plaza/js/jquery.min.js?ver=1.7.2"></script> <!-- 로컬 작업용 CDN 서버 구동시 삭제 -->
+	<script src="/wp-content/themes/seoul_plaza/js/jquery.slides.js"></script>
+	<script src="/wp-content/themes/seoul_plaza/js/jquery.custom-scrollbar.js"></script>
+	<script src="/wp-content/themes/seoul_plaza/js/common.js?ver=2121092311"></script>
+	
+	<script>
+		jQuery(document).ready(function(){
+			$('#global-header .current_site a').bind('focus click', function(){
+				$('.foreign_site').show();
+				return false;
+			});
+			$('.foreign_site ul li.kor a').click(function(){
+				$('.foreign_site').hide();
+				return false;
+			});
+		});
+		
+		/*function googleTranslateElementInit() {
+			new google.translate.TranslateElement({pageLanguage: 'ko', includedLanguages: 'af,ar,az,be,bg,bn,ca,cs,cy,da,de,el,en,eo,es,et,eu,fa,fi,fr,ga,gl,gu,hi,hr,ht,hu,hy,id,is,it,iw,ja,ka,kn,la,lo,lt,lv,mk,ms,mt,nl,no,pl,pt,ro,ru,sk,sl,sq,sr,sv,sw,ta,te,th,tl,tr,uk,ur,vi,yi,zh-CN,zh-TW', layout: google.translate.TranslateElement.InlineLayout.SIMPLE, gaTrack: true, gaId: 'UA-38971359-1'}, 'google_translate_element');
+		}*/
+	</script>
+	<!-- <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script> -->
+	<script>
+	/* <![CDATA[ */
+		jQuery(document).ready(function(){
+			//광장스케치 슬라이드
+			$("#slides-sketch").slides({
+				width : 343, height : 248, navigation : false, pagination : false,
+				navigateEnd : function(current){$('#sketch .ctl-paging .numb strong').text(current);}
+			});
+			$('#sketch .ctl-paging .slidetotal').text($("#slides-sketch").slides("status","total"));
+			
+			//시민포토게시판 슬라이드
+			$("#slides-photo").slides({
+				width : 344, height : 248, navigation : false, pagination : false,
+				navigateEnd : function(current){$('#photo .ctl-paging .numb strong').text(current);}
+			});
+			$('#photo .ctl-paging .slidetotal').text($("#slides-photo").slides("status","total"));
+			
+			//알림 슬라이드
+			$("#slides-banner").slides({
+				width : 343, height : 248, navigation : false, pagination : false,
+				navigateEnd : function(current){$('#notice .ctl-paging .numb strong').text(current);}
+			});
+			$('#notice .ctl-paging .slidetotal').text($("#slides-banner").slides("status","total"));
+			
+			$('.ctl-paging .prev').click(function(){
+				var sliderId = '#' + $(this).parent().prev().attr('id');
+				if($(sliderId).slides("status","total") > 1){
+					$(sliderId).slides("previous");
+				}
+			});
+			
+			$('.ctl-paging .next').click(function(){
+				var sliderId = '#' + $(this).parent().prev().attr('id');
+				if($(sliderId).slides("status","total") > 1){
+					$(sliderId).slides("next");
+				}
+			});
+
+			//레이어타이머
+			 function getCookie(Name) {
+			        var search = Name + "="
+			        if (document.cookie.length > 0) { // 쿠키가 설정되어 있다면
+			                offset = document.cookie.indexOf(search)
+			                if (offset != -1) { // 쿠키가 존재하면
+			                        offset += search.length
+			                        // set index of beginning of value
+			                        end = document.cookie.indexOf(";", offset)
+			                        // 쿠키 값의 마지막 위치 인덱스 번호 설정
+			                        if (end == -1)
+			                                end = document.cookie.length
+			                        return unescape(document.cookie.substring(offset, end));
+			                } else { return ""; }
+			        } else { return ""; }
+			}
+
+			function isEventPeriod(start,end) {
+				var dtNow = new Date();
+				var s1 = start.substring(0,4);
+				var s2 = start.substring(4,6);
+				var s3 = start.substring(6,8);
+				var s4 = start.substring(8,10);
+				var s5 = start.substring(10,12);
+				var i_s1 = parseInt(s1,10);
+				var i_s2 = parseInt(s2,10)-1;
+				var i_s3 = parseInt(s3,10);
+				var i_s4 = parseInt(s4,10);
+				var i_s5 = parseInt(s5,10);
+				var e1 = end.substring(0,4);
+				var e2 = end.substring(4,6);
+				var e3 = end.substring(6,8);
+				var e4 = end.substring(8,10);
+				var e5 = end.substring(10,12);
+				var i_e1 = parseInt(e1,10);
+				var i_e2 = parseInt(e2,10)-1;
+				var i_e3 = parseInt(e3,10);
+				var i_e4 = parseInt(e4,10);
+				var i_e5 = parseInt(e5,10);
+				var dtStart  = new Date(i_s1,i_s2,i_s3,i_s4,i_s5);  // Month : 0~11... !!!!!!!
+				var dtEnd  = new Date(i_e1,i_e2,i_e3,i_e4,i_e5);  // Month : 0~11... !!!!!!!
+
+				if ( dtNow < dtStart ){return 1;}
+				else if ( dtStart <= dtNow && dtNow <= dtEnd){return 2;}
+				else { return 3;}
+			}
+			function pop_0312(){
+				document.getElementById('pop_0312').style.display='block';
+			}
+
+
+			var chek_time_layor = isEventPeriod('201403260900','201404272359');
+			if (chek_time_layor==2){
+				if ( getCookie( "pop_0312" ) != "1" ) {
+					pop_0312();
+				}
+			}
+			//레이어 타이머 끝
+
+		});
+	/* ]]> */
+	</script>
+<meta name='robots' content='max-image-preview:large' />
+<style id="wp-img-auto-sizes-contain-inline-css">
+img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
+/*# sourceURL=wp-img-auto-sizes-contain-inline-css */
+</style>
+<style id="classic-theme-styles-inline-css">
+/*! This file is auto-generated */
+.wp-block-button__link{color:#fff;background-color:#32373c;border-radius:9999px;box-shadow:none;text-decoration:none;padding:calc(.667em + 2px) calc(1.333em + 2px);font-size:1.125em}.wp-block-file__button{background:#32373c;color:#fff;text-decoration:none}
+/*# sourceURL=/wp-includes/css/classic-themes.min.css */
+</style>
+
+
+<link rel='stylesheet' id='common-jquery-ui-css' href='https://plaza.seoul.go.kr/wp-content/plugins/seoul-common/css/smoothness/jquery-ui-1.8.12.custom.css?ver=7.1.4' media='all' >
+<link rel='stylesheet' id='board-user-css' href='https://plaza.seoul.go.kr/wp-content/plugins/seoul-board/css/user.css?ver1&#038;ver=7.1.4' media='all' >
+<link rel='stylesheet' id='content-manager-user-style-css' href='https://plaza.seoul.go.kr/wp-content/plugins/seoul-content-manager/css/user.css?ver=7.1.4' media='all' >
+<link rel='stylesheet' id='current-location-css' href='https://plaza.seoul.go.kr/wp-content/plugins/seoul-current-location/css/current-location-user.css?ver=7.1.4' media='all' >
+<script id="jquery-core-js" src="https://plaza.seoul.go.kr/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="https://plaza.seoul.go.kr/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.4.1"></script>
+<script id="board_user_tabs_script-js" src="https://plaza.seoul.go.kr/wp-content/plugins/seoul-board/js/jquery.boardTab.js?ver=7.1.4"></script>
+<script id="board_user_script-js" src="https://plaza.seoul.go.kr/wp-content/plugins/seoul-board/js/board-user.js?ver=7.1.4"></script>
+<script id="seoul-common-js" src="https://plaza.seoul.go.kr/wp-content/plugins/seoul-common/js/seoul-common.js?ver=20180209"></script>
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://plaza.seoul.go.kr/xmlrpc.php?rsd" />
+			<script>
+	/*function googleTranslateElementInit() {
+		new google.translate.TranslateElement({pageLanguage: 'ko', includedLanguages: 'af,ar,az,be,bg,bn,ca,cs,cy,da,de,el,en,eo,es,et,eu,fa,fi,fr,ga,gl,gu,hi,hr,ht,hu,hy,id,is,it,iw,ja,ka,kn,la,lo,lt,lv,mk,ms,mt,nl,no,pl,pt,ro,ru,sk,sl,sq,sr,sv,sw,ta,te,th,tl,tr,uk,ur,vi,yi,zh-CN,zh-TW', layout: google.translate.TranslateElement.InlineLayout.SIMPLE, gaTrack: true, gaId: 'UA-38971359-1'}, 'google_translate_element');
+	}*/
+	</script>
+	</head>
+<body>
+<input type="hidden" name="current_time" value="December 06, 2026 20:25:39" data-time="current_time">
+<!-- 상단알림글: START -->
+<!--
+<div id="div_hotissue_anne" class="div_emergency">
+	<section class="emergency_box">
+		<h2>서울광장 누리집(홈페이지) 시스템 작업 안내</h2>
+		<p class="emer_cnts">서울광장 누리집의 안정적 운영을 위한 시스템 작업으로 인해 서비스가 원활하지 않을 수 있습니다.<br>이용에 불편을 드려 죄송합니다.</p>
+		<p class="emer_date">※ 작업일시 : 2024. 12. 12.(목) 16:00 ~ 21:00</p>
+		<div class="emer_close">
+			<span class="custom-input">
+				<input type="checkbox" id="popTodayNone" name="popTodayNone">
+				<label for="popTodayNone">오늘 하루 보지 않기</label>
+			</span>
+			<button id="btn_habanner_close" class="btn_close"><span class="invisible">닫기</span></button>
+		</div>
+	</section>
+</div>
+
+<script>
+	function getCookie2(cname) {
+		var name = cname + "=";
+		var ca = document.cookie.split(';');
+		for(var i=0; i<ca.length; i++) {
+				var c = ca[i];
+				while (c.charAt(0)==' ') c = c.substring(1);
+				if (c.indexOf(name) != -1) return c.substring(name.length,c.length);
+		}
+		return "";
+	}
+	function setCookie2(cname, cvalue, exdays) {
+		var d = new Date();
+		d.setTime(d.getTime() + (exdays*24*60*60*1000));
+		var expires = "expires="+d.toUTCString();
+		document.cookie = cname + "=" + cvalue + "; " + expires + ";path=/";
+	}
+
+	function popClose(){
+		if(jQuery("input[name='popTodayNone']").is(":checked") ==true){
+			setCookie2("plaza20241212","Y",1);
+		}
+		jQuery('.div_emergency').hide();
+	}
+
+
+	jQuery(document).ready(function(){
+
+		cookiedata = document.cookie;
+		if(cookiedata.indexOf("plaza20241212=Y")<0){
+			jQuery('.div_emergency').show();
+		}else{
+			jQuery('.div_emergency').hide();
+		}
+
+		jQuery('#btn_habanner_close').on('click', function() {
+			popClose();
+			var todayCheck = jQuery(this);
+			var today = todayCheck.prop('checked');
+			if(today == true) {
+				todayCheck.attr('title','선택됨');
+			} else {
+				todayCheck.attr('title','선택안됨');
+			}
+		}); 
+
+	});
+</script>
+-->
+<!-- 상단알림글: END -->
+
+<!-- skipNavi start -->
+<div id="skipNavi">
+	<strong>컨텐츠 바로가기</strong>
+	<ul>
+		<li><a href="#plaza-content">본문으로 바로가기</a></li>			
+		<li><a href="#local-menu">주메뉴 바로가기</a></li>
+	</ul>
+</div>
+<!-- //skipNavi end -->
+	<script src="//www.seoul.go.kr/seoulgnb/gnb.js"></script>
+	<script>
+		window.onload = function() {
+			var myCss = {
+				holder: {
+					maxWidth: '1152px'
+				}
+			};
+			Yjs.Gnb.init('G114', 'seoul-common-header', myCss);
+		}
+	</script>
+	<div id="seoul-common-header" style="position:relative; z-index:8888;"></div>
+
+	<!-- wrap start -->
+	<div id="container">
+		<!-- header start -->
+		<div id="header" class="header">			
+			<!-- seoul header start -->			
+			<div id="global-header" class="global-header">
+				<script>
+
+					$(document).ready(function(){
+									//loc change
+						switch(document.URL.replace(/^.*:\/\//i, '')) {
+							case 'plaza.seoul.go.kr/' :
+								$('html title').text('서울광장 | 서울특별시');
+							break;
+						}
+
+
+
+
+					});
+
+
+
+
+				</script>
+				<h1 class="invisible">서울광장</h1>
+				<!-- <h1><a href="http://www.seoul.go.kr/"><img src="/wp-content/themes/seoul_plaza/images/img/img-seoul-logo.gif" alt="서울특별시" /></a></h1> -->
+				
+				<!-- menu start -->
+				<h2 class="invisible">상단 메뉴</h2>
+				<ul class="langUL">
+					<li><a href="https://plaza.seoul.go.kr/sitemap">누리집지도</a></li>
+					<!-- <li class="translate"><div id="google_translate_element"></div></li> -->
+				</ul>
+				<!-- //menu end -->
+			</div>
+			<!-- //seoul header end -->
+			
+			<!-- plaza header start 20190925 -->
+			<div id="local-header" class="local-header">
+				<div class="wrp-local-header">
+					<!-- menu start -->
+					<h2 class="invisible">광장 메뉴</h2>
+					<ul id="local-menu">
+	
+		
+		<li class="mnu-seoul current">
+		<a href="https://plaza.seoul.go.kr/seoul" >서울광장</a>
+						<ul>									<li class="">
+				<a href="https://plaza.seoul.go.kr/archives/category/seoul_park_c1/seoul_park_about_c1" class="blank-viewer no-viewer">서울광장 소개</a>
+			</li>
+									<li class="">
+				<a href="https://plaza.seoul.go.kr/archives/category/seoul_park_c1/seoul_park_info" class="blank-viewer no-viewer">사용신청</a>
+			</li>
+									<li class="">
+				<a href="https://plaza.seoul.go.kr/seoul/seoul_month_event" class="blank-viewer no-viewer">행사일정</a>
+			</li>
+									<li class="">
+				<a href="https://plaza.seoul.go.kr/archives/category/seoul_park_c1/seoul_park_news_c1/seoul_notice-n1" class="blank-viewer no-viewer">광장소식</a>
+			</li>
+									<li class="">
+				<a href="http://plaza.seoul.go.kr/seoul_freeboard" class="blank-viewer no-viewer">광장토크</a>
+			</li>
+				
+			</ul>				</li>
+		
+		<li class="mnu-gwanwha">
+		<a href="https://gwanghwamun.seoul.go.kr" target='_blank' title='새 창'>광화문광장</a>
+						<ul>									<li class="">
+				<a href="https://gwanghwamun.seoul.go.kr/contents.do?menu_cd=U0041" target='_blank' title='새 창' class="blank-viewer no-viewer">광화문광장 소개</a>
+			</li>
+									<li class="">
+				<a href="https://gwanghwamun.seoul.go.kr/ghm/squarePermit/ghm/calendar.do?mid=1017" target='_blank' title='새 창' class="blank-viewer no-viewer">사용신청</a>
+			</li>
+									<li class="">
+				<a href="https://gwanghwamun.seoul.go.kr/program/now.do?menu_cd=U0046" target='_blank' title='새 창' class="blank-viewer no-viewer">행사일정</a>
+			</li>
+									<li class="">
+				<a href="https://gwanghwamun.seoul.go.kr/board/noticeBoardList.do?menu_cd=U0009" target='_blank' title='새 창' class="blank-viewer no-viewer">광장소식</a>
+			</li>
+									<li class="">
+				<a href="https://gwanghwamun.seoul.go.kr/archive/main.do" target='_blank' title='새 창' class="blank-viewer no-viewer">광화문광장 아카이브</a>
+			</li>
+				
+			</ul>				</li>
+		
+		<li class="display-none">
+		<a href="https://plaza.seoul.go.kr/gwanghwamun" target='_blank' title='새 창'>광화문광장</a>
+						<ul>									<li class="display-none">
+				<a href="https://plaza.seoul.go.kr/archives/category/gwanghwamun_park_c1/gwanghwamun_park_about_c1" class="blank-viewer no-viewer">광장소개</a>
+			</li>
+									<li class="display-none">
+				<a href="https://plaza.seoul.go.kr/archives/category/gwanghwamun_park_c1/gwanghwamun_park_info_c1" class="blank-viewer no-viewer">사용안내</a>
+			</li>
+									<li class="display-none">
+				<a href="https://plaza.seoul.go.kr/gwanghwamun_month_event" class="blank-viewer no-viewer">행사일정</a>
+			</li>
+									<li class="display-none">
+				<a href="https://plaza.seoul.go.kr/archives/category/gwanghwamun_park_c1/gwanghwamun_park_news_c1/gwanghwamun_notice-n1" class="blank-viewer no-viewer">광장소식</a>
+			</li>
+									<li class="display-none">
+				<a href="https://plaza.seoul.go.kr/archives/category/gwanghwamun_park_c1/gwanghwamun_park_use_c1" class="blank-viewer no-viewer">이용안내</a>
+			</li>
+									<li class="display-none">
+				<a href="https://plaza.seoul.go.kr/archives/category/gwanghwamun_park_c1/gwanghwamun_park_brandnew_c1/gwanghwamun_park_brandnew_outline" class="blank-viewer no-viewer">새로운 광화문광장 조성</a>
+			</li>
+				
+			</ul>				</li>
+		
+		<li class="mnu-cgc">
+		<a href="http://www.sisul.or.kr/open_content/cheonggye" target='_blank' title='새 창'>청계광장</a>
+						<ul>									<li class="">
+				<a href="http://www.sisul.or.kr/open_content/cheonggye/intro/summary.jsp" target='_blank' title='새 창' class="blank-viewer no-viewer">청계광장 소개</a>
+			</li>
+									<li class="">
+				<a href="http://www.sisul.or.kr/open_content/cheonggye/application/plaza.jsp" target='_blank' title='새 창' class="blank-viewer no-viewer">사용신청</a>
+			</li>
+									<li class="">
+				<a href="http://www.sisul.or.kr/open_content/cheonggye/enjoy/schedule.jsp" target='_blank' title='새 창' class="blank-viewer no-viewer">행사일정</a>
+			</li>
+									<li class="">
+				<a href="https://www.sisul.or.kr/open_content/cheonggye/community/notice.jsp" target='_blank' title='새 창' class="blank-viewer no-viewer">광장소식</a>
+			</li>
+									<li class="">
+				<a href="http://www.sisul.or.kr/open_content/cheonggye/enjoy/guide3.jsp" target='_blank' title='새 창' class="blank-viewer no-viewer">오시는길</a>
+			</li>
+				
+			</ul>				</li>
+		
+		<li class="mnu-open">
+		<a href="https://plaza.seoul.go.kr/open" >열린광장운영시민위원회</a>
+						<ul>									<li class="">
+				<a href="https://plaza.seoul.go.kr/archives/category/open_park_c1/open_park_about" class="blank-viewer no-viewer">위원회 소개</a>
+			</li>
+									<li class="">
+				<a href="https://plaza.seoul.go.kr/open_activity" class="blank-viewer no-viewer">위원회 활동현황</a>
+			</li>
+									<li class="">
+				<a href="https://plaza.seoul.go.kr/open_citizen_participation" class="blank-viewer no-viewer">시민참여게시판</a>
+			</li>
+									<li class="pdf">
+				<a href="https://plaza.seoul.go.kr/files/2023/11/openplaza-regulations.pdf" target='_blank' title='pdf 파일열림(새창)' class="blank-viewer no-viewer">관련법령</a>
+			</li>
+				
+			</ul>				</li>
+		
+		<li class="display-none">
+		<a href="https://plaza.seoul.go.kr/privacy" >개인정보처리방침</a>
+						<ul>				
+			</ul>				</li>
+		
+		<li class="display-none">
+		<a href="https://plaza.seoul.go.kr/sitemap" >누리집지도</a>
+						<ul>				
+			</ul>				</li>
+	
+</ul>
+					<!-- //menu end -->
+					
+					<!-- search start -->
+					<div id="searchs" class="msearch" style="float: right;">
+						<form name="search" action="/"  method="GET"   onsubmit="submitUtf8toEuckr(this.form);">
+						<fieldset>
+							<legend>검색</legend>							
+							<div class="wrp-searchbox">
+								<label for="search" class="invisible">검색어를 입력하세요</label>
+								<input type="text" id="search" name="s" style="ime-mode:active;" placeholder="검색어를 입력하세요."/>	
+								<input name="sear_type" id="srch_type" type="hidden" value="0"/>
+								<input name="sear_cont" id="srch_cont" type="hidden" value="0"/>
+							</div>
+							<button type="submit"><span class="invisible">검색</span></button>
+						</fieldset>	
+						</form>
+					</div>
+					<!-- //search end -->
+				</div>
+
+			<!--<div id="local-header-left"></div>-->
+			<!-- //plaza header end -->
+			</div>
+		</div>
+		<!-- //header end -->
+		<hr />
+		
+		
+		
+		<hr />
+
+		<div id="plaza-content">
+			<h2 class="invisible">본문영역</h2>	
+			<!--
+			<div class="popup" style=" width: 100%;display: block;height: 270px;position: absolute;background: #6c9e0e;top: 70px;z-index: 1; ">
+				<div class="popup-content" style="width: 1152px;margin:0 auto;height: 270px;background: #6c9e0e;z-index: 1;display: block;">
+					<img src="/wp-content/themes/seoul_plaza/images/pop/plaza_220125.png" usemap="#map1" alt="함께 막으면 이겨낼 수 있습니다! - 서울광장 공지사항 팝업">
+					<map name="map1">
+						<area shape="rect" coords="15,56,606,256" href="https://www.seoul.go.kr/coronaV/coronaStatus.do?menu_code=05" alt="코로나바이러스감염증-19 예방행동수칙 – 자주 손씻기 &amp; 눈,코,입 만질땐 손씻고!, 기침은 옷소매로 &amp; 유증상자 접촉 주의!, 마스크 착용 &amp; 사람 많은 곳 방문자제 / 문의 – 관할보건소 1399, 120 / 발열, 기침 등 호흡기 증상 시 대형병원이나 응급실 방문 자제, 전화 안내에 따라 필요 시 선별진료소 방문(방문시 마스크 필수, 자차 이용 권고) " title="코로나19 국민 감염 예방행동수칙 바로가기" target="_blank">
+						<area shape="rect" coords="613,56,1134,256" href="https://plaza.seoul.go.kr/archives/247" alt="코로나19 상황이 장기화됨에 따라 시민 건강을 보호하고자 광장사용계획서에 코로나19 기본방역수칙 유지를 위한 방역 실천방안을 반영하여 신고서를 제출해주시길 바랍니다. 문의 : 서울시 총무과 02-2133-5640,5665" title="서울광장 사용신고 안내 페이지 바로가기">
+					</map>
+				</div>
+				<button class="btn_close" style="position: absolute;right:50%;bottom:5px;width: 40px;height: 40px;margin-right: -576px;background: url(wp-content/themes/seoul_plaza/images/pop/close_0409.png) center center;border: 0;top: 12px;font-size: 0;cursor: pointer"><span class="sr-only">닫기</span></button>
+			</div>
+			<script>
+				jQuery(document).ready(function(){
+					jQuery('.popup .btn_close').click(function(){
+						jQuery(this).closest(".popup").slideUp(200);
+					});
+					jQuery('.popup .btn_close').on('keydown', function(e){
+						if(e.keyCode == 9 && !e.shiftKey ){
+							//jQuery(this).closest(".popup").slideUp(200);
+							jQuery('.popup').attr('tabindex', '0').focus();
+
+						}
+					});
+				});
+			</script>
+			-->
+
+
+			<!-- visual start -->
+			<div id="visual" class="visual">
+				<p><!--<img src="/wp-content/themes/seoul_plaza/images/img/img-visual.jpg" alt="" />--></p>
+			</div>
+			<!-- // visual end -->
+			
+
+			<!-- pop 2017-07-14 -->
+			<!--
+			<div style="position:absolute; left:255px; top:-345px; z-index:111;" id="pop_0714">
+				<img src="/wp-content/themes/seoul_plaza/images/pop/plaza_pop_20170417.jpg" alt="2017년 4~5월 서울광장 사용 신고 안내" border="0" usemap="#Map" />
+				<map name="Map" id="Map">
+					<area shape="rect" coords="401,0,449,37" href="#닫기" onclick="document.getElementById('pop_0202').style.display='none';return false;" target="#" alt="닫기"/>
+				</map>
+				<div class="invisible">
+					<h3>2017년 3~4월 서울광장 사용 신고 안내</h3>
+					<p>2017년 서울광장 잔디식재 기간을 아래와 같이 안내하오니 , 광장 사용신청에 참고하시기 바랍니다.</p>
+					<ul>
+						<li>기간 : 2017년 3월2일부터 4월 15일까지</li>
+						<li>사용제한 기간 및 장소
+							<ul>
+								<li>- 3월2일부터 4월 15일 : 잔디광장 사용 불가</li>
+								<li>- 3월9일부터 3월20일 : 광장전체 사용 불가</li>
+								<li>* ※ 상기일정은 현장사정에 따라 변동될 수 있음</li>
+							</ul>
+						</li>
+						<li>문 의 : 서울시 총무과 (2133-5665, 5640)</li>
+					</ul>
+				</div>
+			</div>
+			-->
+			<!-- pop 2017-03-09 -->
+			<!-- <div style="position:absolute; left:705px; top:-345px; z-index:111;" id="pop_0309">
+				<img src="/wp-content/themes/seoul_plaza/images/pop/plaza_pop2_20170309.jpg" alt="현재 일부단체의 광장 무단점유로 서울광장 사용이 어려우니 양해부탁드립니다" border="0" usemap="#Map2" />
+				<map name="Map2" id="Map2">
+					<area shape="rect" coords="249,0,297,37" href="#닫기" onclick="document.getElementById('pop_0309').style.display='none';return false;" target="#" alt="닫기"/>
+				</map>
+			</div>
+
+			
+			<div style="position:absolute; left:310px; top:-290px; z-index:112;" id="s_ban">
+					<img src="http://www.seoul.go.kr/images/s_banner.gif" usemap="#Map2" border="0" alt="세월호 답승객들의 무사귀환을 기원하며 희생자 여러분의 명복을 빕니다." />
+				<map name="Map2" id="Map2">
+				  <area shape="rect" coords="595,188,657,221" href="#" onclick="document.getElementById('s_ban').style.display='none';return false;" alt="닫기" />
+				</map>
+			</div>
+			 -->
+
+			<!-- pop -->
+			<!-- <div style="position:absolute; left:255px; top:-345px; z-index:111;display:none;" id="pop_0312">
+				<img src="http://plaza.seoul.go.kr/wp-content/themes/seoul_plaza/images/pop/plaza_pop.png" alt="서울광장 잔디부분 사용제한 안내" border="0" usemap="#Map" />	
+				<map name="Map" id="Map">
+					<area shape="rect" coords="698,2,746,39" href="#닫기" onclick="document.getElementById('pop_0312').style.display='none';return false;" target="#" alt="닫기"/>
+				</map>
+			</div> -->
+
+			
+			<!-- 달력 시작 -->
+			<div id="section1" class="section1" style="top: 340px">
+				<h3 class="invisible">광장별 일정 안내</h3>
+				<!-- UI 공통개선 20190925 -->
+				<iframe src="https://func.seoul.go.kr/plaza/plazaList.do" name="calendarframe" title="서울 광장 월간 행사 안내 달력" id="calen"></iframe>
+				<!--<script type="text/javascript">
+					$('.plaza-cgc a').on('focusout', function(){
+						var iframeID = document.getElementById("calen"); 
+						//$(iframeID).contents().find("#srch_year_arrow").focus(); 
+						console.log('a');
+					});
+				</script>-->
+			</div>
+			<!-- //달력 끝 -->
+			
+			<!-- 주간 행사 안내/광장소식 시작 -->
+			<div id="section2" class="section2 bg-gray">
+				<div class="wrap">
+					<!-- 광장소식 -->
+					<div id="section2-1" class="section2-1">
+						<div id="event" class="event">
+							<h3>광장소식</h3>
+							<ul class='lst-article'><li><a href="https://plaza.seoul.go.kr/archives/18962">서울광장 잔디유지관리 작업 일정 안내(2027년)</a>
+				<span class="date">2026-11-17</span>
+	</li>
+	<li><a href="https://plaza.seoul.go.kr/archives/18954">26-27 서울광장 스케이트장 운영 안내</a>
+				<span class="date">2026-11-09</span>
+	</li>
+	<li><a href="https://plaza.seoul.go.kr/archives/18586">서울광장 상설무대 대관 안내</a>
+				<span class="date">2026-08-04</span>
+	</li>
+	<li><a href="https://plaza.seoul.go.kr/archives/18566">2027년도 서울광장 사용신고서 접수 공고</a>
+				<span class="date">2026-07-22</span>
+	</li>
+	<li><a href="https://plaza.seoul.go.kr/archives/18079">2026 서울광장 바닥분수 운영 안내</a>
+				<span class="date">2026-04-28</span>
+	</li>
+	</ul><a href="/archives/category/seoul_notice-n1" class="btn-more" title="공지사항 더 보기">+ 더 보기</a>						</div>
+						
+					</div>
+	
+					<!-- 주간 행사 안내 -->
+					<div id="section2-2" class="section2-2">
+						<div id="news" class="news">
+							<h3>주간 행사 안내</h3>
+							<ul class='lst-article'><li><a href="https://plaza.seoul.go.kr/archives/18966">서울광장 주간사용일정(2026.11.9.~2027.4.22.)</a>
+				<span class="date">2026-11-18</span>
+	</li>
+	<li><a href="https://plaza.seoul.go.kr/archives/18939">서울광장 주간사용일정(2026.11.2.~11.8.)</a>
+				<span class="date">2026-11-02</span>
+	</li>
+	<li><a href="https://plaza.seoul.go.kr/archives/18915">서울광장 주간사용일정(2026.10.26.~11.1.)</a>
+				<span class="date">2026-10-22</span>
+	</li>
+	<li><a href="https://plaza.seoul.go.kr/archives/18912">서울광장 주간사용일정(2026.10.19.~10.25.)</a>
+				<span class="date">2026-10-16</span>
+	</li>
+	<li><a href="https://plaza.seoul.go.kr/archives/18908">서울광장 주간사용일정(2026.10.12.~10.18.)</a>
+				<span class="date">2026-10-07</span>
+	</li>
+	</ul><a href="/archives/category/seoul_week_event-n1" class="btn-more" title="주간행사안내 더 보기">+ 더 보기</a>						</div>
+					</div>
+				</div>
+			</div>
+			<!-- 주간 행사 안내/광장소식 끝 -->
+			
+			<!-- 광장스케치/시민포토게시판/알림 -->
+			<div id="section2-a" class="section2-a">
+				<div class="wrap">
+					<div id="sketch" class="sketch">
+						<h3>광장스케치</h3>
+						<div id="slides-sketch" class="wrp-slider-photo"><div>
+				<a href=" http://plaza.seoul.go.kr/seoul_sketch#view/467590 " >
+					<img src=" https://seoulboard.seoul.go.kr/comm/getImage?srvcId=BBSTY3&upperNo=467590&fileTy=ATTACH&fileNo=1&bbsNo=5223&thumbTy=M 
+" alt="" />
+					<span class="txt"> 2026 서울광장 봄 (책읽는 서울광장) </span>
+				</a>
+				</div><div>
+				<a href=" http://plaza.seoul.go.kr/seoul_sketch#view/467574 " >
+					<img src=" https://seoulboard.seoul.go.kr/comm/getImage?srvcId=BBSTY3&upperNo=467574&fileTy=ATTACH&fileNo=1&bbsNo=5223&thumbTy=M 
+" alt="" />
+					<span class="txt"> 2025 서울광장 겨울 야경(스케이트장) </span>
+				</a>
+				</div><div>
+				<a href=" http://plaza.seoul.go.kr/seoul_sketch#view/467566 " >
+					<img src=" https://seoulboard.seoul.go.kr/comm/getImage?srvcId=BBSTY3&upperNo=467566&fileTy=ATTACH&fileNo=1&bbsNo=5223&thumbTy=M 
+" alt="" />
+					<span class="txt"> 2025 서울광장 가을 (책읽는서울광장) </span>
+				</a>
+				</div><div>
+				<a href=" http://plaza.seoul.go.kr/seoul_sketch#view/467565 " >
+					<img src=" https://seoulboard.seoul.go.kr/comm/getImage?srvcId=BBSTY3&upperNo=467565&fileTy=ATTACH&fileNo=1&bbsNo=5223&thumbTy=M 
+" alt="" />
+					<span class="txt"> 2025 잔디광장 재조성 </span>
+				</a>
+				</div><div>
+				<a href=" http://plaza.seoul.go.kr/seoul_sketch#view/467564 " >
+					<img src=" https://seoulboard.seoul.go.kr/comm/getImage?srvcId=BBSTY3&upperNo=467564&fileTy=ATTACH&fileNo=1&bbsNo=5223&thumbTy=M 
+" alt="" />
+					<span class="txt"> 2024년 12월 서울광장 겨울 (스케이트장) </span>
+				</a>
+				</div></div>
+	<div class="ctl-paging">
+		<span class="numb"><span class="invisible">현재 게시물</span> <strong>1</strong>/<span class="slidetotal">1</span></span>
+		<button type="button" class="prev"><span class="invisible">이전 슬라이드 보기</span></button>
+		<button type="button" class="next"><span class="invisible">다음 슬라이드 보기</span></button>
+		<a href="seoul/seoul_sketch" class="more" title="광장스케치 목록으로 이동"><span>광장스케치 더보기</span></a>
+	</div>						
+											</div>
+					<div id="photo" class="photo">
+						<h3>시민포토 게시판</h3>
+
+						<div id="slides-photo" class="wrp-slider-photo"><div>
+				<a href=" http://plaza.seoul.go.kr/seoul_photo#view/459291 " >
+					<img src=" https://seoulboard.seoul.go.kr/comm/getImage?srvcId=BBSTY3&upperNo=459291&fileTy=ATTACH&fileNo=2&bbsNo=4729&thumbTy=M 
+" alt="" />
+					<span class="txt"> 서울시 50플러스지원  무료 지게차,굴착기 자격취득과정 </span>
+				</a>
+				</div><div>
+				<a href=" http://plaza.seoul.go.kr/seoul_photo#view/410710 " >
+					<img src=" https://seoulboard.seoul.go.kr/comm/getImage?srvcId=BBSTY3&upperNo=410710&fileTy=ATTACH&fileNo=2&bbsNo=4729&thumbTy=M 
+" alt="" />
+					<span class="txt"> 해치&amp;소울프렌즈 </span>
+				</a>
+				</div><div>
+				<a href=" http://plaza.seoul.go.kr/seoul_photo#view/399034 " >
+					<img src=" https://seoulboard.seoul.go.kr/comm/getImage?srvcId=BBSTY3&upperNo=399034&fileTy=ATTACH&fileNo=1&bbsNo=4729&thumbTy=M 
+" alt="" />
+					<span class="txt"> 2022 서울광장 성탄트리 </span>
+				</a>
+				</div><div>
+				<a href=" http://plaza.seoul.go.kr/seoul_photo#view/302062 " >
+					<img src=" https://seoulboard.seoul.go.kr/comm/getImage?srvcId=BBSTY3&upperNo=302062&fileTy=ATTACH&fileNo=1&bbsNo=4729&thumbTy=M 
+" alt="" />
+					<span class="txt"> 서울광장 트리 멋지다! </span>
+				</a>
+				</div><div>
+				<a href=" http://plaza.seoul.go.kr/seoul_photo#view/298834 " >
+					<img src=" https://seoulboard.seoul.go.kr/comm/getImage?srvcId=BBSTY3&upperNo=298834&fileTy=ATTACH&fileNo=1&bbsNo=4729&thumbTy=M 
+" alt="" />
+					<span class="txt"> 청계천 </span>
+				</a>
+				</div></div>
+	<div class="ctl-paging">
+		<span class="numb"><span class="invisible">현재 게시물</span> <strong>1</strong>/<span class="slidetotal">1</span></span>
+		<button type="button" class="prev"><span class="invisible">이전 슬라이드 보기</span></button>
+		<button type="button" class="next"><span class="invisible">다음 슬라이드 보기</span></button>
+		<a href="seoul/seoul_photo" class="more" title="포토게시판 목록으로 이동"><span>시민포토 게시판 더보기</span></a>
+	</div>						
+											</div>
+					<div id="notice" class="notice">
+						<h3>알림</h3>
+						<div id='slides-banner' class='wrp-slider-banner'><div>
+				<a href="https://www.seoul.go.kr/festa/garden"  target="_blank" title="새창열림">		
+					<img src="https://plaza.seoul.go.kr/files/2026/05/69fbf099d923b9.99416089.jpg" alt="서울국제정원박람회 SEOUL INTERNATIONAL GARDEN SHOW 서울숲 2026.5.1. ~10.27. SEOUL, GREEN CULTURE" />
+				</a>
+			</div></div><div class="ctl-paging">
+							<span class="numb"><span class="invisible">현재 게시물</span> <strong>1</strong>/<span class="slidetotal">1</span></span>
+							<button type="button" class="prev"><span class="invisible">이전 슬라이드 보기</span></button>
+							<button type="button" class="next"><span class="invisible">다음 슬라이드 보기</span></button>
+						</div>					</div>
+				</div>
+			</div>
+
+			<!-- 서울광장에 대하여/관련볍례 및 바로가기 시작 -->
+			<div id="section3" class="section3 bg-gray">
+				<div class="wrap">
+					<div id="about" class="about">
+						<h3>서울광장에 대하여</h3>
+						<ul class="lst-article">
+							<li><a href="/archives/342">역사적 의의</a></li>
+							<li><a href="/archives/306">주변볼거리</a></li>
+							<li><a href="/archives/272">잔디지킴이</a></li>
+							<li><a href="/archives/247">사용신고 안내</a></li>
+						</ul>
+					</div>
+		
+					<div id="laws" class="laws">
+						<h3>관련법례 및 바로가기</h3>
+						<ul>
+							<li class="btn-law1"><a href="//plaza.seoul.go.kr/files/2023/11/seoulplaza-regulations.pdf" target="_blank" title="pdf 파일열림(새창)">조례</a></li>
+							<li class="btn-law2"><a href="//plaza.seoul.go.kr/files/2020/05/5eccc6f10c5114.94899907.pdf" target="_blank" title="pdf 파일열림(새창)">시행규칙</a></li>
+							<li class="btn-law3"><a href="https://plaza.seoul.go.kr/files/2023/11/6579104ff35ce0.88825685.hwpx" title="신고서식 다운로드">신고서식 다운로드</a></li>
+							<li class="btn-law4"><a href="https://tv.seoul.go.kr/onair/seoul24.do" target="_blank" title="새창열림">실시간 영상</a></li>
+							<li class="btn-law5"><a href="/archives/262">오시는 길</a></li>
+						</ul>
+					</div>
+				</div>
+			</div>
+			<!-- //서울광장에 대하여/관련볍례 및 바로가기 끝 -->
+		</div>
+		
+		<hr />
+
+
+		<!-- footer start -->
+		<div id="footer">
+			<h2 class="invisible">누리집 정보</h2>
+			<div class="wrp-footer">
+				
+				<div class="footer-column01">
+					<dl>
+						<dt class="invisible">정책 및 기타 서비스</dt>
+						<!--
+						<dd class="btn-policy"><a href="https://www.seoul.go.kr/helper/privacy.do?type=www" title="페이지 이동">개인정보처리방침</a></dd>
+						<dd><a href="http://www.seoul.go.kr/helper/media.do" target="_blank" title="서울시 홈페이지로 이동(새창)">고정형 영상정보처리기기 운영·관리 방침</a></dd>
+						-->
+						<dd class="last"><a href="http://plaza.seoul.go.kr/sitemap" title="페이지 이동">누리집지도</a></dd>
+					</dl>
+					
+					<address>
+						<span>서울특별시청 04524 서울특별시 중구 세종대로 110</span>
+						<a href="http://www.seoul.go.kr/seoul/map.do" title="서울시 찾아오시는 길(새창)" target="_blank">찾아오시는 길</a>
+						<span>TEL : (02) 120</span>
+					</address>
+					<p class="copyright">© Seoul Metropolitan Government all rights reserved.</p>
+				</div>
+
+				<!-- AceCounter 배너통합관리 : [서울광장] 서울광장 300 100 (300*100) 태그 -->
+				<div class="footer-column03">
+                    <div id='e0040614' style='min-width:300px; min-height:100px;'></div>
+                    <script><!--//<![CDATA[
+                    (function() {var m3_u = 'https://delivery.acecounter.com/delivery/www/delivery/ajs.php';var m3_r = Math.floor(Math.random() * 99999999999);var m3_b = '';var cookieMatch = document.cookie.match(/ACEUACS=([^;]+)/);if(document.cookie.indexOf('ACEUACS=')>-1){ m3_b = document.cookie.substr(document.cookie.indexOf('ACEUACS=')+8,19); }if (!document.MAX_used) document.MAX_used = ',';var query = '?zoneid=1269&cb=' + m3_r;if (m3_b !== '') query += '&bd=' + m3_b;if (document.MAX_used !== ',') query += '&exclude=' + document.MAX_used;var charset = document.charset || document.characterSet || '';if (charset) query += '&charset=' + document.charset;query += '&loc=' + encodeURIComponent(window.location.href);if (document.referrer) query += '&referer=' + encodeURIComponent(document.referrer);if (document.context) query += '&context=' + encodeURIComponent(document.context);if (document.mmm_fo) query += '&mmm_fo=1';var target = document.getElementById('e0040614');var oldWrite = document.write;document.write = function(node) { target.innerHTML += node; };var s = document.createElement('script');s.async = true;s.src = m3_u + query;s.onload = function() { document.write = oldWrite; };document.head.appendChild(s);})();
+                    //]]>--></script><noscript><a href='https://delivery.acecounter.com/delivery/www/delivery/ck.php?n=e0040614&amp;cb=INSERT_RANDOM_NUMBER_HERE' target='_blank' rel='noopener noreferrer'><img src='https://delivery.acecounter.com/delivery/www/delivery/avw.php?zoneid=1269&amp;cb=INSERT_RANDOM_NUMBER_HERE&amp;n=e0040614' alt='' style='border:none;'></a></noscript>
+                </div>
+				
+				<div class="footer-column02">
+					<!-- 20260928 주석 -->
+					<!-- <p class="accessibility-mark"> 
+						<a target="_blank" title="새창" href="https://www.webwatch.or.kr/"><img src="/wp-content/themes/seoul_plaza/images/main/wa_mark_plaza3.png"  alt="과학기술정보통신부 WA(WEB접근성) 품질인증 마크, 웹와치(WebWatch) 2025.9.26~2026.9.25" title="WA 품질인증 마크, 웹와치(WebWatch) 2025.9.26~2026.9.25" class="mark">
+					</a>
+					</p> -->
+					<ul class="infoPart">
+						<li><span class="rbox">서울광장</span><span>총무과 2133-5640,5665</span></li>
+						<li><span class="rbox">광화문광장</span><span>광화문광장추진단 2133-7732</span></li>
+						<li><span class="rbox">청계광장</span><span>시설관리공단 2290-6803</span></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+		<!-- //footer end -->
+	</div>
+	<!-- //wrap end -->
+	<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/files/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/seoul_plaza/*","/wp-content/themes/seoul_B/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+<script id="jquery-ui-core-js-before">
+jQuery.uiBackCompat = true;
+//# sourceURL=jquery-ui-core-js-before
+</script>
+<script id="jquery-ui-core-js" src="https://plaza.seoul.go.kr/wp-includes/js/jquery/ui/core.min.js?ver=1.14.2"></script>
+<script id="jquery-ui-datepicker-js" src="https://plaza.seoul.go.kr/wp-includes/js/jquery/ui/datepicker.min.js?ver=1.14.2"></script>
+<script id="jquery-ui-datepicker-js-after">
+jQuery(function(jQuery){jQuery.datepicker.setDefaults({"closeText":"\ub2eb\uae30","currentText":"\uc624\ub298","monthNames":["1\uc6d4","2\uc6d4","3\uc6d4","4\uc6d4","5\uc6d4","6\uc6d4","7\uc6d4","8\uc6d4","9\uc6d4","10\uc6d4","11\uc6d4","12\uc6d4"],"monthNamesShort":["1\uc6d4","2\uc6d4","3\uc6d4","4\uc6d4","5\uc6d4","6\uc6d4","7\uc6d4","8\uc6d4","9\uc6d4","10\uc6d4","11\uc6d4","12\uc6d4"],"nextText":"Next","prevText":"Previous","dayNames":["\uc77c\uc694\uc77c","\uc6d4\uc694\uc77c","\ud654\uc694\uc77c","\uc218\uc694\uc77c","\ubaa9\uc694\uc77c","\uae08\uc694\uc77c","\ud1a0\uc694\uc77c"],"dayNamesShort":["\uc77c","\uc6d4","\ud654","\uc218","\ubaa9","\uae08","\ud1a0"],"dayNamesMin":["\uc77c","\uc6d4","\ud654","\uc218","\ubaa9","\uae08","\ud1a0"],"dateFormat":"yy-mm-dd","firstDay":1,"isRTL":false});});
+//# sourceURL=jquery-ui-datepicker-js-after
+</script>
+<script id="manager-interface-script-js" src="https://plaza.seoul.go.kr/wp-content/plugins/seoul-manager-interface/js/seoul_manager_interface.js?ver=7.1.4"></script>
+	<!-- weblog -->
+	<script src="//weblog.eseoul.go.kr/wlo/js/install.js" ></script>
+	<!-- //weblog -->
+<div style='display:none;color:red;text-align:center;'>HTML</div>
+											<script>
+												jQuery(function(){
+													jQuery('#timeBox').html('0.0032s');
+												});
+												console.log('페이지 생성 시간 : 0.0032s');
+												console.log('캐시된 HTML 파일입니다.');
+											</script>
+											</body>
+</html>

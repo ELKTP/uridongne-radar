@@ -1,0 +1,3393 @@
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=euc-kr" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta property="og:image" content="https://www.sdm.go.kr/images/main/logo_icon.jpg" />
+<meta name="viewport" content="user-scalable=yes, width=device-width, initial-scale=1, maximum-scale=10, minimum-scale=1" />
+
+<link rel="shortcut icon" href="https://www.sdm.go.kr/favicon.ico" type="image/x-icon">
+
+
+ 
+
+<title id="test">구정소식 &gt; 새소식 &gt; 공지사항</title>
+
+<script src="/lib/common/jquery-3.6.1/jquery-3.6.1.min.js?v=2023120601"></script>
+<script src="/lib/new/js/jquery-1.9.1.min.js?v=2023120601"></script>
+<script src="/lib/js/jquery-1.7.2.min.js?v=2023120601"></script>
+<script src="/lib/js/jquery.blockUI.js?v=2023120601"></script>
+<script src="/lib/js/search/dqSearch.js?v=2023120601"></script>
+<script src="/lib/new/js/jquery.bxslider.min.js?v=2023120601"></script>
+<script src="/lib/accessibility/tab/tab.js?v=2023120601"></script>
+<script src="/lib/accessibility/modal/modal.js?v=2023120601"></script>
+<link rel="stylesheet" href="/lib/new2022/css/styleN.css?v=2023120601" />
+<link rel="stylesheet" href="/lib/accessibility/modal/modal.css?v=2023120601" />
+<link rel="stylesheet" href="/lib/new/css/style.css?v=2023120601" />
+<link rel="stylesheet" href="/lib/new2022/css/layout.css?v=2023120601" />
+<link rel="stylesheet" href="/lib/new2022/css/styleold_reset.css?v=2023120601" />
+<link rel="stylesheet" href="/lib/new2022/css/subLayout.css?v=2023120601" />
+
+<script src="/lib/new2022/js/uiold.js?v=2023120601"></script>
+<script src="/lib/new2022/js/ui.js?v=2023120601"></script>
+<script src="/lib/js/jquery-ui-1.8.7.custom.min.js"></script>
+<script src="/lib/js/StringUtil.js?v=2023120601"></script>
+<!-- ??洹쇱?? 異?媛?  -->
+<link rel="stylesheet" href="/lib/accessibility/accessibility.css?v=2023120601" />
+<script src="/lib/accessibility/accessibility.js?v=2023120601"></script>
+<link rel="stylesheet" href="https://www.sdm.go.kr/lib/new/css/add.css" />
+<link rel="stylesheet" href="/lib/n24/css/common.css" />
+<script src="/lib/n24/js/common.js" charset="UTF-8"></script>
+<!-- 250320  -->
+
+<!-- 250320  -->
+
+<link rel="stylesheet" href="/lib/n26/css/common-N.css" />
+<link rel="stylesheet" href="/lib/n26/css/main-N.css" />
+
+
+
+
+
+	
+		
+			
+			
+			
+			
+				
+			
+			
+			
+			
+			
+			
+			
+			
+			
+		
+		
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+
+
+
+</head>
+<script type="text/javascript">
+$(function(){
+	$('.location .blind').text('\uD648');
+});
+</script>
+<body>
+		
+		<!-- p class="skipnavi"><a href="#sub_view">content</a></p>
+		<p class="skipnavi"><a href="#leftArea">menu</a></p -->
+		<!-- 220901 wrapper del <div id="wrapper" class="index"> -->
+			
+
+
+
+
+<link rel="stylesheet" href="/lib/css/webaccessibility.css" />
+<script src="/lib/js/webaccessibility.js" charset="utf-8"></script>
+ 
+ 
+<div id="skipNavigation" title="SkipNavigation">
+			<a href="#contentsWrap">본문 바로가기</a>
+			<a href="#gnb">메인메뉴 바로가기</a>
+		</div>
+
+
+<script type="text/javascript">
+	//console.log("real");
+	let _develope = "real"
+	$(document).ready(function(){
+		if(_develope != "dev"){
+			if(location.protocol == 'http:'){ 
+				location.href = location.href.replace('http:','https:');
+			}
+			if(location.host.indexOf('www.') < 0){
+				location.href = location.href.replace('https://','https://www.');
+			}
+		}
+	});
+</script>
+<script src="/lib/js/printSection.js" >
+</script>
+<script type="text/javascript">
+$(function(){
+	
+	$(document).attr("title","서대문구청   >  구정소식  >  새소식  >  공지사항");
+	$('#naviTitle').text("  >  구정소식  >  새소식  >  공지사항");
+	
+	$('#naviTitle').html(function(_, html) {
+	    return html.replace(/&lt;br\s*\/??&gt;|<br\s*\/?>/gi, ' ');
+	});
+	
+	
+});
+
+//JScript 파일
+var zoomRate = 20;
+var maxRate = 200;
+var minRate = 100;
+var curRate = 100;
+function zoomInOut(contentid, how)
+{
+	var bIE = false;
+  if (bIE && (
+  			((how == "in")&&(curRate >= maxRate)) ||
+  			((how == "out") && (curRate <= minRate))
+  	) ) {
+	return;
+  }
+  if (how == "in") {
+  	if(bIE) {
+		curRate = curRate + zoomRate;
+		document.body.style.zoom = curRate + '%';
+	}
+	else {
+		scaleFont(+1);
+	}
+  }
+  else if (how == "def"){
+  	if(bIE) {
+  		document.body.style.zoom = 1;
+  		curRate = 100;
+  	}
+  	else {
+  		scaleFont(0);
+	  }
+	}
+	else{
+		if(bIE) {
+		curRate = curRate + (-1)*zoomRate;
+		document.body.style.zoom = curRate + '%';
+	}
+	else {
+			scaleFont(-1);
+	}
+  }
+}
+
+
+var fSize = 12;
+function scaleFont( n )
+{
+		if(n == 0) fSize = 12;
+		else fSize = fSize + n;
+		if(fSize > 20) { fSize = 20; return; }
+		if(fSize < 12) { fSize = 12; return; }
+	var objTd = document.getElementsByTagName( "td" );
+		var objSpan = document.getElementsByTagName( "span" );
+		var objA = document.getElementsByTagName( "a" );
+		var objP = document.getElementsByTagName( "p" );
+		//var objFont = document.getElementsByTagName( "font" );
+	for( i=0; i < objTd.length; i++ )
+	{
+		  objTd[i].style.fontSize = fSize + "px";
+		  if(fSize > 15)
+						objTd[i].style.lineHeight = "1.5";
+	}
+	for( i=0; i < objSpan.length; i++ )
+	{
+		  objSpan[i].style.fontSize = fSize + "px";
+		  if(fSize > 15)
+						objSpan[i].style.lineHeight = "1.5";
+	}
+	for( i=0; i < objA.length; i++ )
+	{
+		  objA[i].style.fontSize = fSize + "px";
+		  if(fSize > 15)
+						objA[i].style.lineHeight = "1.5";
+	}
+		for( i=0; i < objP.length; i++ )
+	{
+		  objP[i].style.fontSize = fSize + "px";
+		  if(fSize > 15)
+						objP[i].style.lineHeight = "1.5";
+	}
+
+}
+
+
+function onScrap(){
+	$.blockUI({
+		message: '<img src="/images/loader/indicator_lite.gif" border="0" alt="loader">'
+	});
+	$.post('/myPage/insertScrap.do', $('#scrapFrm').serialize(), function(data){
+		$.unblockUI();
+		var json = eval('(' + data + ')');
+		if(json.errcode > 0){
+			alert('정상적으로 스크랩되었습니다.\n\n마이페이지 > 나의스크랩 에서 확인하실수 있습니다.');
+			return;
+		}else if(json.errcode == 0){
+			alert('SNS 로그인 후 이용가능합니다.');
+			//location.href = '/myPage/login.do';
+		}else{
+			alert('정상적으로 스크랩되지 못했습니다.');
+			return;
+		}
+	});
+}
+
+function sso_ums() {
+	var form = document.getElementById("umsform");
+	form.submit();
+}
+
+function sso_logout(){
+	document.getElementById("ssologout").src="http://clean.sdm.go.kr/LogOut.do";
+}
+function goRealName(){
+	if(confirm("게시판에 글작성을 위해서 실명인증이 필요합니다.\n실명인증후 계속하시겠습니까?")){
+		var redirectUrl = encodeURIComponent("/oauth/updateRealNameDi2.do?returnUrl="+location.href);
+		window.open("/oauth/oauthRealName.do?redirectUrl="+redirectUrl, "oauthRealNameUpdate", "width=550, height=188, top=100, left=100, fullscreen=no, menubar=no, status=no, toolbar=no, titlebar=yes, location=no, scrollbar=no");
+		return;
+	} else{
+		return;
+	}
+}
+</script>
+
+
+
+
+
+	
+
+
+<!--1205s-->
+	<style>
+		.toggle-head{background: #edeaea;}
+		.toggle-head .nuri-txt{font-size: 15px;line-height: 20px;padding: 8px 0;padding-left: 60px;display: inline-block;position: relative;}
+		.toggle-head .nuri-txt::before{display: block;position: absolute;left: 23px;top: 7px;content: "";background: url(https://www.sdm.go.kr/images/top_ban_ico_flag.jpg) no-repeat left center;width: 32px;height: 22px;}
+		.toggle-head .width-auto{width:1350px;margin:0 auto;padding: 0 5px;}
+		@media screen and (max-width:1200px) {
+			.toggle-head .width-auto{width:calc(100% - 10px);margin:0 auto;padding: 0 5px;}
+		}
+	</style>
+	
+<!--1205e-->
+
+<!--  2026/8/19  -->
+<div class="headerBox n26-hd">
+	<div class="nuri-bx">
+		<div class="width-auto">
+			<p class="nuri-txt">이 누리집은 대한민국 공식 전자정부 누리집입니다.</p>
+
+			<div class="ai-translator" >
+			
+			
+							<script>
+							window.aiTranslatorConfig = {
+							        chat_bot_id: 'a5889f01-ac81-4fc2-a367-60378299fab2',
+							        currentDomain: 'https://sdm.han.kr',
+							        buttonText: '<img src="https://www.sdm.go.kr/ai_transrator/img/ai.png" class="" alt="">LANGUAGE',
+							        panelClass: 'lang-box1',
+							        targetElementId: 'lang-box',
+							        targetElementIdMobile: 'mobile-lang-box'
+							    };
+							</script>
+			        
+		        
+       				 <script src="/ai_transrator/js/ai-translator.js" charset="UTF-8"></script>
+
+					<script>
+					  $(document).ready(function(){ 
+					    $("#lastV").focus(function(){
+					      $(".dropdown-menu").removeClass("show");
+					      $(".dropdown-toggle").attr("title","열기");  
+							$(".dropdown-toggle").removeClass("on");
+					    });
+					  });
+					 </script>
+					 
+					<div id="lang-box"></div>
+						<style type="text/css">
+							.ai-translator{width: 1400px;margin: 0 auto;}
+							#lang-box{display: inline-block;float: right;margin-top: -36px;}
+							.toggle-head .nuri-txt{display:inline-block;}
+							.ai-translate-panel{position: static;width: 150px;min-width: auto;}
+							.dropdown-toggle::after{right: 7px;}
+							.dropdown-toggle{padding: 6px 6px 6px 10px;}
+							.dropdown-menu li{color: #000000;}
+							.dropdown-menu{z-index: 999999 !important;}
+							@media screen and (max-width:1400px) {
+								.ai-translator{width: 100%;}
+							}
+							@media screen and (max-width:1024px) {
+								.ai-translator{display:block;position: relative;}
+								#mobile-lang-box{display: inline-block;position: absolute; right: 5px; top: 5px;}
+								.menu-area .mob-top .dv2.mb {top: 37px;margin-bottom: 0;}
+								.menu-area .mob-top .dv3{height: 109px;}
+								.menu-area .mob-top .dv2 a{padding: 0px 10px 4px 10px;vertical-align: top;border-radius: 4px;}
+								.menu-area .mob-top .dv3 .LanguagesM{background: #ffffff;}
+							}
+							</style>
+						</div>
+						<!--번역 e-->
+			</div>
+		
+		</div>	
+		
+		<div class="hd-tp " >
+			<div class="width-auto" >
+				<ul class="ht-fsl" >
+  					<li><a href="/health" target="_blank" title="새창열림" id="lastV">보건소 </a></li>
+					<li><a href="http://www.sdmcouncil.go.kr/" target="_blank" alt="새창열림">구의회 </a></li>
+					<li><a href="https://www.sdm.go.kr/culture/index.do" target="_blank" alt="새창열림">문화관광 </a></li>
+					<li><a href="https://namu.sdm.go.kr" target="_blank" alt="새창열림">자연사박물관</a></li>
+					<li><a href="http://www.sdm.go.kr/lll" target="_blank" alt="새창열림">평생학습포털</a></li>
+					<li class="dong-sel" title="열림"><a href="#n">동주민센터</a>
+					<ul>
+						<li><a href="/dong/ch/index.do" target="_blank">충현동</a></li>
+						<li><a href="/dong/cy/index.do" target="_blank">천연동</a></li>
+						<li><a href="/dong/bah/index.do" target="_blank">북아현동</a></li>
+						<li><a href="/dong/sc/index.do" target="_blank">신촌동</a></li>
+						<li><a href="/dong/yh/index.do" target="_blank">연희동</a></li>
+						<li><a href="/dong/hj1/index.do" target="_blank">홍제1동</a></li>
+						<li><a href="/dong/hj2/index.do" target="_blank">홍제2동</a></li>
+						<li><a href="/dong/hj3/index.do" target="_blank">홍제3동</a></li>
+						<li><a href="/dong/he1/index.do" target="_blank">홍은1동</a></li>
+						<li><a href="/dong/he2/index.do" target="_blank">홍은2동</a></li>
+						<li><a href="/dong/ngj1/index.do" target="_blank">남가좌1동</a></li>
+						<li><a href="/dong/ngj2/index.do" target="_blank">남가좌2동</a></li>
+						<li><a href="/dong/bgj1/index.do" target="_blank">북가좌1동</a></li>
+						<li><a href="/dong/bgj2/index.do" target="_blank">북가좌2동</a></li>
+					</ul>
+					<script>
+						const selItem = document.querySelector('.dong-sel > a');
+						selItem.addEventListener('click', function(e){
+						  e.preventDefault();
+						  const ulEl = this.nextElementSibling;
+						  const parentLi = this.closest('.dong-sel');
+						  if(ulEl.style.display === 'block'){
+							ulEl.style.display = 'none';
+							parentLi.classList.remove('on');
+						  }else{
+							ulEl.style.display = 'block';
+							parentLi.classList.add('on');
+						  }
+						});
+					</script>
+				</li>
+			</ul>
+			<ul class="ht-llg">
+				
+				
+				
+				<li><a href="/index.do"><img src="/lib/n26/img/h0916.png" alt="">홈</a></li>	
+				<li><a href="https://www.sdm.go.kr/myPage/login.do" class="login">로그인</a></li>
+						
+					
+					
+					<div class="GlobalSiteBox">
+                        <div class="in">
+                            <a href="#none" class="btnG" title="열림">외국어</a>
+                            <div class="boxG">
+                                <ul>
+                                    <li><a href="/en" target="_blank">English</a></li>
+                                    <li><a href="/cn" target="_blank">Chinese</a></li>
+                                    <li><a href="/jp" target="_blank">Japanese</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+				</ul>
+			</div>
+		</div>
+			
+		<div class="hd-bm">
+		<div class="width-auto">
+			<h1 class="logo-bx"><a href="/index.do"><img src="/lib/n26/img/M_logo.png" alt="모두 함께 만드는 서대문 전성시대 다시 뛰는 서대문, 함께 여는 미래"></a></h1>
+			<div class="menu-area">
+				<div class="mob-top">
+					<div class="dv1 mb">
+						<a href="/index.do" class="homeBtn"><img src="https://www.sdm.go.kr/lib/n24/img/M_Mob_logo.jpg" alt="모두 함꼐 만드는 서대문 전성시대, 다시뛰는 서대문, 함께여는 미래"></a>
+					</div>
+					
+					<!--번역 s-->
+					<div class="ai-translator" >
+						<div id="mobile-lang-box"></div>
+					</div>
+					<!--번역 e-->
+					
+					<div class="dv2 mb">
+						<ul class="ht-llg mb">
+							<li>
+							
+								<a href="https://www.sdm.go.kr/myPage/login.do" class="login mb" >로그인</a>
+							
+							
+							</li>
+							
+							<li>
+								<div class="GlobalSiteBox mb">
+									<div class="in">
+										<a href="#none" class="btnG" title="열림">Languages</a>
+										<div class="boxG">
+											<ul>
+												<li><a href="/en" target="_blank">ENG</a></li>
+												<li><a href="/cn" target="_blank">中國語</a></li>
+												<li><a href="/jp" target="_blank">日本語</a></li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</li>
+						</ul>
+					</div>
+					<a class="menu-out" href="#none" style="display: none;"><img src="/lib/n26/img/M_menuCloseZ.jpg" alt="메뉴닫기"></a>
+				</div>	
+					
+						
+					
+					<!-- 수정부분 많음 연기 260910  -->
+					
+					<div id="gnb" class="s1" >
+					<ul class="gnb-depth1 clearfix">
+						<li class="heightSc1 m-down">
+							<a href="#" role="button" class="bg1">종합민원</a>
+							<div class="gnb-depth2 bg1" style="display: none; z-index: 9999;">
+								<p>종합민원</p>
+									<ul><li><span class='1deptTile'>친절한민원실</span><ul><li><a href='/civil/kind/info.do' target='_self' >민원실 안내</a></li><li><a href='/civil/kind/hengjung.do' target='_self' >행정서비스 헌장</a></li><li><a href='/civil/kind/share.do' target='_self' >행정정보 공동이용안내</a></li><li><a href='/civil/kind/assessment.do' target='_self' >사전심사청구제도</a></li><li><a href='/civil/kind/minwonyeyak.do' target='_self' >민원사전상담예약</a></li><li><a href='/civil/kind/counselling.do' target='_self' >민원1회방문 상담창구...</a></li><li><a href='/civil/kind/guardian.do' target='_self' >민원후견인</a></li><li><a href='/civil/kind/chargeinfo.do' target='_self' >구술접수 민원사무</a></li><li><a href='/civil/kind/tel.do' target='_self' >전화처리 행정민원</a></li><li><a href='/civil/kind/chargechart.do' target='_self' >수수료요율표</a></li><li><a href='/civil/type/minwonstate.do' target='_self' >민원 실시간 대기현황</a></li></ul></li><li><span class='1deptTile'>민원신청/발급</span><ul><li><a href='/civil/kind/minwon24.do' target='_self' >정부24</a></li><li><a href='/civil/print/ubi.do' target='_self' >인터넷민원발급</a></li><li><a href='/civil/print/automaic.do' target='_self' >무인민원발급기</a></li><li><a href='/civil/volmo/list.do' target='_self' >모바일 자원봉사자증 발급</a></li><li><a href='/civil/print/waste.do' target='_self' >대형폐기물 신고</a></li><li><a href='/civil/print/form.do' target='_self' >민원편람(민원서식)</a></li><li><a href='/civil/print/rtms.do' target='_self' >부동산거래관리시스템</a></li></ul></li><li><span class='1deptTile'>분야별 민원 안내</span><ul><li><a href='/civil/type/tax.do' target='_self' >세무</a></li><li><a href='/civil/type/passport.do' target='_self' >여권</a></li><li><a href='/civil/type/realtyprice.do' target='_self' >부동산 공시가격 열람</a></li><li><a href='/civil/report/realtyprice.do' target='_self' >개별공시지가 365일 의견제출</a></li><li><a href='/civil/type/newroad.do' target='_self' >바뀐지번검색</a></li><li><a href='/civil/type/building.do' target='_self' >건축</a></li><li><a href='/civil/type/traffic.do' target='_self' >교통/자동차</a></li><li><a href='/civil/type/ceanup/info.do' target='_self' >청소</a></li><li><a href='/civil/type/costroad.do' target='_self' >서대문구 사유지 도로</a></li></ul></li><li><span class='1deptTile'>민원신고센터</span><ul><li><a href='/civil/report/mw.do' target='_self' >민원상담(국민신문고)</a></li><li><a href='/civil/report/sdmdiscomfort.do' target='_self' >서대문구생활불편신고</a></li><li><a href='/chief/M2_Story/m2_01.do?k=1' target='_blank' title="새창으로가기" >구청장에게바란다&#160;<img src='/lib/new2022/images/etc/icon_go.png' title='새창열기'></a></li><li><a href='https://www.sdm.go.kr/clean/sinmungo/public/regFrm.do' target='_blank' title="새창으로가기" >공익제보&#160;<img src='/lib/new2022/images/etc/icon_go.png' title='새창열기'></a></li><li><a href='/civil/report/waste.do' target='_self' >예산낭비신고센터</a></li><li><a href='/civil/report/egovnospt.do' target='_self' >지방보조금 부정수급 신고</a></li></ul></li><li><span class='1deptTile'>전문가 상담실</span><ul><li><a href='/civil/council/law.do' target='_self' >전문가 무료상담</a></li><li><a href='/civil/council/lawExt.do' target='_self' >전문가 무료 상담 예약</a></li></ul></li><li><span class='1deptTile'>규제개혁</span><ul><li><a href='/civil/regulation/reformcenter.do' target='_self' >규제신고센터</a></li><li><a href='/civil/regulation/prove.do' target='_self' >규제입증요청</a></li><li><a href='/civil/regulation/reformguide.do' target='_self' >규제개혁안내</a></li><li><a href='/civil/regulation/officelist.do' target='_self' >규제목록</a></li><li><a href='/civil/regulation/info.do' target='_self' >규제정보</a></li></ul></li></ul>
+								</div>
+						 </li>
+						 <li class="heightSc2 m-down">
+							<a href="#" role="button" class="bg2">행정정보</a>
+								<div class="gnb-depth2 bg2" style="z-index: 9999; display: none;">
+									<p>행정정보</p>
+									<ul><li><span class='1deptTile'>주요시책</span><ul><li><a href='/admininfo/suggest/mainplan.do' target='_self' >주요업무계획</a></li><li><a href='/admininfo/suggest/mainresult.do' target='_self' >주요수상실적</a></li><li><a href='/admininfo/suggest/gumininfo.do' target='_self' >월중 구민안내사항</a></li></ul></li><li><span class='1deptTile'>자치법규</span><ul><li><a href='/admininfo/regulations/autonomy.do' target='_self' >자치법규</a></li></ul></li><li><span class='1deptTile'>행정정보공개</span><ul><li><a href='/admininfo/public/infomation.do' target='_self' >정보공개제도 안내</a></li><li><a href='/admininfo/public/list_35.do' target='_self' >비공개 되는 정보</a></li><li><a href='/admininfo/public/infomation/check.do' target='_self' >정보공개청구(신청/확인)</a></li><li><a href='/admininfo/public/publicDoc2.do' target='_self' >정보목록</a></li><li><a href='/admininfo/public/advanceInformation.do' target='_self' >사전적 공개</a></li><li><a href='/admininfo/public/publicDocList.do' target='_self' >결재문서공개</a></li><li><a href='/admininfo/public/infomation/counsil.do' target='_self' >위원회현황 및 회의공개</a></li><li><a href='/admininfo/budget/openmoney.do' target='_self' >업무추진비 공개</a></li><li><a href='/admininfo/public/publicdata.do' target='_self' >공공 데이터 개방</a></li><li><a href='/admininfo/public/realname.do' target='_self' >정책실명제</a></li><li><a href='/admininfo/public/travelreport.do' target='_self' >공무국외여행보고서</a></li><li><a href='/admininfo/public/openfinance.do' target='_self' >세입세출 운용상황 공개</a></li><li><a href='/admininfo/public/organizationalInformation.do' target='_self' >조직정보 공개</a></li><li><a href='/admininfo/public/reshuffle.do' target='_self' >인사지표</a></li></ul></li><li><span class='1deptTile'>예산공개</span><ul><li><a href='/admininfo/budget/document2.do' target='_self' >예산서</a></li><li><a href='/admininfo/budget/document3.do' target='_self' >중기지방재정계획</a></li></ul></li><li><span class='1deptTile'>재정운영공시</span><ul><li><a href='/admininfo/budgetoperate/announce.do' target='_self' >재정공시</a></li><li><a href='/admininfo/budgetoperate/nonschannounce.do' target='_self' >수시공시</a></li><li><a href='/admininfo/budgetoperate/passresult.do' target='_self' >알기 쉬운 결산보고서</a></li></ul></li><li><span class='1deptTile'>지방공기업</span><ul><li><a href='/admininfo/localpublicS.do' target='_self' >지방공기업이란</a></li><li><a href='/admininfo/cleaneye.do' target='_self' >지방공기업 현황</a></li><li><a href='https://www.sscmc.or.kr/page/intro/sub6_4_8.php' target='_blank' title="새창으로가기" >산하 지방공기업 결산정보&#160;<img src='/lib/new2022/images/etc/icon_go.png' title='새창열기'></a></li></ul></li><li><span class='1deptTile'>국·공유재산 정보</span><ul><li><a href='/tailor/publicProperty/govtLand.do' target='_self' >국유재산 안내</a></li><li><a href='/tailor/publicProperty/publicLand.do' target='_self' >공유재산 안내</a></li><li><a href='/tailor/publicProperty/info.do' target='_self' >국·공유재산 공개정보</a></li></ul></li><li><span class='1deptTile'>계약현황</span><ul><li><a href='/admininfo/public/contract.do' target='_self' >계약현황 전체공개</a></li><li><a href='/admininfo/public/contractOpen.do' target='_self' >수의계약현황 공개</a></li></ul></li><li><span class='1deptTile'>연구용역</span><ul><li><a href='/prism/prism.do' target='_self' >연구용역공개(프리즘)</a></li></ul></li></ul>
+								</div>
+						</li>	
+						<li class="heightSc3 m-down">
+							<a href="#" role="button" class="bg2">구민참여</a>
+								<div class="gnb-depth2 bg3" style="display: none; z-index: 9999;">
+									<p>구민참여</p>		
+									<ul><li><span class='1deptTile'>구민제안/평가</span><ul><li><a href='/participate/suggest/free.do' target='_self' >구민제안(국민신문고)</a></li><li><a href='/participate/suggest/evaluationgroup.do' target='_self' >구정평가단</a></li></ul></li><li><span class='1deptTile'>토론/투표/설문</span><ul><li><a href='/participate/talk/vote.do' target='_self' >투표</a></li><li><a href='/participate/talk/poll.do' target='_self' >설문조사</a></li></ul></li><li><span class='1deptTile'>주민참여예산방</span><ul><li><a href='/juminys/index.do' target='_blank' title="새창으로가기" >주민참여예산&#160;<img src='/lib/new2022/images/etc/icon_go.png' title='새창열기'></a></li></ul></li><li><span class='1deptTile'>마을·자치</span><ul><li><a href='/participate/maketown/community.do' target='_self' >마을활력소&커뮤니티공간</a></li><li><a href='/participate/maketown/jumin.do' target='_self' >동단위 주민자치</a></li></ul></li><li><span class='1deptTile'>열린광장</span><ul><li><a href='/participate/openplaza/praise.do' target='_self' >칭찬합시다</a></li></ul></li><li><span class='1deptTile'>인권동행</span><ul><li><a href='/participate/human/hcenter.do' target='_self' >인권센터</a></li><li><a href='/participate/human/policy.do' target='_self' >인권정책</a></li><li><a href='/participate/human/institu.do' target='_self' >인권위원회</a></li><li><a href='/participate/human/meet.do' target='_self' >인권주민회의</a></li><li><a href='/participate/human/edu.do' target='_self' >인권교육</a></li><li><a href='/participate/human/award.do' target='_self' >인권작품 공모 수상작</a></li><li><a href='/participate/human/archive1.do' target='_self' >인권아카이브</a></li></ul></li><li><span class='1deptTile'>아동권리 상담</span><ul><li><a href='/participate/childcityal/childRights.do' target='_self' >아동권리 옴부즈퍼슨</a></li><li><a href='/participate/childcityal/consult2.do' target='_self' >아동권리 상담 창구 안내</a></li><li><a href='/participate/childcityal/consult.do' target='_self' >아동권리 상담 신청</a></li></ul></li><li><span class='1deptTile'>민관협력서대문</span><ul><li><a href='/participate/governance/notice.do' target='_self' >민관협력게시판</a></li><li><a href='/participate/governance/photo.do' target='_self' >민관협력사진첩</a></li></ul></li><li><span class='1deptTile'>지속가능발전</span><ul><li><a href='/participate/sd/info.do' target='_self' >지속가능발전이란?</a></li><li><a href='/participate/sd/target.do' target='_self' >서대문구 지속가능발전 목표</a></li><li><a href='/participate/sd/data.do' target='_self' >기본 및 이행계획</a></li><li><a href='/participate/sd/information.do' target='_self' >지속가능발전 정보마당</a></li><li><a href='/participate/sd/rlar.do' target='_self' >지속가능발전 관련 법령</a></li></ul></li><li><span class='1deptTile'>통·반장</span><ul><li><a href='/participate/tong/ban.do' target='_self' >통·반장</a></li></ul></li><li><span class='1deptTile'>고향사랑기부제</span><ul><li><a href='/participate/contry/spt.do' target='_self' >제도안내</a></li></ul></li></ul>
+									</div>
+						</li>
+						<li class="heightSc4 m-down">
+							<a href="#" role="button" class="bg4">구정소식</a>
+								<div class="gnb-depth2 bg4" style="display: none; z-index: 9999;">
+									<p>구정소식</p>
+									<ul><li><span class='1deptTile'>새소식</span><ul><li><a href='/news/news/notice.do' target='_self' >공지사항</a></li><li><a href='/news/news/another.do' target='_self' >타기관소식</a></li><li><a href='/news/news/card.do' target='_self' >카드뉴스</a></li><li><a href='/news/news/masscom.do' target='_self' >보도자료</a></li><li><a href='/news/path/service.do' target='_self' >구정알림 서비스 신청</a></li></ul></li><li><span class='1deptTile'>공고</span><ul><li><a href='/news/notice/notice.do' target='_self' >고시공고</a></li><li><a href='/news/notice/legislation.do' target='_self' >입법예고</a></li><li><a href='/news/notice/report.do' target='_self' >서대문구보</a></li><li><a href='/news/notice/babycareCenter.do' target='_self' >설계공모</a></li></ul></li><li><span class='1deptTile'>일자리정보</span><ul><li><a href='/genre/economic/jobinfo/jobs.do' target='_self' >채용공고</a></li><li><a href='/genre/economic/jobinfo/center.do' target='_self' >서대문구일자리플러스센터</a></li><li><a href='/genre/economic/jobinfo/jobsite.do' target='_self' >취업정보사이트</a></li><li><a href='/genre/economic/jobinfo/public.do' target='_self' >동행일자리사업</a></li><li><a href='/genre/economic/jobinfo/community.do' target='_self' >지역공동체일자리사업</a></li><li><a href='/genre/economic/jobinfo/arbeit.do' target='_self' >아르바이트모집</a></li></ul></li><li><span class='1deptTile'>명예의 전당</span><ul><li><a href='/news/fame/gumin.do' target='_self' >구민표창</a></li><li><a href='/news/fame/sex.do' target='_self' >성평등상</a></li><li><a href='/news/fame/donorfame/list.do' target='_self' >기부자 명예의 전당</a></li><li><a href='/news/fame/donorfame1/list.do' target='_self' >나눔1% 명예의 전당</a></li></ul></li><li><span class='1deptTile'>서대문미디어</span><ul><li><a href='/news/media/madang.do' target='_self' >서대문구 소식지 「서대문마당」</a></li><li><a href='/news/media/madangVideo.do' target='_self' >소리로 보는 서대문마당</a></li><li><a href='/wesdm/staff/sns.do' target='_self' >소셜 미디어</a></li><li><a href='/news/media/publication.do' target='_self' >행정간행물</a></li><li><a href='/news/media/happyshop.do' target='_self' >이대상권 매거진 「행복상점」</a></li></ul></li></ul>
+								</div>
+						</li>
+						
+						<li class="heightSc5 m-down">
+							<a href="#" role="button" class="bg5">우리서대문</a>
+								<div class="gnb-depth2 bg5" style="display: none; z-index: 9999;">
+									<p>우리서대문</p>
+									<ul><li><span class='1deptTile'>구청안내</span><ul><li><a href='/wesdm/info/organization.do' target='_self' >조직도</a></li><li><a href='/wesdm/staff/staffsearch.do' target='_self' >업무검색</a></li><li><a href='/wesdm/info/goveinfo.do' target='_self' >청사안내</a></li><li><a href='/wesdm/info/facinfo.do' target='_self' >시설이용안내</a></li><li><a href='/wesdm/info/map0.do' target='_self' >찾아오시는 길</a></li></ul></li><li><span class='1deptTile'>서대문의 역사</span><ul><li><a href='/wesdm/history/transition.do' target='_self' >변천사</a></li><li><a href='/wesdm/history/old.do' target='_self' >서대문 옛모습</a></li><li><a href='/wesdm/history/history.do' target='_self' >행정기구 연혁</a></li><li><a href='/wesdm/history/origin.do' target='_self' >동명 유래</a></li><li><a href='/wesdm/history/chief.do' target='_self' >역대구청장</a></li><li><a href='/wesdm/history/donghistory.do' target='_self' >동주민센터 연혁</a></li></ul></li><li><span class='1deptTile'>일반현황</span><ul><li><a href='/wesdm/general/conditions.do' target='_self' >구정여건</a></li><li><a href='/wesdm/general/administration.do' target='_self' >행정동안내</a></li><li><a href='/map/index.do' target='_blank' title="새창으로가기" >도로명주소 안내&#160;<img src='/lib/new2022/images/etc/icon_go.png' title='새창열기'></a></li><li><a href='/wesdm/general/symbol.do' target='_self' >로고 및 상징물</a></li><li><a href='/wesdm/general/character.do' target='_self' >캐릭터</a></li><li><a href='/wesdm/general/song.do' target='_self' >서대문구민의 노래</a></li></ul></li><li><span class='1deptTile'>유관기관</span><ul><li><a href='/wesdm/interagency/welfare.do' target='_self' >복지시설</a></li><li><a href='/wesdm/interagency/longtermcare.do' target='_self' >장기요양기관</a></li></ul></li><li><span class='1deptTile'>자매결연 및 우호협력도시</span><ul><li><a href='/wesdm/sisterhood/internal.do' target='_self' >국내 자매결연 및 우호협력도시</a></li><li><a href='/wesdm/sisterhood/global.do' target='_self' >국외 자매결연 및 우호협력도시</a></li></ul></li></ul>
+								</div>
+						</li>
+						<li class="heightSc6 m-down" id="menukindServiceS1">
+							<a href="#" role="button">분야별정보</a>
+								<div class="gnb-depth2 bg6" style="display: none; z-index: 9999;">
+
+										<div class="service-menu">
+											<div class="titY" >
+												<p>분야별정보<span>서대문구청의 분야별정보를 소개합니다.</span></p>
+											</div>
+											
+											<ul class="service-list">
+												<li class="service-item online">
+													<a href="/applyTotal/index.do"><p>통합온라인신청</p></a>
+												</li>
+												<li class="service-item economy">
+													<a href="/genre/economic/small.do"><p>지역경제</p></a>
+												</li>
+												<li class="service-item safety">
+													<a href="/safe/sport.do"><p>재난/안전<br></p></a>
+												</li>
+												<li class="service-item education">
+													<a href="/educate/propose.do"><p>교육/공원</p></a>
+												</li>
+												<li class="service-item city">
+													<a href="/city/multihouse.do"><p>도시관리</p></a>
+												</li>
+												<li class="service-item welfare">
+													<a href="/civil/volmos/list.do"><p>복지</p></a>
+												</li>
+												<li class="service-item animal">
+													<a href="/genre/aniscout.do"><p>동물보호</p></a>
+												</li>
+												<li class="service-item culture">
+													<a href="/culture/index.do"><p>문화관광</p></a>
+												</li>
+												<li class="service-item youth">
+													<a href="/youth/infos.do"><p>청년</p></a>
+												</li>
+											</ul>
+										</div>
+								</div>
+							</li>
+					</ul>
+				</div>
+			</div>									
+						<!-- 수정부분 많음 연기 260910  194 ~ 271 -->
+			
+			<div class="hd-sr-alm">
+				<a href="#n" class="sr-sw" id="search-boxV" >검색</a>
+				<script type="text/javascript">
+					$(function(){
+						$("#search-boxV").on("click", function(e){
+							e.preventDefault();
+							$(".search-boxV").stop(true, true).slideDown(300);
+						});
+
+						$(".search-boxV-close").on("click", function(e){
+							e.preventDefault();
+							$(".search-boxV").stop(true, true).slideUp(300);
+						});
+					});
+				</script>
+			
+			<!-- 수정부분 많음 연기 260910  289 ~ 335 -->
+			
+			
+			<a href="#n" class="menu-sw allmenu-openBtn" title="메뉴열기">전체메뉴</a>
+				<a class="menu-sw menu-open" href="#none">메뉴열기</a>
+				<div class="menu_bgA"></div>
+				<div class="allmenu-box s1" style="display: none;">
+					<div class="titF">
+						<h4>전체메뉴</h4>
+						<a href="#none" class="allmenu-closeBtn" id="allmenu-closeBtn" title="메뉴닫기"><img src="/lib/n26/img/allmenu_close_btnG.png" alt="전체메뉴 닫기"></a>
+					</div>
+					<div class="conF">
+						<div class="inner">
+							<ul class="allmenuStyle">
+								<li>
+									<span>종합민원</span>
+										<ul><li><span class='1deptTile'>친절한민원실</span><ul><li><a href='/civil/kind/info.do' target='_self' >민원실 안내</a></li><li><a href='/civil/kind/hengjung.do' target='_self' >행정서비스 헌장</a></li><li><a href='/civil/kind/share.do' target='_self' >행정정보 공동이용안내</a></li><li><a href='/civil/kind/assessment.do' target='_self' >사전심사청구제도</a></li><li><a href='/civil/kind/minwonyeyak.do' target='_self' >민원사전상담예약</a></li><li><a href='/civil/kind/counselling.do' target='_self' >민원1회방문 상담창구...</a></li><li><a href='/civil/kind/guardian.do' target='_self' >민원후견인</a></li><li><a href='/civil/kind/chargeinfo.do' target='_self' >구술접수 민원사무</a></li><li><a href='/civil/kind/tel.do' target='_self' >전화처리 행정민원</a></li><li><a href='/civil/kind/chargechart.do' target='_self' >수수료요율표</a></li><li><a href='/civil/type/minwonstate.do' target='_self' >민원 실시간 대기현황</a></li></ul></li><li><span class='1deptTile'>민원신청/발급</span><ul><li><a href='/civil/kind/minwon24.do' target='_self' >정부24</a></li><li><a href='/civil/print/ubi.do' target='_self' >인터넷민원발급</a></li><li><a href='/civil/print/automaic.do' target='_self' >무인민원발급기</a></li><li><a href='/civil/volmo/list.do' target='_self' >모바일 자원봉사자증 발급</a></li><li><a href='/civil/print/waste.do' target='_self' >대형폐기물 신고</a></li><li><a href='/civil/print/form.do' target='_self' >민원편람(민원서식)</a></li><li><a href='/civil/print/rtms.do' target='_self' >부동산거래관리시스템</a></li></ul></li><li><span class='1deptTile'>분야별 민원 안내</span><ul><li><a href='/civil/type/tax.do' target='_self' >세무</a></li><li><a href='/civil/type/passport.do' target='_self' >여권</a></li><li><a href='/civil/type/realtyprice.do' target='_self' >부동산 공시가격 열람</a></li><li><a href='/civil/report/realtyprice.do' target='_self' >개별공시지가 365일 의견제출</a></li><li><a href='/civil/type/newroad.do' target='_self' >바뀐지번검색</a></li><li><a href='/civil/type/building.do' target='_self' >건축</a></li><li><a href='/civil/type/traffic.do' target='_self' >교통/자동차</a></li><li><a href='/civil/type/ceanup/info.do' target='_self' >청소</a></li><li><a href='/civil/type/costroad.do' target='_self' >서대문구 사유지 도로</a></li></ul></li><li><span class='1deptTile'>민원신고센터</span><ul><li><a href='/civil/report/mw.do' target='_self' >민원상담(국민신문고)</a></li><li><a href='/civil/report/sdmdiscomfort.do' target='_self' >서대문구생활불편신고</a></li><li><a href='/chief/M2_Story/m2_01.do?k=1' target='_blank' title="새창으로가기" >구청장에게바란다&#160;<img src='/lib/new2022/images/etc/icon_go.png' title='새창열기'></a></li><li><a href='https://www.sdm.go.kr/clean/sinmungo/public/regFrm.do' target='_blank' title="새창으로가기" >공익제보&#160;<img src='/lib/new2022/images/etc/icon_go.png' title='새창열기'></a></li><li><a href='/civil/report/waste.do' target='_self' >예산낭비신고센터</a></li><li><a href='/civil/report/egovnospt.do' target='_self' >지방보조금 부정수급 신고</a></li></ul></li><li><span class='1deptTile'>전문가 상담실</span><ul><li><a href='/civil/council/law.do' target='_self' >전문가 무료상담</a></li><li><a href='/civil/council/lawExt.do' target='_self' >전문가 무료 상담 예약</a></li></ul></li><li><span class='1deptTile'>규제개혁</span><ul><li><a href='/civil/regulation/reformcenter.do' target='_self' >규제신고센터</a></li><li><a href='/civil/regulation/prove.do' target='_self' >규제입증요청</a></li><li><a href='/civil/regulation/reformguide.do' target='_self' >규제개혁안내</a></li><li><a href='/civil/regulation/officelist.do' target='_self' >규제목록</a></li><li><a href='/civil/regulation/info.do' target='_self' >규제정보</a></li></ul></li></ul>
+							</li>
+							<li>
+								<span>행정정보</span>
+										<ul><li><span class='1deptTile'>주요시책</span><ul><li><a href='/admininfo/suggest/mainplan.do' target='_self' >주요업무계획</a></li><li><a href='/admininfo/suggest/mainresult.do' target='_self' >주요수상실적</a></li><li><a href='/admininfo/suggest/gumininfo.do' target='_self' >월중 구민안내사항</a></li></ul></li><li><span class='1deptTile'>자치법규</span><ul><li><a href='/admininfo/regulations/autonomy.do' target='_self' >자치법규</a></li></ul></li><li><span class='1deptTile'>행정정보공개</span><ul><li><a href='/admininfo/public/infomation.do' target='_self' >정보공개제도 안내</a></li><li><a href='/admininfo/public/list_35.do' target='_self' >비공개 되는 정보</a></li><li><a href='/admininfo/public/infomation/check.do' target='_self' >정보공개청구(신청/확인)</a></li><li><a href='/admininfo/public/publicDoc2.do' target='_self' >정보목록</a></li><li><a href='/admininfo/public/advanceInformation.do' target='_self' >사전적 공개</a></li><li><a href='/admininfo/public/publicDocList.do' target='_self' >결재문서공개</a></li><li><a href='/admininfo/public/infomation/counsil.do' target='_self' >위원회현황 및 회의공개</a></li><li><a href='/admininfo/budget/openmoney.do' target='_self' >업무추진비 공개</a></li><li><a href='/admininfo/public/publicdata.do' target='_self' >공공 데이터 개방</a></li><li><a href='/admininfo/public/realname.do' target='_self' >정책실명제</a></li><li><a href='/admininfo/public/travelreport.do' target='_self' >공무국외여행보고서</a></li><li><a href='/admininfo/public/openfinance.do' target='_self' >세입세출 운용상황 공개</a></li><li><a href='/admininfo/public/organizationalInformation.do' target='_self' >조직정보 공개</a></li><li><a href='/admininfo/public/reshuffle.do' target='_self' >인사지표</a></li></ul></li><li><span class='1deptTile'>예산공개</span><ul><li><a href='/admininfo/budget/document2.do' target='_self' >예산서</a></li><li><a href='/admininfo/budget/document3.do' target='_self' >중기지방재정계획</a></li></ul></li><li><span class='1deptTile'>재정운영공시</span><ul><li><a href='/admininfo/budgetoperate/announce.do' target='_self' >재정공시</a></li><li><a href='/admininfo/budgetoperate/nonschannounce.do' target='_self' >수시공시</a></li><li><a href='/admininfo/budgetoperate/passresult.do' target='_self' >알기 쉬운 결산보고서</a></li></ul></li><li><span class='1deptTile'>지방공기업</span><ul><li><a href='/admininfo/localpublicS.do' target='_self' >지방공기업이란</a></li><li><a href='/admininfo/cleaneye.do' target='_self' >지방공기업 현황</a></li><li><a href='https://www.sscmc.or.kr/page/intro/sub6_4_8.php' target='_blank' title="새창으로가기" >산하 지방공기업 결산정보&#160;<img src='/lib/new2022/images/etc/icon_go.png' title='새창열기'></a></li></ul></li><li><span class='1deptTile'>국·공유재산 정보</span><ul><li><a href='/tailor/publicProperty/govtLand.do' target='_self' >국유재산 안내</a></li><li><a href='/tailor/publicProperty/publicLand.do' target='_self' >공유재산 안내</a></li><li><a href='/tailor/publicProperty/info.do' target='_self' >국·공유재산 공개정보</a></li></ul></li><li><span class='1deptTile'>계약현황</span><ul><li><a href='/admininfo/public/contract.do' target='_self' >계약현황 전체공개</a></li><li><a href='/admininfo/public/contractOpen.do' target='_self' >수의계약현황 공개</a></li></ul></li><li><span class='1deptTile'>연구용역</span><ul><li><a href='/prism/prism.do' target='_self' >연구용역공개(프리즘)</a></li></ul></li></ul>
+							</li>
+							<li>
+								<span>구민참여</span>
+										<ul><li><span class='1deptTile'>구민제안/평가</span><ul><li><a href='/participate/suggest/free.do' target='_self' >구민제안(국민신문고)</a></li><li><a href='/participate/suggest/evaluationgroup.do' target='_self' >구정평가단</a></li></ul></li><li><span class='1deptTile'>토론/투표/설문</span><ul><li><a href='/participate/talk/vote.do' target='_self' >투표</a></li><li><a href='/participate/talk/poll.do' target='_self' >설문조사</a></li></ul></li><li><span class='1deptTile'>주민참여예산방</span><ul><li><a href='/juminys/index.do' target='_blank' title="새창으로가기" >주민참여예산&#160;<img src='/lib/new2022/images/etc/icon_go.png' title='새창열기'></a></li></ul></li><li><span class='1deptTile'>마을·자치</span><ul><li><a href='/participate/maketown/community.do' target='_self' >마을활력소&커뮤니티공간</a></li><li><a href='/participate/maketown/jumin.do' target='_self' >동단위 주민자치</a></li></ul></li><li><span class='1deptTile'>열린광장</span><ul><li><a href='/participate/openplaza/praise.do' target='_self' >칭찬합시다</a></li></ul></li><li><span class='1deptTile'>인권동행</span><ul><li><a href='/participate/human/hcenter.do' target='_self' >인권센터</a></li><li><a href='/participate/human/policy.do' target='_self' >인권정책</a></li><li><a href='/participate/human/institu.do' target='_self' >인권위원회</a></li><li><a href='/participate/human/meet.do' target='_self' >인권주민회의</a></li><li><a href='/participate/human/edu.do' target='_self' >인권교육</a></li><li><a href='/participate/human/award.do' target='_self' >인권작품 공모 수상작</a></li><li><a href='/participate/human/archive1.do' target='_self' >인권아카이브</a></li></ul></li><li><span class='1deptTile'>아동권리 상담</span><ul><li><a href='/participate/childcityal/childRights.do' target='_self' >아동권리 옴부즈퍼슨</a></li><li><a href='/participate/childcityal/consult2.do' target='_self' >아동권리 상담 창구 안내</a></li><li><a href='/participate/childcityal/consult.do' target='_self' >아동권리 상담 신청</a></li></ul></li><li><span class='1deptTile'>민관협력서대문</span><ul><li><a href='/participate/governance/notice.do' target='_self' >민관협력게시판</a></li><li><a href='/participate/governance/photo.do' target='_self' >민관협력사진첩</a></li></ul></li><li><span class='1deptTile'>지속가능발전</span><ul><li><a href='/participate/sd/info.do' target='_self' >지속가능발전이란?</a></li><li><a href='/participate/sd/target.do' target='_self' >서대문구 지속가능발전 목표</a></li><li><a href='/participate/sd/data.do' target='_self' >기본 및 이행계획</a></li><li><a href='/participate/sd/information.do' target='_self' >지속가능발전 정보마당</a></li><li><a href='/participate/sd/rlar.do' target='_self' >지속가능발전 관련 법령</a></li></ul></li><li><span class='1deptTile'>통·반장</span><ul><li><a href='/participate/tong/ban.do' target='_self' >통·반장</a></li></ul></li><li><span class='1deptTile'>고향사랑기부제</span><ul><li><a href='/participate/contry/spt.do' target='_self' >제도안내</a></li></ul></li></ul>
+							</li>
+							<li>
+								<span>구정소식</span>
+										<ul><li><span class='1deptTile'>새소식</span><ul><li><a href='/news/news/notice.do' target='_self' >공지사항</a></li><li><a href='/news/news/another.do' target='_self' >타기관소식</a></li><li><a href='/news/news/card.do' target='_self' >카드뉴스</a></li><li><a href='/news/news/masscom.do' target='_self' >보도자료</a></li><li><a href='/news/path/service.do' target='_self' >구정알림 서비스 신청</a></li></ul></li><li><span class='1deptTile'>공고</span><ul><li><a href='/news/notice/notice.do' target='_self' >고시공고</a></li><li><a href='/news/notice/legislation.do' target='_self' >입법예고</a></li><li><a href='/news/notice/report.do' target='_self' >서대문구보</a></li><li><a href='/news/notice/babycareCenter.do' target='_self' >설계공모</a></li></ul></li><li><span class='1deptTile'>일자리정보</span><ul><li><a href='/genre/economic/jobinfo/jobs.do' target='_self' >채용공고</a></li><li><a href='/genre/economic/jobinfo/center.do' target='_self' >서대문구일자리플러스센터</a></li><li><a href='/genre/economic/jobinfo/jobsite.do' target='_self' >취업정보사이트</a></li><li><a href='/genre/economic/jobinfo/public.do' target='_self' >동행일자리사업</a></li><li><a href='/genre/economic/jobinfo/community.do' target='_self' >지역공동체일자리사업</a></li><li><a href='/genre/economic/jobinfo/arbeit.do' target='_self' >아르바이트모집</a></li></ul></li><li><span class='1deptTile'>명예의 전당</span><ul><li><a href='/news/fame/gumin.do' target='_self' >구민표창</a></li><li><a href='/news/fame/sex.do' target='_self' >성평등상</a></li><li><a href='/news/fame/donorfame/list.do' target='_self' >기부자 명예의 전당</a></li><li><a href='/news/fame/donorfame1/list.do' target='_self' >나눔1% 명예의 전당</a></li></ul></li><li><span class='1deptTile'>서대문미디어</span><ul><li><a href='/news/media/madang.do' target='_self' >서대문구 소식지 「서대문마당」</a></li><li><a href='/news/media/madangVideo.do' target='_self' >소리로 보는 서대문마당</a></li><li><a href='/wesdm/staff/sns.do' target='_self' >소셜 미디어</a></li><li><a href='/news/media/publication.do' target='_self' >행정간행물</a></li><li><a href='/news/media/happyshop.do' target='_self' >이대상권 매거진 「행복상점」</a></li></ul></li></ul>
+							</li>
+							<li>
+								<span>우리서대문</span>
+										<ul><li><span class='1deptTile'>구청안내</span><ul><li><a href='/wesdm/info/organization.do' target='_self' >조직도</a></li><li><a href='/wesdm/staff/staffsearch.do' target='_self' >업무검색</a></li><li><a href='/wesdm/info/goveinfo.do' target='_self' >청사안내</a></li><li><a href='/wesdm/info/facinfo.do' target='_self' >시설이용안내</a></li><li><a href='/wesdm/info/map0.do' target='_self' >찾아오시는 길</a></li></ul></li><li><span class='1deptTile'>서대문의 역사</span><ul><li><a href='/wesdm/history/transition.do' target='_self' >변천사</a></li><li><a href='/wesdm/history/old.do' target='_self' >서대문 옛모습</a></li><li><a href='/wesdm/history/history.do' target='_self' >행정기구 연혁</a></li><li><a href='/wesdm/history/origin.do' target='_self' >동명 유래</a></li><li><a href='/wesdm/history/chief.do' target='_self' >역대구청장</a></li><li><a href='/wesdm/history/donghistory.do' target='_self' >동주민센터 연혁</a></li></ul></li><li><span class='1deptTile'>일반현황</span><ul><li><a href='/wesdm/general/conditions.do' target='_self' >구정여건</a></li><li><a href='/wesdm/general/administration.do' target='_self' >행정동안내</a></li><li><a href='/map/index.do' target='_blank' title="새창으로가기" >도로명주소 안내&#160;<img src='/lib/new2022/images/etc/icon_go.png' title='새창열기'></a></li><li><a href='/wesdm/general/symbol.do' target='_self' >로고 및 상징물</a></li><li><a href='/wesdm/general/character.do' target='_self' >캐릭터</a></li><li><a href='/wesdm/general/song.do' target='_self' >서대문구민의 노래</a></li></ul></li><li><span class='1deptTile'>유관기관</span><ul><li><a href='/wesdm/interagency/welfare.do' target='_self' >복지시설</a></li><li><a href='/wesdm/interagency/longtermcare.do' target='_self' >장기요양기관</a></li></ul></li><li><span class='1deptTile'>자매결연 및 우호협력도시</span><ul><li><a href='/wesdm/sisterhood/internal.do' target='_self' >국내 자매결연 및 우호협력도시</a></li><li><a href='/wesdm/sisterhood/global.do' target='_self' >국외 자매결연 및 우호협력도시</a></li></ul></li></ul>
+							</li>
+							<li>
+								<span>분야별정보</span>
+								<ul>
+					                         <li><a href="/applyTotal/index.do">통합온라인신청</a></li>
+					                         <li><a href="/genre/economic/small.do">지역경제</a></li>
+					                         <li><a href="/safe/sport.do">재난/안전/민방위</a></li>
+					                         <li><a href="/educate/propose.do">교육/공원</a></li>
+					                         <li><a href="/city/multihouse.do">도시관리</a></li>
+					                         <li><a href="/welfare/support.do">복지</a></li>
+					                         <li><a href="/genre/aniscout.do">동물보호</a></li>
+					                         <li><a href="/culture/index.do">문화관광</a></li>
+ 					                         <li><a href="/youth/infos.do">청년</a></li>
+				                   </ul>
+				                   </li>
+						</ul>
+					</div>
+				</div>
+			</div>
+				
+				<div class="search-boxV" >
+					<div class="width-auto" >
+						<div class="m-search-wp">
+							<p class="tit" >통합검색</p>
+							<div class="mpg-search">
+								<form name="searchForm" method="post" onsubmit="javascript:goTopSearch();"  >
+									<input type="hidden" name="allsearchQuery"  >
+									<input type="hidden" name="reSearchType"  >
+									<input type="hidden" name="searchCategory"  >
+									<input type="text" name="searchQuery" id="searchQuery" maxlength="100" title="검색어 입력" placeholder="무엇을 도와드릴까요?">
+									<button type="submit" class="srbt">검색</button>
+								</form>
+							</div>
+							<div class="msr-kw">
+								<p class="ti">인기검색어</p>
+								<div class="con">
+									<div class="in" >
+										
+											<a href = "javascript:goDirectSearch('폐기물');" onclick="$('.quotes').hide();">#폐기물</a>
+										
+											<a href = "javascript:goDirectSearch('번호부여');" onclick="$('.quotes').hide();">#번호부여</a>
+										
+											<a href = "javascript:goDirectSearch('건축과');" onclick="$('.quotes').hide();">#건축과</a>
+										
+											<a href = "javascript:goDirectSearch('금연');" onclick="$('.quotes').hide();">#금연</a>
+										
+											<a href = "javascript:goDirectSearch('토지거래허가');" onclick="$('.quotes').hide();">#토지거래허가</a>
+										
+											<a href = "javascript:goDirectSearch('주택과');" onclick="$('.quotes').hide();">#주택과</a>
+										
+									</div>
+								</div>
+							</div>
+							<a href="#none" class="search-boxV-close" >닫기</a>
+						</div>
+					</div>
+				</div>
+			
+			</div>
+		</div>
+	</div>
+	<a href="#none" class="chatBot-btn"  style="display:none;" ><img src="/lib/n26/img/chatBot_btn.png" alt="" /></a>
+</div>
+				                
+<!-- //END HEADER -->
+
+
+<script>
+var selectDongValues = [
+    ['/dong/ch/index.do' , '충현동' , '_blank'],
+   	['/dong/cy/index.do' , '천연동' , '_blank'],
+   	['/dong/bah/index.do' , '북아현동' , '_blank'],
+   	['/dong/sc/index.do' , '신촌동' , '_blank'],
+   	['/dong/yh/index.do' , '연희동' , '_blank'],
+   	['/dong/hj1/index.do' , '홍제1동' , '_blank'],
+   	['/dong/hj2/index.do' , '홍제2동' , '_blank'],
+   	['/dong/hj3/index.do' , '홍제3동' , '_blank'],
+   	['/dong/he1/index.do' , '홍은1동' , '_blank'],
+   	['/dong/he2/index.do' , '홍은2동' , '_blank'],
+   	['/dong/ngj1/index.do' , '남가좌1동' , '_blank'],
+   	['/dong/ngj2/index.do' , '남가좌2동' , '_blank'],
+   	['/dong/bgj1/index.do' , '북가좌1동' , '_blank'],
+   	['/dong/bgj2/index.do' , '북가좌2동' , '_blank']
+];
+selectDongValues.forEach(([value, text, target]) => {
+    $('#dongSite, #dongSiteOnlyMobile')
+    .append($("<option></option>")
+    .attr("value", value)
+    .attr("target", target)
+    .text(text));
+});
+
+var selectMajorValues = [
+		['/chief/index.do' , '열린구청장실', '_self'],
+		['/clean' , '청렴신문고', '_self'],
+		['/sdmbigdata/index.do' , '공공데이터 플랫폼', '_self'],
+		['/social/index.do' , '사회적경제마을자치센터', '_self'],
+		['/corona/index.do' , '감염병관리', '_self'],
+		['/teenager/index.do' , '청소년 포털', '_self'],
+		['/juminys/index.do' , '주민참여예산', '_self'],
+		['/vr/index.do' , '명소여행360VR', '_self'],
+		['https://smartcity.sdm.go.kr/safety/' , '스마트안전서비스', '_self'],
+		['/lll' , '평생학습포털', '_self'],
+		['https://www.50plus.or.kr/sdm/index.do' , '서대문50플러스센터', '_self'],
+		['https://contract.seoul.go.kr' , '서울계약마당', '_self'],
+		['https://cartax.seoul.go.kr/cartax/main/main.do' , '교통위반 단속조회', '_self'],
+		['/youngyoua' , '영유아 복지정보', '_self']
+    ];
+selectMajorValues.forEach(([value, text, target]) => {
+    $('#majorSite, #majorSiteOnlyMobile')
+    .append($("<option></option>")
+    .attr("value", value)
+    .attr("target", target)
+    .text(text));
+});
+
+var selectForeignValues = [
+	['/en' , 'English', '_blank'],
+	['/cn' , 'Chinese', '_blank'],
+	['/jp' , 'Japanese', '_blank']
+];
+selectForeignValues.forEach(([value, text, target]) => {
+    $('#globalSite, #globalSiteOnlyMobile')
+    .append($("<option></option>")
+    .attr("value", value)
+    .attr("target", target)
+    .text(text));
+});
+</script>
+
+
+<script>
+var selectDongValues = [
+    ['/dong/ch/index.do' , '충현동' , '_blank'],
+   	['/dong/cy/index.do' , '천연동' , '_blank'],
+   	['/dong/bah/index.do' , '북아현동' , '_blank'],
+   	['/dong/sc/index.do' , '신촌동' , '_blank'],
+   	['/dong/yh/index.do' , '연희동' , '_blank'],
+   	['/dong/hj1/index.do' , '홍제1동' , '_blank'],
+   	['/dong/hj2/index.do' , '홍제2동' , '_blank'],
+   	['/dong/hj3/index.do' , '홍제3동' , '_blank'],
+   	['/dong/he1/index.do' , '홍은1동' , '_blank'],
+   	['/dong/he2/index.do' , '홍은2동' , '_blank'],
+   	['/dong/ngj1/index.do' , '남가좌1동' , '_blank'],
+   	['/dong/ngj2/index.do' , '남가좌2동' , '_blank'],
+   	['/dong/bgj1/index.do' , '북가좌1동' , '_blank'],
+   	['/dong/bgj2/index.do' , '북가좌2동' , '_blank']
+];
+selectDongValues.forEach(([value, text, target]) => {
+    $('#dongSite, #dongSiteOnlyMobile')
+    .append($("<option></option>")
+    .attr("value", value)
+    .attr("target", target)
+    .text(text));
+});
+
+var selectMajorValues = [
+	['/chief/index.do' , '열린구청장실', '_self'],
+	['/clean' , '청렴신문고', '_self'],
+	['/sdmbigdata/index.do' , '공공데이터 플랫폼', '_self'],
+	['/social/index.do' , '사회적경제마을자치센터', '_self'],
+	['/corona/index.do' , '감염병관리', '_self'],
+	['/teenager/index.do' , '청소년 포털', '_self'],
+	['/juminys/index.do' , '주민참여예산', '_self'],
+	['/vr/index.do' , '명소여행360VR', '_self'],
+	['https://smartcity.sdm.go.kr/safety/' , '스마트안전서비스', '_self'],
+	['/lll' , '평생학습포털', '_self'],
+	['https://www.50plus.or.kr/sdm/index.do' , '서대문50플러스센터', '_self'],
+	['https://contract.seoul.go.kr' , '서울계약마당', '_self'],
+	['https://cartax.seoul.go.kr/cartax/main/main.do' , '교통위반 단속조회', '_self'],
+	['/youngyoua' , '영유아 복지정보', '_self']
+];
+selectMajorValues.forEach(([value, text, target]) => {
+    $('#majorSite, #majorSiteOnlyMobile')
+    .append($("<option></option>")
+    .attr("value", value)
+    .attr("target", target)
+    .text(text));
+});
+
+var selectForeignValues = [
+	['/en' , 'English', '_self'],
+	['/cn' , 'Chinese', '_self'],
+	['/jp' , 'Japanese', '_self']
+];
+selectForeignValues.forEach(([value, text, target]) => {
+    $('#globalSite, #globalSiteOnlyMobile')
+    .append($("<option></option>")
+    .attr("value", value)
+    .attr("target", target)
+    .text(text));
+});
+</script>
+<form name = "scrapFrm" id = "scrapFrm" method = "post">
+<input type = "hidden" name = "urlTarget" value = "/news/news/notice.do" />
+<input type = "hidden" name = "sdmBoardSeq" value = "" />
+</form>
+			
+			<div id="contentsArea"  class="contents_area">
+			
+        		
+					
+
+
+<!--LEFT메뉴-->
+<script>
+	function moreMenuList(menuNum){
+		if( $('#2depth_'+menuNum).css("display") == "block" ){
+			$('#2depth_'+menuNum).hide();
+			$('#moreImg_'+menuNum).attr("src", "/images/new/tip_off.png");
+		}else{
+			$('#2depth_'+menuNum).show();
+			$('#moreImg_'+menuNum).attr("src", "/images/new/tip_on.png");
+		}
+	}
+</script>
+
+<div id="leftArea" class="left_area" tabindex="0">
+<!-- c:choose 추가 -->
+
+
+
+
+<h2 class="skip_info">구정소식</h2>
+
+
+
+	
+		
+			
+			
+			
+			
+				<p class="cateTitle">구정소식</p>
+			
+			
+			
+			
+			
+			
+			
+			
+			
+
+			
+			
+			
+			
+			
+			
+		
+
+	<dl class="leftNav">
+	
+		
+			
+			
+				
+			
+			
+			
+
+			
+			
+			
+				<dt class='active'><a href='/news/news.do' class='m_link' target='_self' >새소식<img class='leftChevronUp' src='/lib/new2022/images/left/chevronUp.png' alt='확장됨'/></a></dt><dd style='display:block;'><ul><li class='active'><a href='/news/news/notice.do' target='_self' >공지사항</a></li><li ><a href='/news/news/another.do' target='_self' >타기관소식</a></li><li ><a href='/news/news/card.do' target='_self' >카드뉴스</a></li><li ><a href='/news/news/masscom.do' target='_self' >보도자료</a></li><li ><a href='/news/path/service.do' target='_self' >구정알림 서비스 신청</a></li></ul></dd><dt ><a href='/news/notice.do'  target='_self' >공고<img class='leftChevronDown' src='/lib/new2022/images/left/chevronDown.png' alt='축소됨'/></a></dt><dd style='display:none;'><ul><li ><a href='/news/notice/notice.do' target='_self' >고시공고</a></li><li ><a href='/news/notice/legislation.do' target='_self' >입법예고</a></li><li ><a href='/news/notice/report.do' target='_self' >서대문구보</a></li><li ><a href='/news/notice/babycareCenter.do' target='_self' >설계공모</a></li></ul></dd><dt ><a href='/genre/economic/jobinfo.do'  target='_self' >일자리정보<img class='leftChevronDown' src='/lib/new2022/images/left/chevronDown.png' alt='축소됨'/></a></dt><dd style='display:none;'><ul><li ><a href='/genre/economic/jobinfo/jobs.do' target='_self' >채용공고</a></li><li ><a href='/genre/economic/jobinfo/center.do' target='_self' >서대문구일자리플러스센터</a></li><li ><a href='/genre/economic/jobinfo/jobsite.do' target='_self' >취업정보사이트</a></li><li ><a href='/genre/economic/jobinfo/public.do' target='_self' >동행일자리사업</a></li><li ><a href='/genre/economic/jobinfo/community.do' target='_self' >지역공동체일자리사업</a></li><li ><a href='/genre/economic/jobinfo/arbeit.do' target='_self' >아르바이트모집</a></li></ul></dd><dt ><a href='/news/fame.do'  target='_self' >명예의 전당<img class='leftChevronDown' src='/lib/new2022/images/left/chevronDown.png' alt='축소됨'/></a></dt><dd style='display:none;'><ul><li ><a href='/news/fame/gumin.do' target='_self' >구민표창</a></li><li ><a href='/news/fame/sex.do' target='_self' >성평등상</a></li><li ><a href='/news/fame/donorfame/list.do' target='_self' >기부자 명예의 전당</a></li><li ><a href='/news/fame/donorfame1/list.do' target='_self' >나눔1% 명예의 전당</a></li></ul></dd><dt ><a href='/news/media.do'  target='_self' >서대문미디어<img class='leftChevronDown' src='/lib/new2022/images/left/chevronDown.png' alt='축소됨'/></a></dt><dd style='display:none;'><ul><li ><a href='/news/media/madang.do' target='_self' >서대문구 소식지 「서대문마당」</a></li><li ><a href='/news/media/madangVideo.do' target='_self' >소리로 보는 서대문마당</a></li><li ><a href='/wesdm/staff/sns.do' target='_self' >소셜 미디어</a></li><li ><a href='/news/media/publication.do' target='_self' >행정간행물</a></li><li ><a href='/news/media/happyshop.do' target='_self' >이대상권 매거진 「행복상점」</a></li><li style='display:none;'><a href='/news/media/youtube.do' target='_self' >유투브</a></li></ul></dd>
+			
+		
+	</dl>
+</div>
+
+					<div id="contentsWrap">
+					
+						<p class="location">
+							<i class="fa fa-home" aria-hidden="true"></i><span class="blind">??</span> <span id="naviTitle"></span>
+						</p>
+						
+						<div id="sub_view" tabindex="0">
+							
+
+
+<script>
+	var curTabNumStore;
+	function subTabMove(num ,val){
+		curTabNumStore = num;
+		if(num != '' && val=='on'){
+			if($('#tabSize').val() != num){
+				$('#tempFocus1').focus();
+			}else{
+				$('#tempFocus1').focus();	
+			}
+		}else if(num != '' && val=='off'){
+			if($('#tabSize').val() == num){
+				$('#footerTab').focus();
+			}
+		}
+	}
+	
+	function moveNextTab(){
+		if(curTabNumStore != null && (parseInt(curTabNumStore)+1) <= $('#tabSize').val()){
+			$('#subTempFocus'+(parseInt(curTabNumStore)+1)).focus();
+		}else{
+			if($('#tabSize').val() > 1 && (parseInt(curTabNumStore)+1) < $('#tabSize').val()){
+				$('#subTempFocus2').focus();
+			}
+		}
+	}
+</script>
+
+	
+	
+		
+		
+		
+		
+			<h1 id="sub_title">	공지사항</h1>
+				
+		
+	
+
+
+
+	
+	
+		<!-- 뎁스3인 메뉴는 탭으로 표현 -->
+		
+		
+			
+		
+			
+		
+			
+		
+			
+		
+			
+		
+			
+		
+			
+		
+		
+		<!-- 세션에서 삭제 -->
+		
+	
+
+							
+
+
+
+
+
+
+
+<!-- SNS링크 추가 -->
+<meta property="og:type" content="서대문구 홈페이지" />
+<meta property="og:title" content="서대문구청>공지사항" />
+<meta property="og:url" content="http://www.sdm.go.kr/news/news/notice.do" />
+<meta property="og:description" content="서대문구청>공지사항" />
+<script>
+	$(document).attr("title",$(document).attr("title")+" | 보기");
+	var snsTag = encodeURIComponent(""); //SNS에 표시될 키워드 태그(꼼마로 구분)
+	var snsUrl = encodeURIComponent("http://www.sdm.go.kr/news/news/notice.do");
+	//2015-08-31 SNS 타이틀 형식 변경.[서대문구청] > 게시판명 → [서대문구청] 경로 > 컨텐츠 제목
+	//var snsTitle = encodeURIComponent("[서대문구청] 공지사항");
+	var snsTitle = encodeURIComponent("[서대문구청] ");
+	if("true"){
+		snsTitle = encodeURIComponent("[서대문구청] 구정소식 > 새소식 > 공지사항");
+	}
+	if("false"){
+		if("" != ""){
+			snsTitle = encodeURIComponent("[서대문구청] ");
+		}
+	}
+
+	
+	$(function() {
+	       //input을 datepicker로 선언
+	       $("#startDt").datepicker({
+	           dateFormat: 'yy-mm-dd' //달력 날짜 형태
+	           ,showOtherMonths: true //빈 공간에 현재월의 앞뒤월의 날짜를 표시
+	           ,showMonthAfterYear:true // 월- 년 순서가아닌 년도 - 월 순서
+	           ,changeYear: true //option값 년 선택 가능
+	           ,changeMonth: true //option값  월 선택 가능                
+	           ,showOn: "both" //button:버튼을 표시하고,버튼을 눌러야만 달력 표시 ^ both:버튼을 표시하고,버튼을 누르거나 input을 클릭하면 달력 표시  
+	           ,buttonImage: "http://jqueryui.com/resources/demos/datepicker/images/calendar.gif" //버튼 이미지 경로
+	           ,buttonImageOnly: true //버튼 이미지만 깔끔하게 보이게함
+	           ,buttonText: "선택" //버튼 호버 텍스트              
+	           ,yearSuffix: "년" //달력의 년도 부분 뒤 텍스트
+	           ,monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'] //달력의 월 부분 텍스트
+	           ,monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'] //달력의 월 부분 Tooltip
+	           ,dayNamesMin: ['일','월','화','수','목','금','토'] //달력의 요일 텍스트
+	           ,dayNames: ['일요일','월요일','화요일','수요일','목요일','금요일','토요일'] //달력의 요일 Tooltip
+	           ,minDate: "-5Y" //최소 선택일자(-1D:하루전, -1M:한달전, -1Y:일년전)
+	           ,maxDate: "+5y" //최대 선택일자(+1D:하루후, -1M:한달후, -1Y:일년후)  
+	       });        
+	       $("#endDt").datepicker({
+	           dateFormat: 'yy-mm-dd' //달력 날짜 형태
+	           ,showOtherMonths: true //빈 공간에 현재월의 앞뒤월의 날짜를 표시
+	           ,showMonthAfterYear:true // 월- 년 순서가아닌 년도 - 월 순서
+	           ,changeYear: true //option값 년 선택 가능
+	           ,changeMonth: true //option값  월 선택 가능                
+	           ,showOn: "both" //button:버튼을 표시하고,버튼을 눌러야만 달력 표시 ^ both:버튼을 표시하고,버튼을 누르거나 input을 클릭하면 달력 표시  
+	           ,buttonImage: "http://jqueryui.com/resources/demos/datepicker/images/calendar.gif" //버튼 이미지 경로
+	           ,buttonImageOnly: true //버튼 이미지만 깔끔하게 보이게함
+	           ,buttonText: "선택" //버튼 호버 텍스트              
+	           ,yearSuffix: "년" //달력의 년도 부분 뒤 텍스트
+	           ,monthNamesShort: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'] //달력의 월 부분 텍스트
+	           ,monthNames: ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'] //달력의 월 부분 Tooltip
+	           ,dayNamesMin: ['일','월','화','수','목','금','토'] //달력의 요일 텍스트
+	           ,dayNames: ['일요일','월요일','화요일','수요일','목요일','금요일','토요일'] //달력의 요일 Tooltip
+	           ,minDate: "-5Y" //최소 선택일자(-1D:하루전, -1M:한달전, -1Y:일년전)
+	           ,maxDate: "+5y" //최대 선택일자(+1D:하루후, -1M:한달후, -1Y:일년후)  
+	       });        
+	       
+	       //초기값을 오늘 날짜로 설정해줘야 합니다.
+	       $('#startDt').datepicker('setDate', 'today'); //(-1D:하루전, -1M:한달전, -1Y:일년전), (+1D:하루후, -1M:한달후, -1Y:일년후)    
+	       $('#endDt').datepicker('setDate', 'today'); //(-1D:하루전, -1M:한달전, -1Y:일년전), (+1D:하루후, -1M:한달후, -1Y:일년후) 
+	   });
+	   
+</script>
+
+
+
+
+<!-- 날짜비교를 위해 추가 조준성 2013-06-24 -->
+
+
+
+<!-- 날짜비교를 위해 추가 조준성 2013-06-24 -->
+<!-- 서브 콘텐츠  -->
+
+
+<!-- 청년주택 입주자 등록시작일(yyyyMMddhhmm) -->
+<!-- 청년주택 입주자 등록종료일(yyyyMMddhhmm) -->
+
+<!-- 응답소 점검 -->
+<!-- 청년주택 입주자 등록시작일(yyyyMMddhhmm) -->
+<!-- 청년주택 입주자 등록종료일(yyyyMMddhhmm) -->
+
+
+
+ 
+             
+     
+ 
+<!-- 응답소 점검 -->
+
+
+
+
+
+
+<script>
+	$(document).ready(function(){
+		$(document).attr("title",$(document).attr("title")+" | 목록");
+		if(	false){//자유제안, 공모제안 글쓰기 숨김처리   조준성 2013-07-01
+			document.getElementById("regBtn").style.display="none";
+		}
+
+		$('#keycol').val('');
+		$('#keyword').val('');
+		$('#np').val('10');
+		$('#cp').val('1');
+		$('#frm').attr('action', '/news/news/notice.do');
+		$('#civilFormatCode').val('');
+		$('#civilFormatDept').val('');
+
+		
+
+		
+
+		/*  */
+	
+	$('#startDt').val('');
+	$('#endDt').val('');
+	});
+
+	function invalidchar(str) {
+		var retStr = true;
+		var chars = "!@~#$%^&*_+=`<>?\\/\{}'\"";
+		for(var k = 0; k < str.length; k++) {
+			if(chars.indexOf(str.charAt(k)) != -1) {
+				retStr = false;
+				break;
+			} else {
+				retStr = true;
+			}
+		}
+		return retStr;
+	}
+
+	function goSearch(){
+		var bValid = true;
+		
+		$('#keycol').val($.trim(trim($('#keycol').val())));
+		$('#keyword').val($.trim(trim($('#keyword').val())));
+
+		if($('#keycol').val().length != 0){
+			if($('#keyword').val().length == 0){
+				//bValid = bValid && StringUtil.checkBlank($('#keyword'),"검색어를");
+				$('#keyword').val(' ');
+			}else{
+				if(!invalidchar($('#keyword').val())){
+					alert("특수문자는 입력할 수 없습니다.");
+					bValid = false;
+				}
+				if($('#keycol').val() == 'conts'){
+
+					var str = $('#keyword').val().trim();
+// 				alert(str.split(" ").filter(String).length + " : " + JSON.stringify(str.split(" ").filter(String)));
+					//filter를 사용하지 않은 경우
+// 				alert(str.split(" ").length + " : " + JSON.stringify(str.split(" ")));
+
+// 				var nullCnt = ($('#keyword').val().match(/' '/g) || []).length;
+					var nullCnt = str.split(" ").length;
+// 				alert(nullCnt);
+					if(nullCnt > 3){
+						alert("3단어까지만 검색이 가능합니다.");
+						$('#keyword').focus();
+						bValid = false;
+					}
+				}
+			}
+		}else{
+			if($('#keyword').val().length != 0){
+				bValid = bValid && StringUtil.checkSelected2($('#keycol'),"검색조건을");
+			}
+		}
+
+		if(bValid){
+			$('#mode').val('list');
+			$('#cp').val('1');
+			$('#frm').submit();
+		}
+		return;
+	}
+	
+	//고시공고
+	function goSearch2(){
+		var startDt = $('#startDt').val();
+		var endDt = $('#endDt').val();
+		var bValid = true;
+		
+		$('#keycol').val($.trim(trim($('#keycol').val())));
+		$('#keyword').val($.trim(trim($('#keyword').val())));
+
+		if(startDt != "" || endDt != "" ){
+			bValid = bValid && StringUtil.checkBlank($('#startDt'),"시작일을");
+			bValid = bValid && StringUtil.checkBlank($('#endDt'),"종료일을");
+			
+		}else{
+			bValid = bValid && StringUtil.checkSelected2($('#keycol'),"검색조건을");
+			bValid = bValid && StringUtil.checkBlank($('#keyword'),"검색어를");
+		}
+
+		if(bValid){
+			$('#mode').val('list');
+			$('#cp').val('1');
+			$('#frm').submit();
+		}
+		return;
+	}
+	function goPage(cp){
+		$('#mode').val('list');
+		$('#cp').val(cp);
+		$('#frm').submit();
+	}
+
+	function goView(seq){
+		$('#sdmBoardSeq').val(seq);
+		$('#mode').val('view');
+		$('#frm').submit();
+	}
+
+
+
+	function goRegFrm(){
+		/* 20200724 추가 */
+		// 실명인증게시판타입 && 로그인이 되어있고 && 본인인증정보가 없고 && SNS 로그인 경우
+		
+
+		if(	false){
+			alert("게시물정비중이여서 글쓰기가 불가능합니다.");
+			return;
+		}
+
+		if(	false){
+			var result = true;
+			
+			alert('로그인후 이용하세요');
+			$('#mode').val('view');
+			$('#frm').attr('target', '');
+			$('#frm').attr('action', '/myPage/login.do');
+			$('#frm').submit();
+			result = false;
+			
+		}
+
+		if(	false){
+
+			//느린우체통 포토 알림 문구
+			var text = "가. 개인정보수집·이용 목적 \n";
+			text = text + " ○ 서대문구청  민원여권과 ‘혼인·출생을 추억하는 느린우체통 사업’은 다음의 목적을 위해 개인 정보를 수집 및 이용합니다. \n";
+			text = text + " \n";
+			text = text + "- 수집된 개인정보는 혼인·출생엽서제작 목적으로만 사용되며  관련담당자를 제외하고는 함부로 열람할수 없으며 수집된 개인정보는 개인정보 처리목적이 달성되면 지체없이 폐기합니다. \n";
+			text = text + " \n";
+			text = text + "나. 개인정보 수집근거: 개인정보 보호법 제15조 제1항1호 ( 정보주체의 동의) \n";
+			text = text + " \n";
+			text = text + "다. 수집하는 정보 항목 \n";
+			text = text + " ○ 필수사항 : 성명, 등록기준지, 연락처   \n";
+			text = text + " \n";
+			text = text + "라. 개인정보의 보유 및 이용기간 (내부결재 문서근거)  \n";
+			text = text + " ○ 보유기간  : 혼인·출생신고 접수후 삭제 (3~4일 소유) \n";
+			text = text + " \n";
+			text = text + "마. 동의를 거부할 권리가  있다는 사실과 동의 거부에 따른 불이익내용 \n";
+			text = text + " ○ 이용자는 서대문구청 홈페이지 ‘ 느린우체통 포토’에서 수집하는 개인정보에 대해 동의를 거부할 권리가 있으며 동의 거부시에는 혼인과 출생을 추억하는 느린우체통사업의 엽서제작이 제한됩니다. \n";
+			text = text + " \n";
+			text = text + "개인정보 수집동의 - 이용약관에 동의하신후 엽서제작 신청이 가능합니다. \n";
+			text = text + " \n";
+			text = text + "이용약관에 동의하시면 확인을 눌러주세요 \n";
+			if(confirm(text)){
+				$('#mode').val('regFrm');
+				$('#frm').submit();
+			}else{
+				return;
+			};
+		};
+
+		$('#mode').val('regFrm');
+		$('#frm').submit();
+	}
+
+
+	function goRegChiefFrm2(){
+		
+		alert('2025. 12. 5.(금) 21:00 ~ 12. 6.(토) 11:00까지 데이터 센터 전원설비 \n정비에 따라 응답소 및 구청장에게 바란다 시스템을 통한 \n민원 신청 및 접수가 중단되오니, \n정비 완료 예정일인 12. 6.(토) 11:00 이후 민원을 \n신청하여 주시기 바랍니다.\n※ 위 기간동안 민원 접수가 되지 않습니다.');
+
+		//alert('신규 옴부즈만 위촉(2024년 3월중) 이후 재개 예정입니다.');
+		
+		setTimeout('location.reload()', 1000);
+	    console.log ("sdate2 :"+202512052100 +"ndate:" +202612062028)
+	}
+
+	function goRegChiefFrm(){
+		/* 20200724 추가 */
+		
+		alert('로그인후 이용하세요');
+		$('#mode').val('view');
+		$('#frm').attr('target', '');
+		$('#frm').attr('action', '/myPage/login.do');
+		$('#frm').submit();
+		result = false;
+		
+
+		// 실명인증게시판타입 && 로그인이 되어있고 && 본인인증정보가 없고 && SNS 로그인 경우
+		
+
+		$('#mode').val('regFrm');
+		$('#frm').submit();
+	}
+
+	function goRegLeg(sdmBoardSeq){
+		//alert("현재 점검중으로, 의견제출은 담당부서 팩스 혹은 이메일로 해주시기 바랍니다");
+		$('#ref').val(sdmBoardSeq);
+		$('#sdmBoardSeq').val(sdmBoardSeq);
+		$('#mode').val('regFrm');
+		$('#frm').submit();
+	}
+
+	/* 뉴스레터 */
+	function mailChange(val){
+		if(val == 'user_write'){
+			$("#email2").val('').focus();
+		}else if(val != ''){
+			$("#email2").val(val);
+		}
+	}
+	function goNewsletterReg(){
+		$('#email1').val($('#email1').val().replace(/ /gi, ""));
+		$('#email2').val($('#email2').val().replace(/ /gi, ""));
+
+		if( $('#userNm').val() == ''){
+			alert('이름을 입력해주세요.');
+			$('#userNm').focus();
+			return;
+		}
+		if( $('#email1').val() == ''){
+			alert('이메일주소를 입력해주세요.');
+			$('#email1').focus();
+			return;
+		}
+		if( $('#email2').val() == ''){
+			alert('이메일주소 도메인을 입력해주세요.');
+			$('#email2').focus();
+			return;
+		}
+
+		var agree = document.getElementById("agree");
+		if (!agree.checked) {
+			alert('뉴스레터 개인정보 수집에 동의하여 주세요.');
+			return;
+		}else{
+			check = confirm("뉴스레터 구독하시겠습니까?");
+			if(check){
+				$('#email').val($('#email1').val()+"@"+$('#email2').val());
+
+				$.ajax({
+					url: "/news/media/newsletter.ajax",
+					type: "POST",
+					data: $('#newsletter').serialize(),
+					contentType: "application/x-www-form-urlencoded; charset=UTF-8",
+					dataType: "json",
+					success:function(data){
+						alert(data.msg);
+					}
+				});
+
+			}else {
+				return;
+			}
+		}
+	}
+
+	function newsletterPop(){
+		var nLeft = screen.width/2 - 650/2 ;
+		var nTop  = screen.height/2 - 520/2 ;
+		window.open("/news/media/newsletterPop.do", "pop", "left=" + nLeft + ",top=" +  nTop +",width=650,height=450,resizable=yes,status=no,scrollbars=yes,menubar=no");
+	}
+
+	function goSearchCivilFormatCode(){
+		$('#mode').val('list');
+		$('#cp').val('1');
+		$('#frm').submit();
+	}
+
+	function goListPage(){
+		
+		
+	}
+
+	function goMyList(){
+
+		$('#mode').val('list');
+		$('#myListOn').val('Y');
+		$('#cp').val('1');
+		$('#frm').submit();
+	}
+
+	function goSortOp(){
+
+		$('#mode').val('list');
+		$('#opCount').val('Y');
+		$('#chiefList').val('');
+		$('#cp').val('1');
+		$('#frm').submit();
+	}
+
+	function goChiefList(){
+
+		if($('#chiefList').val() != 'Y'){
+			$('#totCount').val($('#totA').val());
+		}else{
+			$('#totCount').val();
+		}
+
+		$('#mode').val('list');
+		$('#chiefList').val('Y');
+		$('#opCount').val('');
+		$('#cp').val('1');
+		$('#frm').submit();
+	}
+
+	function layerClose(){
+		$('.layer').hide();
+	}
+
+	function layerClose2(){
+		$('.layer2').hide();
+		$('.lightboxOverlay').hide();
+	}
+
+	function layerOpen(seq){
+		$('.layer').css('top', $('.layer'+seq).offset().top);
+		$('.layer').show();
+	}
+
+</script>
+
+
+
+
+
+	
+		<div class="point_box">
+			<div class="list">
+					<div class="img_text pad_t30">우리 구청의 <span class="news_wood">새로운 소식을 빠르게 전달합니다. </span></div>
+
+			</div>
+		</div>
+	
+
+
+
+	
+		
+		
+	
+	
+	
+
+
+
+
+
+
+
+	<div id="sub_content">
+
+
+
+
+
+
+
+
+
+
+<form name="frm" id="frm" method="post">
+	<input type="hidden" name="sdmBoardSeq" id="sdmBoardSeq"/>
+	<input type="hidden" name="sdmBoardConfSeq" id="sdmBoardConfSeq" value="106"/>
+	<input type="hidden" name="mode" id="mode" value='list'/>
+	<input type="hidden" name="cp" id="cp"/>
+	<input type="hidden" name="ref" id="ref"/>
+	<input type="hidden" name="committeeCode" id="committeeCode" value=""/>
+	<input type="hidden" name="myListOn" id="myListOn" value=""/>
+	<input type="hidden" name="opCount" id="opCount" value=""/>
+	<input type="hidden" name="chiefList" id="chiefList" value=""/>
+	<input type="hidden" name="totCount" id="totCount"/>
+	<input type="hidden" name="totA" id="totA" value="11764"/>
+
+	
+	<!-- 게시판 검색 -->
+	<div id="bbs_search_area">
+
+		
+        
+		<div class="bbs_searchbox">
+	
+		
+			<ul>
+				<li class="searchtxt"><img src="/images/new/search_img.png" alt="search 검색 안내" /></li>
+				<li>
+					<div class="label_block">
+						<select name="np" id='np' title="총페이지 검색" class="notice" style="width:100px">
+							<option value="10">10건</option>
+							<option value="20">20건</option>
+							<option value="50">50건</option>
+							<option value="100">100건</option>
+						</select>
+					</div>
+				</li>
+				
+				<li>
+					<div class="label_block">
+						<select name="keycol" id='keycol' title="검색조건" class="notice" style="width:100px">
+							<!-- <option value="">검색조건</option> -->
+							<option value="title">제목</option>
+							
+								
+								
+								
+									
+										
+											
+												
+													<option value="user_nm">담당부서</option>
+												
+											
+										
+									
+								
+							
+							<option value="conts">내용</option>
+						</select>
+					</div>
+				</li>
+				
+					<li>
+						<div class="label_block">
+							<input accesskey="s" class=input  title="검색어입력창" type="text" name="keyword" id="keyword" onkeypress="if(event.keyCode == 13) goSearch(); " style="width:150px;" />
+						</div>
+					</li>
+					<li><a href="javascript:goSearch();">검색</a></li>					
+				
+
+				
+			</ul>
+		</div>
+		<div class="bbs_total">전체 <b>11764</b>개, 1 /  1177page</div>
+	</div>
+	<!-- // 게시판검색 -->
+	
+
+	<table class="boardList" >
+		<caption>
+			<strong>공지사항 게시판 목록 입니다.</strong>
+			<p>번호, 제목, 담당부서, 등록일, 조회수, 첨부 항목으로 구성</p>
+		</caption>
+		<thead>
+		<tr>
+			<th scope="col" style="width:7%;"  >번호</th>
+			
+			
+				<th scope="col" style="width:50%;">제목</th>
+			
+			
+				
+				
+				
+					<th scope="col" style="width:15%;"  >담당부서</th>
+				
+			
+			
+				<th scope="col" style="width:10%;">등록일</th>
+			
+			
+			
+				
+					<th scope="col" style="width:10%;" >조회수</th>
+				
+				
+			
+			
+			
+				<th scope='col' style='width:10%;'>첨부</th>
+			
+		</tr>
+		</thead>
+		<tbody>
+
+		
+		
+
+			
+				
+				
+				
+				
+				
+					
+				
+			
+
+			<tr>
+				<td >
+					
+						
+							<img src = "/images/admin/icon_notice.gif" alt="공지" />
+						
+						
+					
+				</td>
+				
+				<td class="aleft">
+
+					
+
+					
+
+					
+					
+						
+						
+							
+
+							
+							
+
+								
+									<a href="javascript:goView('317115');" title="2026 서대문구 송년음악회 개최" >
+										
+										 
+											2026 서대문구 송년음악회 개최  
+										
+									</a>
+								
+
+								
+
+							
+
+						
+					
+					
+				</td>
+				<td >
+					
+						
+						
+						
+
+						
+
+						
+						
+						
+						
+						
+
+						
+						
+						
+						
+							문화체육과
+						
+					
+				</td>
+
+				
+					<td>
+						
+
+							
+
+							
+
+							
+
+								2026.11.17
+						
+							
+						
+					</td>
+					
+				
+
+
+				
+					
+						<td >3188</td>
+					
+					
+				
+				
+				
+					
+						
+							<td >1</td>
+						
+
+						
+					
+				
+			</tr>
+			
+
+			<!-- 정책제안 중간답변 -->
+			
+
+		
+
+			
+				
+				
+				
+				
+				
+					
+				
+			
+
+			<tr>
+				<td >
+					
+						
+						
+							11763
+						
+					
+				</td>
+				
+				<td class="aleft">
+
+					
+
+					
+
+					
+					
+						
+						
+							
+
+							
+							
+
+								
+									<a href="javascript:goView('318435');" title="[이벤트]2026년 서대문구 10대 뉴스 온라인 투표 안내" >
+										
+										 
+											[이벤트]2026년 서대문구 10대 뉴스 온라인 투표 안내  
+										
+									</a>
+								
+
+								
+
+							
+
+						
+					
+					
+				</td>
+				<td >
+					
+						
+						
+						
+
+						
+
+						
+						
+						
+						
+						
+
+						
+						
+						
+						
+							소통담당관
+						
+					
+				</td>
+
+				
+					<td>
+						
+
+							
+
+							
+
+							
+
+								2026.12.04
+						
+							
+						
+					</td>
+					
+				
+
+
+				
+					
+						<td >1068</td>
+					
+					
+				
+				
+				
+					
+						
+							<td >0</td>
+						
+
+						
+					
+				
+			</tr>
+			
+
+			<!-- 정책제안 중간답변 -->
+			
+
+		
+
+			
+				
+				
+				
+				
+				
+					
+				
+			
+
+			<tr>
+				<td >
+					
+						
+						
+							11762
+						
+					
+				</td>
+				
+				<td class="aleft">
+
+					
+
+					
+
+					
+					
+						
+						
+							
+
+							
+							
+
+								
+									<a href="javascript:goView('318418');" title="[재안내]2026년 더 클랑 겨울음악회 개최 및 사전신청 안내" >
+										
+										 
+											[재안내]2026년 더 클랑 겨울음악회 개최 및 사전신청 안내  
+										
+									</a>
+								
+
+								
+
+							
+
+						
+					
+					
+				</td>
+				<td >
+					
+						
+						
+						
+
+						
+
+						
+						
+						
+						
+						
+
+						
+						
+						
+						
+							문화체육과
+						
+					
+				</td>
+
+				
+					<td>
+						
+
+							
+
+							
+
+							
+
+								2026.12.04
+						
+							
+						
+					</td>
+					
+				
+
+
+				
+					
+						<td >619</td>
+					
+					
+				
+				
+				
+					
+						
+							<td >1</td>
+						
+
+						
+					
+				
+			</tr>
+			
+
+			<!-- 정책제안 중간답변 -->
+			
+
+		
+
+			
+				
+				
+				
+				
+				
+					
+				
+			
+
+			<tr>
+				<td >
+					
+						
+						
+							11761
+						
+					
+				</td>
+				
+				<td class="aleft">
+
+					
+
+					
+
+					
+					
+						
+						
+							
+
+							
+							
+
+								
+									<a href="javascript:goView('318386');" title="「제1회 홍제천 상상더하기 공모전」 당선작 발표" >
+										
+										 
+											「제1회 홍제천 상상더하기 공모전」 당선작 발표  
+										
+									</a>
+								
+
+								
+
+							
+
+						
+					
+					
+				</td>
+				<td >
+					
+						
+						
+						
+
+						
+
+						
+						
+						
+						
+						
+
+						
+						
+						
+						
+							기후환경과
+						
+					
+				</td>
+
+				
+					<td>
+						
+
+							
+
+							
+
+							
+
+								2026.12.03
+						
+							
+						
+					</td>
+					
+				
+
+
+				
+					
+						<td >271</td>
+					
+					
+				
+				
+				
+					
+						
+							<td >0</td>
+						
+
+						
+					
+				
+			</tr>
+			
+
+			<!-- 정책제안 중간답변 -->
+			
+
+		
+
+			
+				
+				
+				
+				
+				
+					
+				
+			
+
+			<tr>
+				<td >
+					
+						
+						
+							11760
+						
+					
+				</td>
+				
+				<td class="aleft">
+
+					
+
+					
+
+					
+					
+						
+						
+							
+
+							
+							
+
+								
+									<a href="javascript:goView('318373');" title="서대문 뇌병변장애인 비전센터 센터장 채용 공고" >
+										
+										 
+											서대문 뇌병변장애인 비전센터 센터장 채용 공고  
+										
+									</a>
+								
+
+								
+
+							
+
+						
+					
+					
+				</td>
+				<td >
+					
+						
+						
+						
+
+						
+
+						
+						
+						
+						
+						
+
+						
+						
+						
+						
+							생활보장과
+						
+					
+				</td>
+
+				
+					<td>
+						
+
+							
+
+							
+
+							
+
+								2026.12.03
+						
+							
+						
+					</td>
+					
+				
+
+
+				
+					
+						<td >275</td>
+					
+					
+				
+				
+				
+					
+						
+							<td >2</td>
+						
+
+						
+					
+				
+			</tr>
+			
+
+			<!-- 정책제안 중간답변 -->
+			
+
+		
+
+			
+				
+				
+				
+				
+				
+					
+				
+			
+
+			<tr>
+				<td >
+					
+						
+						
+							11759
+						
+					
+				</td>
+				
+				<td class="aleft">
+
+					
+
+					
+
+					
+					
+						
+						
+							
+
+							
+							
+
+								
+									<a href="javascript:goView('318341');" title="[서대문행복이룸센터] 오란다강정 원데이클래스(마감)" >
+										
+										 
+											[서대문행복이룸센터] 오란다강정 원데이클래스(마감)  
+										
+									</a>
+								
+
+								
+
+							
+
+						
+					
+					
+				</td>
+				<td >
+					
+						
+						
+						
+
+						
+
+						
+						
+						
+						
+						
+
+						
+						
+						
+						
+							가족정책과
+						
+					
+				</td>
+
+				
+					<td>
+						
+
+							
+
+							
+
+							
+
+								2026.12.02
+						
+							
+						
+					</td>
+					
+				
+
+
+				
+					
+						<td >453</td>
+					
+					
+				
+				
+				
+					
+						
+							<td >0</td>
+						
+
+						
+					
+				
+			</tr>
+			
+
+			<!-- 정책제안 중간답변 -->
+			
+
+		
+
+			
+				
+				
+				
+				
+				
+					
+				
+			
+
+			<tr>
+				<td >
+					
+						
+						
+							11758
+						
+					
+				</td>
+				
+				<td class="aleft">
+
+					
+
+					
+
+					
+					
+						
+						
+							
+
+							
+							
+
+								
+									<a href="javascript:goView('318337');" title="서울 강철체력왕 선발대회 참여자 모집" >
+										
+										 
+											서울 강철체력왕 선발대회 참여자 모집  
+										
+									</a>
+								
+
+								
+
+							
+
+						
+					
+					
+				</td>
+				<td >
+					
+						
+						
+						
+
+						
+
+						
+						
+						
+						
+						
+
+						
+						
+						
+						
+							지역건강과
+						
+					
+				</td>
+
+				
+					<td>
+						
+
+							
+
+							
+
+							
+
+								2026.12.02
+						
+							
+						
+					</td>
+					
+				
+
+
+				
+					
+						<td >439</td>
+					
+					
+				
+				
+				
+					
+						
+							<td >0</td>
+						
+
+						
+					
+				
+			</tr>
+			
+
+			<!-- 정책제안 중간답변 -->
+			
+
+		
+
+			
+				
+				
+				
+				
+				
+					
+				
+			
+
+			<tr>
+				<td >
+					
+						
+						
+							11757
+						
+					
+				</td>
+				
+				<td class="aleft">
+
+					
+
+					
+
+					
+					
+						
+						
+							
+
+							
+							
+
+								
+									<a href="javascript:goView('318302');" title="1인가구지원센터 "혼자지만 함께, 다가치 김치"안내" >
+										
+										 
+											1인가구지원센터 "혼자지만 함께, 다가치 김치"안내  
+										
+									</a>
+								
+
+								
+
+							
+
+						
+					
+					
+				</td>
+				<td >
+					
+						
+						
+						
+
+						
+
+						
+						
+						
+						
+						
+
+						
+						
+						
+						
+							가족정책과
+						
+					
+				</td>
+
+				
+					<td>
+						
+
+							
+
+							
+
+							
+
+								2026.12.02
+						
+							
+						
+					</td>
+					
+				
+
+
+				
+					
+						<td >601</td>
+					
+					
+				
+				
+				
+					
+						
+							<td >0</td>
+						
+
+						
+					
+				
+			</tr>
+			
+
+			<!-- 정책제안 중간답변 -->
+			
+
+		
+
+			
+				
+				
+				
+				
+				
+					
+				
+			
+
+			<tr>
+				<td >
+					
+						
+						
+							11756
+						
+					
+				</td>
+				
+				<td class="aleft">
+
+					
+
+					
+
+					
+					
+						
+						
+							
+
+							
+							
+
+								
+									<a href="javascript:goView('318275');" title="12월 서대문 명사특강 안내 (명리학자 김동완 교수)" >
+										
+										 
+											12월 서대문 명사특강 안내 (명리학자 김동완 교수)  
+										
+									</a>
+								
+
+								
+
+							
+
+						
+					
+					
+				</td>
+				<td >
+					
+						
+						
+						
+
+						
+
+						
+						
+						
+						
+						
+
+						
+						
+						
+						
+							행정지원과
+						
+					
+				</td>
+
+				
+					<td>
+						
+
+							
+
+							
+
+							
+
+								2026.12.01
+						
+							
+						
+					</td>
+					
+				
+
+
+				
+					
+						<td >847</td>
+					
+					
+				
+				
+				
+					
+						
+							<td >0</td>
+						
+
+						
+					
+				
+			</tr>
+			
+
+			<!-- 정책제안 중간답변 -->
+			
+
+		
+
+			
+				
+				
+				
+				
+				
+					
+				
+			
+
+			<tr>
+				<td >
+					
+						
+						
+							11755
+						
+					
+				</td>
+				
+				<td class="aleft">
+
+					
+
+					
+
+					
+					
+						
+						
+							
+
+							
+							
+
+								
+									<a href="javascript:goView('318271');" title="[움직임이 즐거운 서대문구 12월호] 건강 운동 챌린지" >
+										
+										 
+											[움직임이 즐거운 서대문구 12월호] 건강 운동 챌린지  
+										
+									</a>
+								
+
+								
+
+							
+
+						
+					
+					
+				</td>
+				<td >
+					
+						
+						
+						
+
+						
+
+						
+						
+						
+						
+						
+
+						
+						
+						
+						
+							지역건강과
+						
+					
+				</td>
+
+				
+					<td>
+						
+
+							
+
+							
+
+							
+
+								2026.12.01
+						
+							
+						
+					</td>
+					
+				
+
+
+				
+					
+						<td >432</td>
+					
+					
+				
+				
+				
+					
+						
+							<td >0</td>
+						
+
+						
+					
+				
+			</tr>
+			
+
+			<!-- 정책제안 중간답변 -->
+			
+
+		
+		</tbody>
+	</table>
+
+	
+
+	<!-- 비상상황일때만  -->
+	
+
+	<div class="paging">
+		 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+		 
+	
+	
+	
+			
+	
+
+	
+	
+	
+
+	
+	&nbsp;
+	
+		
+			
+ 			
+				<a href="#" class="active">1</a>
+			
+		
+				
+	
+		
+		
+			
+			
+				
+						
+			<a href="javascript:goPage(2)">2</a>&nbsp;
+				
+	
+		
+		
+			
+			
+				
+						
+			<a href="javascript:goPage(3)">3</a>&nbsp;
+				
+	
+		
+		
+			
+			
+				
+						
+			<a href="javascript:goPage(4)">4</a>&nbsp;
+				
+	
+		
+		
+			
+			
+				
+						
+			<a href="javascript:goPage(5)">5</a>&nbsp;
+				
+	
+		
+		
+			
+			
+				
+						
+			<a href="javascript:goPage(6)">6</a>&nbsp;
+				
+	
+		
+		
+			
+			
+				
+						
+			<a href="javascript:goPage(7)">7</a>&nbsp;
+				
+	
+		
+		
+			
+			
+				
+						
+			<a href="javascript:goPage(8)">8</a>&nbsp;
+				
+	
+		
+		
+			
+			
+				
+						
+			<a href="javascript:goPage(9)">9</a>&nbsp;
+				
+	
+		
+		
+			
+				
+			
+						
+			<a href="javascript:goPage(10)">10</a>
+				
+	
+	&nbsp;
+	
+		<a href="javascript:goPage(11)">
+		<img src="/lib/new/images/ico_right.png" alt="다음 페이지" /></a>
+		<a href="javascript:goPage(1177)">
+		<img src="/lib/new/images/ico_double_right.png" alt="마지막 페이지" /></a>
+	
+	
+
+	</div>
+
+	
+	<!-- butten 미생성시 영역지정 -->
+	
+		<div class="blank20"></div>
+	
+
+	
+</form>
+</div>
+<!-- //서브 콘텐츠 끝  -->
+
+<div class="layer" style="display:none;position:absolute;left:50%;top:60%;width:760px;height:475px;margin:-250px 0 0 -378px;border:5px solid #3555b1;background-color:#fff;">
+	<div class="box" style="height:460px;padding:10px;overflow-y:auto;">
+		<a href="javascript:layerClose();"><img src="/images/main/gnb_7_ov_old.gif" alt="닫기" style="float: right;"></a>
+		<div style="clear: both;"></div>
+		<div style="font-family: notokr-regular;">
+			<p style="text-align: center; font-size: 16px;">정책제안 안내말씀</p>
+			<p>&nbsp;</p>
+			<p>안녕하십니까?</p>
+			<p>&nbsp;</p>
+			<p>우리 구정에 관심을 가지고 열린 서대문에 참여해주셔서 감사합니다.</p>
+			<p>&nbsp;</p>
+			<p>열린 서대문은 구민과 소통하며 창의적인 정책 개선 방안을 받고자 개설된 정책 제안 창구로서, 다수의 구민이 공감하는 정책 개선안이 무엇인지 파악하고자 등록 제안에 대해 공감을 표할 수 있는 한 달 간의 숙성 기간을 운영하고 있습니다.</p>
+
+			<p>&nbsp;</p>
+			<p>공감 기간이 종료되고 나면, 종료일로부터 10일 이내에 50분 이상이 공감해주신 의견에는 부서 답변이, 1,000분 이상이 공감해주신 의견에는 기관장 답변이 이루어짐을 안내드립니다.</p>
+
+			<p>&nbsp;</p>
+			<p>아울러, 열린 서대문은 민원 창구와는 별도로 운영되는 제안 접수 창구로서 민원 처리 절차와는 구별되는 사항임을 안내드립니다.</p>
+			<p>&nbsp;</p>
+			<p>국민제안이란 국민이 정부시책이나 행정제도 및 그 운영의 개선을 목적으로 중앙행정기관의 장, 지방자치단체의 장 및 교육감에게 제출하는 창의적인 의견이나 고안을 의미함을 알려드리며,</p>
+			<p>&nbsp;</p>
+			<p>고충 민원에 대한 빠른 답변을 원하시는 경우 구청장에게 바란다 민원 창구로 의견 접수하셔야 함을 양해 부탁드립니다.</p>
+			<p>&nbsp;</p>
+			<p>감사합니다.</p>
+
+		</div>
+	</div>
+
+</div>
+
+<div class="layer2" style="display: none;position:absolute;left:50%;top:25%;width:760px;height:475px;margin:-250px 0 0 -378px;border:5px solid #3555b1;background-color:#fff;    z-index: 10000;">
+	<div class="box" style="height:460px;padding:10px;overflow-y:auto;">
+		<a href="javascript:layerClose2();"><img src="/images/main/gnb_7_ov_old.gif" alt="닫기" style="float: right;"></a>
+		<div style="clear: both;"></div>
+		<div style="font-family: notokr-regular;">
+			<p style="text-align: center; font-size: 16px;">정책제안 안내말씀</p>
+			<p>&nbsp;</p>
+			<p>안녕하십니까?</p>
+			<p>&nbsp;</p>
+			<p>정책제안 창구 ‘열린 서대문’에 참여해주신 구민 여러분들께 감사의 인사 드립니다.</p>
+			<p>&nbsp;</p>
+			<p>당초 정책 제안 활성화를 목적으로 신설된 우리 게시판은 기존의 민원 창구 ‘구청장에게 바란다’와 기능이 중복 운영되는 바, 운영상의 별도 효과를 기대할 수 없다고 판단되어 2019. 11. 1.자로 운영을 종료합니다.</p>
+
+			<p>&nbsp;</p>
+			<p>2019. 10. 31.까지 등록된 제안은 공감 수 50개 이상인 경우 부서 답변됩니다.</p>
+
+			<p>&nbsp;</p>
+			<p>이후 정책 제안은 ‘국민신문고’를 이용하여 주시기 바랍니다.</p>
+			<p>&nbsp;</p>
+			<p>감사합니다.</p>
+
+			<p>&nbsp;</p>
+			<p><a href="http://www.sdm.go.kr/participate/suggest/free.do" style="color: blue;font-weight: bold;">국민신문고 바로가기</a></p>
+
+		</div>
+	</div>
+
+</div>
+
+<div id="lightboxOverlay" class="lightboxOverlay" style="display: none;"></div> 
+
+							
+							
+
+
+<script src="//developers.kakao.com/sdk/js/kakao.min.js"></script>
+<script>
+var SNSYN = "N";
+var ismobile = false;
+//snsUrl 존재여부 확인
+try {
+	var temp1 = snsUrl;
+	var SNSYN = "Y";
+} catch(exception) {
+	//alert("a 는 존재하지 않는 객체입니다.");
+}
+
+
+function goSnsScrap(snsType){
+	var href = "";
+	var win = "";
+
+	if(SNSYN == "N"){
+		alert("이 페이지는 포스팅 할 수 없습니다.");
+	}else{
+		//alert(decodeURIComponent(snsTitle));
+		if(snsType == "facebook"){
+			href = "http://www.facebook.com/share.php?u=" + snsUrl + "&t=" + snsTitle;
+		    win = window.open(href, "facebook", "toolbar=0,status=0,width=1002,height=612");
+		    if (win) {
+		     win.focus();
+		    }
+		}else if(snsType == "twitter"){
+		    href = "http://twitter.com/share?&url=" + snsUrl +"&text=" + snsTitle;
+		    win = window.open(href, "twitter", "toolbar=0,status=0,width=1002,height=612");
+		    if (win) {
+		     win.focus();
+		    }
+		}else if(snsType == "story"){
+			//var test = decodeURIComponent(snsUrl);
+			Kakao.cleanup();
+			Kakao.init('e24295f97d15272e51e6cba8f86a82de');
+			//alert(decodeURIComponent(snsUrl));
+			Kakao.Story.share({
+		          url: decodeURIComponent(snsUrl),
+		          text: decodeURIComponent(snsTitle)
+		    });
+		}else if(snsType == "kakao"){
+			//모바일일 경우 카카오톡으로 링크
+			vertifymobile();
+			
+			if(ismobile == true){
+				Kakao.cleanup();
+				Kakao.init('e24295f97d15272e51e6cba8f86a82de');
+				Kakao.Link.sendTalkLink({
+					label : decodeURIComponent(snsTitle),
+					/*imgage: {
+						src: 'http://www.sdm.go.kr/images/main/logo.jpg',
+						width: '124',
+						height: '35'
+					},*/
+					webButton: {
+						url: decodeURIComponent(snsUrl)
+					}
+				});
+			}
+			ismobile = false;
+		}else if(snsType == "line"){
+			//모바일일 경우 LINE으로 링크
+			ismobile = vertifymobile();
+			
+			if(ismobile == true){
+				href = "http://line.naver.jp/R/msg/text/?%0D%0A" + decodeURIComponent(snsUrl);
+			    win = window.open(href, "LINE", "");
+			    if (win) {
+			     win.focus();
+			    }
+			}
+			ismobile = false;
+		}else if(snsType == "google"){
+		    href = "https://plus.google.com/share?url=" + snsUrl;
+		    win = window.open(href, "Google", "menubar=no,toolbar=no,resizable=yes,scrollbars=yes,height=600,width=600");
+		    if (win) {
+		     win.focus();
+		    }
+		}else if(snsType == "band"){
+		    href = "http://www.band.us/plugin/share?body=" + snsTitle +" "+ snsUrl + "&route=" + snsUrl;
+		    win = window.open(href, "band", "menubar=no,toolbar=no,resizable=yes,scrollbars=yes,height=600,width=600");
+		    if (win) {
+		     win.focus();
+		    }
+		}else{
+			alert("서비스하고 있지 않습니다.");
+		}
+	}	
+}
+
+function vertifymobile(){
+	if(!navigator.userAgent.match(/Android|Mobile|iP(hone|od|ad)|BlackBerry|IEMobile|Kindle|NetFront|Silk-Accelerated|(hpw|web)OS|Fennec|Minimo|Opera M(obi|ini)|Blazer|Dolfin|Dolphin|Skyfire|Zune/)) {
+		alert("이 기능은 모바일에서만 지원 가능합니다.");
+	}else{		
+		ismobile = true;
+	}
+	return ismobile;
+}
+   
+$(document).ready(function(){
+	$('.QR_code').toggle(
+		function (){
+		$('.QR_box').show("slow");
+	}, function (){
+		$('.QR_box').hide("slow");
+	});
+});
+
+function goRatingWinow(){
+	var ratingUrl = "/rating.do?ratingMode=detail&menuId="+'0401010000';
+	window.open(ratingUrl, 'ratingDetail', 'width=650, height=650,scrollbars=no,menubar=no,toolbar=no,location=no,status=no'); 
+	//EI11 버그로 인해 get방식으로 변경
+	/*
+	var win = window.open('', 'ratingDetail', 'width=650, height=650,scrollbars=no,menubar=no,toolbar=no,location=no,status=no'); 
+	$('#ratingMode').val('detail');
+	$('#ratingFrm').attr('target', 'ratingDetail');
+	$('#ratingFrm').submit();
+	*/
+}
+
+function goRating(){
+	$.blockUI({
+    	message: '<img src="/images/loader/indicator_lite.gif" border="0" alt="loader">'
+    });
+	$('#ratingMode').val('regist');
+	$.getJSON('/rating.do', $('#ratingFrm').serialize(), function(data){
+		$.unblockUI();
+		var json = data;
+		if(json.errcode == '1'){
+			alert('이미 참여하셨습니다. 감사합니다.');
+		}else if(json.errcode == '0'){
+			alert('정상적으로 등록되었습니다. 참여해주셔서 감사합니다.');
+			$('#ratingInfo').html("[평균 "+json.avg+"점 /"+json.cnt+"명 참여]");
+			$('#ratingDtailBtn').show();
+		}else{
+			alert('정상적으로 등록되지 못했습니다.');
+		}
+	});
+}
+
+//만족도 유효성 체크기능 추가 2013-05-07 조준성
+function goChk(){
+	 var frm = document.ratingFrm;
+	 var isChecked = false;
+	 
+	 for(var i=0; i<frm.score.length; i++) {
+	  if(frm.score[i].checked) {
+	   isChecked = true;
+	    break;
+	  }
+	 }
+	 
+	 if(isChecked == false){
+		alert("만족도를 선택해주세요.");
+		$('#score1').focus();
+	  return;
+	 }else{
+		goRating();
+	 }
+	}
+
+//공공누리 이벤트
+$(function(){	
+	$(".open, .layer_pop").mouseenter(function(){
+		viewLayer();
+	});
+	$(".open, .layer_pop").mouseleave(function(){
+		viewLayer();
+	});
+});
+
+function viewLayer(){
+	if($("#layer2").is(":visible"))
+	 	$("#layer2").hide();
+	else
+		$("#layer2").show();
+}
+</script>
+
+<div class="pageInfo">
+<form id = "ratingFrm" name = "ratingFrm" action = "/rating.do" method = "post">
+	<input type = "hidden" name = "ratingMode" id = "ratingMode" />
+	<input type = "hidden" name = "menuId" value = "0401010000"/>
+
+		
+	<div class="sns_area clearfix">
+		<div class="sns">
+			<ul class="clearfix">
+				<li><a href="javascript:goSnsScrap('facebook')" title="페이스북 새창열림"><img src="/lib/new/images/common/icon_f.png" alt="페이스북 퍼가기" /></a></li>
+				<li><a href="javascript:goSnsScrap('twitter')" title="X 새창열림"><img src="/lib/new/images/common/icon_t.png?v=20231113" alt="X 퍼가기" /></a></li>
+				<li><a href="javascript:goSnsScrap('line')" title="라인 새창열림"><img src="/lib/new/images/common/icon_n.png" alt="라인 퍼가기" /></a></li>
+					<li><a href="javascript:goSnsScrap('band')" title="구글 새창열림"><img src="/lib/new/images/common/icon_b.png" alt="밴드 퍼가기" /></a></li>
+				<li><a id="kakao-link-btn" href="javascript:;" title="카카오톡 새창열림"><img src="//developers.kakao.com/assets/img/about/logos/kakaolink/kakaolink_btn_medium.png" alt="카카오톡 퍼가기" style="width: 30px; height: 30px;"/></a></li>
+				
+				<script type='text/javascript'>
+  //
+    Kakao.init('2be60c6f1f7579147213053a956cc7d5');
+    // // 카카오링크 버튼을 생성합니다. 처음 한번만 호출하면 됩니다.
+    Kakao.Link.createDefaultButton({
+      container: '#kakao-link-btn',
+      objectType: 'feed',
+      content: {
+        title: ' '+decodeURIComponent(snsTitle),
+        description: '',
+        imageUrl: 'https://www.sdm.go.kr/images/board/btn_sub5_4.gif',
+        link: {
+          mobileWebUrl: ''+decodeURIComponent(snsUrl),
+          webUrl: ''+decodeURIComponent(snsUrl)
+        }
+      },
+      social: {
+        
+      },
+      buttons: [
+        {
+          title: '웹으로 보기',
+          link: {
+            mobileWebUrl: ''+decodeURIComponent(snsUrl),
+            webUrl: ''+decodeURIComponent(snsUrl)
+          }
+        },
+        {
+          title: '앱으로 보기',
+          link: {
+            mobileWebUrl: ''+decodeURIComponent(snsUrl),
+            webUrl: ''+decodeURIComponent(snsUrl)
+          }
+        }
+      ]
+    });
+  
+</script>
+				
+			</ul>
+		</div>
+		<div class="etc">
+			<ul class="clearfix">
+				<li><a href="javascript:window.print()"><img src="/lib/new/images/common/icon_print.png" alt="프린트" />출력</a></li>
+				<li><a href="javascript:onScrap()"><img src="/lib/new/images/common/icon_scrap.png" alt="스크랩" />스크랩</a></li>
+			</ul>
+		</div>		
+	</div>
+	
+	
+	<div class="poll_area clearfix">
+		<div class="poll clearfix">
+			<p><b>만족도조사</b> 페이지의 내용이나 <br> 사용편의성에 만족하십니까?</p>
+			<ul id="score">
+				<li>
+					<input id="score1" name="score" type="radio" value = "5" class="checkbox" title="매우만족" />
+					<label for="score1"> 매우만족</label>
+				</li>
+				<li>
+					<input id="score2" name="score" type="radio" value = "4" class="checkbox" title="만족" />
+					<label for="score2"> 만족</label>
+				</li>
+				<li>
+					<input id="score3" name="score" type="radio" value = "3" class="checkbox" title="보통" />
+					<label for="score3"> 보통</label>
+				</li>
+				<li>
+					<input id="score4" name="score" type="radio" value = "2" class="checkbox" title="불만족" />
+					<label for="score4"> 불만족 </label>
+				</li>
+				<li>
+					<input id="score5" name="score" type="radio" value = "1" class="checkbox" title="매우불만족" />
+					<label for="score5"> 매우불만족 </label>
+				</li>
+			</ul>	
+		</div>
+		<div class="pollbtn">
+			 <a href="javascript:goChk()" class="btn">평가하기</a>
+             <a href="javascript:goRatingWinow()" class="btn btn-green" title="새창열림">그래프보기</a>
+		</div>
+	</div>
+			<!-- 페이지 담당부서 -->
+	
+	<div class="page_area">
+		<div class="pagename clearfix">
+			 <!-- 타기관 소식 제외, 소상공인 주민생활 지원 -->
+			<ul>
+				
+				
+			</ul>
+			
+			
+		</div>
+		
+	</div>
+	
+	</form>
+</div>
+						</div>
+					</div>
+				
+			</div><!-- // contents_area END -->
+		
+		
+<!-- 기존에 있던 footer의 opinionfrm 이동(어디에 사용되는지 모르겠음)-->
+<form name="opinionfrm" id="opinionfrm" method="post">
+	<input type="hidden" name="tbNm" id='tbNm'/>
+	<input type="hidden" name="targetSeq" id="targetSeq"/>
+	<input type="hidden" name="opinion" id="opinion"/>
+	<input type="hidden" name="mode" value="opinion"/>
+	<input type="hidden" name="method" id="opinionMethod"/>
+	<input type="hidden" name="sdmBoardConfSeq2" id="sdmBoardConfSeq2"/>
+</form>
+<!-- footer class="footerMain">
+  <div class="container1" -->
+  
+  
+	<div class="footerBox n26-fCon" >
+		<div class="footer-inner">
+	
+		<h3 class="footer-logo">
+			<a href="#none"><img src="/lib/new2022/images/main/mainLogo.png" alt="서대문구 로고"></a>
+		</h3>
+
+		<div class="footer-info">
+			<p>(03718) 서울특별시 서대문구 연희로 248 (연희동)</p>
+			<span>안내전화 02-330-1114, 1301~2 (120 다산콜센터로 연결)</span>
+			<span>비상전화 02-330-1599, 1300 (야간, 공휴일 / 당직실.)</span>
+			<span>FAX 02-336-0425 (종합상황실)</span>
+
+			<div class="copyright-box">
+				<p>Copyrightⓒ 2026 SEODAEMUN-GU Office. All Rights Reserved.</p>
+			</div>
+		</div>
+		
+		<div class="footer-link">
+			<ul>
+				<li class="privacy"><a href="/user/process.do">개인정보처리방침</a></li>
+				<li><a href="/wesdm/info/map0.do">오시는길</a></li>
+				<li><a href="/user/cctv.do">CCTV 운영방침</a></li>
+				<li><a href="/user/copyright.do">저작권정책</a></li>
+				<li><a href="/user/report.do">누리집 오류신고</a></li>
+				<li><a href="http://help.sdm.go.kr" target="_blank">원격지원</a></li>
+			</ul>
+		</div>
+
+		<div class="footer-boxM" >
+			<div class="footer-service">
+				<div class="family-site">
+					<select title="패밀리 사이트 선택" onchange="if(this.value){ window.open(this.value, '_blank'); this.selectedIndex = 0; }">
+						<option value="">패밀리 사이트 선택</option>
+						<option value="/culture" title="새 창 열림">서대문구 문화관광</option>
+						<option value="/clean/index.do" title="새 창 열림">청렴신문고</option>
+						<option value="/sdmbigdata/index.do" title="새 창 열림">공공데이터 플랫폼</option>
+						<option value="https://blog.naver.com/sdm_ysc" title="새 창 열림">서대문청년 창업센터</option>
+						<option value="/juminys/index.do" title="새 창 열림">주민참여예산</option>
+						<option value="https://smartcity.sdm.go.kr/safety/" title="새 창 열림">스마트안전서비스</option>
+						<option value="https://lib.sdm.or.kr/sdmlib/index.do" title="새 창 열림">구립도서관</option>
+						<option value="https://www.sdm-mom.or.kr" title="새 창 열림">공공산후조리원</option>
+						<option value="https://www.sdm-amllove.or.kr" title="새 창 열림">반려동물문화센터 내품愛</option>
+						<option value="https://sdm.seoulvc.kr/front" title="새 창 열림">서대문구 자원봉사센터</option>
+					</select>
+				</div>
+				<!-- div class="service-banner">
+				
+						<script type='text/javascript'>
+						   var m3_u = (location.protocol=='https:'?'https://delivery.acecounter.com/delivery/www/delivery/ajs.php':'http://delivery.acecounter.com/delivery/www/delivery/ajs.php');
+						   var m3_r = Math.floor(Math.random()*99999999999);
+						   if (!document.MAX_used) document.MAX_used = ',';
+						   document.write ("<scr"+"ipt type='text/javascript' src='"+m3_u);
+						   document.write ("?zoneid=1035");
+						   document.write ('&amp;cb=' + m3_r);
+						   if (document.MAX_used != ',') document.write ("&amp;exclude=" + document.MAX_used);
+						   document.write (document.charset ? '&amp;charset='+document.charset : (document.characterSet ? '&amp;charset='+document.characterSet : ''));
+						   document.write ("&amp;loc=" + escape(window.location));
+						   if (document.referrer) document.write ("&amp;referer=" + escape(document.referrer));
+						   if (document.context) document.write ("&context=" + escape(document.context));
+						   if (document.mmm_fo) document.write ("&amp;mmm_fo=1");
+						   document.write ("'></scr"+"ipt>");
+						</script><noscript>
+						
+							<a href='https://delivery.acecounter.com/delivery/www/delivery/ck.php?n=a34bacf8&amp;cb=INSERT_RANDOM_NUMBER_HERE' target='_blank'>
+							<img src='https://delivery.acecounter.com/delivery/www/delivery/avw.php?zoneid=1035&amp;cb=INSERT_RANDOM_NUMBER_HERE&amp;n=a34bacf8' border='0' alt='' /></a></noscript>
+							
+						
+					
+				</div -->
+				
+					<div class="footer-mark"><a title="국가공인 웹 접근성 품질인증마크" href="https://www.wa.or.kr/board/list.asp?search=total&amp;SearchString=%BC%AD%B4%EB%B9%AE%B1%B8%C3%BB&amp;BoardID=0006" target="_blank" alt="(사)한국장애인단체총연합회한국정보접근성인증평가원웹접근성 우수사이트인증마크(WA인증마크)_새창"><img src="/lib/n26/img/WA_2024a.jpg" alt="(사)한국장애인단체총연합회한국정보접근성인증평가원웹접근성 우수사이트인증마크(WA인증마크)"></a></div>
+			</div>
+		</div>
+	</div>
+  
+  
+    <!-- div class="footerEtcWrap">
+      <div class="footerEtcQuick">
+      	<a class="green" href="/user/process.do">개인정보처리방침</a>
+      	<a href="/wesdm/info/map.do">오시는길</a>
+      	<a href="/user/cctv.do">CCTV 운영방침 </a>
+      	<a href="/user/copyright.do">저작권정책 </a>
+      	<a href="/user/report.do">누리집 오류신고 </a>
+      	
+      	<a href="http://help.sdm.go.kr" target="_blank">원격지원</a>
+        <div class="footerEtcDetail">
+        	<a href="/user/atom_rss.do">ATOM 0.3</a>
+	    	<a href="/user/atom_rss.do">RSS 2.0</a>
+        </div>
+      </div>
+    </div>
+    <div class="footerInfoWrap">
+      <ul class="footerAddress">
+        <li>(03718) 서울 서대문구 연희로 248 (연희동)</li>
+        <li> <span>안내전화</span>: 02) 330 - 1114, 1301~2 (120 다산콜센터로 연결) [야간, 공휴일 / 당직실 : 02) 330-1599, 1300]
+          &nbsp;&nbsp;&nbsp;&nbsp;<span>FAX </span>02-336-0425 (종합상황실)</li>
+        <li>Copyrightⓒ 2022 SEODAEMUN-GU Office. All Rights Reserved.</li>
+      </ul>
+      <div class="footerSnsOnlyMobile">
+			<a href="https://www.facebook.com/sdmtong" target="_blank" title="페이스북">
+				<img src="/lib/new2022/images/icon/facebookCircle.png" alt="페이스북 바로가기" />
+			</a>
+			<a href="https://twitter.com/sdmtong" target="_blank" title="트위터">
+				<img src="/lib/new2022/images/icon/twitterCircle.png" alt="트위터 바로가기" />
+			</a>
+			<a href="https://twitter.com/sdmtong" target="_blank" title="유튜브">
+				<img src="/lib/new2022/images/icon/youtubeCircle.png" alt="유튜브 바로가기" />
+			</a>
+			<a href="https://www.youtube.com/user/opensdmtong" target="_blank" title="인스타그램">
+				<img src="/lib/new2022/images/icon/instagramCircle.png" alt="인스타그램 바로가기" />
+			</a>
+			<a href="http://www.instagram.com/seodaemun_official" target="_blank" title="블로그">
+				<img src="/lib/new2022/images/icon/blogCircle.png" alt="블로그 바로가기" />
+			</a>
+			<a href="https://pf.kakao.com/_AWupK" target="_blank" title="카카오">
+				<img src="/lib/new2022/images/icon/kakaoCircle.png" alt="카카오 바로가기" />
+			</a>
+			<a href="/wesdm/general/character.do" target="_blank" title="캐릭터">
+				<img src="/lib/new2022/images/icon/characterCircle.png" alt="캐릭터 바로가기" />
+			</a>
+      </div>
+      <div class="footerInfo">
+		  <a title="국가공인 웹 접근성 품질인증마크" href="https://www.wa.or.kr/board/list.asp?search=total&SearchString=%BC%AD%B4%EB%B9%AE%B1%B8%C3%BB&BoardID=0006" target="_blank" alt="(사)한국장애인단체총연합회한국정보접근성인증평가원웹접근성
+우수사이트인증마크(WA인증마크)_새창" ><img src="/lib/new2022/images/main/WA_2024.png?v=20231204" alt="(사)한국장애인단체총연합회한국정보접근성인증평가원웹접근성
+우수사이트인증마크(WA인증마크)" ></a>
+      </div-->
+    </div>
+  <!-- /div>
+</footer -->
+
+<script type="text/javascript" src="//wcs.naver.net/wcslog.js"></script>
+<script type="text/javascript">
+	if(!wcs_add) var wcs_add = {};
+	wcs_add["wa"] = "estimate";
+	if(window.wcs) {
+		wcs_do();
+	}
+</script>
+	
+</body>
+</html>

@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<title>문화역서울284</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<!--
+<meta name="description" content=""/>
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="문화역서울284"/>
+<meta property="og:description" content=""/>
+-->
+<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<meta name="format-detection" content="telephone=no"/>
+<link rel="icon" href="/_static/favicon.ico" type="image/x-icon">
+<link rel="shortcut icon" href="/_static/favicon.ico" type="image/x-icon">
+<link href="/_static/seoul284/css/NotoSans.css" type="text/css" rel="stylesheet"  />
+<link href="/_static/seoul284/css/base.css" type="text/css" rel="stylesheet"  />
+<link href="/_static/seoul284/css/layout.css" type="text/css" rel="stylesheet"  />
+<link href="/_static/seoul284/css/slick.css" type="text/css" rel="stylesheet"  />
+<link href="/_static/seoul284/css/slick-theme.css" type="text/css" rel="stylesheet"  />
+<link href="/_static/seoul284/css/jquery.fullpage.min.css" type="text/css" rel="stylesheet"  />
+<link href="/_static/seoul284/css/owl_slider.css" type="text/css" rel="stylesheet"  />
+<link href="/_static/seoul284/css/owl.carousel.min.css" type="text/css" rel="stylesheet"  />
+<link href="/_static/seoul284/css/board.css" type="text/css" rel="stylesheet"  />
+<link href="/_static/seoul284/css/common.css" type="text/css" rel="stylesheet"  />
+<link href="/_static/seoul284/css/main.css?v=240819" type="text/css" rel="stylesheet"  />
+<link href="/_static/seoul284/css/sub.css?v=231220" type="text/css" rel="stylesheet"  />
+<link href="/_static/seoul284/css/sub2.css" type="text/css" rel="stylesheet"  />
+
+<script src="/_static/seoul284/js/jquery-1.12.4.min.js" type="text/javascript"></script>
+<script src="/_static/seoul284/js/jquery-ui.min.js" type="text/javascript"></script>
+<script src="/_static/seoul284/js/slick.js" type="text/javascript"></script>
+<script src="/_static/seoul284/js/jquery.fullpage.min.js" type="text/javascript"></script>
+<script src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.js"></script>
+<script src="/_static/seoul284/js/owl.carousel.min.js" type="text/javascript"></script>
+
+<script src="/_static/seoul284/js/sub.js" type="text/javascript"></script>
+	<!--[if lte IE 9]>
+	<script src="https://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+	<script src="https://oss.maxcdn.com/libs/respond.js/1.3.0/respond.min.js"></script>
+<! [endif]-->
+
+<script type="text/javascript">
+	var _p = '328',
+		_p_path = '/100/266/267/328/';
+</script>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-P3NEBSFH3X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-P3NEBSFH3X');
+</script>
+
+<script type="text/javascript" src="/_static/www/js/jquery.blockUI.min.js"></script>
+<link href="/_static/www/css/jquery-ui/jquery-ui.min.css" rel="stylesheet">
+<link href="/_static/www/css/jquery-ui/jquery-ui.theme.min.css" rel="stylesheet">
+<link href="/_static/www/css/jquery-ui/jquery-ui.structure.min.css" rel="stylesheet">
+<script type="text/javascript" src="/_static/www/js/jquery-ui.min.js"></script>
+<script type="text/javascript" src="/_static/www/js/jquery.ui.datepicker-ko.js"></script>
+<script type="text/javascript" src="/_static/www/js/_cmm_prg.js"></script>
+<script type="text/javascript" src="/_static/www/js/_cmm.js"></script>
+<script src="//t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+
+<script type="text/javascript">
+//<![CDATA[
+
+/*
+ * jQuery Datepicker
+ */     
+var _initDatePickerElementIds = [];
+
+function _showDatepicker(el, dateFormat){
+	var isInit = false;
+	
+	if(typeof el == 'string'){
+		el = document.getElementById(el);
+	}
+	
+	for(var i=0; i < _initDatePickerElementIds.length; i++){
+		if(_initDatePickerElementIds[i] == el.id){
+			isInit = true;
+			break;
+		}
+	}
+	
+	if(!isInit){
+		_setDatepicker(el, dateFormat);
+	}
+	
+	$(el).datepicker('show');
+}
+
+function _setDatepicker(elementIds, dateFormat){
+	dateFormat = dateFormat || 'yymmdd';
+	
+	dateFormat = dateFormat.replace('yyyy', 'yy');
+	
+	var elArr = new Array();
+
+	if(!$.isArray(elementIds)){
+		elArr.push(elementIds);
+	}
+	else{
+		elArr = elementIds;
+	}
+	
+	$(function(){
+		for(var i in elArr){
+			
+			var el = elArr[i];
+			
+			if(typeof el == 'string'){
+				el = document.getElementById(el);
+			}
+			
+			$(el).datepicker({
+				changeYear: true,
+				changeMonth: true,
+				dateFormat : dateFormat,
+				yearRange: "c-150:c+10" 
+			});
+			
+			_initDatePickerElementIds.push(el.id);
+		}		
+	});
+}
+
+//]]>
+</script>
+
+<meta property="og:title" content="문화역서울284/프로그램/전시/진행 &#47; 예정" />
+
+<!-- jini tpl path : jsp/www/cms/template/site/2/head_resource.jsp --><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<script type="text/javascript">
+//다른페이지로 이동
+function goActionPage(action, idx, page) {
+	var frm = document.getElementById("boardActionFrm");		//이동폼
+	var bbIdx = frm.idx;
+	var thisPage = frm.thisPage;
+	
+	if (frm) {
+		if (idx && idx != "") {
+			bbIdx.value = idx;
+		}
+		if (page && page != "") {
+			thisPage.value = page;
+		}
+		
+		frm.submit();
+	}
+}
+
+//페이징 이동
+function goBrdPaging(pageStr) {
+	var frm = document.getElementById("boardActionFrm");		//검색페이지
+	var thisPage = frm.thisPage;
+	frm.idx.value ='';
+	if (frm && thisPage) {
+		if (pageStr != "") {
+			thisPage.value = pageStr;
+		}
+		frm.submit();
+	}
+}
+
+//view
+function goView(action, idx) {
+	$('#boardActionFrm').attr('action', action);
+	$('#idx').val(idx);
+	
+	$('#boardActionFrm').submit();
+}
+</script>
+</head>
+<body>
+<!-- Skip Menu -->
+<div id="SkipNavi">
+	<div class="skip">건너뛰기링크</div>
+	<ul>
+		<li><a href="#contents">본문 바로가기</a></li>
+		<li><a href="#gnb">주메뉴 바로가기</a></li>
+		<li><a href="#footerWrap">하단 바로가기</a></li>
+	</ul>
+</div>
+
+<div class="wrapper">
+	<div class="headerWrap">
+	<div class="headTop">
+		<h1 class="logo">
+			<a href="/">
+				<img src="/_static/seoul284/img/common/logo_m.png" alt="문화역서울284" />
+			</a>
+		</h1>
+		<div class="top_cont">
+			<div class="overhidden">
+				<div class="login_list">
+					<a href="/login/menu/292">로그인</a>
+					</div>
+				<ul class="sns_list clearfix">
+					<!-- <li><a href="https://web.zepeto.me/share/feed/403407789?sc=10QQLN" target="_blank" title="새 창 열림"><img src="/_static/seoul284/img/common/sns_zepeto.png" alt="인스타그램"></a></li> -->
+					<li><a href="https://www.instagram.com/accounts/login/?next=/culturestationseoul284/" target="_blank" title="새 창 열림"><img src="/_static/seoul284/img/common/sns_instar.png" alt="인스타그램"></a></li>
+					<li><a href="https://www.youtube.com/seoul284official" target="_blank" title="새 창 열림"><img src="/_static/seoul284/img/common/sns_youtube.png" alt="유튜브"></a></li>
+					<li><a href="https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fseoul284%2F" target="_blank" title="새 창 열림"><img src="/_static/seoul284/img/common/sns_face.png" alt="페이스북"></a></li>
+				</ul>
+			</div>
+		</div>
+		<ul class="gnb clearfix" id="gnb">
+			<li>
+				<a  href="http://www.seoul284.org/program/list/category/319/state/5/menu/328"  data-menu-idx="266">프로그램</a>
+			<ul class="site_gnb">
+			<li>
+						<div class="tit">
+							<a  href="http://www.seoul284.org/program/list/category/319/state/5/menu/328"  data-menu-idx="267">전시</a>
+						</div>
+					</li>
+			<li>
+						<div class="tit">
+							<a  href="http://www.seoul284.org/program/list/category/320/state/5/menu/332"  data-menu-idx="268">공연/행사</a>
+						</div>
+					</li>
+			</ul>
+			</li>			
+			<li>
+				<a  href="http://www.seoul284.org/program/list/category/322/state/5/menu/340"  data-menu-idx="270">공간투어</a>
+			<ul class="site_gnb">
+			<li>
+						<div class="tit">
+							<a  href="http://www.seoul284.org/program/list/category/322/state/5/menu/340"  data-menu-idx="271">공간투어 신청</a>
+						</div>
+					</li>
+			<li>
+						<div class="tit">
+							<a  href="http://www.seoul284.org/cms/content/view/275"  data-menu-idx="275">온라인 공간투어</a>
+						</div>
+					</li>
+			<li>
+						<div class="tit">
+							<a  href="http://www.seoul284.org/brd/board/326/L/menu/272"  data-menu-idx="272">VR 공간 둘러보기</a>
+						</div>
+					</li>
+			</ul>
+			</li>			
+			<li>
+				<a  href="http://www.seoul284.org/brd/board/299/L/menu/282"  data-menu-idx="281">자료실</a>
+			<ul class="site_gnb">
+			<li>
+						<div class="tit">
+							<a  href="http://www.seoul284.org/brd/board/299/L/menu/282"  data-menu-idx="282">소장품</a>
+						</div>
+					</li>
+			</ul>
+			</li>			
+			<li>
+				<a  href="http://www.seoul284.org/brd/board/310/L/menu/262"  data-menu-idx="380">알림/소식</a>
+			<ul class="site_gnb">
+			<li>
+						<div class="tit">
+							<a  href="http://www.seoul284.org/brd/board/310/L/menu/262"  data-menu-idx="261">공지사항</a>
+						</div>
+					</li>
+			<li>
+						<div class="tit">
+							<a  href="http://www.seoul284.org/brd/board/312/L/menu/264"  data-menu-idx="264">보도자료</a>
+						</div>
+					</li>
+			</ul>
+			</li>			
+			<li>
+				<a  href="http://www.seoul284.org/cms/content/view/253"  data-menu-idx="251">소개</a>
+			<ul class="site_gnb">
+			<li>
+						<div class="tit">
+							<a  href="http://www.seoul284.org/cms/content/view/253"  data-menu-idx="252">문화역서울284 소개</a>
+						</div>
+					</li>
+			<li>
+						<div class="tit">
+							<a  href="http://www.seoul284.org/cms/content/view/250"  data-menu-idx="250">방문안내</a>
+						</div>
+					</li>
+			<li>
+						<div class="tit">
+							<a  href="http://www.seoul284.org/space/menu/256"  data-menu-idx="256">공간안내</a>
+						</div>
+					</li>
+			<li>
+						<div class="tit">
+							<a  href="http://www.seoul284.org/cms/content/view/255"  data-menu-idx="255">조직도</a>
+						</div>
+					</li>
+			</ul>
+			</li>			
+			<li>
+				<a  href="http://www.seoul284.org/cms/content/view/287"  data-menu-idx="286">이용안내</a>
+			<ul class="site_gnb">
+			<li>
+						<div class="tit">
+							<a  href="http://www.seoul284.org/cms/content/view/287"  data-menu-idx="287">이용약관</a>
+						</div>
+					</li>
+			<li>
+						<div class="tit">
+							<a  href="http://www.seoul284.org/cms/content/view/288"  data-menu-idx="288">이메일무단수집거부</a>
+						</div>
+					</li>
+			<li>
+						<div class="tit">
+							<a  href="https://www.kcdf.or.kr/cms/content/view/296" target="_blank" title="새창"  data-menu-idx="289">개인정보처리방침</a>
+						</div>
+					</li>
+			<li>
+						<div class="tit">
+							<a  href="http://www.seoul284.org/sitemap/menu/290"  data-menu-idx="290">사이트맵</a>
+						</div>
+					</li>
+			</ul>
+			</li>			
+			</ul>
+		<div class="right_cont">
+			<div class="top_list">
+				<a href="/eng" class="kor" target="_blank" title="영문페이지(새창)">
+					<img src="/_static/seoul284/img/common/link_eng.png" alt="ENG">
+					<span>ENG</span>
+				</a>
+				<div class="btn_search">
+					<button type="button" class="ser_open_btn ">
+						<img src="/_static/seoul284/img/common/ser_open_btn.png" alt="검색영역 버튼">
+						<span>Search</span>
+					</button>
+				</div>
+				<div class="m_view_wrap">
+					<button type="button" class="hamburger">
+						<span class="line"></span>
+						<span class="line"></span>
+						<span class="line"></span>
+							전체 메뉴 보기 토글
+						<span class="txt">Menu</span>
+					</button>
+				</div>
+				<div class="link_eng">
+					<a href="/eng" target="_blank" title="영문페이지(새창)">
+						<img src="/_static/seoul284/img/common/link_eng.png" alt="ENG">
+						<span>ENG</span>
+					</a>
+				</div>
+			</div>
+		</div>
+
+		<div class="search_wrap">
+			<div class="search_ver">
+				<h2 class="skip">통합검색</h2>
+				<form name="sch1" id="sch1" method="get" action="/search/menu/355">
+					<input type="hidden" name="searchField" value="all"/>
+					<input type="text" name="searchText" id="searchText_all" class="head_serch" title="검색어 입력" placeholder="검색어를 입력하세요."/>
+					<button class="btn_newserch" onclick="$('#sch1').submit();">찾기</button>
+				</form>
+			</div>
+		</div>
+	</div>
+	<div class="gnb_bg"></div>
+
+	<!--MO_메뉴-->
+	<div class="m_menu">
+		<div class="mobGnb">
+			<ul class="m_gnb">
+			<li>
+					<a  href="http://www.seoul284.org/program/list/category/319/state/5/menu/328"  data-menu-idx="266">프로그램</a>
+			<ul class="m_gnbS">
+			<li>
+							<a  href="http://www.seoul284.org/program/list/category/319/state/5/menu/328"  data-menu-idx="267">전시</a>
+			<ul class="h_sub_list">
+	
+			<li><a  href="http://www.seoul284.org/program/list/category/319/state/5/menu/328"  data-menu-idx="328">진행 / 예정</a></li>
+			<li><a  href="http://www.seoul284.org/program/list/category/319/state/4/menu/330"  data-menu-idx="330">종료</a></li>
+			</ul>
+			</li>
+			<li>
+							<a  href="http://www.seoul284.org/program/list/category/320/state/5/menu/332"  data-menu-idx="268">공연/행사</a>
+			<ul class="h_sub_list">
+	
+			<li><a  href="http://www.seoul284.org/program/list/category/320/state/5/menu/332"  data-menu-idx="332">진행 / 예정</a></li>
+			<li><a  href="http://www.seoul284.org/program/list/category/320/state/4/menu/334"  data-menu-idx="334">종료</a></li>
+			</ul>
+			</li>
+			</ul>
+			</li>			
+			<li>
+					<a  href="http://www.seoul284.org/program/list/category/322/state/5/menu/340"  data-menu-idx="270">공간투어</a>
+			<ul class="m_gnbS">
+			<li>
+							<a  href="http://www.seoul284.org/program/list/category/322/state/5/menu/340"  data-menu-idx="271">공간투어 신청</a>
+			<ul class="h_sub_list">
+	
+			<li><a  href="http://www.seoul284.org/program/list/category/322/state/5/menu/340"  data-menu-idx="340">진행 / 예정</a></li>
+			<li><a  href="http://www.seoul284.org/program/list/category/322/state/4/menu/342"  data-menu-idx="342">종료</a></li>
+			</ul>
+			</li>
+			<li>
+							<a  href="http://www.seoul284.org/cms/content/view/275"  data-menu-idx="275">온라인 공간투어</a>
+			<ul class="h_sub_list">
+	
+			<li><a  href="http://www.seoul284.org/onlineTour/1/intro/menu/276"  data-menu-idx="276">관람코스 선택하기</a></li>
+			<li><a  href="http://www.seoul284.org/onlineTour/2/intro/menu/278"  data-menu-idx="278">문화역 탐구생활</a></li>
+			</ul>
+			</li>
+			<li>
+							<a  href="http://www.seoul284.org/brd/board/326/L/menu/272"  data-menu-idx="272">VR 공간 둘러보기</a>
+			</li>
+			</ul>
+			</li>			
+			<li>
+					<a  href="http://www.seoul284.org/brd/board/299/L/menu/282"  data-menu-idx="281">자료실</a>
+			<ul class="m_gnbS">
+			<li>
+							<a  href="http://www.seoul284.org/brd/board/299/L/menu/282"  data-menu-idx="282">소장품</a>
+			</li>
+			</ul>
+			</li>			
+			<li>
+					<a  href="http://www.seoul284.org/brd/board/310/L/menu/262"  data-menu-idx="380">알림/소식</a>
+			<ul class="m_gnbS">
+			<li>
+							<a  href="http://www.seoul284.org/brd/board/310/L/menu/262"  data-menu-idx="261">공지사항</a>
+			<ul class="h_sub_list">
+	
+			<li><a  href="http://www.seoul284.org/brd/board/310/L/menu/262"  data-menu-idx="262">공지</a></li>
+			<li><a  href="http://www.seoul284.org/brd/board/365/L/menu/265"  data-menu-idx="265">공모</a></li>
+			<li><a  href="http://www.seoul284.org/brd/board/311/L/menu/263"  data-menu-idx="263">채용</a></li>
+			</ul>
+			</li>
+			<li>
+							<a  href="http://www.seoul284.org/brd/board/312/L/menu/264"  data-menu-idx="264">보도자료</a>
+			</li>
+			</ul>
+			</li>			
+			<li>
+					<a  href="http://www.seoul284.org/cms/content/view/253"  data-menu-idx="251">소개</a>
+			<ul class="m_gnbS">
+			<li>
+							<a  href="http://www.seoul284.org/cms/content/view/253"  data-menu-idx="252">문화역서울284 소개</a>
+			<ul class="h_sub_list">
+	
+			<li><a  href="http://www.seoul284.org/cms/content/view/253"  data-menu-idx="253">지나온 이야기</a></li>
+			<li><a  href="http://www.seoul284.org/cms/content/view/254"  data-menu-idx="254">BI 소개</a></li>
+			<li><a  href="http://www.seoul284.org/cms/content/view/379"  data-menu-idx="379">미션/비전</a></li>
+			</ul>
+			</li>
+			<li>
+							<a  href="http://www.seoul284.org/cms/content/view/250"  data-menu-idx="250">방문안내</a>
+			</li>
+			<li>
+							<a  href="http://www.seoul284.org/space/menu/256"  data-menu-idx="256">공간안내</a>
+			</li>
+			<li>
+							<a  href="http://www.seoul284.org/cms/content/view/255"  data-menu-idx="255">조직도</a>
+			</li>
+			</ul>
+			</li>			
+			<li>
+					<a  href="http://www.seoul284.org/cms/content/view/287"  data-menu-idx="286">이용안내</a>
+			<ul class="m_gnbS">
+			<li>
+							<a  href="http://www.seoul284.org/cms/content/view/287"  data-menu-idx="287">이용약관</a>
+			</li>
+			<li>
+							<a  href="http://www.seoul284.org/cms/content/view/288"  data-menu-idx="288">이메일무단수집거부</a>
+			</li>
+			<li>
+							<a  href="https://www.kcdf.or.kr/cms/content/view/296" target="_blank" title="새창"  data-menu-idx="289">개인정보처리방침</a>
+			</li>
+			<li>
+							<a  href="http://www.seoul284.org/sitemap/menu/290"  data-menu-idx="290">사이트맵</a>
+			</li>
+			</ul>
+			</li>			
+			</ul>
+			<div class="m_login_list">
+				<a href="/login/menu/292">로그인</a>
+				</div>
+		</div>
+		<div class="mobFade"></div>
+	</div>
+</div>
+<div class="content">
+		<div class="sub_wrap">
+			<!--quick_wrap-->
+<div class="quick_wrap">
+	<div class="container">
+		<ul class="snb_link">
+			<li class="home">
+				<a class="icon_home" href="/" title="홈 화면 이동"></a>
+			</li>
+			<li>
+				<a href="javascript:void(0);" class="de_menu1">프로그램</a>
+				<ul class="L2_Items">
+				<li><a  href="http://www.seoul284.org/program/list/category/319/state/5/menu/328"  data-menu-idx="266">프로그램</a></li>
+				<li><a  href="http://www.seoul284.org/program/list/category/322/state/5/menu/340"  data-menu-idx="270">공간투어</a></li>
+				<li><a  href="http://www.seoul284.org/brd/board/299/L/menu/282"  data-menu-idx="281">자료실</a></li>
+				<li><a  href="http://www.seoul284.org/brd/board/310/L/menu/262"  data-menu-idx="380">알림/소식</a></li>
+				<li><a  href="http://www.seoul284.org/cms/content/view/253"  data-menu-idx="251">소개</a></li>
+				<li><a  href="http://www.seoul284.org/cms/content/view/287"  data-menu-idx="286">이용안내</a></li>
+				<li><a  href="http://www.seoul284.org/login/menu/292"  data-menu-idx="291">마이페이지</a></li>
+				</ul>
+			</li>
+			<li>
+				<a href="javascript:void(0);" class="de_menu2">전시</a>
+				<ul class="L2_Items">
+				<li><a  href="http://www.seoul284.org/program/list/category/319/state/5/menu/328"  data-menu-idx="267">전시</a></li>
+				<li><a  href="http://www.seoul284.org/program/list/category/320/state/5/menu/332"  data-menu-idx="268">공연/행사</a></li>
+				</ul>
+			</li>
+			</ul>
+		<!-- // snb_link -->
+	</div>
+</div><div class="sub_section clearfix" id="print">
+				<div class="container">
+					<div class="contents_wrap">
+						<div class="sub_top_tit">
+							<h3>전시</h3>
+							<div class="sub_rtop">
+								<ul class="etc_area clearfix">
+									<li class="share_box">
+										<a href="javascript:void(0)" class="a_btn" title="공유하기"><img src="/_static/seoul284/img/sub/share.png" alt="sns공유하기"></a>
+										<ul class="snb_sns">
+											<li>
+												<a href="javascript:void(0);" onclick="javascript:snsShared('twitter'); return false;" class="share_twitter" target="_blank" title="트위터 공유하기 새창">
+													<img src="/_static/seoul284/img/sub/sh_twitter.png" alt="Tweeter">
+													<span class="hide">트위터 공유하기</span>
+												</a>
+											</li>
+											<li>
+												<a href="javascript:void(0);" onclick="javascript:snsShared('facebook'); return false;" class="share_facebook" target="_blank" title="페이스북 공유하기 새창">
+													<img src="/_static/seoul284/img/sub/sh_facebook.png" alt="Facebook">
+													<span class="hide">페이스북으로 공유</span>
+												</a>
+											</li>
+											<li>
+												<a href="javascript:void(0);" onclick="javascript:snsShared('kakao'); return false;" class="share_kakao" target="_blank" title="카카오 공유하기 새창">
+													<img src="/_static/seoul284/img/sub/sh_kakao.png" alt="KaKao">
+												</a>
+											</li>
+											<li>
+												<a href="javascript:void(0);" onclick="javascript:snsShared('naver'); return false;" class="share_naver" target="_blank" title="네이버블로그 공유하기 새창">
+													<img src="/_static/seoul284/img/sub/sh_naverblog.png" alt="blog">
+												</a>
+											</li>
+											<li>
+												<a href="javascript:void(0);" onclick="javascript:snsShared('copy'); return false;" class="link_copy" title="URL복사">
+													URL복사
+												</a>
+											</li>
+										</ul>
+									</li>
+									<li>
+										<a href="javascript:;" onclick="javascript:info_print('328');" title="프린트">
+											<img src="/_static/seoul284/img/sub/print.png" alt="프린트출력하기">
+										</a>
+									</li>
+								</ul>
+							</div>
+							<!-- // sub_rtop -->
+						</div>
+						<!-- Contents START -->
+	
+						<!-- jini tpl path : jsp/www/cms/template/site/2/body_top.jsp --><div class="board_top_tab">
+<div>
+		<a  href="http://www.seoul284.org/program/list/category/319/state/5/menu/328"  data-tab-menu-idx="328">진행 / 예정</a>
+	</div>
+<div>
+		<a  href="http://www.seoul284.org/program/list/category/319/state/4/menu/330"  data-tab-menu-idx="330">종료</a>
+	</div>
+</div>
+<div class="sch_bar_box skin2 clearfix">
+		<div class="sch_bar">
+			<form name="boardActionFrm" id="boardActionFrm" method="GET" action="/program/list/category/319/state/5/menu/328">
+				<input type="hidden" value="1" name="thisPage">
+				<input type="hidden" value="" name="idx" id="idx">
+				
+				<select name="searchField" class="sch_slt" title="구분값 선택">
+					<option value="all" >전체</option>
+					<option value="title" >제목</option>
+					<option value="content" >내용</option>
+
+				</select>
+				<input type="text" name="searchText" id="searchText" class="sch_input" title="검색어 입력" value="">
+				<a href="javascript:void(0)" onclick="goBrdPaging('1'); return false;" class="sch_btn"><span class="ico">검색</span></a>
+			</form>
+		</div>
+	</div>
+	<div class="brd_total">
+		<p class="total_left">
+			<span class="total">Total : <em class="num">1</em> 건</span>
+		</p>
+		<p class="total_right">
+			<span class="count_num">Page : <em>1</em></span>/
+			<span class="total_num">1</span>
+		</p>
+	</div>
+	<div class="board_cont">
+		<div class="exh_listWrap">
+			<a class="exh_listBox" href="javascript:goView('/program/view/category/319/state/5/menu/328', '379');">
+							
+							<span class="exh_cate">협력전시</span>
+								<div class="exh_listBox_img">
+									<img src="/jnrepo/upload/jnPrgProgram/202611/46d6fd677af441a396036599f1892a06_1794871015529.png" alt="">
+										</div>	
+							<div class="exh_listBox_cont">			
+								<strong class="exh_tit">
+									언폴드엑스 2026 《리얼리티 체크(Reality Check)》</strong>
+								<p class="exh_date">
+									<strong>운영기간 : </strong>
+									2026-11-26 ~ 2026-12-09</p>
+								<p class="exh_cont">
+									서울문화재단에서 주최하는 언폴드엑스 2026이 11월 26일부터 12월 9일까지 휴관 없이 진행됩니다.</p>						
+							</div>
+						</a>					
+				</div>
+		
+		</div>
+
+	<div class="pagination">
+	<!-- 처음으로  -->
+	<a href="#none" onclick="goBrdPaging('1');" class="page_arrow l2" title="처음 페이지로 이동">
+		<img src="/_static/seoul284/img/sub/nnext_page.png" alt="처음 페이지 이동 버튼"/>
+		<span class="hide">처음 페이지로 이동</span>
+	</a>
+	<!-- 이전목록  -->
+	<a href="#none" onclick="goBrdPaging('1');" class="page_arrow l1" title="이전 페이지로 이동">
+		<img src="/_static/seoul284/img/sub/next_page.png" alt="이전 페이지 이동 버튼"/>
+		<span class="hide">이전 페이지로 이동</span>
+	</a>
+
+	<!-- Paging -->
+	<span>
+	<a href="#none" onclick="goBrdPaging('1');" class="active" title="1 페이지로 이동">1</a>
+	</span>
+
+	<!-- 다음목록  -->
+	<a href="#none" onclick="goBrdPaging('1');" class="page_arrow r1" title="다음 페이지로 이동">
+		<img src="/_static/seoul284/img/sub/prev_page.png" alt="다음 페이지로 이동 버튼">
+		<span class="hide">다음 페이지로 이동</span>
+	</a>
+	<!-- 맨끝으로  -->
+	<a href="#none" onclick="goBrdPaging('1');" class="page_arrow r2" title="끝 페이지로 이동">
+		<img src="/_static/seoul284/img/sub/pprev_page.png" alt="마지막 페이지로 이동 버튼">
+		<span class="hide">마지막 페이지로 이동</span>
+	</a>
+</div>
+<!-- Contents END -->
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="quick_typeB ">	
+	<div class="quick_box">
+		<h2 class="skip">빠른 이동 메뉴</h2>
+		<ul class="q_menu_list">
+			<li class="q_tit" onclick="quick_side_show();" style="cursor:pointer;">퀵메뉴 +</li>
+			<li class="q_txt">
+				<a href="/cms/content/view/250">
+				<img src="/_static/seoul284/img/common/quick_menu_img1.png" alt="방문안내">
+				</a>
+			</li>
+			<li class="q_txt">
+				<a href="/space/menu/256">
+				<img src="/_static/seoul284/img/common/quick_menu_img2.png" alt="공간안내">
+				</a>
+			</li>			
+			<li class="q_txt">
+				<a href="/program/list/category/322/state/5/menu/340">
+				<img src="/_static/seoul284/img/common/quick_menu_img3.png" alt="공간투어 예약">
+				</a>
+			</li>
+			<li class="q_txt">
+				<a href="/program/list/category/319/state/5/menu/328">
+				<img src="/_static/seoul284/img/common/quick_menu_img5.png" alt="프로그램 안내">
+				</a>
+			</li>
+			</ul>
+	</div><!--  quick_box -->	
+</div><!-- // quick -->
+
+<script type="text/javascript">
+$(function(){
+	$( ".q_txt" ).hide();
+});
+	
+function quick_side_show(){	
+	if($( ".q_txt" ).is(':visible')){ 
+		$( ".q_txt" ).hide(400);
+		$(".q_tit").text("퀵메뉴 +");
+	}
+	else {
+		$( ".q_txt" ).show(400);
+		$(".q_tit").text("퀵메뉴 -");
+	}
+}
+</script></div>
+	
+	<div class="footerWrap" id="footerWrap">
+	<div class="container">
+		<!--mo-->
+		<div class="mft_list">
+			<button type="button" class="foot_site_btn">
+				<span>개인정보처리방침</span>
+				<span class="arr"><img src="/_static/seoul284/img/common/select_arrow.png" alt="etc"></span> 
+			</button>
+			<ul class="foot_site_menu">		
+				<li><a href="/cms/content/view/287">이용약관</a></li>
+				<li><a href="/cms/content/view/288">이메일주소무단수집거부</a></li>
+<!-- 				<li><a href="/cms/content/view/289">개인정보처리방안</a></li> -->
+				<li><a href="https://www.kcdf.or.kr/cms/content/view/296" target="_blank">개인정보처리방침</a></li>
+				<li><a href="/sitemap/menu/290">사이트맵</a></li>
+				<li><a href="/cms/content/view/250">오시는 길</a></li>
+			</ul>				
+		</div>
+		<div class="family_list">
+			<button type="button" class="foot_site_btn">
+				<span>관련사이트 바로가기</span>
+				<span class="arr"><img src="/_static/seoul284/img/common/select_arrow.png" alt="etc"></span>
+			</button>
+			<ul class="foot_site_menu">
+				<li><a href="https://www.mcst.go.kr/kor/main.jsp" target="_blank" title="새창 열림">문화체육관광부</a></li>
+				<li><a href="https://www.culture.go.kr/wday/index.do" target="_blank" title="새창 열림">문화가있는날</a></li>
+				<li><a href="https://www.culture.go.kr/index.do" target="_blank" title="새창 열림">문화포털</a></li>
+				<li><a href="http://stat.mcst.go.kr/mcst/WebPortal/public/main/main.html" target="_blank" title="새창 열림">문화셈터</a></li>
+				<li><a href="https://www.gosims.go.kr/" target="_blank" title="새창 열림">e-나라도움(국고보조금통합관리시스템)</a></li>
+				<li><a href="https://artnuri.or.kr/" target="_blank" title="새창 열림">아트누리(문화예술 맞춤지원)</a></li>
+				<li><a href="https://artmore.kr/main/main.do" target="_blank" title="새창 열림">아트모아(문화예술 구인구직)</a></li>
+			</ul>
+		</div>
+		<!--//mo-->	
+	</div>
+	<div class="footer_btm">
+		<div class="container">
+			<div class="footer_area">
+				<div class="btm_logo">
+					<a href="https://www.kcdf.or.kr" target="_blank" title="새창 열림" class="footLogo"><img src="/_static/seoul284/img/common/logo_fff.png" alt="문화역서울284"></a>
+				</div>
+				<div>
+					<div class="footer_pc_top clearfix">
+						<!--pc-->
+						<div class="footerMenu">		
+							<li><a href="/cms/content/view/287">이용약관</a></li>
+							<li><a href="/cms/content/view/288">이메일주소무단수집거부</a></li>
+<!-- 							<li><a href="/cms/content/view/289">개인정보처리방침</a></li> -->
+							<li><a href="https://www.kcdf.or.kr/cms/content/view/296" target="_blank">개인정보처리방침</a></li>
+							<li><a href="/sitemap/menu/290">사이트맵</a></li>
+							<li><a href="/cms/content/view/250">오시는 길</a></li>
+						</div>
+						<div class="relation_area">
+							<div class="home_list">
+								<button type="button" class="foot_site_btn">
+									<span>관련사이트 바로가기</span>
+									<span class="arr"><img src="/_static/seoul284/img/common/select_arrow.png" alt="etc"></span>
+								</button>
+								<ul class="foot_site_menu">
+									<li><a href="https://www.mcst.go.kr/kor/main.jsp" target="_blank" title="새창 열림">문화체육관광부</a></li>
+									<li><a href="https://www.culture.go.kr/wday/index.do" target="_blank" title="새창 열림">문화가있는날</a></li>
+									<li><a href="https://www.culture.go.kr/index.do" target="_blank" title="새창 열림">문화포털</a></li>
+									<li><a href="http://stat.mcst.go.kr/mcst/WebPortal/public/main/main.html" target="_blank" title="새창 열림">문화셈터</a></li>
+									<li><a href="https://www.gosims.go.kr/" target="_blank" title="새창 열림">e-나라도움(국고보조금통합관리시스템)</a></li>
+									<li><a href="https://artnuri.or.kr/" target="_blank" title="새창 열림">아트누리(문화예술 맞춤지원)</a></li>
+									<li><a href="https://artmore.kr/main/main.do" target="_blank" title="새창 열림">아트모아(문화예술 구인구직)</a></li>
+								</ul>
+							</div>
+							<ul class="ft_sns_list clearfix">						
+								<li><a href="https://www.youtube.com/seoul284official" target="_blank" title="새 창 열림"><img src="/_static/seoul284/img/common/f_icon1.png" alt="유튜브"></a></li> 
+								<li><a href="https://www.instagram.com/accounts/login/?next=/culturestationseoul284/" target="_blank" title="새 창 열림"><img src="/_static/seoul284/img/common/f_icon2.png" alt="인스타그램"></a></li> 
+								<li><a href="https://www.facebook.com/login/?next=https%3A%2F%2Fwww.facebook.com%2Fseoul284%2F" target="_blank" title="새 창 열림"><img src="/_static/seoul284/img/common/f_icon3.png" alt="페이스북"></a></li> 
+							</ul>
+						</div>
+						<!-- 
+							<button type="button" class="contop_btn">	
+							<span>TOP</span>
+							</button>
+						-->
+						<!--//pc-->
+					</div>
+					<div class="footerArea">
+						<div class="footer">
+							<p class="address">04509 서울특별시 중구 통일로 1 서울역(본옥) 문화역서울284</p>
+							<p class="address">Tel. 02-3407-3500 Fax. 02-3407-3510</p>
+							<p class="address">Copyright &#169; 2021. KOREA CRAFT & DESIGN FOUNDATION. All Rights Reserved.</p>
+							<p class="address">사업자등록번호 : 101-82-07511 / 대표자 : 김경배</p>
+						</div>
+					</div>
+				</div>
+			
+			</div>
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript">
+$(document).ready(function() {
+	  var link = document.location.href;
+		
+		$.ajax({
+		    url:'/readDownCheck/addReadCheck', //request 보낼 서버의 경로
+		    type:'post', // 메소드(get, post, put 등)
+		    data:{'url':link, 'menuIdx':328 }, //보낼 데이터
+		    dataType : "json",
+		    success: function(data) {
+		    },
+		    error: function(err) {
+		    }
+		});
+	});
+</script>
+
+</div><script type="text/javascript">
+	/* 페이지 title, location 출력 */
+	(function(){
+		try{
+			var locations = '문화역서울284/프로그램/전시/진행 &#47; 예정'.split('/'),
+				tit = '';
+			for(var i = locations.length - 1; i > 0 ; i--){
+				var locName = locations[i] || '';				
+				if(locName != ''){
+					if(tit != ''){
+						tit += ' - ';
+					}
+					tit += locName;
+				}
+			}
+			
+			
+			if(typeof _p_path != 'undefined' && tit != ''){
+				if(_p_path.indexOf('/101/') != -1
+					|| _p_path.indexOf('/110/') != -1){
+					
+					tit = tit.substring(0, tit.lastIndexOf(' -'));
+				}
+			}
+
+			if(tit != ''){
+				var beforeTit = $.trim(document.title);
+				if(beforeTit != ''){
+					tit += ' - ' + beforeTit;
+				}
+
+				document.title = (tit).replace(/&#47;/gi, '/');
+			}
+		}catch(e){}
+	})();
+</script>
+<!-- jini tpl path : jsp/www/cms/template/site/2/body_bottom.jsp -->
+<!-- by JINI -->
+</body>
+</html>

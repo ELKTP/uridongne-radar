@@ -1,0 +1,26 @@
+User-agent: *
+Disallow: /
+
+Allow: /$
+Allow: /semaaa
+Allow: /kr/whatson
+Allow: /kr/knowledge_research
+Allow: /kr/visit
+Allow: /kr/bbs
+Allow: /kr/support
+Allow: /kr/sema
+Allow: /en/whatson
+Allow: /en/knowledge_research
+Allow: /en/visit
+Allow: /en/support
+Allow: /en/sema
+Disallow: /kr/knowledge_research/cllctn_rqstAD1
+Disallow: /semaaa/auth
+Disallow: /semaaa/cms
+Disallow: /semaaa/front/class/viewAjax.do
+Disallow: *&cate03=PROG_TIT
+Disallow: *&menuId=$
+Disallow: *integ/search.do=*(텔레|텔그|테더|해킹|흥신소|도박|사기|피싱|스팸|마약|불법)
+
+##sitemap
+Sitemap: https://sema.seoul.go.kr/semaaa/sitemap.xml

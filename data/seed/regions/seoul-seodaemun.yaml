@@ -134,12 +134,13 @@ sources:
     url: https://lib.sdm.or.kr/
     url_checked: true
     path: [crawl, manual]
-    path_now: manual
-    cadence: "주 2회"
+    path_now: crawl
+    cadence: "매일 1회"
     env: pc
     automate_at: later
     robots_status: allowed
-    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '서대문구립도서관'."
+    survey: done-2026-12-06
+    notes: "자동 수집(2026-12-06). robots.txt 는 자료 검색 결과만 불허. 도서관행사·문화강좌 목록과 상세가 글 번호형이고 대상·기간·장소·수강료가 정해진 칸에 있다. 해담는도서관은 장소 사전에 좌표가 없어 지도에 찍히지 않는다."
 
   - id: seodaemun-sinchon-arts
     group: 문화재단·시설

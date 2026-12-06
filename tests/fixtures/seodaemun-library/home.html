@@ -1,0 +1,5516 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+<meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="author" content="서대문구립도서관">
+<meta name="description" content="서대문구립도서관 정보 및 도서검색 제공">
+<meta name="generator" content="jnet co. ltd.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="서대문구립도서관">
+<meta property="og:description" content="서대문구립도서관 정보 및 도서검색 제공">
+<meta property="og:image" content="/include/image/common/og.jpg">
+<meta property="og:url" content="https://lib.sdm.or.kr/">
+<link rel="canonical" href="https://lib.sdm.or.kr/">
+<title>서대문구립도서관</title>
+<link rel="shortcut icon" href="/include/image/common/ico_sns_favicon.png">
+<link rel="stylesheet" href="/include/js/swiper.min.css">
+<link rel="stylesheet" href="/include/css/main.css">
+<script src="/include/js/jquery-3.7.1.min.js"></script>
+<script src="/include/js/jquery.slider.js"></script>
+<script src="/include/js/jquery.tab.js"></script>
+<script src="/include/js/swiper.min.js"></script>
+<script src="/include/js/gnb.js"></script>
+<script src="/include/js/common.js"></script>
+</head>
+<body>
+<script>
+	function fnSearchMonth(searchMonth,manageCd) {
+		$("#cal"+manageCd).load("/sdmlib/main/include/calendar.do", {searchMonth : searchMonth, manageCd : manageCd});
+	}
+
+	$(function(){
+		// 로그인시 모바일 회원정보 바코드
+		$(".mainMemerOpen").click(function(){
+			if (true) {
+				alert("로그인 후 이용가능합니다.");
+				location.href='/sdmlib/program/memberLogin.do';
+				return false;
+			} else if (isEmpty('') || true){
+				alert("모바일회원증은 정회원만 사용 가능합니다.");
+				return false;
+			}
+
+			if($(this).hasClass("on")){
+				$(".mainMemerWrap").slideDown();
+				$(".barcodeblackBG").show();
+			}else{
+				$(".mainMemerWrap").slideUp();
+				$(".barcodeblackBG").hide();
+			}
+
+
+		});
+	});
+
+
+</script>
+
+<!-- skip -->
+<ul class="skip">
+	<li><a href="#container">본문 바로가기</a></li>
+	<li><a href="#gnb">주메뉴 바로가기</a></li>
+</ul>
+<!-- skip -->
+
+<!-- 메인 레이어팝업 -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+//창닫기
+function setCookie(name,value,expirehours){
+	var todayDate = new Date();
+	todayDate.setHours(todayDate.getHours() + expirehours);
+	document.cookie = name + "=" + escape(value) + ";path=/; expires=" + todayDate.toGMTString() + ";"
+}
+function closeWin1(){
+	document.getElementById('mainLayerPop').style.display = "none";
+}
+function todaycloseWin1(){
+	setCookie("ncookie1","done",24);
+	document.getElementById('mainLayerPop').style.display = "none";
+}
+</script>
+<!-- S: 메인 레이어팝업 -->
+
+
+<!-- E: 메인 레이어팝업 -->
+
+<!-- //메인 레이어팝업 -->
+
+<!-- 처음오셨나요? 레이어팝업 -->
+<div class="chart-pop chartCate chartFirst" tabindex="0">
+	<div class="chartPopinner">
+		<h4><img src="/include/image/main/first_tit.png" alt="처음 오셨나요? 서대문구립도서관에 오신걸 환영 합니다."></h4>
+		<div class="layer-content">
+			<div class="conTxt">
+				<p class="subTit">도서관 이용 정보</p>
+				<ul class="list">
+					<li class="first1"><a href="/sdmlib/contents/40010/contents.do"><i class="ico"></i><span>회원가입</span></a></li>
+					<li class="first2"><a href="/sdmlib/contents/40014/contents.do"><i class="ico"></i><span>대출/<br>반납/예약</span></a></li>
+					<li class="first3"><a href="/sdmlib/contents/40008/contents.do"><i class="ico"></i><span>도서관<br>지도</span></a></li>
+					<li class="first4"><a href="/sdmlib/menu/10126/bbs/20002/bbsPostList.do?searchCategory=1490"><i class="ico"></i><span>자주하는<br>질문</span></a></li>
+				</ul>
+			</div>
+			<div class="conTxt">
+				<p class="subTit">자료검색 및 추천정보</p>
+				<ul class="list">
+					<li class="first5"><a href="/sdmlib/program/searchSimple.do"><i class="ico"></i><span>통합검색</span></a></li>
+					<li class="first6"><a href="/sdmlib/program/popularBookMonthList.do"><i class="ico"></i><span>대출<br>인기도서</span></a></li>
+					<li class="first7"><a href="/sdmlib/program/accessionBookList.do"><i class="ico"></i><span>신착자료</span></a></li>
+					<li class="first8"><a href="/sdmlib/program/curationList.do"><i class="ico"></i><span>사서<br>추천도서</span></a></li>
+				</ul>
+			</div>
+		</div>
+		<a href="#" class="chart-close01"><span class="blind">닫기</span></a>
+	</div>
+</div>
+<!-- //처음오셨나요? 레이어팝업 -->
+
+<!-- wrap -->
+<div id="wrap">
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+<header id="header">
+	<a href="#back" id="blackBG"><span class="blind">이전으로 돌아가기</span></a>
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- SNS 공유하기 -->
+<div class="snsFarmSubWrap">
+	<div class="snsFarmSub">
+		<p>공유하기</p>
+		<div id="snsGroupSub" class="snsListSub clearfix">
+			<a href="#sns1" id="mobileSnsShortUrl" onclick="fnShorturlCopy();" title="단축URL 복사하기" class="snsUrl"><span class="blind">단축URL</span></a>
+			<a href="#sns3" id="mobileSns3" onclick="javascript:fnShareTwitter('https://lib.sdm.or.kr/sdmlib/index.do'); return false;" title="트위터에 공유하기 새창열림" class="snsTwitter"><span class="blind">트위터</span></a>
+			<a href="#sns4" id="mobileSns4" onclick="javascript:fnShareFaceBook('https://lib.sdm.or.kr/sdmlib/index.do'); return false;" title="페이스북에 공유하기 새창열림" class="snsFacebook"><span class="blind">페이스북</span></a>
+		</div>
+		<a href="#" id="snscloseBtn" class="closeBtn"><span class="blind">닫기</span></a>
+	</div>
+</div>
+<!-- //SNS 공유하기 -->
+
+<div id="snb">
+	<div class="snb-siteLink">
+		<div>
+			<a href="/sdmlib/index.do" class="site-item item01 on"><span>서대문구립도서관</span></a>
+			<a href="/sdmebook/index.do" target="_blank" rel="noopener noreferrer" rel="noopener noreferrer" title="새창열림" class="site-item item02"><span>서대문구 전자도서관</span></a>
+<!-- 			<a href="/sdmebook/archive.do" target="_blank" rel="noopener noreferrer" title="새창열림" class="site-item item03"><span>서대문구 마을아카이브</span></a> -->
+		</div>
+	</div>
+
+	<div class="siteUtilGroup">
+		<div id="siteMenu" class="siteMenu clearfix">
+			<ul class="clearfix">
+				
+					
+						<li class="login"><a href="/sdmlib/program/memberLogin.do?returnUrl=aHR0cHM6Ly9saWIuc2RtLm9yLmtyL3NkbWxpYi9pbmRleC5kbw==">로그인</a></li>
+						<li class="joinus"><a href="/sdmlib/program/memberJoinIntro.do">회원가입</a></li>
+					
+					
+				
+				<li class="sitemap"><a href="/sdmlib/program/siteMap.do">사이트맵</a></li>
+			</ul>
+		</div>
+	</div>
+</div>
+	<div class="headerInner clearfix">
+		<h1 id="logo"><a href="/sdmlib/index.do"><span class="blind">서대문구립도서관</span></a></h1>
+		<a href="#topSearchForm" id="btnSearchTop" style="display: block;"><span class="blind">검색창열기</span></a>
+		<a href="#open" id="mobileIndexOpen" title="메뉴 열기"><span><i></i><i></i><i></i></span></a>
+	</div>
+	<nav id="gnbNav" class="gnbNav">
+		<div id="mobileIndexClose"><a href="#close"><span class="blind">메뉴 닫기</span></a></div>
+		<ul id="gnb" class="gnb">
+			<li id="gnb1">
+		<a href="/sdmlib/menu/10003/program/30001/searchSimple.do" ><span>자료검색</span></a>
+		<p class="gnbTit">자료검색</p>
+		<ul>
+				<li id="gnb1_1">
+						<a href="/sdmlib/menu/10003/program/30001/searchSimple.do" ><span>통합자료검색</span></a>
+						<ul class="MkSub">
+								<li id="gnb1_1_1">
+										<a href="/sdmlib/menu/10003/program/30001/searchSimple.do" ><span>통합검색</span></a>
+										</li>
+								<li id="gnb1_1_2">
+										<a href="/sdmlib/menu/10004/program/30002/searchDetail.do" ><span>상세검색</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb1_2">
+						<a href="/sdmlib/menu/10006/program/30003/searchKdc.do" ><span>자료탐색</span></a>
+						<ul class="MkSub">
+								<li id="gnb1_2_1">
+										<a href="/sdmlib/menu/10006/program/30003/searchKdc.do" ><span>KDC분류검색</span></a>
+										</li>
+								<li id="gnb1_2_2">
+										<a href="/sdmlib/menu/10007/program/30004/searchBookstore.do" ><span>카테고리별검색</span></a>
+										</li>
+								<li id="gnb1_2_3">
+										<a href="/sdmlib/menu/10009/program/30005/magazineList.do" ><span>정기간행물</span></a>
+										<ul class="MkTab">
+												<li id="gnb1_2_3_1"><a href="/sdmlib/menu/10009/program/30005/magazineList.do" ><span>간행물</span></a></li>
+												<li id="gnb1_2_3_2"><a href="/sdmlib/menu/10010/program/30006/newspaperList.do" ><span>신문</span></a></li>
+												</ul>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb1_3">
+						<a href="/sdmlib/menu/10011/program/30007/accessionBookList.do" ><span>신착자료검색</span></a>
+						</li>
+				<li id="gnb1_4">
+						<a href="/sdmlib/menu/10013/program/30008/popularBookMonthList.do" ><span>인기도서</span></a>
+						<ul class="MkSub">
+								<li id="gnb1_4_1">
+										<a href="/sdmlib/menu/10013/program/30008/popularBookMonthList.do" ><span>월별 인기도서</span></a>
+										</li>
+								<li id="gnb1_4_2">
+										<a href="/sdmlib/menu/10014/program/30009/popularBookSubjectList.do" ><span>주제별 인기도서</span></a>
+										</li>
+								<li id="gnb1_4_3">
+										<a href="/sdmlib/menu/10015/program/30010/popularBookAgeList.do" ><span>연령별 인기도서</span></a>
+										</li>
+								<li id="gnb1_4_4">
+										<a href="/sdmlib/menu/10016/program/30011/libraryPopularBookList.do" ><span>공공도서관 인기도서</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb1_5">
+						<a href="/sdmlib/menu/10018/program/30012/recommendOrganList.do" ><span>추천도서</span></a>
+						<ul class="MkSub">
+								<li id="gnb1_5_1">
+										<a href="/sdmlib/menu/10018/program/30012/recommendOrganList.do" ><span>기관 추천도서</span></a>
+										</li>
+								<li id="gnb1_5_2">
+										<a href="/sdmlib/menu/10020/program/30013/recommendAwardList.do?gubun=0" ><span>문학수상작</span></a>
+										<ul class="MkTab">
+												<li id="gnb1_5_2_1"><a href="/sdmlib/menu/10020/program/30013/recommendAwardList.do?gubun=0" ><span>국내수상작</span></a></li>
+												<li id="gnb1_5_2_2"><a href="/sdmlib/menu/10021/program/30013/recommendAwardList.do?gubun=1" ><span>국외수상작</span></a></li>
+												</ul>
+										</li>
+								<li id="gnb1_5_3">
+										<a href="/sdmlib/menu/10022/program/30014/curationList.do" ><span>사서 추천도서</span></a>
+										</li>
+								<li id="gnb1_5_4">
+										<a href="/sdmlib/menu/10214/bbs/20014/bbsPostList.do" ><span>독서동아리 추천도서</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb1_6">
+						<a href="https://lib.sdm.or.kr/sdmebook/index.do" ><span>전자도서관</span></a>
+						<ul class="MkSub">
+								<li id="gnb1_6_1">
+										<a href="https://lib.sdm.or.kr/sdmebook/menu/10180/contents/40048/contents.do" ><span>구독형 전자책</span></a>
+										</li>
+								<li id="gnb1_6_2">
+										<a href="https://lib.sdm.or.kr/sdmebook/menu/10181/contents/40049/contents.do" ><span>소장형 전자책</span></a>
+										</li>
+								<li id="gnb1_6_3">
+										<a href="https://lib.sdm.or.kr/sdmebook/menu/10198/contents/40058/contents.do" ><span>전자도서관</span></a>
+										</li>
+								<li id="gnb1_6_4">
+										<a href="https://lib.sdm.or.kr/sdmebook/menu/10182/contents/40050/contents.do" ><span>오디오북</span></a>
+										</li>
+								<li id="gnb1_6_5">
+										<a href="/sdmlib/menu/10026/contents/40003/contents.do" ><span>원문서비스</span></a>
+										</li>
+								<li id="gnb1_6_6">
+										<a href="https://lib.sdm.or.kr/sdmebook/menu/10184/contents/40052/contents.do" ><span>프레젠테이션 콘텐츠</span></a>
+										</li>
+								</ul>
+						</li>
+				</ul>
+		</li>
+<li id="gnb2">
+		<a href="/sdmlib/menu/10033/contents/40005/contents.do" ><span>이용안내</span></a>
+		<p class="gnbTit">이용안내</p>
+		<ul>
+				<li id="gnb2_1">
+						<a href="/sdmlib/menu/10033/contents/40005/contents.do" ><span>도서관소개</span></a>
+						<ul class="MkSub">
+								<li id="gnb2_1_1">
+										<a href="/sdmlib/menu/10033/contents/40005/contents.do" ><span>인사말</span></a>
+										</li>
+								<li id="gnb2_1_2">
+										<a href="/sdmlib/menu/10034/contents/40006/contents.do" ><span>미션·전략</span></a>
+										</li>
+								<li id="gnb2_1_3">
+										<a href="/sdmlib/menu/10035/contents/40007/contents.do" ><span>연혁</span></a>
+										</li>
+								<li id="gnb2_1_4">
+										<a href="/sdmlib/menu/10036/program/30015/organChart.do" ><span>조직/직원정보</span></a>
+										</li>
+								<li id="gnb2_1_5">
+										<a href="/sdmlib/menu/10037/contents/40008/contents.do" ><span>도서관지도</span></a>
+										</li>
+								<li id="gnb2_1_6">
+										<a href="/sdmlib/menu/10038/contents/40009/contents.do" ><span>협력도서관</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb2_2">
+						<a href="/sdmlib/menu/10041/contents/40010/contents.do" ><span>회원서비스</span></a>
+						<ul class="MkSub">
+								<li id="gnb2_2_1">
+										<a href="/sdmlib/menu/10041/contents/40010/contents.do" ><span>회원가입</span></a>
+										<ul class="MkTab">
+												<li id="gnb2_2_1_1"><a href="/sdmlib/menu/10041/contents/40010/contents.do" ><span>일반회원가입</span></a></li>
+												<li id="gnb2_2_1_2"><a href="/sdmlib/menu/10215/contents/40066/contents.do" ><span>아동회원가입</span></a></li>
+												<li id="gnb2_2_1_3"><a href="/sdmlib/menu/10042/contents/40011/contents.do" ><span>책이음서비스가입</span></a></li>
+												<li id="gnb2_2_1_4"><a href="/sdmlib/menu/10043/contents/40012/contents.do" ><span>서울온가입</span></a></li>
+												<li id="gnb2_2_1_5"><a href="/sdmlib/menu/10044/contents/40013/contents.do" ><span>SNS가입</span></a></li>
+												</ul>
+										</li>
+								<li id="gnb2_2_2">
+										<a href="/sdmlib/menu/10045/contents/40014/contents.do" ><span>대출/반납/예약</span></a>
+										</li>
+								<li id="gnb2_2_3">
+										<a href="/sdmlib/menu/10046/contents/40015/contents.do" ><span>모바일서비스</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb2_3">
+						<a href="/sdmlib/menu/10049/contents/40016/contents.do" ><span>구립도서관</span></a>
+						<ul class="MkSub">
+								<li id="gnb2_3_1">
+										<a href="/sdmlib/menu/10049/contents/40016/contents.do" ><span>이진아기념도서관</span></a>
+										<ul class="MkTab">
+												<li id="gnb2_3_1_1"><a href="/sdmlib/menu/10049/contents/40016/contents.do" ><span>도서관정보</span></a></li>
+												<li id="gnb2_3_1_2"><a href="/sdmlib/menu/10050/program/30016/dataStatus.do?manageCd=MA" ><span>소장자료</span></a></li>
+												<li id="gnb2_3_1_3"><a href="/sdmlib/menu/10051/contents/40017/contents.do" ><span>위치 및 연락처</span></a></li>
+												</ul>
+										</li>
+								<li id="gnb2_3_2">
+										<a href="/sdmlib/menu/10053/contents/40018/contents.do" ><span>남가좌새롬어린이도서관</span></a>
+										<ul class="MkTab">
+												<li id="gnb2_3_2_1"><a href="/sdmlib/menu/10053/contents/40018/contents.do" ><span>도서관정보</span></a></li>
+												<li id="gnb2_3_2_2"><a href="/sdmlib/menu/10054/program/30016/dataStatus.do?manageCd=MB" ><span>소장자료</span></a></li>
+												<li id="gnb2_3_2_3"><a href="/sdmlib/menu/10055/contents/40019/contents.do" ><span>위치 및 연락처</span></a></li>
+												</ul>
+										</li>
+								<li id="gnb2_3_3">
+										<a href="/sdmlib/menu/10057/contents/40020/contents.do" ><span>홍은도담도서관</span></a>
+										<ul class="MkTab">
+												<li id="gnb2_3_3_1"><a href="/sdmlib/menu/10057/contents/40020/contents.do" ><span>도서관정보</span></a></li>
+												<li id="gnb2_3_3_2"><a href="/sdmlib/menu/10058/program/30016/dataStatus.do?manageCd=MC" ><span>소장자료</span></a></li>
+												<li id="gnb2_3_3_3"><a href="/sdmlib/menu/10059/contents/40021/contents.do" ><span>위치 및 연락처</span></a></li>
+												</ul>
+										</li>
+								<li id="gnb2_3_4">
+										<a href="/sdmlib/menu/10225/contents/40067/contents.do" ><span>해담는도서관</span></a>
+										<ul class="MkTab">
+												<li id="gnb2_3_4_1"><a href="/sdmlib/menu/10225/contents/40067/contents.do" ><span>도서관정보</span></a></li>
+												<li id="gnb2_3_4_2"><a href="/sdmlib/menu/10227/program/30016/dataStatus.do?manageCd=MG" ><span>소장자료</span></a></li>
+												<li id="gnb2_3_4_3"><a href="/sdmlib/menu/10226/contents/40068/contents.do" ><span>위치 및 연락처</span></a></li>
+												</ul>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb2_4">
+						<a href="/sdmlib/menu/10060/program/30017/smallLibList.do" ><span>작은도서관</span></a>
+						</li>
+				<li id="gnb2_5">
+						<a href="/sdmlib/menu/10062/contents/40022/contents.do" ><span>스마트도서관</span></a>
+						<ul class="MkSub">
+								<li id="gnb2_5_1">
+										<a href="/sdmlib/menu/10062/contents/40022/contents.do" ><span>스마트도서관 이용안내</span></a>
+										</li>
+								</ul>
+						</li>
+				</ul>
+		</li>
+<li id="gnb3">
+		<a href="/sdmlib/menu/10066/contents/40023/contents.do" ><span>도서관서비스</span></a>
+		<p class="gnbTit">도서관서비스</p>
+		<ul>
+				<li id="gnb3_1">
+						<a href="/sdmlib/menu/10066/contents/40023/contents.do" ><span>상호대차서비스</span></a>
+						<ul class="MkSub">
+								<li id="gnb3_1_1">
+										<a href="/sdmlib/menu/10066/contents/40023/contents.do" ><span>책두레</span></a>
+										</li>
+								<li id="gnb3_1_2">
+										<a href="/sdmlib/menu/10067/contents/40024/contents.do" ><span>책바다</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb3_2">
+						<a href="/sdmlib/menu/10068/contents/40025/contents.do" ><span>희망도서 신청</span></a>
+						</li>
+				<li id="gnb3_3">
+						<a href="/sdmlib/menu/10072/contents/40026/contents.do" ><span>재택서비스</span></a>
+						<ul class="MkSub">
+								<li id="gnb3_3_1">
+										<a href="/sdmlib/menu/10072/contents/40026/contents.do" ><span>책나래</span></a>
+										</li>
+								<li id="gnb3_3_2">
+										<a href="/sdmlib/menu/10074/contents/40027/contents.do" ><span>서대문 책이요</span></a>
+										<ul class="MkTab">
+												<li id="gnb3_3_2_1"><a href="/sdmlib/menu/10074/contents/40027/contents.do" ><span>신청안내</span></a></li>
+												<li id="gnb3_3_2_2"><a href="/sdmlib/menu/10075/program/30020/bookDeliveryCalendar.do" ><span>서대문 책이요 신청</span></a></li>
+												</ul>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb3_4">
+						<a href="/sdmlib/menu/10077/contents/40028/contents.do" ><span>북스타트</span></a>
+						<ul class="MkTab">
+								<li id="gnb3_4_1">
+										<a href="/sdmlib/menu/10077/contents/40028/contents.do" ><span>신청안내</span></a>
+										</li>
+								<li id="gnb3_4_2">
+										<a href="/sdmlib/menu/10078/program/30021/bookstartApply.do" ><span>꾸러미신청</span></a>
+										</li>
+								<li id="gnb3_4_3">
+										<a href="/sdmlib/menu/10079/program/30022/bookstartPlayCalendar.do" ><span>책놀이신청</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb3_5">
+						<a href="/sdmlib/menu/10081/contents/40029/contents.do" ><span>동화버스붕붕이</span></a>
+						<ul class="MkTab">
+								<li id="gnb3_5_1">
+										<a href="/sdmlib/menu/10081/contents/40029/contents.do" ><span>신청안내</span></a>
+										</li>
+								<li id="gnb3_5_2">
+										<a href="/sdmlib/menu/10082/program/30023/storyCalendar.do" ><span>신청하기</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb3_6">
+						<a href="/sdmlib/menu/10205/contents/40060/contents.do" ><span>대학도서관 서비스</span></a>
+						<ul class="MkSub">
+								<li id="gnb3_6_1">
+										<a href="/sdmlib/menu/10205/contents/40060/contents.do" ><span>이용안내</span></a>
+										</li>
+								<li id="gnb3_6_2">
+										<a href="/sdmlib/menu/10206/contents/40061/contents.do" ><span>대학도서관 방문이용</span></a>
+										</li>
+								<li id="gnb3_6_3">
+										<a href="/sdmlib/menu/10207/bbs/20012/bbsPostList.do" ><span>서식자료실</span></a>
+										</li>
+								</ul>
+						</li>
+				</ul>
+		</li>
+<li id="gnb4">
+		<a href="/sdmlib/menu/10085/bbs/20004/bbsPostList.do" ><span>참여마당</span></a>
+		<p class="gnbTit">참여마당</p>
+		<ul>
+				<li id="gnb4_1">
+						<a href="/sdmlib/menu/10085/bbs/20004/bbsPostList.do" ><span>문화강좌</span></a>
+						<ul class="MkSub">
+								<li id="gnb4_1_1">
+										<a href="/sdmlib/menu/10085/bbs/20004/bbsPostList.do" ><span>문화강좌소식</span></a>
+										</li>
+								<li id="gnb4_1_2">
+										<a href="/sdmlib/menu/10088/program/30024/lectureList.do" ><span>문화강좌신청</span></a>
+										</li>
+								<li id="gnb4_1_3">
+										<a href="/sdmlib/menu/10090/contents/40032/contents.do" ><span>문화강좌 강사지원</span></a>
+										</li>
+								<li id="gnb4_1_4">
+										<a href="/sdmlib/menu/10230/contents/40071/contents.do" ><span>문화강좌 이용안내</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb4_2">
+						<a href="/sdmlib/menu/10091/program/30025/eventList.do" ><span>도서관행사신청</span></a>
+						</li>
+				<li id="gnb4_3">
+						<a href="/sdmlib/menu/10095/program/30027/readingClubChart.do?manageCd=MA" ><span>독서동아리</span></a>
+						<ul class="MkSub">
+								<li id="gnb4_3_1">
+										<a href="/sdmlib/menu/10095/program/30027/readingClubChart.do?manageCd=MA" ><span>동아리안내</span></a>
+										<ul class="MkTab">
+												<li id="gnb4_3_1_1"><a href="/sdmlib/menu/10095/program/30027/readingClubChart.do?manageCd=MA" ><span>이진아기념도서관</span></a></li>
+												<li id="gnb4_3_1_2"><a href="/sdmlib/menu/10096/program/30027/readingClubChart.do?manageCd=MB" ><span>남가좌새롬어린이도서관</span></a></li>
+												<li id="gnb4_3_1_3"><a href="/sdmlib/menu/10097/program/30027/readingClubChart.do?manageCd=MC" ><span>홍은도담도서관</span></a></li>
+												<li id="gnb4_3_1_4"><a href="/sdmlib/menu/10231/program/30027/readingClubChart.do?manageCd=MG" ><span>해담는도서관</span></a></li>
+												<li id="gnb4_3_1_5"><a href="/sdmlib/menu/10172/program/30027/readingClubChart.do?manageCd=QQ" ><span>작은도서관</span></a></li>
+												</ul>
+										</li>
+								<li id="gnb4_3_2">
+										<a href="/sdmlib/menu/10093/program/30026/readingClubList.do" ><span>동아리행사신청</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb4_4">
+						<a href="/sdmlib/menu/10106/contents/40035/contents.do" ><span>대관신청</span></a>
+						<ul class="MkSub">
+								<li id="gnb4_4_1">
+										<a href="/sdmlib/menu/10106/contents/40035/contents.do" ><span>스튜디오 대관</span></a>
+										<ul class="MkTab">
+												<li id="gnb4_4_1_1"><a href="/sdmlib/menu/10106/contents/40035/contents.do" ><span>스튜디오진아</span></a></li>
+												<li id="gnb4_4_1_2"><a href="/sdmlib/menu/10107/program/30030/facilityCalendar.do" ><span>신청하기</span></a></li>
+												</ul>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb4_5">
+						<a href="/sdmlib/menu/10109/contents/40036/contents.do" ><span>서대문 책으로 축제</span></a>
+						<ul class="MkTab">
+								<li id="gnb4_5_1">
+										<a href="/sdmlib/menu/10109/contents/40036/contents.do" ><span>축제안내</span></a>
+										</li>
+								<li id="gnb4_5_2">
+										<a href="/sdmlib/menu/10110/program/30031/bookFestivalList.do" ><span>프로그램목록</span></a>
+										</li>
+								<li id="gnb4_5_3">
+										<a href="/sdmlib/menu/10111/bbs/20005/bbsPostList.do" ><span>축제갤러리</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb4_6">
+						<a href="/sdmlib/menu/10112/program/30032/oneBookCurationDetail.do" ><span>한 도서관 한 책 읽기</span></a>
+						<ul class="MkSub">
+								<li id="gnb4_6_1">
+										<a href="/sdmlib/menu/10178/bbs/20008/bbsPostList.do" ><span>한 책 감상평</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb4_7">
+						<a href="/sdmlib/menu/10103/contents/40034/contents.do" ><span>도서관견학</span></a>
+						<ul class="MkSub">
+								<li id="gnb4_7_1">
+										<a href="/sdmlib/menu/10103/contents/40034/contents.do" ><span>견학신청</span></a>
+										<ul class="MkTab">
+												<li id="gnb4_7_1_1"><a href="/sdmlib/menu/10103/contents/40034/contents.do" ><span>견학안내</span></a></li>
+												</ul>
+										</li>
+								</ul>
+						</li>
+				</ul>
+		</li>
+<li id="gnb5">
+		<a href="/sdmlib/menu/10115/bbs/20001/bbsPostList.do" ><span>정보마당</span></a>
+		<p class="gnbTit">정보마당</p>
+		<ul>
+				<li id="gnb5_1">
+						<a href="/sdmlib/menu/10115/bbs/20001/bbsPostList.do" ><span>도서관소식</span></a>
+						<ul class="MkSub">
+								<li id="gnb5_1_1">
+										<a href="/sdmlib/menu/10115/bbs/20001/bbsPostList.do" ><span>공지사항</span></a>
+										</li>
+								<li id="gnb5_1_2">
+										<a href="/sdmlib/menu/10116/program/30033/calendar.do" ><span>도서관일정</span></a>
+										</li>
+								<li id="gnb5_1_3">
+										<a href="/sdmlib/menu/10117/bbs/20007/bbsPostList.do" ><span>도서관TV</span></a>
+										</li>
+								<li id="gnb5_1_4">
+										<a href="/sdmlib/menu/10119/program/30034/publishDataNewsList.do" ><span>발간자료</span></a>
+										<ul class="MkTab">
+												<li id="gnb5_1_4_1"><a href="/sdmlib/menu/10119/program/30034/publishDataNewsList.do" ><span>연차보고서</span></a></li>
+												<li id="gnb5_1_4_2"><a href="/sdmlib/menu/10120/program/30035/publishDataEtcList.do" ><span>기타자료</span></a></li>
+												</ul>
+										</li>
+								<li id="gnb5_1_5">
+										<a href="/sdmlib/menu/10122/contents/40037/contents.do" ><span>관련법규</span></a>
+										<ul class="MkTab">
+												<li id="gnb5_1_5_1"><a href="/sdmlib/menu/10122/contents/40037/contents.do" ><span>도서관인윤리선언</span></a></li>
+												<li id="gnb5_1_5_2"><a href="/sdmlib/menu/10123/contents/40038/contents.do" ><span>이용서비스헌장</span></a></li>
+												<li id="gnb5_1_5_3"><a href="/sdmlib/menu/10124/contents/40039/contents.do" ><span>운영법규</span></a></li>
+												<li id="gnb5_1_5_4"><a href="/sdmlib/menu/10125/contents/40040/contents.do" ><span>관련법규</span></a></li>
+												</ul>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb5_2">
+						<a href="/sdmlib/menu/10126/bbs/20002/bbsPostList.do?searchCategory=1490" ><span>자주묻는질문</span></a>
+						</li>
+				<li id="gnb5_3">
+						<a href="/sdmlib/menu/10128/bbs/20003/bbsPostList.do" ><span>이용자마당</span></a>
+						<ul class="MkSub">
+								<li id="gnb5_3_1">
+										<a href="/sdmlib/menu/10128/bbs/20003/bbsPostList.do" ><span>자유게시판</span></a>
+										</li>
+								<li id="gnb5_3_2">
+										<a href="https://www.nl.go.kr/NL/contents/N30502000000.do"  target="_blank" title="새창열림"><span>사서에게물어보세요</span></a>
+										</li>
+								<li id="gnb5_3_3">
+										<a href="/sdmlib/menu/10220/bbs/20015/bbsPostList.do" ><span>설문조사</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb5_4">
+						<a href="/sdmlib/menu/10221/bbs/20016/bbsPostList.do" ><span>마을 아카이브</span></a>
+						<ul class="MkSub">
+								<li id="gnb5_4_1">
+										<a href="/sdmlib/menu/10221/bbs/20016/bbsPostList.do" ><span>서대문 사진기록</span></a>
+										</li>
+								<li id="gnb5_4_2">
+										<a href="/sdmlib/menu/10222/bbs/20017/bbsPostList.do" ><span>서대문 책자기록</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb5_5">
+						<a href="https://booktown.or.kr/" ><span>관련 사이트</span></a>
+						<ul class="MkSub">
+								<li id="gnb5_5_1">
+										<a href="https://booktown.or.kr/"  target="_blank" title="새창열림"><span>지역서점 서점ON</span></a>
+										</li>
+								</ul>
+						</li>
+				</ul>
+		</li>
+<li id="gnb6">
+		<a href="/sdmlib/menu/10133/program/30037/mypage/myInfo.do" ><span>나의도서관</span></a>
+		<p class="gnbTit">나의도서관</p>
+		<ul>
+				<li id="gnb6_1">
+						<a href="/sdmlib/menu/10133/program/30037/mypage/myInfo.do" ><span>내서재</span></a>
+						<ul class="MkSub">
+								<li id="gnb6_1_1">
+										<a href="/sdmlib/menu/10133/program/30037/mypage/myInfo.do" ><span>나의정보</span></a>
+										</li>
+								<li id="gnb6_1_2">
+										<a href="/sdmlib/menu/10134/program/30038/mypage/bookcaseMain.do" ><span>관심도서목록</span></a>
+										</li>
+								<li id="gnb6_1_3">
+										<a href="/sdmlib/menu/10135/program/30019/mypage/hopeBookList.do" ><span>희망도서 신청조회</span></a>
+										</li>
+								<li id="gnb6_1_4">
+										<a href="/sdmlib/menu/10136/program/30020/mypage/bookDeliveryApplyList.do" ><span>서대문책이요 신청조회</span></a>
+										</li>
+								<li id="gnb6_1_5">
+										<a href="/sdmlib/menu/10138/program/30021/mypage/bookstartApplyList.do" ><span>북스타트 신청조회</span></a>
+										<ul class="MkTab">
+												<li id="gnb6_1_5_1"><a href="/sdmlib/menu/10138/program/30021/mypage/bookstartApplyList.do" ><span>책꾸러미 신청내역</span></a></li>
+												<li id="gnb6_1_5_2"><a href="/sdmlib/menu/10139/program/30022/mypage/bookstartPlayApplyList.do" ><span>책놀이 신청내역</span></a></li>
+												</ul>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb6_2">
+						<a href="/sdmlib/menu/10141/program/30039/mypage/loanStatusList.do" ><span>도서이용정보</span></a>
+						<ul class="MkTab">
+								<li id="gnb6_2_1">
+										<a href="/sdmlib/menu/10141/program/30039/mypage/loanStatusList.do" ><span>대출현황</span></a>
+										</li>
+								<li id="gnb6_2_2">
+										<a href="/sdmlib/menu/10142/program/30040/mypage/reservationStatusList.do" ><span>예약현황</span></a>
+										</li>
+								<li id="gnb6_2_3">
+										<a href="/sdmlib/menu/10143/program/30041/mypage/mutualLoanList.do" ><span>상호대차</span></a>
+										</li>
+								<li id="gnb6_2_4">
+										<a href="/sdmlib/menu/10144/program/30042/mypage/loanHistoryList.do" ><span>대출이력</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb6_3">
+						<a href="/sdmlib/menu/10146/program/30024/mypage/lectureApplyList.do" ><span>강좌/행사 신청조회</span></a>
+						<ul class="MkSub">
+								<li id="gnb6_3_1">
+										<a href="/sdmlib/menu/10146/program/30024/mypage/lectureApplyList.do" ><span>문화강좌</span></a>
+										</li>
+								<li id="gnb6_3_2">
+										<a href="/sdmlib/menu/10147/program/30025/mypage/eventApplyList.do" ><span>도서관행사</span></a>
+										</li>
+								<li id="gnb6_3_3">
+										<a href="/sdmlib/menu/10148/program/30026/mypage/readingClubApplyList.do" ><span>동아리행사</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb6_4">
+						<a href="/sdmlib/menu/10150/program/30028/mypage/volunteerApplyList.do" ><span>참여 신청조회</span></a>
+						<ul class="MkSub">
+								<li id="gnb6_4_1">
+										<a href="/sdmlib/menu/10150/program/30028/mypage/volunteerApplyList.do" ><span>자원봉사</span></a>
+										</li>
+								<li id="gnb6_4_2">
+										<a href="/sdmlib/menu/10151/program/30030/mypage/facilityApplyList.do" ><span>공간대관</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb6_5">
+						<a href="/sdmlib/menu/10153/bbs/20003/mypage/bbsPostList.do" ><span>나의게시글</span></a>
+						<ul class="MkSub">
+								<li id="gnb6_5_1">
+										<a href="/sdmlib/menu/10153/bbs/20003/mypage/bbsPostList.do" ><span>자유게시판</span></a>
+										</li>
+								</ul>
+						</li>
+				</ul>
+		</li>
+<li id="gnb7">
+		<a href="/sdmlib/menu/10156/program/30043/memberLogin.do" ><span>통합회원서비스</span></a>
+		<p class="gnbTit">통합회원서비스</p>
+		<ul>
+				<li id="gnb7_1">
+						<a href="/sdmlib/menu/10156/program/30043/memberLogin.do" ><span>로그인</span></a>
+						</li>
+				<li id="gnb7_2">
+						<a href="/sdmlib/menu/10157/program/30044/memberJoinIntro.do" ><span>회원가입</span></a>
+						</li>
+				<li id="gnb7_3">
+						<a href="/sdmlib/menu/10159/program/30045/memberFindId.do" ><span>아이디찾기</span></a>
+						<ul class="MkTab">
+								<li id="gnb7_3_1">
+										<a href="/sdmlib/menu/10159/program/30045/memberFindId.do" ><span>개인정보로 찾기</span></a>
+										</li>
+								<li id="gnb7_3_2">
+										<a href="/sdmlib/menu/10160/program/30046/memberFindIdCertify.do" ><span>본인인증으로 찾기</span></a>
+										</li>
+								</ul>
+						</li>
+				<li id="gnb7_4">
+						<a href="/sdmlib/menu/10161/program/30047/memberFindPwd.do" ><span>비밀번호찾기</span></a>
+						</li>
+				</ul>
+		</li>
+<li id="gnb8">
+		<a href="/sdmlib/menu/10163/program/30048/memberModify.do" ><span>통합회원서비스</span></a>
+		<p class="gnbTit">통합회원서비스</p>
+		<ul>
+				<li id="gnb8_1">
+						<a href="/sdmlib/menu/10163/program/30048/memberModify.do" ><span>개인정보수정</span></a>
+						</li>
+				<li id="gnb8_2">
+						<a href="/sdmlib/menu/10164/program/30049/memberPwdModify.do" ><span>비밀번호변경</span></a>
+						</li>
+				<li id="gnb8_3">
+						<a href="/sdmlib/menu/10165/program/30050/memberLibraryOneAgree.do" ><span>책이음회원전환</span></a>
+						</li>
+				<li id="gnb8_4">
+						<a href="/sdmlib/menu/10166/program/30051/memberWithdraw.do" ><span>회원탈퇴</span></a>
+						</li>
+				</ul>
+		</li>
+<li id="gnb9">
+		<a href="/sdmlib/menu/10168/program/30052/siteMap.do" ><span>홈페이지이용안내</span></a>
+		<p class="gnbTit">홈페이지이용안내</p>
+		<ul>
+				<li id="gnb9_1">
+						<a href="/sdmlib/menu/10168/program/30052/siteMap.do" ><span>사이트맵</span></a>
+						</li>
+				<li id="gnb9_2">
+						<a href="/sdmlib/menu/10169/contents/40041/contents.do" ><span>이용약관</span></a>
+						</li>
+				<li id="gnb9_3">
+						<a href="https://www.sscmc.or.kr/page/intro/sub6_5_8_1.php"  target="_blank" title="새창열림"><span>개인정보처리방침</span></a>
+						</li>
+				<li id="gnb9_4">
+						<a href="/sdmlib/menu/10171/contents/40043/contents.do" ><span>이메일수집거부</span></a>
+						</li>
+				</ul>
+		</li>
+
+		</ul>
+		
+			
+				<script>
+					$("#gnb8").remove();
+				</script>
+			
+			
+		
+	</nav>
+	<div id="submenuArea"></div>
+	<div id="gnbblackBG"></div>
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+	$(document).ready(function(e) {
+		$("#topSearchKeyword").keypress(function (e){
+			if((e.keyCode || e.which) == 13){
+				fnTopSearch();
+				e.preventDefault();
+			}
+		});
+		$("#topSearchBtn").click(fnTopSearch);
+
+		$("#topSearchBestKeyword").load("/sdmlib/include/topSearchBestKeyword.do");
+	});
+
+	function fnTopSearch() {
+		var form = document.topSearchForm;
+		if(isEmpty(form.searchKeyword.value)){
+			alert("검색어를 입력하세요.");
+			form.searchKeyword.focus();
+			return false;
+		}
+		form.action="/sdmlib/program/searchResultList.do";
+		form.submit();
+	}
+
+	function fnTopSearchBestKeyword(){
+		$("#topSearchBestKeyword").load("/sdmlib/include/topSearchBestKeyword.do");
+	}
+
+	function fnTopSearchBest(keyword){
+		var form = document.topSearchForm;
+		form.searchKeyword.value = keyword;
+		fnTopSearch();
+		e.preventDefault();
+	}
+</script>
+<form name="topSearchForm" id="topSearchForm" method="post">
+	<input type="hidden" name="searchType" value="SIMPLE">
+	<input type="hidden" name="searchManageCode" value="ALL" />
+	
+	<fieldset>
+		<legend>통합자료 검색영역</legend>
+		<div id="searchBox" class="searchBoxWrap">
+			<div class="searchBoxInner">
+				<span class="schTit mobileHide"><strong>자료검색</strong></span>
+				<div class="searchBox" tabindex="0">
+					<select id="topSearchType" name="topSearchType" title="검색유형 선택">
+						<option selected="selected">서명</option>
+						<option>ISBN</option>
+					</select>
+					<div class="keywordInput">
+						<label for="topSearchKeyword" class="blind">검색어 입력</label>
+						<input type="text" title="검색어 입력" id="topSearchKeyword" name="searchKeyword" autocomplete="off">
+						<a href="#search" id="topSearchBtn" class="btnSearch"><span class="blind">검색</span></a>
+					</div>
+				</div>
+				<div id="topSearchBestKeyword"></div>
+				<a href="#searchTopClose" id="searchTopClose"><span class="blind">검색창닫기</span></a>
+			</div>
+		</div>
+	</fieldset>
+</form>
+
+
+</header>
+	<div id="container" class="main">
+		<!-- 로그인시 회원정보 및 바코드 -->
+		<div class="barcodeZone webHide">
+			<div class="barcodeblackBG"></div>
+			<div class="mainMemerWrap">
+				<div class="swiper-container">
+					<ul class="barcodeFamily swiper-wrapper">
+						
+					</ul>
+					<!-- Add Arrows -->
+					<a href="#none" class="btnSlidePrev"><span class="blind">이전으로 가기</span></a>
+					<a href="#none" class="btnSlideNext"><span class="blind">다음으로 가기</span></a>
+				</div>
+
+				<a class="btnClose" href="#popClose"><span class="blind">닫기</span></a>
+			</div>
+		</div>
+		<!-- //로그인시 회원정보 및 바코드 -->
+
+		<section id="section1">
+			<h2 class="blind">통합검색/도서관 바로가기</h2>
+			<!-- 배경롤링 -->
+			<div class="backImg">
+				<ul class="popupList thumb">
+					<li>
+						<div class="inner">
+							<p>이진아기념도서관</p>
+						</div>
+					</li>
+					<li>
+						<div class="inner">
+							<p>남가좌새롬어린이도서관</p>
+						</div>
+					</li>
+					<li>
+						<div class="inner">
+							<p>홍은도담도서관</p>
+						</div>
+					</li>
+				</ul>
+			</div>
+			<!-- //배경롤링 -->
+
+			<div class="sectionGroup">
+				<!-- 로그인시 회원정보 및 바코드 -->
+				<!-- ##로그인했을때 클래스 on## -->
+				<a href="#btn" class="mainMemerOpen webHide on">모바일회원증</a>
+				<!-- //로그인시 회원정보 및 바코드 -->
+
+				<div class="visualConWrap clearfix">
+					<div class="lt">
+						<!-- 바로가기 -->
+						<div class="mainLibWrap">
+							<a href="#pop" data-tooltip="chartFirst" class="bannerBtn"><img src="/include/image/main/banner_img.png" alt="처음 오셨나요?" data-tooltip="chartFirst"></a>
+							<div class="slogan">
+								<p>함께 읽는 미래,<br><strong>서대문구립도서관</strong></p>
+							</div>
+
+							<!-- 검색 -->
+							
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+	$(function(){
+
+		$("#mainSearchKeyword").keypress(function (e){
+			if((e.keyCode || e.which) == 13){
+				fnMainSearch();
+				e.preventDefault();
+			}
+		});
+		$("#mainSearchBtn").click(fnMainSearch);
+	});
+
+	function fnMainSearch() {
+		var form = document.mainSearchForm;
+		if(isEmpty(form.mainSearchKeyword.value)){
+			alert("검색어를 입력하세요.");
+			form.searchKeyword.focus();
+			return false;
+		}
+
+		form.searchKeyword.value = form.mainSearchKeyword.value;
+		form.action="/sdmlib/program/searchResultList.do";
+		form.submit();
+	}
+
+</script>
+<div class="mainSearchForm">
+	<form name="mainSearchForm" id="mainSearchForm" method="post">
+		<input type="hidden" name="searchType" value="SIMPLE">
+		<input type="hidden" name="searchManageCode" value="ALL">
+		<input type="hidden" name="searchKeyword">
+		<fieldset>
+			<legend class="blind">통합검색 영역</legend>
+			<div class="mainSearchKeyword">
+				<input type="text" title="검색어 입력" class="form-ele" id="mainSearchKeyword" name="mainSearchKeyword" placeholder="검색어를 입력하세요">
+				<a href="#btn" id="mainSearchBtn" title="검색" class="btnSearch"><span class="blind">검색</span></a>
+			</div>
+		</fieldset>
+	</form>
+</div>
+							<!-- //검색 -->
+
+							<ul class="shortcut clearfix">
+								<li class="svc1"><a href="/sdmlib/program/mypage/loanStatusList.do"><span class="ico"></span><span class="txt">대출조회<br>/연장</span></a></li>
+								<li class="svc2"><a href="/sdmlib/contents/40025/contents.do"><span class="ico"></span><span class="txt">희망도서<br>신청</span></a></li>
+								<li class="svc3"><a href="/sdmlib/program/mypage/hopeBookList.do"><span class="ico"></span><span class="txt">신청내역<br>조회</span></a></li>
+								<!--<li class="svc4"><a href="/sdmlib/program/volunteerCalendar.do"><span class="ico"></span><span class="txt">자원봉사<br>신청</span></a></li>-->
+								<!-- <li class="svc5 mobileHide"><a href="/sdmlib/contents/40046/contents.do"><span class="ico"></span><span class="txt">전자도서관</span></a></li> -->
+								<li class="svc6"><a href="/sdmlib/menu/10128/bbs/20002/bbsPostList.do?searchCategory=1490"><span class="ico"></span><span class="txt">자주하는<br>질문</span></a></li>
+							</ul>
+						</div>
+						<!-- //바로가기 -->
+					</div>
+					<div class="rt">
+						<!-- 팝업존 -->
+						
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+$(function(){
+	// 팝업존
+	var popupCount = $(".popupZone .swiper-wrapper > .swiper-slide").length;;;
+	var randomStart = popupCount > 1 ? Math.floor(Math.random() * popupCount) : 0;
+	var mainSwiper = new Swiper('.popupZone .swiper-container', {
+		initialSlide: randomStart,
+		// loop: true,
+		autoplay: {
+			delay: 3000,
+			disableOnInteraction:false,
+		},
+		pagination: {
+			el: '.popupZone .pagination',
+			type: 'fraction',
+		},
+		navigation: {
+			nextEl: '.popupZone .btnSlideNext',
+			prevEl: '.popupZone .btnSlidePrev',
+		},
+		resizeReInit: true,
+		observer: true,
+		observeParents: true,
+	});
+	$(".popupZone .btnSlidePlay").click(function(){
+		$(this).hide();
+		$(".popupZone .btnSlidePause").show();
+		mainSwiper.autoplay.start();
+		return false;
+	});
+	$(".popupZone .btnSlidePause").click(function(){
+		$(this).hide();
+		$(".popupZone .btnSlidePlay").show();
+		mainSwiper.autoplay.stop();
+		return false;
+	});
+	$('.popupZone .swiper-slide').on('focusin', function(e){
+		mainSwiper.autoplay.stop();
+		return false;
+	});
+})
+</script>
+
+<!-- 팝업존 -->
+<div class="popupZone public">
+	<div class="title mobileHide">팝업존</div>
+	<div class="controlArea clearfix">
+		<div class="pagination"></div>
+		<div class="controls">
+			<a href="#prev" title="이전 배너 보기" class="btnSlidePrev"><span class="blind">이전 배너 보기</span></a>
+			<a href="#btn" class="btnSlidePause" title="슬라이드 멈추기"></a>
+			<a href="#btn" class="btnSlidePlay" title="자동으로 슬라이드 넘기기" style="display: none;"></a>
+			<a href="#next" title="다음 배너 보기" class="btnSlideNext"><span class="blind">다음 배너 보기</span></a>
+		</div>
+	</div>
+	<div class="swiper-container">
+		<ul class="swiper-wrapper">
+			
+				<li class="swiper-slide">
+					
+						
+						
+							
+								
+								
+									<a href="https://lib.sdm.or.kr/sdmlib/program/eventDetail.do?eventIdx=199820" >
+										<div class="cover">
+											<img src="/attachfile/popupzone/199828_1_20261125165050418.jpg" alt="[도담 개관 기념행사] 몰입독서의 날 [도담 개관 기념행사] 몰입독서의 날" onerror="fnNoImagePopupzone(this);" class="slide">
+										</div>
+									</a>
+								
+							
+						
+					
+				</li>
+			
+				<li class="swiper-slide">
+					
+						
+						
+							
+								
+								
+									<a href="https://lib.sdm.or.kr/sdmlib/menu/10115/bbs/20001/bbsPostDetail.do?currentPageNo=1&amp;postIdx=199682&amp;manageCd=" >
+										<div class="cover">
+											<img src="/attachfile/popupzone/199683_1_20261117153004973.jpg" alt="이진아기념도서관 리모델링 공사 중단 및 향후 일정 안내 이진아기념도서관 리모델링 공사와 관련하여 안내드립니다.
+
+이진아기념도서관 리모델링 공사는 시공사의 경영난 등 시공사 측 귀책사유로 정상적인 공사 수행이 어려워
+현재까지 공사가 중단된 상태입니다. 
+
+서대문구는 이번 공사 중단으로 장기간 도서관 이용에 불편이 발생하고 있는 상황을 엄중하게 인식하고 있으며,
+현재 기존 시공사와의 계약관계를 정리하고 새로운 시공사 선정 절차를 거쳐 2026년 11월 중 공사를 재개하여
+2027년 3월 재개관을 목표로 최대한 신속하게 사업을 추진할 예정입니다.
+
+예기치 못한 공사 중단으로 도서관 이용에 불편을 드린 점 깊이 사과드리며, 공사가 안전하고 신속하게
+마무리 될 수 있도록 최선을 다하겠습니다.
+향후 주요 진행 상황 및 일정은 서대문구립도서관 홈페이지를 통해 지속적으로 안내드리겠습니다.
+
+감사합니다.
+
+서대문구청 / 서대문구립도서관
+
+☑️안내사항☑️
+ ✅ 휴관기간 중 반납대상 도서는 재개관일 2주 후로 자동연장
+ ✅ 도서 대출·예약·희망도서 신청 및 기타 서비스 운영 중단
+ ✅ 상호대차 서비스(도서 제공 및 신청) 운영 중단
+ ✅ 도서관 정문에 위치한 외부 반납함에 도서 반납 가능
+     - 반납함에는 이진아기념도서관 대출도서만 반납 가능합니다.
+                         이외 구립(새롬, 도담, 해담는) 및 작은도서관 도서 반납 불가
+     - 이진아기념도서관 외의 구립(새롬, 도담, 해담는)과 작은도서관, 스마트도서관, 동화버스 붕붕이 정상 운영
+
+이용자 여러분의 너른 이해와 협조에 감사드립니다.
+ " onerror="fnNoImagePopupzone(this);" class="slide">
+										</div>
+									</a>
+								
+							
+						
+					
+				</li>
+			
+				<li class="swiper-slide">
+					
+						
+						
+							
+								
+								
+									<a href="https://lib.sdm.or.kr/sdmlib/bbs/20001/bbsPostDetail.do?postIdx=199607" >
+										<div class="cover">
+											<img src="/attachfile/popupzone/199624_1_20261112162359487.png" alt="해담는도서관 2026년 이용자 만족도 조사 해담는도서관 2026년 이용자 만족도 조사" onerror="fnNoImagePopupzone(this);" class="slide">
+										</div>
+									</a>
+								
+							
+						
+					
+				</li>
+			
+				<li class="swiper-slide">
+					
+						
+						
+							
+								
+								
+									<a href="https://lib.sdm.or.kr/sdmlib/menu/10077/contents/40028/contents.do" target="_blank" rel="noopener noreferrer">
+										<div class="cover">
+											<img src="/attachfile/popupzone/199531_1_20261109093339494.jpg" alt="서대문구 북스타트 책꾸러미 신청 안내 서대문구 북스타트 책꾸러미 신청 안내" onerror="fnNoImagePopupzone(this);" class="slide">
+										</div>
+									</a>
+								
+							
+						
+					
+				</li>
+			
+				<li class="swiper-slide">
+					
+						
+						
+							
+								
+								
+									<a href="https://lib.sdm.or.kr/sdmlib/menu/10037/contents/40008/contents.do" >
+										<div class="cover">
+											<img src="/attachfile/popupzone/196027_1_20260722184422133.jpg" alt="구립 및 작은도서관 이용 안내(이진아기념도서관 휴관) 구립 및 작은도서관 이용 안내(이진아기념도서관 휴관)" onerror="fnNoImagePopupzone(this);" class="slide">
+										</div>
+									</a>
+								
+							
+						
+					
+				</li>
+			
+				<li class="swiper-slide">
+					
+						
+						
+							
+								
+								
+									<a href="https://lib.sdm.or.kr/sdmlib/menu/10115/bbs/20001/bbsPostDetail.do?postIdx=195027" >
+										<div class="cover">
+											<img src="/attachfile/popupzone/195404_1_20260706094707158.jpg" alt="[스포티독 서대문] 나의 독서 포지션 테스트 및 프로그램 소개 나의 독서 포지션 테스트 및 프로그램 소개" onerror="fnNoImagePopupzone(this);" class="slide">
+										</div>
+									</a>
+								
+							
+						
+					
+				</li>
+			
+				<li class="swiper-slide">
+					
+						
+						
+							
+								
+								
+									<a href="https://lib.sdm.or.kr/sdmlib/menu/10115/bbs/20001/bbsPostDetail.do?currentPageNo=1&amp;postIdx=194725&amp;manageCd=" >
+										<div class="cover">
+											<img src="/attachfile/popupzone/194731_1_20260601162056378.jpg" alt="서대문 픽독서 100 목록집 공개!  서대문구립도서관에서는 2009년부터「도서추천 큐레이션」을 통해
+사회적 흐름과 최신 트렌트를 반영한 다양한 주제의 추천도서를 꾸준히 선보여 왔습니다.
+그간 축적된 도서과 서평을 바탕으로, 지금 우리 사회를 읽을 수 있는 시의성 있는 주제와
+공감도 높은 우수 서평을 엄선해 100권의 특별한 추천도서를 소개합니다.
+
+빠르게 변화하는 시대 속에서 길잡이가 되어줄 책들,
+『서대문 픽(Pick!)독서』가 당신의 독서를 한 층 더 깊고 넓게 이끌어 드립니다.
+
+14가지의 주제와 100권의 추천 도서 서평을 목록집을 통해 확인해 주세요!
+해당 목록집은 서대문구립도서관과 거점 작은도서관 내의 자료검색대에서도 만나 볼 수 있습니다😄" onerror="fnNoImagePopupzone(this);" class="slide">
+										</div>
+									</a>
+								
+							
+						
+					
+				</li>
+			
+			
+		</ul>
+	</div>
+</div>
+
+						<!-- //팝업존 -->
+
+						<!-- SNS영역 아래 -->
+						<div class="snsGroup mobileHide">
+							<a href="https://www.youtube.com/channel/UCzCZG7u6W6JkaEwtj8GnUIw" target="_blank" rel="noopener noreferrer" class="icoSns youtube"><span class="blind">유튜브</span></a>
+							<a href="https://www.facebook.com/sdmlib" target="_blank" rel="noopener noreferrer" class="icoSns facebook"><span class="blind">페이스북</span></a>
+							<a href="https://pf.kakao.com/_utmxjxb" target="_blank" rel="noopener noreferrer" class="icoSns kakaotalk"><span class="blind">카카오톡</span></a>
+						</div>
+					</div>
+				</div>
+			</div>
+			<span class="mouse-scroll"><span class="blind">아래로 스크롤</span></span>
+		</section>
+
+		<section id="section2">
+			<h2 class="blind">도서관 이용안내</h2>
+			<div class="sectionGroup">
+				
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	<div class="holidayNotice">
+		<div>오늘은,
+			<strong>
+				
+					<span class="mobileShowInline">이진아</span><span class="mobileHide">서대문구립이진아기념도서관</span>
+					,
+				
+					<span class="mobileShowInline">작은</span><span class="mobileHide">작은도서관</span>
+					
+				
+				<span class="themeFC4">휴관일</span>
+			</strong>
+			입니다.
+		</div>
+	</div>
+
+				<!-- 도서관 바로가기 -->
+				<div class="libraryList">
+					<!-- 도서관 자동 롤링 탭 -->
+					<div class="tabArea">
+						<h4 class="mainTitle">도서관 이용안내</h4>
+						<p class="txt">이용시간 및 휴관일 정보를 보실 수 있습니다.</p>
+						<ul class="tabList">
+							<li><a href="#leejinaLib" id="leejinaTab">이진아기념</a></li>
+							<li><a href="#saeromLib" id="saeromTab">남가좌새롬</a></li>
+							<li><a href="#dodamLib" id="dodamTab">홍은도담</a></li>
+							<li><a href="#haedamLib" id="haedamTab">해담는</a></li>
+							<li><a href="#smallLib" id="smallTab">작은도서관</a></li>
+							<li><a href="#smartLib" id="smartTab">스마트도서관</a></li>
+							<li><a href="/sdmebook/index.do" target="_blank" rel="noopener noreferrer" id="electronicTab" class="exclude" title="새창열림">전자도서관</a></li>
+						</ul>
+					</div>
+					<div class="infoArea">
+						<!-- 이진아기념도서관 -->
+						<div id="leejinaLib" class="tab-cont">
+							<!-- 도서관 소개 -->
+							<div class="infoZone clearfix">
+								<h5 class="name">이진아기념도서관</h5>
+								<div class="img"><img src="/include/image/main/lib_leejina.jpg" alt="이진아기념도서관 전경사진"></div>
+								<ul class="libInfo">
+									<li class="location">서울특별시 서대문구 독립문공원길 80</li>
+									<li class="tel">02-360-8600~1</li>
+									<li class="holi">리모델링 공사로 인한 휴관중</li>
+								</ul>
+								<a href="/sdmlib/contents/40016/contents.do" class="more"><span class="blind">바로가기</span></a>
+							</div>
+							<!-- //도서관 소개 -->
+
+							<!-- 달력 -->
+							<div id="calMA" class="calZone">
+								
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="schedule">
+	<div class="top">
+		<div class="guide">
+			
+			<a href="#prev" onclick="fnSearchMonth('2026-11','MA');" class="arrow prev">&lt;<span class="blind">이전 달</span></a>
+			<a href="#next" onclick="fnSearchMonth('2027-01','MA');" class="arrow next">&gt;<span class="blind">다음 달</span></a>
+			<p class="year">2026년 <span><strong>12</strong>월</span></p>
+		</div>
+	</div>
+	<div class="cont">
+		<div class="calendar">
+			<table>
+				<caption>휴관일 및 열람실개방휴관일 안내 일정표</caption>
+				<thead>
+					<tr>
+						<th scope="col" class="sun">일</th>
+						<th scope="col">월</th>
+						<th scope="col">화</th>
+						<th scope="col">수</th>
+						<th scope="col">목</th>
+						<th scope="col">금</th>
+						<th scope="col" class="sat">토</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						
+						<!-- 앞 공백 -->
+						
+							<td>&nbsp;</td>
+							
+						
+							<td>&nbsp;</td>
+							
+						
+						<!-- 실제 날짜 -->
+						
+							
+							
+							
+							<td data-date="2026-12-01" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-01"  class="holiday" >1</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-02" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-02"  class="holiday" >2</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-03" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-03"  class="holiday" >3</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-04" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-04"  class="holiday" >4</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-05" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-05"  class="holiday" >5</a></div>
+									
+								
+							</td>
+							
+								</tr>
+								<tr>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-06" class="today sun choice">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-06"  class="holiday" >6</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-07" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-07"  class="holiday" >7</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-08" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-08"  class="holiday" >8</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-09" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-09"  class="holiday" >9</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-10" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-10"  class="holiday" >10</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-11" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-11"  class="holiday" >11</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-12" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-12"  class="holiday" >12</a></div>
+									
+								
+							</td>
+							
+								</tr>
+								<tr>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-13" class="day sun ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-13"  class="holiday" >13</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-14" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-14"  class="holiday" >14</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-15" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-15"  class="holiday" >15</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-16" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-16"  class="holiday" >16</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-17" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-17"  class="holiday" >17</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-18" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-18"  class="holiday" >18</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-19" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-19"  class="holiday" >19</a></div>
+									
+								
+							</td>
+							
+								</tr>
+								<tr>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-20" class="day sun ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-20"  class="holiday" >20</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-21" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-21"  class="holiday" >21</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-22" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-22"  class="holiday" >22</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-23" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-23"  class="holiday" >23</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-24" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-24"  class="holiday" >24</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-25" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-25"  class="holiday" >25</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-26" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-26"  class="holiday" >26</a></div>
+									
+								
+							</td>
+							
+								</tr>
+								<tr>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-27" class="day sun ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-27"  class="holiday" >27</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-28" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-28"  class="holiday" >28</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-29" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-29"  class="holiday" >29</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-30" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-30"  class="holiday" >30</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-31" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MA&searchYmd=2026-12-31"  class="holiday" >31</a></div>
+									
+								
+							</td>
+							
+							
+						
+						<!-- 뒷 공백 -->
+						
+							
+								<td></td>
+							
+								<td></td>
+							
+						
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<div class="guide_info">
+			<ul>
+				<li><i class="all"><span class="blind">원형 아이콘</span></i> 휴관일</li>
+				<li><i class="holiday"><span class="blind">사각형 아이콘</span></i> 행사일</li>
+			</ul>
+		</div>
+	</div>
+</div>
+							</div>
+							<!-- //달력 -->
+						</div>
+						<!-- //이진아기념도서관 -->
+
+						<!-- 남가좌새롬어린이도서관 -->
+						<div id="saeromLib" class="tab-cont">
+							<!-- 도서관 소개 -->
+							<div class="infoZone clearfix">
+								<h5 class="name fs_small">남가좌새롬어린이도서관</h5>
+								<div class="img"><img src="/include/image/main/lib_searom.jpg" alt="남가좌새롬어린이도서관 전경사진"></div>
+								<ul class="libInfo">
+									<li class="location">서울특별시 서대문구 증가로10길 16-15</li>
+									<li class="tel">02-360-8639</li>
+									<li class="holi">매주 월요일 및 법정공휴일 휴관(일요일 제외)</li>
+								</ul>
+								<a href="/sdmlib/contents/40018/contents.do" class="more"><span class="blind">바로가기</span></a>
+							</div>
+							<!-- //도서관 소개 -->
+
+							<!-- 달력 -->
+							<div id="calMB" class="calZone">
+								
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="schedule">
+	<div class="top">
+		<div class="guide">
+			
+			<a href="#prev" onclick="fnSearchMonth('2026-11','MB');" class="arrow prev">&lt;<span class="blind">이전 달</span></a>
+			<a href="#next" onclick="fnSearchMonth('2027-01','MB');" class="arrow next">&gt;<span class="blind">다음 달</span></a>
+			<p class="year">2026년 <span><strong>12</strong>월</span></p>
+		</div>
+	</div>
+	<div class="cont">
+		<div class="calendar">
+			<table>
+				<caption>휴관일 및 열람실개방휴관일 안내 일정표</caption>
+				<thead>
+					<tr>
+						<th scope="col" class="sun">일</th>
+						<th scope="col">월</th>
+						<th scope="col">화</th>
+						<th scope="col">수</th>
+						<th scope="col">목</th>
+						<th scope="col">금</th>
+						<th scope="col" class="sat">토</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						
+						<!-- 앞 공백 -->
+						
+							<td>&nbsp;</td>
+							
+						
+							<td>&nbsp;</td>
+							
+						
+						<!-- 실제 날짜 -->
+						
+							
+							
+							
+							<td data-date="2026-12-01" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										1
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-02" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										2
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-03" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										3
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-04" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										4
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-05" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										5
+									
+									
+								
+							</td>
+							
+								</tr>
+								<tr>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-06" class="today sun choice">
+								
+									
+									
+										
+									
+								
+								
+									
+										6
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-07" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MB&searchYmd=2026-12-07"  class="holiday" >7</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-08" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										8
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-09" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										9
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-10" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										10
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-11" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										11
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-12" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										12
+									
+									
+								
+							</td>
+							
+								</tr>
+								<tr>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-13" class="day sun ">
+								
+									
+									
+										
+									
+								
+								
+									
+										13
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-14" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MB&searchYmd=2026-12-14"  class="holiday" >14</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-15" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										15
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-16" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										16
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-17" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										17
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-18" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										18
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-19" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										19
+									
+									
+								
+							</td>
+							
+								</tr>
+								<tr>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-20" class="day sun ">
+								
+									
+									
+										
+									
+								
+								
+									
+										20
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-21" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MB&searchYmd=2026-12-21"  class="holiday" >21</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-22" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										22
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-23" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										23
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-24" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										24
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-25" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MB&searchYmd=2026-12-25"  class="holiday" >25</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-26" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										26
+									
+									
+								
+							</td>
+							
+								</tr>
+								<tr>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-27" class="day sun ">
+								
+									
+									
+										
+									
+								
+								
+									
+										27
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-28" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MB&searchYmd=2026-12-28"  class="holiday" >28</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-29" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										29
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-30" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										30
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-31" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										31
+									
+									
+								
+							</td>
+							
+							
+						
+						<!-- 뒷 공백 -->
+						
+							
+								<td></td>
+							
+								<td></td>
+							
+						
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<div class="guide_info">
+			<ul>
+				<li><i class="all"><span class="blind">원형 아이콘</span></i> 휴관일</li>
+				<li><i class="holiday"><span class="blind">사각형 아이콘</span></i> 행사일</li>
+			</ul>
+		</div>
+	</div>
+</div>
+							</div>
+							<!-- //달력 -->
+						</div>
+						<!-- //남가좌새롬어린이도서관 -->
+
+						<!-- 홍은도담도서관 -->
+						<div id="dodamLib" class="tab-cont">
+							<!-- 도서관 소개 -->
+							<div class="infoZone clearfix">
+								<h5 class="name">홍은도담도서관</h5>
+								<div class="img"><img src="/include/image/main/lib_dodam.jpg" alt="홍은도담도서관 전경사진"></div>
+								<ul class="libInfo">
+									<li class="location">서울특별시 서대문구 홍은중앙로 129</li>
+									<li class="tel">02-360-8640</li>
+									<li class="holi">매주 금요일 및 법정공휴일 휴관(일요일 제외)</li>
+								</ul>
+								<a href="/sdmlib/contents/40020/contents.do" class="more"><span class="blind">바로가기</span></a>
+							</div>
+							<!-- //도서관 소개 -->
+
+							<!-- 달력 -->
+							<div id="calMC" class="calZone">
+								
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="schedule">
+	<div class="top">
+		<div class="guide">
+			
+			<a href="#prev" onclick="fnSearchMonth('2026-11','MC');" class="arrow prev">&lt;<span class="blind">이전 달</span></a>
+			<a href="#next" onclick="fnSearchMonth('2027-01','MC');" class="arrow next">&gt;<span class="blind">다음 달</span></a>
+			<p class="year">2026년 <span><strong>12</strong>월</span></p>
+		</div>
+	</div>
+	<div class="cont">
+		<div class="calendar">
+			<table>
+				<caption>휴관일 및 열람실개방휴관일 안내 일정표</caption>
+				<thead>
+					<tr>
+						<th scope="col" class="sun">일</th>
+						<th scope="col">월</th>
+						<th scope="col">화</th>
+						<th scope="col">수</th>
+						<th scope="col">목</th>
+						<th scope="col">금</th>
+						<th scope="col" class="sat">토</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						
+						<!-- 앞 공백 -->
+						
+							<td>&nbsp;</td>
+							
+						
+							<td>&nbsp;</td>
+							
+						
+						<!-- 실제 날짜 -->
+						
+							
+							
+							
+							<td data-date="2026-12-01" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										1
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-02" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										2
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-03" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										3
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-04" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MC&searchYmd=2026-12-04"  class="holiday" >4</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-05" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										5
+									
+									
+								
+							</td>
+							
+								</tr>
+								<tr>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-06" class="today sun choice">
+								
+									
+									
+										
+									
+								
+								
+									
+										6
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-07" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										7
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-08" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										8
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-09" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										9
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-10" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										10
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-11" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MC&searchYmd=2026-12-11"  class="holiday" >11</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-12" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										12
+									
+									
+								
+							</td>
+							
+								</tr>
+								<tr>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-13" class="day sun ">
+								
+									
+									
+										
+									
+								
+								
+									
+										13
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-14" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										14
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-15" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										15
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-16" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										16
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-17" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										17
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-18" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MC&searchYmd=2026-12-18"  class="holiday" >18</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-19" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										19
+									
+									
+								
+							</td>
+							
+								</tr>
+								<tr>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-20" class="day sun ">
+								
+									
+									
+										
+									
+								
+								
+									
+										20
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-21" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										21
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-22" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										22
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-23" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										23
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-24" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										24
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-25" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MC&searchYmd=2026-12-25"  class="holiday" >25</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-26" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										26
+									
+									
+								
+							</td>
+							
+								</tr>
+								<tr>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-27" class="day sun ">
+								
+									
+									
+										
+									
+								
+								
+									
+										27
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-28" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										28
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-29" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										29
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-30" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										30
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-31" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										31
+									
+									
+								
+							</td>
+							
+							
+						
+						<!-- 뒷 공백 -->
+						
+							
+								<td></td>
+							
+								<td></td>
+							
+						
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<div class="guide_info">
+			<ul>
+				<li><i class="all"><span class="blind">원형 아이콘</span></i> 휴관일</li>
+				<li><i class="holiday"><span class="blind">사각형 아이콘</span></i> 행사일</li>
+			</ul>
+		</div>
+	</div>
+</div>
+							</div>
+							<!-- //달력 -->
+						</div>
+
+						<!-- 홍은도담도서관 -->
+
+						<!-- 해담는도서관 -->
+						<div id="haedamLib" class="tab-cont">
+							<!-- 도서관 소개 -->
+							<div class="infoZone clearfix">
+								<h5 class="name">해담는도서관</h5>
+								<div class="img"><img src="/include/image/main/lib_haedam.jpg" alt="해담는도서관 전경사진"></div>
+								<ul class="libInfo">
+									<li class="location">서울 서대문구 응암로 131 북가좌2동주민센터 2-3층</li>
+									<li class="tel">02-3140-4850</li>
+									<li class="holi">매주 금요일 및 법정공휴일 휴관(일요일 제외)</li>
+								</ul>
+								<a href="/sdmlib/contents/40067/contents.do" class="more"><span class="blind">바로가기</span></a>
+							</div>
+							<!-- //도서관 소개 -->
+
+							<!-- 달력 -->
+							<div id="calMG" class="calZone">
+								
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="schedule">
+	<div class="top">
+		<div class="guide">
+			
+			<a href="#prev" onclick="fnSearchMonth('2026-11','MG');" class="arrow prev">&lt;<span class="blind">이전 달</span></a>
+			<a href="#next" onclick="fnSearchMonth('2027-01','MG');" class="arrow next">&gt;<span class="blind">다음 달</span></a>
+			<p class="year">2026년 <span><strong>12</strong>월</span></p>
+		</div>
+	</div>
+	<div class="cont">
+		<div class="calendar">
+			<table>
+				<caption>휴관일 및 열람실개방휴관일 안내 일정표</caption>
+				<thead>
+					<tr>
+						<th scope="col" class="sun">일</th>
+						<th scope="col">월</th>
+						<th scope="col">화</th>
+						<th scope="col">수</th>
+						<th scope="col">목</th>
+						<th scope="col">금</th>
+						<th scope="col" class="sat">토</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						
+						<!-- 앞 공백 -->
+						
+							<td>&nbsp;</td>
+							
+						
+							<td>&nbsp;</td>
+							
+						
+						<!-- 실제 날짜 -->
+						
+							
+							
+							
+							<td data-date="2026-12-01" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										1
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-02" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										2
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-03" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										3
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-04" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MG&searchYmd=2026-12-04"  class="holiday" >4</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-05" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										5
+									
+									
+								
+							</td>
+							
+								</tr>
+								<tr>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-06" class="today sun choice">
+								
+									
+									
+										
+									
+								
+								
+									
+										6
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-07" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										7
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-08" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										8
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-09" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										9
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-10" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										10
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-11" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MG&searchYmd=2026-12-11"  class="holiday" >11</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-12" class="day  ">
+								
+									
+									
+										
+											
+													
+											
+										
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MG&searchYmd=2026-12-12"  class="festival" >12</a></div>
+									
+								
+							</td>
+							
+								</tr>
+								<tr>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-13" class="day sun ">
+								
+									
+									
+										
+											
+													
+											
+										
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MG&searchYmd=2026-12-13"  class="festival" >13</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-14" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										14
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-15" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										15
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-16" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										16
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-17" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										17
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-18" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MG&searchYmd=2026-12-18"  class="holiday" >18</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-19" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										19
+									
+									
+								
+							</td>
+							
+								</tr>
+								<tr>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-20" class="day sun ">
+								
+									
+									
+										
+									
+								
+								
+									
+										20
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-21" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										21
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-22" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										22
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-23" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										23
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-24" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										24
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-25" class="day  ">
+								
+									
+										
+											
+										
+									
+									
+								
+								
+									
+									
+										<div><a href="/sdmlib/program/calendar.do?manageCd=MG&searchYmd=2026-12-25"  class="holiday" >25</a></div>
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-26" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										26
+									
+									
+								
+							</td>
+							
+								</tr>
+								<tr>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-27" class="day sun ">
+								
+									
+									
+										
+									
+								
+								
+									
+										27
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-28" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										28
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-29" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										29
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-30" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										30
+									
+									
+								
+							</td>
+							
+							
+						
+							
+							
+							
+							<td data-date="2026-12-31" class="day  ">
+								
+									
+									
+										
+									
+								
+								
+									
+										31
+									
+									
+								
+							</td>
+							
+							
+						
+						<!-- 뒷 공백 -->
+						
+							
+								<td></td>
+							
+								<td></td>
+							
+						
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<div class="guide_info">
+			<ul>
+				<li><i class="all"><span class="blind">원형 아이콘</span></i> 휴관일</li>
+				<li><i class="holiday"><span class="blind">사각형 아이콘</span></i> 행사일</li>
+			</ul>
+		</div>
+	</div>
+</div>
+							</div>
+							<!-- //달력 -->
+						</div>
+						<!-- // 해담는도서관 -->
+
+						<!-- 작은도서관 -->
+						<div id="smallLib" class="libraryOther tab-cont">
+							<!-- 도서관 메뉴 -->
+							<div class="otherLibTab">
+								<h5 class="mainTit">작은도서관 정보보기</h5>
+								<select class="otherLibSel">
+									<option value="1">충현권역</option>
+									<option value="2">연희권역</option>
+									<option value="3">가좌권역</option>
+									<option value="4">홍제권역</option>
+								</select>
+								<div class="smallWrap">
+									<ul class="list" id="smallSel1">
+										<li><a href="#link" data-name="tabSmallLib1"><span>충현동</span>알음알음<em>작은도서관</em></a></li>
+										<li><a href="#link" data-name="tabSmallLib2"><span>천연동</span>하늘샘<em>작은도서관</em></a></li>
+										<li><a href="#link" data-name="tabSmallLib3"><span>북아현동</span>북아현마을<em>북카페</em></a></li>
+									</ul>
+									<ul class="list" id="smallSel2">
+										<li><a href="#link" data-name="tabSmallLib4"><span>연희동</span>아이누리<em>작은도서관</em></a></li>
+										<li><a href="#link" data-name="tabSmallLib5"><span>홍은2동</span>행복<em>작은도서관</em></a></li>
+										<li><a href="#link" data-name="tabSmallLib6"><span>홍은동</span>논골<em>작은도서관</em></a></li>
+										<li><a href="#link" data-name="tabSmallLib15"><span>홍은동</span>폭포책방 아름인<em>도서관</em></a></li>
+									</ul>
+									<ul class="list" id="smallSel3">
+										<li><a href="#link" data-name="tabSmallLib7"><span>남가좌1동</span>파랑새<em>작은도서관</em></a></li>
+										<li><a href="#link" data-name="tabSmallLib9"><span>북가좌1동</span>늘푸른열린<em>작은도서관</em></a></li>
+										<!--<li><a href="#link" data-name="tabSmallLib10"><span>북가좌2동</span><i style="font-style:normal; font-size:16px;">가슴따뜻한<em>작은도서관</em>(운영중단)</i></a></li>-->
+									</ul>
+									<ul class="list" id="smallSel4">
+										<li><a href="#link" data-name="tabSmallLib11"><span>홍제1동</span>새싹<em>작은도서관</em></a></li>
+										<li><a href="#link" data-name="tabSmallLib12"><span>홍제3동</span>문화촌<em>작은도서관</em></a></li>
+										<li><a href="#link" data-name="tabSmallLib13"><span>홍은1동</span>햇살<em>작은도서관</em></a></li>
+										<li><a href="#link" data-name="tabSmallLib14"><span>홍제2동</span>꿈이있는<em>작은도서관</em></a></li>
+									</ul>
+								</div>
+							</div>
+							<!-- //도서관 메뉴 -->
+
+							<!-- 도서관 소개 -->
+							<div class="otherLibCon" id="tabSmallLib1">
+								<h5 class="name"><i class="baseLib"><span class="blind">거점</span></i>알음알음작은도서관</h5>
+								<div class="img"><img src="/include/image/main/smallLib_almalm.jpg" alt="알음알음작은도서관 전경사진"></div>
+								<ul class="libInfo">
+									<li class="location">서대문구 경기대로 40, 충현동자치회관</li>
+									<li class="tel">02-330-8164</li>
+									<li class="holi">토·일요일 및 법정공휴일</li>
+								</ul>
+								<a href="/sdmlib/program/smallLibDetail.do?smallLibIdx=1717" class="more"><span class="blind">바로가기</span></a>
+							</div>
+							<!-- //도서관 소개 -->
+
+							<!-- 도서관 소개 -->
+							<div class="otherLibCon" id="tabSmallLib2">
+								<h5 class="name">하늘샘작은도서관</h5>
+								<div class="img"><img src="/include/image/main/smallLib_haNeulsaem.jpg?ver=221129" alt="하늘샘작은도서관 전경사진"></div>
+								<ul class="libInfo">
+									<li class="location">서대문구 독립문로 27, 천연보건분소 5층</li>
+									<li class="tel">02-3140-8334</li>
+									<li class="holi">토·일요일 및 법정공휴일</li>
+								</ul>
+								<a href="/sdmlib/program/smallLibDetail.do?smallLibIdx=1716" class="more"><span class="blind">바로가기</span></a>
+							</div>
+							<!-- //도서관 소개 -->
+
+							<!-- 도서관 소개 -->
+							<div class="otherLibCon" id="tabSmallLib3">
+								<h5 class="name">북아현마을 북카페</h5>
+								<div class="img"><img src="/include/image/main/smallLib_bugahyeon.jpg" alt="북아현마을 북카페 전경사진"></div>
+								<ul class="libInfo">
+									<li class="location">서대문구 북아현로 24, 북아현동주민센터 2층</li>
+									<li class="tel">02-330-8672</li>
+									<li class="holi">토·일요일 및 법정공휴일</li>
+								</ul>
+								<a href="/sdmlib/program/smallLibDetail.do?smallLibIdx=3810" class="more"><span class="blind">바로가기</span></a>
+							</div>
+							<!-- //도서관 소개 -->
+
+							<!-- 도서관 소개 -->
+							<div class="otherLibCon" id="tabSmallLib4">
+								<h5 class="name"><i class="baseLib"><span class="blind">거점</span></i>아이누리작은도서관</h5>
+								<div class="img"><img src="/include/image/main/smallLib_inuri.jpg" alt="아이누리작은도서관 전경사진"></div>
+								<ul class="libInfo">
+									<li class="location">서대문구 증가로 13-10, 연희동자치회관</li>
+									<li class="tel">02-330-8775</li>
+									<li class="holi">토·일요일 및 법정공휴일</li>
+								</ul>
+								<a href="/sdmlib/program/smallLibDetail.do?smallLibIdx=2911" class="more"><span class="blind">바로가기</span></a>
+							</div>
+							<!-- //도서관 소개 -->
+
+							<!-- 도서관 소개 -->
+							<div class="otherLibCon" id="tabSmallLib5">
+								<h5 class="name"><i class="baseLib"><span class="blind">거점</span></i>행복작은도서관</h5>
+								<div class="img"><img src="/include/image/main/smallLib_happy.jpg" alt="행복작은도서관 전경사진"></div>
+								<ul class="libInfo">
+									<li class="location">서대문구 모래내로 334, 홍은2동주민센터 3층</li>
+									<li class="tel">02-330-8788</li>
+									<li class="holi">토·일요일 및 법정공휴일</li>
+								</ul>
+								<a href="/sdmlib/program/smallLibDetail.do?smallLibIdx=2936" class="more"><span class="blind">바로가기</span></a>
+							</div>
+							<!-- //도서관 소개 -->
+
+							<!-- 도서관 소개 -->
+							<div class="otherLibCon" id="tabSmallLib6">
+								<h5 class="name">논골작은도서관</h5>
+								<div class="img"><img src="/include/image/main/smallLib_nongol.jpg" alt="논골작은도서관 전경사진"></div>
+								<ul class="libInfo">
+									<li class="location">서대문구 연희로41가길 33, 청년미래공동체주택 101동 1층
+										<span class="bar"></span> 02-391-8789
+									</li>
+									<li class="holi">토·일요일 및 법정공휴일</li>
+								</ul>
+								<a href="/sdmlib/program/smallLibDetail.do?smallLibIdx=3813" class="more"><span class="blind">바로가기</span></a>
+							</div>
+							<!-- //도서관 소개 -->
+
+							<!-- 도서관 소개 -->
+							<div class="otherLibCon" id="tabSmallLib7">
+								<h5 class="name"><i class="baseLib"><span class="blind">거점</span></i>파랑새작은도서관	</h5>
+								<div class="img"><img src="/include/image/main/smallLib_bluebird.jpg" alt="파랑새작은도서관 전경사진"></div>
+								<ul class="libInfo">
+									<li class="location">서대문구 모래내로 15길 37, 남가좌1동주민센터 2층
+										<span class="bar"></span> 02-330-8992
+									</li>
+									<li class="holi">토·일요일 및 법정공휴일</li>
+								</ul>
+								<a href="/sdmlib/program/smallLibDetail.do?smallLibIdx=1988" class="more"><span class="blind">바로가기</span></a>
+							</div>
+							<!-- //도서관 소개 -->
+
+							<!-- 도서관 소개 -->
+							<div class="otherLibCon" id="tabSmallLib9">
+								<h5 class="name"><i class="baseLib"><span class="blind">거점</span></i>늘푸른열린작은도서관</h5>
+								<div class="img"><img src="/include/image/main/smallLib_alwaysBlue.jpg" alt="늘푸른열린작은도서관 전경사진"></div>
+								<ul class="libInfo">
+									<li class="location">서대문구 수색로 100-55, 북가좌1동주민센터 2층
+										<span class="bar"></span> 02-330-8554
+									</li>
+									<li class="holi">토·일요일 및 법정공휴일</li>
+								</ul>
+								<a href="/sdmlib/program/smallLibDetail.do?smallLibIdx=2963" class="more"><span class="blind">바로가기</span></a>
+							</div>
+							<!-- //도서관 소개 -->
+
+							<!-- 도서관 소개 -->
+							<div class="otherLibCon" id="tabSmallLib10">
+
+							</div>
+							<!-- //도서관 소개 -->
+
+							<!-- 도서관 소개 -->
+							<div class="otherLibCon" id="tabSmallLib11">
+								<h5 class="name"><i class="baseLib"><span class="blind">거점</span></i>새싹작은도서관</h5>
+								<div class="img"><img src="/include/image/main/smallLib_sprouts.jpg" alt="새싹작은도서관"></div>
+								<ul class="libInfo">
+									<li class="location">서대문구 통일로27길 19, 홍제1동 자치회관</li>
+									<li class="tel">02-330-8663</li>
+									<li class="holi">토·일요일 및 법정공휴일</li>
+								</ul>
+								<a href="/sdmlib/program/smallLibDetail.do?smallLibIdx=3009" class="more"><span class="blind">바로가기</span></a>
+							</div>
+							<!-- //도서관 소개 -->
+
+							<!-- 도서관 소개 -->
+							<div class="otherLibCon" id="tabSmallLib12">
+								<h5 class="name"><i class="baseLib"><span class="blind">거점</span></i>문화촌 작은도서관</h5>
+								<div class="img"><img src="/include/image/main/smallLib_culture.jpg" alt="문화촌 작은도서관 전경사진"></div>
+								<ul class="libInfo">
+									<li class="location">서대문구 세검정로4길 32, 홍제3동주민센터 2층
+										<span class="bar"></span> 02-330-8991
+									</li>
+									<li class="holi">토·일요일 및 법정공휴일</li>
+								</ul>
+								<a href="/sdmlib/program/smallLibDetail.do?smallLibIdx=4481" class="more"><span class="blind">바로가기</span></a>
+							</div>
+							<!-- //도서관 소개 -->
+
+							<!-- 도서관 소개 -->
+							<div class="otherLibCon" id="tabSmallLib13">
+								<h5 class="name">햇살작은도서관</h5>
+								<div class="img"><img src="/include/image/main/smallLib_sun.jpg?ver=20240305" alt="햇살작은도서관 전경사진"></div>
+								<ul class="libInfo">
+									<li class="location">서대문구 세검정로1길 45, 홍은1동 자치회관 2층
+										<span class="bar"></span> 02-330-8461
+									</li>
+									<li class="holi">토·일요일 및 법정공휴일</li>
+								</ul>
+								<a href="/sdmlib/program/smallLibDetail.do?smallLibIdx=4484" class="more"><span class="blind">바로가기</span></a>
+							</div>
+							<!-- //도서관 소개 -->
+
+							<!-- 도서관 소개 -->
+							<div class="otherLibCon" id="tabSmallLib14">
+								<h5 class="name">꿈이있는작은도서관	</h5>
+								<div class="img"><img src="/include/image/main/smallLib_dream.jpg" alt="꿈이있는작은도서관 전경사진" onerror="fnNoImageLib(this);"></div>
+								<ul class="libInfo">
+									<li class="location">서대문구 통일로34길 27, 홍제2동주민센터 2층
+										<span class="bar"></span> 02-330-8453
+									</li>
+									<li class="holi">토·일요일 및 법정공휴일</li>
+								</ul>
+								<a href="/sdmlib/program/smallLibDetail.do?smallLibIdx=4486" class="more"><span class="blind">바로가기</span></a>
+							</div>
+							<!-- //도서관 소개 -->
+							<!-- 도서관 소개 -->
+							<div class="otherLibCon" id="tabSmallLib15">
+								<h5 class="name">폭포책방 아름인도서관</h5>
+								<div class="img"><img src="/include/image/main/smallLib_arum.jpg" alt="아름인도서관 전경사진" onerror="fnNoImageLib(this);"></div>
+								<ul class="libInfo">
+									<li class="location">서대문구 연희로 262-24
+										<span class="bar"></span> 02-3217-0693
+									</li>
+									<li class="holi">일요일을 제외한 법정공휴일 휴관</li>
+								</ul>
+								<a href="/sdmlib/program/smallLibDetail.do?smallLibIdx=165013" class="more"><span class="blind">바로가기</span></a>
+							</div>
+							<!-- //도서관 소개 -->
+						</div>
+						<!-- //작은도서관 -->
+
+						<!-- 스마트도서관 -->
+						<div id="smartLib" class="libraryOther tab-cont">
+							<!-- 도서관 메뉴 -->
+							<div class="otherLibTab">
+								<h5 class="mainTit">스마트도서관 정보보기</h5>
+								<ul class="list">
+									<li><a href="#link" data-name="tabSmart1"><span>아현동</span>아현역<em>스마트도서관</em></a></li>
+									<li><a href="#link" data-name="tabSmart2"><span>홍제동</span>홍제역<em>스마트도서관</em></a></li>
+									<li><a href="#link" data-name="tabSmart3"><span>현저동</span>독립문역<em>스마트도서관</em></a></li>
+									<li><a href="#link" data-name="tabSmart4"><span>연희동</span>구청<em>스마트도서관</em></a></li>
+								</ul>
+							</div>
+							<!-- //도서관 메뉴 -->
+
+							<!-- 도서관 소개 -->
+							<div class="otherLibCon" id="tabSmart1">
+								<h5 class="name">아현역 스마트도서관</h5>
+								<div class="img"><img src="/include/image/main/smart_ahyeon.jpg" alt="아현역 스마트도서관 전경사진" onerror="fnNoImageLib(this);"/></div>
+								<ul class="libInfo">
+									<li class="location">아현 지하철역 1번 출구 지하 1층 만남의 광장</li>
+									<li class="tel">02-360-8617</li>
+									<li class="holi">이용시간 : 04:30 ~ 익일 01:00</li>
+								</ul>
+								<a href="/sdmlib/contents/40022/contents.do" class="more"><span class="blind">바로가기</span></a>
+							</div>
+							<!-- //도서관 소개 -->
+
+							<!-- 도서관 소개 -->
+							<div class="otherLibCon" id="tabSmart2">
+								<h5 class="name">홍제역 스마트도서관</h5>
+								<div class="img"><img src="/include/image/main/smart_hongje.jpg" alt="홍제역 스마트도서관 전경사진" onerror="fnNoImageLib(this);"></div>
+								<ul class="libInfo">
+									<li class="location">홍제 지하철역 1번 출구 지하2층 역사사무실앞</li>
+									<li class="tel">02-360-8617</li>
+									<li class="holi">이용시간 : 04:30 ~ 익일 01:00</li>
+								</ul>
+								<a href="/sdmlib/contents/40022/contents.do" class="more"><span class="blind">바로가기</span></a>
+							</div>
+							<!-- //도서관 소개 -->
+
+							<!-- 도서관 소개 -->
+							<div class="otherLibCon" id="tabSmart3">
+								<h5 class="name">독립문역 스마트도서관</h5>
+								<div class="img"><img src="/include/image/main/smart_dongnimmun.jpg" alt="독립문역 스마트도서관 전경사진" onerror="fnNoImageLib(this);"></div>
+								<ul class="libInfo">
+									<li class="location">독립문지하철역 3번, 3-1번, 4번 출구 방향 지하1층 역사사무실 옆
+										<span class="bar"></span>02-360-8617
+									</li>
+									<li class="holi">이용시간 : 04:30 ~ 익일 01:00</li>
+								</ul>
+								<a href="/sdmlib/contents/40022/contents.do" class="more"><span class="blind">바로가기</span></a>
+							</div>
+							<!-- //도서관 소개 -->
+
+							<!-- 도서관 소개 -->
+							<div class="otherLibCon" id="tabSmart4">
+								<h5 class="name">구청 스마트도서관</h5>
+								<div class="img"><img src="/include/image/main/smart_guoffice.jpg" alt="구청 스마트도서관 전경사진" onerror="fnNoImageLib(this);"></div>
+								<ul class="libInfo">
+									<li class="location">서대문구 연희동 168-6번지 서대문구청 1층 로비
+										<span class="bar"></span>02-360-8617
+									</li>
+									<li class="holi">서대문구청 이용시간 내</li>
+								</ul>
+								<a href="/sdmlib/contents/40022/contents.do" class="more"><span class="blind">바로가기</span></a>
+							</div>
+							<!-- //도서관 소개 -->
+						</div>
+						<!-- //스마트도서관 -->
+
+					</div>
+					<!-- //도서관 자동 롤링 탭 -->
+
+					<!-- SNS 소통마당 -->
+					
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="snsArea">
+	<h4 class="title">SNS 소통마당</h4>
+	<div class="thum">
+		
+			
+			
+				<a href="https://lib.sdm.or.kr/sdmlib/menu/10117/bbs/20007/bbsPostDetail.do?currentPageNo=1&postIdx=195366&manageCd=" target="_self" class="cover">
+					<img src="/attachfile/sns/195425_1_20260706154259067.jpg" alt="스포티독(Sporty讀) 서대문" onerror="fnNoImageSns(this);">
+				</a>
+			
+		
+	</div>
+	<div class="txt">스포티독(Sporty讀) 서대문</div>
+	<div class="snsGroup">
+		<a href="https://www.youtube.com/channel/UCzCZG7u6W6JkaEwtj8GnUIw" target="_blank" rel="noopener noreferrer" class="icoSns youtube"><span class="blind">유튜브</span></a>
+		<a href="https://www.facebook.com/sdmlib" target="_blank" rel="noopener noreferrer" class="icoSns facebook"><span class="blind">페이스북</span></a>
+		<a href="https://pf.kakao.com/_utmxjxb" target="_blank" rel="noopener noreferrer" class="icoSns kakaotalk"><span class="blind">카카오톡</span></a>
+	</div>
+</div>
+					<!-- //SNS 소통마당 -->
+				</div>
+				<!-- //도서관 바로가기 -->
+			</div>
+		</section>
+
+		<section id="section3">
+			<h2 class="blind">공지사항/행사안내</h2>
+			<div class="sectionGroup">
+				<!-- 공지사항 -->
+				<div class="noticeZone">
+					<ul class="tab book clearfix">
+						<li class="on"><a href="#notice" title="선택됨">공지사항</a></li>
+						<li><a href="#culture">문화강좌</a></li>
+						<li><a href="#readingClub">독서동아리</a></li>
+					</ul>
+					
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+	function fnNoticeDetail(idx){
+		var form = document.noticeForm;
+		form.postIdx.value = idx;
+		form.action = "/sdmlib/bbs/20001/bbsPostDetail.do";
+		form.submit();
+	}
+</script>
+<form name="noticeForm" id="noticeForm" method="get">
+	<input type="hidden" name="postIdx" />
+</form>
+<div id="notice" class="boardListWrap">
+	<ul class="clearfix">
+		
+			
+				
+					<li>
+						
+						
+						
+							
+							
+								
+									
+								
+							
+						
+						<span class="libFB MA">이진아</span>
+						<a href="#javascript" onclick="javascript:fnNoticeDetail('199682'); return false;">이진아기념도서관 리모델링 공사 중단 및 향후 일정 안내</a>
+						<span class="date">2026.11.17</span>
+					</li>
+				
+					<li>
+						
+						
+						
+							
+							
+								
+									
+								
+							
+						
+						<span class="libFB MG">해담는</span>
+						<a href="#javascript" onclick="javascript:fnNoticeDetail('199607'); return false;">2026년 해담는도서관 이용자 만족도 조사 안내</a>
+						<span class="date">2026.11.12</span>
+					</li>
+				
+					<li>
+						
+						
+						
+							
+							
+								
+									
+								
+							
+						
+						<span class="libFB MC">도담</span>
+						<a href="#javascript" onclick="javascript:fnNoticeDetail('199469'); return false;">홍은도담도서관 개관 15주년 기념 행사 안내</a>
+						<span class="date">2026.11.08</span>
+					</li>
+				
+					<li>
+						
+						
+						
+							
+							
+								
+									
+								
+							
+						
+						<span class="libFB MG">해담는</span>
+						<a href="#javascript" onclick="javascript:fnNoticeDetail('198057'); return false;">해담는도서관 2026년 희망도서 마감 안내</a>
+						<span class="date">2026.09.10</span>
+					</li>
+				
+					<li>
+						
+						
+						
+							
+							
+								
+									
+								
+							
+						
+						<span class="libFB MG">해담는</span>
+						<a href="#javascript" onclick="javascript:fnNoticeDetail('197140'); return false;">해담는도서관 견학 프로그램 신청 안내</a>
+						<span class="date">2026.08.13</span>
+					</li>
+				
+			
+			
+		
+	</ul>
+	<a class="more" href="/sdmlib/bbs/20001/bbsPostList.do"><span class="blind">공지사항 더보기</span></a>
+</div>
+
+					
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+	function fnLectureDetail(idx){
+		var form = document.lectureForm;
+		form.lectureIdx.value = idx;
+		form.action = "/sdmlib/program/lectureDetail.do";
+		form.submit();
+	}
+</script>
+<form name="lectureForm" id="lectureForm" method="get">
+	<input type="hidden" name="lectureIdx">
+</form>
+<div id="culture" class="boardListWrap" style="display: none;">
+	<ul class="clearfix">
+		
+			
+				
+					<li>
+						<a href="#javascript" onclick="fnLectureDetail('198850');return false;">[2026 2기 특강] 경제상식 다지기</a>
+						<span class="date">2026.10.06</span>
+					</li>
+				
+					<li>
+						<a href="#javascript" onclick="fnLectureDetail('198849');return false;">[2026 2기 특강] 힐링 색연필 드로잉&lt;꽃을 그리는 시간&gt;</a>
+						<span class="date">2026.10.06</span>
+					</li>
+				
+					<li>
+						<a href="#javascript" onclick="fnLectureDetail('198847');return false;">[2026 2기 특강] 초등 NIE 독서논술 (비대면) (B반)</a>
+						<span class="date">2026.10.06</span>
+					</li>
+				
+					<li>
+						<a href="#javascript" onclick="fnLectureDetail('198846');return false;">[2026 2기 특강] 초등 NIE 독서논술 (비대면) (A반)</a>
+						<span class="date">2026.10.06</span>
+					</li>
+				
+			
+			
+		
+	</ul>
+	<a class="more" href="/sdmlib/program/lectureList.do"><span class="blind">문화강좌 더보기</span></a>
+</div>
+
+					
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+	function fnReadingClubDetail(idx){
+		var form = document.readingClubForm;
+		form.readingClubIdx.value = idx;
+		form.action = "/sdmlib/program/readingClubDetail.do";
+		form.submit();
+	}
+</script>
+<form name="readingClubForm" id="readingClubForm" method="get">
+	<input type="hidden" name="readingClubIdx">
+</form>
+<div id="readingClub" class="boardListWrap" style="display: none;">
+	<ul class="clearfix">
+		
+			
+				
+					<li>
+						<a href="#javascript" onclick="fnReadingClubDetail('199601');return false;"> [추가모집] 해담는도서관 「그림책 담는 동아리」 신규 회원 모집 - 매주 목요일 </a>
+						<span class="date">2026.11.12</span>
+					</li>
+				
+					<li>
+						<a href="#javascript" onclick="fnReadingClubDetail('197978');return false;">[추가모집] 해담는도서관 2026년 제2기 독서동아리 모집 [초등 5~6학년]</a>
+						<span class="date">2026.09.07</span>
+					</li>
+				
+					<li>
+						<a href="#javascript" onclick="fnReadingClubDetail('197974');return false;">홍제3동 문화촌작은도서관 2026년 하반기 어린이 독서동아리 모집안내</a>
+						<span class="date">2026.09.07</span>
+					</li>
+				
+					<li>
+						<a href="#javascript" onclick="fnReadingClubDetail('197365');return false;">[추가모집] 해담는도서관 한국문학 동아리 모집 -매월 2,4주 월요일</a>
+						<span class="date">2026.08.18</span>
+					</li>
+				
+					<li>
+						<a href="#javascript" onclick="fnReadingClubDetail('197070');return false;">해담는도서관 2026년 제2기 독서동아리 모집 [초등 5~6학년]</a>
+						<span class="date">2026.08.11</span>
+					</li>
+				
+			
+			
+		
+	</ul>
+	<a class="more" href="/sdmlib/program/readingClubList.do"><span class="blind">독서동아리 더보기</span></a>
+</div>
+
+				</div>
+				<!-- //공지사항 -->
+
+				<!-- 도서관 행사안내 -->
+				<div class="festivalZone">
+					
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+	function fnEventDetail(idx){
+		var form = document.eventForm;
+		form.eventIdx.value = idx;
+		form.action = "/sdmlib/program/eventDetail.do";
+		form.submit();
+	}
+</script>
+<form name="eventForm" id="eventForm" method="get">
+	<input type="hidden" name="eventIdx">
+</form>
+
+<div class="top">
+	<h4 class="mainTit">도서관 행사안내</h4>
+	<p class="mobileHide">서대문구립도서관의 다양한 행사를 만나보세요</p>
+</div>
+<ul class="fesivalList">
+	
+		
+			
+				<li>
+					<a href="#none" onclick="fnEventDetail('199820');">
+						<div class="thum">
+							<span class="cover">
+								
+									<img src="/attachfile/event/199821_1_20261125164407989.jpg" alt="[도담 개관행사] 몰입독서의 날 '도서관 쉬는 날, 책 읽으러 올 사람?!'" onerror="fnNoImageEvent(this);">
+								
+							</span>
+						</div>
+						<div class="statusBox">
+							
+							
+								
+							
+							<span class="status maining">
+								
+									
+									
+									
+									
+									접수중
+									
+								
+							</span>
+							<span class="name">도담도서관</span>
+						</div>
+						<p class="title">[도담 개관행사] 몰입독서의 날 &#039;도서관 쉬는 날, 책 읽으러 올 사람?!&#039;</p>
+						<ul class="caption">
+							<li>
+								<dl>
+									<dt>행사기간</dt>
+									<dd>
+										
+										2026.12.18(Fri)
+										~
+										
+										2026.12.18(Fri)
+									</dd>
+								</dl>
+							</li>
+							<li>
+								<dl>
+									<dt>행사대상</dt>
+									<dd>성인 10명</dd>
+								</dl>
+							</li>
+						</ul>
+					</a>
+				</li>
+			
+				<li>
+					<a href="#none" onclick="fnEventDetail('199819');">
+						<div class="thum">
+							<span class="cover">
+								
+									<img src="/attachfile/event/199818_1_20261125163329981.png" alt="남가좌새롬어린이도서관 크리스마스 센터피스 만들기 <메리 미리 크리스마스>" onerror="fnNoImageEvent(this);">
+								
+							</span>
+						</div>
+						<div class="statusBox">
+							
+							
+							<span class="status mainfinish">
+								
+									
+									
+									
+									접수마감
+									
+									
+								
+							</span>
+							<span class="name">새롬도서관</span>
+						</div>
+						<p class="title">남가좌새롬어린이도서관 크리스마스 센터피스 만들기 &lt;메리 미리 크리스마스&gt;</p>
+						<ul class="caption">
+							<li>
+								<dl>
+									<dt>행사기간</dt>
+									<dd>
+										
+										2026.12.06(Sun)
+										~
+										
+										2026.12.06(Sun)
+									</dd>
+								</dl>
+							</li>
+							<li>
+								<dl>
+									<dt>행사대상</dt>
+									<dd>초등 1~2학년 12명</dd>
+								</dl>
+							</li>
+						</ul>
+					</a>
+				</li>
+			
+				<li>
+					<a href="#none" onclick="fnEventDetail('199699');">
+						<div class="thum">
+							<span class="cover">
+								
+									<img src="/attachfile/event/199698_1_20261118093650650.jpg" alt="[12/04(금) 오후 7시 신청] 2026년 동화버스 붕붕이 특별 공연(낭독극) 운영" onerror="fnNoImageEvent(this);">
+								
+							</span>
+						</div>
+						<div class="statusBox">
+							
+							
+							<span class="status mainend">
+								
+									
+									종료
+									
+									
+									
+									
+								
+							</span>
+							<span class="name">이진아도서관</span>
+						</div>
+						<p class="title">[12/04(금) 오후 7시 신청] 2026년 동화버스 붕붕이 특별 공연(낭독극) 운영</p>
+						<ul class="caption">
+							<li>
+								<dl>
+									<dt>행사기간</dt>
+									<dd>
+										
+										2026.12.04(Fri)
+										~
+										
+										2026.12.04(Fri)
+									</dd>
+								</dl>
+							</li>
+							<li>
+								<dl>
+									<dt>행사대상</dt>
+									<dd>주민 누구나</dd>
+								</dl>
+							</li>
+						</ul>
+					</a>
+				</li>
+			
+				<li>
+					<a href="#none" onclick="fnEventDetail('199696');">
+						<div class="thum">
+							<span class="cover">
+								
+									<img src="/attachfile/event/199697_1_20261118092701390.jpg" alt="[12/4(금) 오후 4시 신청] 2026년 동화버스 붕붕이 특별 공연(낭독극) 운영" onerror="fnNoImageEvent(this);">
+								
+							</span>
+						</div>
+						<div class="statusBox">
+							
+							
+							<span class="status mainend">
+								
+									
+									종료
+									
+									
+									
+									
+								
+							</span>
+							<span class="name">이진아도서관</span>
+						</div>
+						<p class="title">[12/4(금) 오후 4시 신청] 2026년 동화버스 붕붕이 특별 공연(낭독극) 운영</p>
+						<ul class="caption">
+							<li>
+								<dl>
+									<dt>행사기간</dt>
+									<dd>
+										
+										2026.12.04(Fri)
+										~
+										
+										2026.12.04(Fri)
+									</dd>
+								</dl>
+							</li>
+							<li>
+								<dl>
+									<dt>행사대상</dt>
+									<dd>주민 누구나</dd>
+								</dl>
+							</li>
+						</ul>
+					</a>
+				</li>
+			
+		
+		
+	
+</ul>
+<a class="more" href="/sdmlib/program/eventList.do"><span class="blind">도서관 행사안내 더보기</span></a>
+
+				</div>
+				<!-- //도서관 행사안내 -->
+			</div>
+		</section>
+		<section id="section4">
+			
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>
+	$(function(){
+		$("#recommBook").load("/sdmlib/main/include/curationBook.do");
+		$("#rentBook").load("/sdmlib/main/include/bookLibraryPopular.do");
+		$("#newBook").load("/sdmlib/main/include/bookAccession.do");
+		$("#oneBook").load("/sdmlib/main/include/oneBookCuration.do");
+	});
+
+	function fnCurationBookDetail(searchType, curationIdx, title, bookKey, speciesKey, isbn, pubFormCode){
+		var form = document.bookForm;
+		form.searchType.value = searchType;
+		form.curationIdx.value = curationIdx;
+		form.bookKey.value = bookKey;
+		form.speciesKey.value = speciesKey;
+		form.isbn.value = isbn;
+		form.pubFormCode.value = pubFormCode;
+		if(isEmpty(form.bookKey.value)){
+			form.searchKeyword.value = title;
+			form.action = "/sdmlib/program/searchResultList.do";
+		}else {
+			form.action = "/sdmlib/program/searchResultDetail.do";
+		}
+		form.submit();
+	}
+
+	function fnDetail(searchType,bookKey, speciesKey, isbn, pubFormCode){
+		var form = document.paramForm;
+		form.searchType.value = searchType;
+		form.bookKey.value = bookKey;
+		form.speciesKey.value = speciesKey;
+		form.isbn.value = isbn;
+		form.pubFormCode.value = pubFormCode;
+		form.action = "/sdmlib/program/searchResultDetail.do";
+		form.submit();
+	}
+
+	function fnOneBookDetail(title, bookKey, speciesKey, isbn, pubFormCode){
+		var form = document.testForm;
+		form.bookKey.value = bookKey;
+		form.speciesKey.value = speciesKey;
+		form.isbn.value = isbn;
+		form.pubFormCode.value = pubFormCode;
+		if(isEmpty(form.bookKey.value)){
+			form.searchKeyword.value = title;
+			form.action = "/sdmlib/program/searchResultList.do";
+		}else {
+			form.action = "/sdmlib/program/searchResultDetail.do";
+		}
+		form.submit();
+	}
+
+</script>
+<form name="bookForm" id="bookForm" method="get">
+	<input type="hidden" name="searchType" >
+	<input type="hidden" name="curationIdx">
+	<input type="hidden" name="searchKeyword">
+	<input type="hidden" name="bookKey">
+	<input type="hidden" name="speciesKey">
+	<input type="hidden" name="isbn">
+	<input type="hidden" name="pubFormCode">
+</form>
+<form name="testForm" id="testForm" method="get">
+	<input type="hidden" name="searchType" value="ONEBOOK">
+	<input type="hidden" name="searchManageCodeArr" >
+	<input type="hidden" name="searchKeyword">
+	<input type="hidden" name="bookKey">
+	<input type="hidden" name="speciesKey">
+	<input type="hidden" name="isbn">
+	<input type="hidden" name="pubFormCode">
+</form>
+<form name="paramForm" id="paramForm" method="get">
+	<input type="hidden" name="searchType" >
+	<input type="hidden" name="currentPageNo" value="1">
+	<input type="hidden" name="searchManageCode" value="ALL">
+	<input type="hidden" name="searchManageCodeArr" value="ALL">
+	<input type="hidden" name="searchLCategoryCode" value="000">
+	<input type="hidden" name="searchPeriod" value="">
+	<input type="hidden" name="searchShelfLocCode" value="">
+	<input type="hidden" name="searchUseObj" value="">
+	<input type="hidden" name="bookKey">
+	<input type="hidden" name="speciesKey">
+	<input type="hidden" name="isbn">
+	<input type="hidden" name="pubFormCode">
+</form>
+
+<h2 class="blind">섹션4</h2>
+<div class="sectionGroup">
+	<div class="bookZone clearfix">
+		<div class="tabBox">
+			<div class="cover">
+				<p class="title">책 읽는 서대문</p>
+				<ul class="tab">
+					<li class="on"><a href="#recommBook" title="선택됨"><span class="mobileHide">사서 </span>추천도서</a></li>
+					<li><a href="#rentBook">대출베스트 <span class="mobileHide">도서</span></a></li>
+					<li><a href="#newBook"><span class="mobileHide">도서관</span> 신착도서</a></li>
+					<li><a href="#oneBook">올해의 한책 <span class="mobileHide">도서</span></a></li>
+				</ul>
+			</div>
+		</div>
+		<!-- 사서추천도서 -->
+		<div id="recommBook" class="bookListWrap">
+		</div>
+		<!-- 월별 인기도서 -->
+		<div id="rentBook" class="bookListWrap" style="display: none;">
+			<ul class="bookList clearfix">
+				<li class="emptyNote">
+					<p>등록된 도서가 없습니다.</p>
+				</li>
+			</ul>
+			<a class="moreB" href="search/searchBest_month.jsp"><span class="blind">대출베스트 더보기</span></a>
+		</div>
+		<div id="newBook" class="bookListWrap" style="display: none;">
+
+		</div>
+		<div id="oneBook" class="bookListWrap" style="display: none;">
+		</div>
+	</div>
+</div>
+		</section>
+	</div>
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- 담당자 -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- //담당자 -->
+
+<!-- footer -->
+<footer id="footer">
+	<div class="fnbWrap">
+		<div class="footerInner clearfix">
+			<ul class="fnb clearfix">
+				<li><a href="/sdmlib/menu/10169/contents/40041/contents.do">이용약관</a></li>
+				<li><a href="https://www.sscmc.or.kr/page/intro/sub6_5_8_1.php" title="새창열림" target="_blank" rel="noopener noreferrer"><span>개인정보처리방침</span></a></li>
+				<li><a href="/sdmlib/menu/10171/contents/40043/contents.do">이메일무단수집거부</a></li>
+			</ul>
+			<div class="familySite mobileHide">
+				<a href="#open">관련사이트</a>
+				<ul>
+					<li><a href="https://www.sscmc.or.kr/" title="새창열림" target="_blank" rel="noopener noreferrer">서대문구도시관리공단 </a></li>
+					<li><a href="https://www.sdm.go.kr/index.do" title="새창열림" target="_blank" rel="noopener noreferrer">서대문구청</a></li>
+					<li><a href="https://www.nl.go.kr/" title="새창열림" target="_blank" rel="noopener noreferrer">국립중앙도서관 </a></li>
+					<li><a href="https://www.nanet.go.kr/main.do" title="새창열림" target="_blank" rel="noopener noreferrer">국회도서관 </a></li>
+					<li><a href="https://lib.seoul.go.kr/" title="새창열림" target="_blank" rel="noopener noreferrer">서울도서관 </a></li>
+					<li><a href="https://books.nl.go.kr/" title="새창열림" target="_blank" rel="noopener noreferrer">공공도서관지원서비스 </a></li>
+					<li><a href="https://cn.nld.go.kr/index.do" title="새창열림" target="_blank" rel="noopener noreferrer">책나래</a></li>
+				</ul>
+			</div>
+		</div>
+	</div>
+	<div class="faddWrap">
+		<div class="footerInner clearfix">
+			<div class="fAdd">
+				<cite>Copyright (C) 2022 by 서대문구립도서관. <br class="webHide">All right reserved.</cite>
+			</div>
+		</div>
+	</div>
+
+	<div>
+		<p id="post-result"></p>
+	</div>
+</footer>
+<a href="#body" id="btnTopScroll" title="상단으로 이동"><p><span>TOP</span></p></a>
+<!-- //footer -->
+<input type="hidden" name="pbInitNo1" id="pbInitNo1" value="" />
+<input type="hidden" name="pbInitNo2" id="pbInitNo2" value="" />
+<input type="hidden" name="pbInitNo3" id="pbInitNo3" value="" />
+<input type="hidden" name="pbInitNo4" id="pbInitNo4" value="" />
+<input type="hidden" name="pbInitNo5" id="pbInitNo5" value="" />
+<iframe name="hiddenFrame" id="hiddenFrame" title="빈프레임" style="display:none;"></iframe>
+<script>
+	// 관련사이트 바로가기
+	$(function(){
+		$(".familySite > a").on("click", function(){
+			var $dropdownNav = $(this).siblings("ul");
+			if($dropdownNav.css("display") == "none"){
+				$(".dropdown > ul").hide();
+				$dropdownNav.slideDown();
+			}else{
+				$dropdownNav.slideUp();
+			}
+			return false;
+		});
+	});
+</script>
+<script>
+(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+})(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+ga('create', 'UA-96845699-1', 'auto');
+ga('send', 'pageview');
+</script>
+<script>
+(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+ga('create', 'UA-59148253-1', 'auto');
+ga('send', 'pageview');
+</script>
+</div>
+<!-- //wrap -->
+
+<script>initMenu(0,0,0,0,0);</script>
+<script>
+	$(function(){
+		//배경 롤링
+		$(".backImg .popupList").slider({
+			type : "fade",
+			setTime : 5000,
+			animateTime : 1000
+		});
+
+		$(".mainMemerWrap .btnClose").click(function(){
+			$(".mainMemerWrap").slideUp();
+			$(".barcodeblackBG").hide();
+		});
+		if($(".mainMemerWrap .swiper-slide").length > 1) {
+			$(".mainMemerWrap .btnSlideNext").css("display", "block");
+			$(".mainMemerWrap .btnSlidePrev").css("display", "block");
+			var popupSwiper = new Swiper('.mainMemerWrap .swiper-container', {
+				loop:true,
+				observer:true,
+				observeParents:true,
+				navigation: {
+					nextEl: '.mainMemerWrap .btnSlideNext',
+					prevEl: '.mainMemerWrap .btnSlidePrev',
+				}
+			});
+		}
+
+		// 처음오셨나요? 레이어팝업
+		$(".bannerBtn").click(function(){
+			$(".chartCate").css("display","flex").focus();
+		});
+		$(".chart-close01").click(function(){
+			$(".chartCate").css("display","none");
+		});
+		$(".chart-close01").focusout(function(){
+			$(".first1 a").focus();
+		});
+
+		//도서관이용안내 탭
+		$(".tabList > li").eq(0).addClass("on");
+		$(".infoArea > .tab-cont").hide();
+		$(".infoArea > .tab-cont").eq(0).css("display", "flex");
+		$(".tabList > li a").not(".exclude").on("click focusin",function(){
+			var idx = $(this).parent().index();
+			$(".tabList > li").removeClass("on");
+			$(this).parent().addClass("on");
+			$(".infoArea > .tab-cont").hide();
+			$(".infoArea > .tab-cont").eq(idx).css("display", "flex");
+			$(".libraryOther .list li").eq(0).addClass("on");
+
+			// 초기화
+			$(".otherLibSel option:eq(0)").select().prop("selected", true);
+			$(".smallWrap .list").eq(0).show().siblings(".list").hide();
+			$("#smallLib .otherLibCon").eq(0).show().siblings(".otherLibCon").hide();
+			$("#smallLib .list > li").eq(0).addClass("on").siblings("li").removeClass("on");
+
+			$("#smartLib .otherLibCon").eq(0).show().siblings(".otherLibCon").hide();
+			$("#smartLib .list > li").eq(0).addClass("on").siblings("li").removeClass("on");
+
+			return false;
+		});
+
+		//도서관이용안내 - 작은도서관/스마트도서관
+		$("#smallLib .otherLibCon").eq(0).show();
+		$("#smallLib .list").eq(0).css("display", "flex");
+		$("#smallLib .list > li").eq(0).addClass("on");
+
+		$("#smartLib .otherLibCon").eq(0).show();
+		$("#smartLib .list").eq(0).show();
+		$("#smartLib .list > li").eq(0).addClass("on");
+
+		$(".otherLibSel").change(function(){
+			var lib = $(".otherLibSel :selected").val();
+			$(".smallWrap > .list").hide();
+			$("#smallSel" + lib).show().find("li").eq(0).addClass("on");
+			var area = $("#smallSel" + lib).find("a").data('name');
+			$("#" + area).show().siblings(".otherLibCon").hide();
+			return false;
+		});
+
+		// 작은도서관/스마트도서관 내부 탭
+		$(".libraryOther .list > li a").on("click focusin",function(){
+			var areaMap = $(this).data('name');
+			$(".otherLibCon").hide();
+			$("#" + areaMap).show();
+			$(".libraryOther .list > li").removeClass("on");
+			$(this).parent().addClass("on");
+		});
+		// $(".libraryOther .list > li a").on("focusout",function(){
+		// 	$(this).parent().removeClass("on");
+		// });
+
+		//추천도서 탭
+		$(".tab").each(function(){
+			$(this).tabList({tabContSelector : false});
+		});
+
+		// 마우스아래로 스크롤
+		// $('.mouse-scroll').click(function(e){
+		// 	var gnbHeight = $(".gnbNav").height();
+		// 	var moveNext = $(this).parent("section").next().offset().top - gnbHeight;
+		// 	$('html, body').stop().animate({ scrollTop : moveNext }, 800);
+		// 	return false;
+		// });
+	})
+</script>
+
+
+</body>
+</html>

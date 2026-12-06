@@ -1,0 +1,12 @@
+# Prevent all robots that honor robots.txt from crawling
+# book search result and book detail pages.
+
+User-agent: *
+Disallow: /sdmlib/menu/*/program/*/searchResultList.do
+Disallow: /sdmlib/program/searchResultList.do
+Disallow: /sdmlib/menu/*/program/*/searchKdcResultList.do
+Disallow: /sdmlib/program/searchKdcResultList.do
+Disallow: /sdmlib/menu/*/program/*/searchBookstoreResultList.do
+Disallow: /sdmlib/program/searchBookstoreResultList.do
+Disallow: /sdmlib/menu/*/program/*/searchResultDetail.do
+Disallow: /sdmlib/program/searchResultDetail.do

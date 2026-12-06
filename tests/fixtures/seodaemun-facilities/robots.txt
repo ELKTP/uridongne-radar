@@ -1,0 +1,16 @@
+User-Agent: *
+Allow: /
+Disallow: /adm/
+Disallow: /ajax/
+Disallow: /data/
+Disallow: /extend/
+Disallow: /flash/
+Disallow: /plugin/
+Disallow: /skin/
+Disallow: /theme/
+Disallow: /bbs/
+Disallow: /page/
+Disallow: /popup/
+Disallow: /etc/
+Disallow: /lib/
+

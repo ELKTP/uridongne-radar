@@ -14,9 +14,11 @@ import re
 from datetime import date
 
 from collector.common import config
+from collector.common.http import Fetcher
 from collector.sources import _normalize as n
 
 SOURCE_ID = "jongno-library"
+REGION_ID = config.REGION_ID
 BOARD = "https://lib.jongno.go.kr/bbs/board.php?bo_table=ReadingPgm"
 
 # 달을 지정하면 주소가 ...&month=2026-12&wr_id=6241 꼴로 바뀐다.
@@ -104,3 +106,24 @@ def normalize(page: str, wr_id: str, *, today: date) -> dict | None:
         "_raw": {"wr_id": wr_id, "subject": subject, "fields": fields, "body": body_text},
     }
     return n.finish(draft, today=today)
+
+
+def fetch_drafts(fetcher: Fetcher, *, today: date, limit: int = 0) -> tuple[list[dict], int]:
+    """이번 달·다음 달 달력에서 글을 찾아 상세를 받는다. (초안들, 읽지 못한 글 수)"""
+    next_month = date(today.year + (today.month == 12), today.month % 12 + 1, 1)
+    ids: set[str] = set()
+    for month in (today, next_month):
+        ids |= set(list_ids(fetcher.get(month_url(month), kind="web").text))
+    todo = sorted(ids, key=int)
+    if limit:
+        todo = todo[-limit:]
+    print(f"[{SOURCE_ID}] 달력에서 찾은 글 {len(ids)}건, 받을 글 {len(todo)}건")
+    drafts, skipped = [], 0
+    for wr_id in todo:
+        resp = fetcher.get(detail_url(wr_id), kind="web")
+        draft = normalize(resp.text, wr_id, today=today) if resp.status_code == 200 else None
+        if draft:
+            drafts.append(draft)
+        else:
+            skipped += 1
+    return drafts, skipped
