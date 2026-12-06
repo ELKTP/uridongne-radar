@@ -5,6 +5,25 @@ import { supabase } from "./supabase";
 import { ITEM_COLUMNS, type Item } from "./types";
 
 const PARAM = "item";
+const OPEN = "radar-card"; // 주소를 바꾼 뒤 카드를 쓰는 화면에 알리는 신호
+let screens = 0; // 지금 카드를 쓰는 화면의 수
+
+/** 그 행사의 카드가 바로 열리는 지도 화면 주소. */
+export const cardPath = (id: string) => `/?${PARAM}=${encodeURIComponent(id)}`;
+
+/**
+ * 화면 밖(머리글의 행사 찾기)에서 그 행사의 카드를 연다.
+ * 지금 화면이 카드를 쓰면 그 자리에서 열고 true 를 돌려준다.
+ * 카드를 쓰지 않는 화면(안내·내 정보)이면 false: 부른 쪽이 cardPath 로 옮겨 간다.
+ */
+export function openCard(id: string): boolean {
+  if (!screens) return false;
+  const url = new URL(window.location.href);
+  url.searchParams.set(PARAM, id);
+  window.history.pushState(null, "", url);
+  window.dispatchEvent(new Event(OPEN));
+  return true;
+}
 
 function idInUrl(): string | null {
   return new URL(window.location.href).searchParams.get(PARAM);
@@ -70,10 +89,18 @@ export function useCard(): [Item | null, (item: Item | null) => void] {
     const key = (e: KeyboardEvent) => {
       if (e.key === "Escape" && idInUrl() && !e.defaultPrevented) show(null);
     };
+    const jump = () => {
+      pushed.current = true; // openCard 가 방문 기록을 한 칸 쌓았다
+      sync();
+    };
+    screens += 1;
     window.addEventListener("popstate", sync);
+    window.addEventListener(OPEN, jump);
     window.addEventListener("keydown", key);
     return () => {
       alive = false;
+      screens -= 1;
+      window.removeEventListener(OPEN, jump);
       window.removeEventListener("popstate", sync);
       window.removeEventListener("keydown", key);
     };

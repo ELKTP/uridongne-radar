@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { type Period, formatDay, opensWithin, periodRange, todayKST } from "@/lib/dates";
 import { isPrivate } from "@/lib/labels";
 import { mergeSame } from "@/lib/merge";
-import { useRegion } from "@/lib/region";
+import { REGION_OPEN, setRegion, useRegion } from "@/lib/region";
 import { atSpot, relevance, usePrefs } from "@/lib/relevance";
 import { supabase } from "@/lib/supabase";
 import { useCard } from "@/lib/card";
@@ -398,17 +398,37 @@ export default function MapHome() {
           <li className="flex items-center gap-1.5">
             <span className="inline-block h-3.5 w-3.5 rounded-full border-2 border-dashed border-ink" /> 공지 확인불가
           </li>
+          <li className="hidden font-normal text-meta lg:block">숫자는 행사 수</li>
           {stars.length > 0 && (
             <>
               <li className="flex items-center gap-1">
                 <StarSticker size={16} /> 관심 스팟
               </li>
               <li className="flex items-center gap-1.5">
-                <span className="inline-block h-3.5 w-6 rounded-full border-[1.5px] border-dashed border-input-line" /> 행사 없음
+                <span className="inline-block h-3.5 w-3.5 rounded-full border-[1.5px] border-dashed border-input-line" /> 행사 없음
               </li>
             </>
           )}
         </ul>
+        {/* 지역을 고른 적이 없는 첫 방문: 왜 이 지역이 보이는지 밝히고 바꾸는 길을 준다 (2026-12-06 3차 베타테스트).
+            지도 아래쪽의 지도 회사 표지를 가리지 않게 조금 띄운다. */}
+        {view.unset && items !== null && (
+          <div className="absolute inset-x-3 bottom-9 z-10 flex items-center gap-1.5 rounded-control bg-surface py-1.5 pl-3.5 pr-1 shadow-[0_0_0_1.5px_var(--color-ink),4px_4px_0_rgb(21_23_43/0.16)] lg:left-auto lg:right-14 lg:w-[440px]">
+            <p className="min-w-0 flex-1 text-[14px] leading-[1.4]">
+              <span className="max-sm:hidden">지역을 아직 고르지 않아 </span>시범 지역 <b>{view.label}</b>부터 보여 드려요
+            </p>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event(REGION_OPEN))}
+              className="h-11 shrink-0 whitespace-nowrap rounded-tag bg-blue px-3 text-[15px] font-bold text-white"
+            >
+              지역 고르기
+            </button>
+            <button type="button" aria-label={`안내 닫고 ${view.label} 계속 보기`} onClick={() => setRegion(view.id)} className="grid h-11 w-10 shrink-0 place-items-center">
+              <Icon name="close" size={18} />
+            </button>
+          </div>
+        )}
         {/* PC: 지도 위에 떠 있는 상세 카드 */}
         {desktop && open && (
           <div className="absolute bottom-4 left-4 top-4 z-20 w-[372px] overflow-hidden rounded-[14px] bg-surface shadow-[0_0_0_1.5px_var(--color-ink),6px_6px_0_rgb(21_23_43/0.16)]">

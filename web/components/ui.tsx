@@ -149,6 +149,24 @@ export function Band({ tone = "white", kicker, title, children }: {
   );
 }
 
+/** 캘린더 화면 안의 탭: 주간 일정 ↔ 지난 행사. 지난 행사를 주 메뉴에서 빼고 여기로 모았다 (2026-12-06). */
+export function CalendarTabs({ on }: { on: "week" | "past" }) {
+  const tab = (active: boolean) =>
+    `flex h-11 items-center border-b-[3px] px-3 text-[16px] ${active ? "border-ink font-bold text-ink" : "border-transparent font-semibold text-sub hover:text-ink"}`;
+  return (
+    <nav aria-label="캘린더 보기" className="border-b border-line bg-surface">
+      <div className="mx-auto flex max-w-[1200px] gap-1 px-4 lg:px-8">
+        <Link href="/calendar" aria-current={on === "week" ? "page" : undefined} className={tab(on === "week")}>
+          주간 일정
+        </Link>
+        <Link href="/past" aria-current={on === "past" ? "page" : undefined} className={tab(on === "past")}>
+          지난 행사
+        </Link>
+      </div>
+    </nav>
+  );
+}
+
 export function Empty({ children }: { children: React.ReactNode }) {
   return <p className="rounded-card bg-surface px-4 py-6 text-center text-[15px] text-meta">{children}</p>;
 }

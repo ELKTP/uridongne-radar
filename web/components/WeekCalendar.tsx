@@ -13,7 +13,7 @@ import { rememberHere, useCard } from "@/lib/card";
 import { ITEM_COLUMNS, type Item } from "@/lib/types";
 import DetailDrawer from "./DetailDrawer";
 import Icon, { StarSticker } from "./Icon";
-import { BTN_LINE, Band, Chip, EmptyBox, ErrorBox, Poster, Skeleton, isFree, mdw, statusOf } from "./ui";
+import { BTN_LINE, Band, CalendarTabs, Chip, EmptyBox, ErrorBox, Poster, Skeleton, isFree, mdw, statusOf } from "./ui";
 
 const DAYS = ["월", "화", "수", "목", "금", "토", "일"];
 const SHOW = 6; // 하루에 먼저 보이는 건수
@@ -277,6 +277,7 @@ export default function WeekCalendar() {
   return (
     <div className="relative h-full overflow-hidden">
       <div className="h-full overflow-y-auto">
+        <CalendarTabs on="week" />
         <Band
           tone="butter"
           kicker={`${view.label} · ${mdw(week[0])}~${mdw(week[6])}`}

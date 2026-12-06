@@ -15,6 +15,8 @@ export type Me = { home: string | null; regions: string[]; operator: boolean };
 export const MINE = "mine"; // 고른 값이 이것이면 '내 지역 모두'
 const KEY = "radar.region";
 const EVENT = "radar-region";
+/** 머리글의 지역 목록을 펴 달라는 신호 (지도 화면의 '지역 고르기' 단추가 보낸다). */
+export const REGION_OPEN = "radar-region-open";
 const PROVINCE_LABEL: Record<string, string> = { seoul: "서울시", gyeonggi: "경기도", incheon: "인천시", kr: "전국" };
 
 let allRegions: Region[] | null = null;
@@ -61,6 +63,7 @@ export type RegionView = {
   all: Region[];
   limited: boolean; // 목록에 내 지역만 보이는 상태인가
   browsing: boolean; // 내 지역이 아닌 곳을 둘러보는 중인가
+  unset: boolean; // 고른 지역도 거주 지역도 없어 시범 지역을 대신 보이는 중인가
   mine: string[];
   status: (id: string) => Region["status"] | undefined;
 };
@@ -102,6 +105,7 @@ export function useRegion(): RegionView {
   const home = me?.home ?? null;
   const picked = mounted ? stored() : "";
   const mineKey = [home, ...(me?.regions ?? [])].filter(Boolean).join(",");
+  const known = me !== undefined; // 로그인 여부를 알게 됐는가
 
   return useMemo(() => {
     const mine = [...new Set(mineKey ? mineKey.split(",") : [])];
@@ -127,10 +131,11 @@ export function useRegion(): RegionView {
       all,
       limited,
       browsing,
+      unset: mounted && known && !picked && !home,
       mine,
       status: (rid: string) => all.find((r) => r.id === rid)?.status,
     };
     // allRegions·me 는 모듈 변수라 bump 로 다시 그릴 때 새 값이 읽힌다.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [all.length, picked, home, mineKey, me?.operator]);
+  }, [all.length, picked, home, mineKey, me?.operator, mounted, known]);
 }

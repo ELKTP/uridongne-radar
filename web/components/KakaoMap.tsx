@@ -30,7 +30,9 @@ const NO_POINTS: Point[] = [];
 type Cluster = Pin & { keys: string[]; x: number; y: number; places: number };
 
 const KEY = process.env.NEXT_PUBLIC_MAP_KEY;
-const MERGE_PX = 64; // 화면에서 이보다 가까운 아이콘은 하나로 묶는다
+// 화면에서 이보다 가까운 핀은 하나로 묶는다 (핀 하나의 크기: 가로 44, 세로 48)
+const MERGE_X = 40;
+const MERGE_Y = 44;
 let sdk: Promise<void> | null = null;
 
 function loadSdk(): Promise<void> {
@@ -91,12 +93,11 @@ export default function KakaoMap({
       const proj = map.current.getProjection();
       overlays.current.forEach((o) => o.setMap(null));
 
-      // 항목이 많은 곳부터 자리를 잡고, 가까운 아이콘을 그쪽으로 묶는다.
+      // 항목이 많은 곳부터 자리를 잡고, 화면에서 겹치는 핀을 그쪽으로 묶는다.
       const clusters: Cluster[] = [];
       for (const p of [...pins].sort((a, b) => b.count - a.count)) {
         const pt = proj.containerPointFromCoords(new kakao.maps.LatLng(p.lat, p.lng));
-        // 핀이 가로로 긴 알약이라 가로는 넓게, 세로는 좁게 본다.
-        const near = clusters.find((c) => Math.abs(c.x - pt.x) < MERGE_PX * 2.4 && Math.abs(c.y - pt.y) < MERGE_PX * 0.8);
+        const near = clusters.find((c) => Math.abs(c.x - pt.x) < MERGE_X && Math.abs(c.y - pt.y) < MERGE_Y);
         if (near) {
           near.keys.push(p.key);
           near.count += p.count;
@@ -116,69 +117,58 @@ export default function KakaoMap({
       const lonely: (Star & { x: number; y: number })[] = [];
       for (const s of stars) {
         const pt = proj.containerPointFromCoords(new kakao.maps.LatLng(s.lat, s.lng));
-        const near = clusters.find((c) => Math.abs(c.x - pt.x) < MERGE_PX * 1.2 && Math.abs(c.y - pt.y) < MERGE_PX * 0.6);
+        const near = clusters.find((c) => Math.abs(c.x - pt.x) < MERGE_X && Math.abs(c.y - pt.y) < MERGE_Y);
         if (near) starred.add(near);
-        else if (!lonely.some((l) => l.id === s.id || (Math.abs(l.x - pt.x) < MERGE_PX * 2 && Math.abs(l.y - pt.y) < MERGE_PX * 0.7)))
+        else if (!lonely.some((l) => l.id === s.id || (Math.abs(l.x - pt.x) < MERGE_X && Math.abs(l.y - pt.y) < MERGE_Y)))
           lonely.push({ ...s, x: pt.x, y: pt.y });
       }
+
+      // 물방울 모양의 작은 핀: 안에는 건수만 적고, 장소 이름은 고른 핀과 마우스를 올린 핀에만 이름표로 보인다.
+      // (2026-12-06 3차 베타테스트: 이름까지 적힌 넓은 알약이 지도를 덮는다는 의견)
+      const place = (cls: string, num: string, name: string, star: boolean, at: Point, z: number, onClick: () => void) => {
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className = cls;
+        const body = document.createElement("span");
+        body.className = "pin-body";
+        const count = document.createElement("span");
+        count.className = num.length > 2 ? "pin-num pin-num-small" : "pin-num";
+        count.textContent = num;
+        const tag = document.createElement("span");
+        tag.className = "pin-name";
+        tag.textContent = name.length > 16 ? `${name.slice(0, 15)}…` : name;
+        el.append(body, count, tag);
+        if (star) el.insertAdjacentHTML("beforeend", STAR);
+        el.addEventListener("click", onClick);
+        const overlay = new kakao.maps.CustomOverlay({
+          position: new kakao.maps.LatLng(at.lat, at.lng),
+          content: el,
+          yAnchor: 1, // 핀의 뾰족한 끝이 그 장소를 가리킨다
+          clickable: true,
+          zIndex: z,
+        });
+        // 마우스를 올린 핀의 이름표가 옆 핀에 가리지 않게 잠깐 맨 위로 올린다.
+        el.addEventListener("mouseenter", () => overlay.setZIndex(20));
+        el.addEventListener("mouseleave", () => overlay.setZIndex(z));
+        overlay.setMap(map.current);
+        return { el, overlay };
+      };
 
       overlays.current = clusters.map((c) => {
         const name = c.places > 1 ? `${c.name} 외 ${c.places - 1}곳` : c.name;
         const active = c.keys.some((k) => selected.includes(k));
         const mine = starred.has(c);
-        const el = document.createElement("button");
-        el.type = "button";
-        el.className = [
-          "pin",
-          c.allPrivate ? "pin-private" : "pin-public",
-          c.allUnconfirmed ? "pin-unconfirmed" : "",
-          active ? "pin-active" : "",
-        ].join(" ");
-        // 스티커 핀: 건수 배지 + 장소 이름. 살짝 기울여 붙인 모양 (선택된 핀은 바로 선다).
-        el.style.setProperty("--tilt", `${((c.name.length + c.count) % 2 ? -1 : 1) * (3 + (c.name.length % 3))}deg`);
-        const badge = document.createElement("span");
-        badge.className = "pin-count";
-        badge.textContent = `${c.count}건`;
-        const label = document.createElement("span");
-        label.textContent = name.length > 9 ? `${name.slice(0, 8)}…` : name;
-        if (mine) el.insertAdjacentHTML("beforeend", STAR);
-        el.append(badge, label);
+        const cls = ["pin", c.allPrivate ? "pin-private" : "pin-public", c.allUnconfirmed ? "pin-unconfirmed" : "", active ? "pin-active" : ""].join(" ");
+        const { el, overlay } = place(cls, String(c.count), name, mine, c, active ? 10 : 2, () => onSelect({ keys: c.keys, name }));
         const note = `${c.unconfirmed ? ` (공지 확인불가 ${c.unconfirmed}건 포함)` : ""}${mine ? ", 관심 스팟" : ""}`;
         el.title = `${name} ${c.count}건${note}`;
         el.setAttribute("aria-label", `${name}, 항목 ${c.count}건${note}`);
-        el.addEventListener("click", () => onSelect({ keys: c.keys, name }));
-        const overlay = new kakao.maps.CustomOverlay({
-          position: new kakao.maps.LatLng(c.lat, c.lng),
-          content: el,
-          yAnchor: 0.5,
-          clickable: true,
-          zIndex: active ? 10 : 2,
-        });
-        overlay.setMap(map.current);
         return overlay;
       });
       for (const s of lonely) {
-        const el = document.createElement("button");
-        el.type = "button";
-        el.className = "pin pin-zero";
-        el.insertAdjacentHTML("beforeend", STAR);
-        const badge = document.createElement("span");
-        badge.className = "pin-count";
-        badge.textContent = "0";
-        const label = document.createElement("span");
-        label.textContent = s.name.length > 9 ? `${s.name.slice(0, 8)}…` : s.name;
-        el.append(badge, label);
+        const { el, overlay } = place("pin pin-zero", "0", s.name, true, s, 1, () => onStar?.(s));
         el.title = `관심 스팟 ${s.name}: 이 기간에 열리는 행사 없음`;
         el.setAttribute("aria-label", `관심 스팟 ${s.name}, 이 기간에 열리는 행사 없음`);
-        el.addEventListener("click", () => onStar?.(s));
-        const overlay = new kakao.maps.CustomOverlay({
-          position: new kakao.maps.LatLng(s.lat, s.lng),
-          content: el,
-          yAnchor: 0.5,
-          clickable: true,
-          zIndex: 1,
-        });
-        overlay.setMap(map.current);
         overlays.current.push(overlay);
       }
     };
@@ -221,7 +211,8 @@ export default function KakaoMap({
       refit.current = () => {
         const small = (box.current?.clientHeight ?? 999) < 420;
         map.current.relayout();
-        map.current.setBounds(bounds, small ? 56 : 90, 40, small ? 48 : 90, 40);
+        // 위쪽은 범례와 핀의 키(48px)만큼 비운다. 핀이 작아져 옆과 아래 여백은 적게 둔다.
+        map.current.setBounds(bounds, small ? 72 : 96, small ? 26 : 40, small ? 22 : 40, small ? 26 : 40);
       };
       refit.current();
       fitted.current = true;

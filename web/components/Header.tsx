@@ -2,39 +2,27 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import Icon, { Logo, type IconName } from "@/components/Icon";
-import { MINE, setRegion, shortName, useRegion } from "@/lib/region";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
+import Icon, { Logo, StarSticker, type IconName } from "@/components/Icon";
+import SearchDialog from "@/components/SearchDialog";
+import { MINE, REGION_OPEN, setRegion, shortName, useRegion } from "@/lib/region";
 
-// 주 메뉴. PC 는 머리글에, 모바일은 화면 아래에 둔다.
-const MAIN: { href: string; label: string; icon: IconName; on: string }[] = [
+// 메뉴의 위계 (2026-12-06 3차 베타테스트: 일곱 개가 한 줄에 나란해 빽빽하고 시선이 흩어진다는 의견)
+// - 핵심 탐색: 지도·캘린더·혜택. PC 는 머리글 왼쪽에, 모바일은 화면 아래에 둔다.
+// - 개인·안내: 관심 스팟·안내·내 정보. 머리글 오른쪽에 조용하게 둔다 (모바일의 관심 스팟은 아래 메뉴의 넷째 칸).
+// - 지난 행사는 캘린더 안의 탭으로 옮겼다 (주소 /past 는 그대로).
+type Menu = { href: string; label: string; icon: IconName; on: string; also?: string };
+const CORE: Menu[] = [
   { href: "/", label: "지도", icon: "map", on: "bg-blue-soft text-blue-text" },
-  {
-    href: "/calendar",
-    label: "캘린더",
-    icon: "calendar",
-    on: "bg-butter text-ink",
-  },
-  {
-    href: "/spots",
-    label: "관심 스팟",
-    icon: "star",
-    on: "bg-blue text-white",
-  },
-  {
-    href: "/past",
-    label: "지난 행사",
-    icon: "clock",
-    on: "shadow-[inset_0_0_0_1.5px_var(--color-ink)] text-ink",
-  },
+  { href: "/calendar", label: "캘린더", icon: "calendar", on: "bg-butter text-ink", also: "/past" },
+  { href: "/benefits", label: "혜택", icon: "gift", on: "bg-ink text-white" },
 ];
-const SIDE: { href: string; label: string; icon: IconName }[] = [
-  { href: "/benefits", label: "혜택", icon: "gift" },
-  { href: "/about", label: "안내", icon: "info" },
-];
+const SPOTS: Menu = { href: "/spots", label: "관심 스팟", icon: "star", on: "bg-blue text-white" };
 
-function isOn(path: string, href: string) {
-  return href === "/" ? path === "/" : path.startsWith(href);
+function isOn(path: string, menu: Pick<Menu, "href" | "also">) {
+  if (menu.href === "/") return path === "/";
+  return path.startsWith(menu.href) || Boolean(menu.also && path.startsWith(menu.also));
 }
 
 /** 머리글의 지역 선택: 단추를 누르면 바로 아래에 목록이 펼쳐진다. */
@@ -78,6 +66,16 @@ function RegionSelect() {
     view.options.find((o) => o.id === view.id)?.name.replace(" (시범)", "") ??
     (view.all.length ? view.label : "지역");
   const head = PROVINCES.find((p) => current.startsWith(`${p} `));
+
+  // 지도 화면의 '지역 고르기' 단추를 누르면 이 목록을 편다.
+  useEffect(() => {
+    const show = () => {
+      setQ("");
+      setOpen(true);
+    };
+    window.addEventListener(REGION_OPEN, show);
+    return () => window.removeEventListener(REGION_OPEN, show);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -241,7 +239,12 @@ function RegionSelect() {
 
 export default function Header() {
   const path = usePathname();
-  const me = isOn(path, "/me");
+  const me = isOn(path, { href: "/me" });
+  const about = isOn(path, { href: "/about" });
+  const spots = isOn(path, SPOTS);
+  const [finding, setFinding] = useState(false);
+  const closeFinder = useCallback(() => setFinding(false), []);
+  const side = "flex h-11 items-center justify-center rounded-control text-[16px]";
   return (
     <header className="z-30 flex shrink-0 flex-nowrap items-center md:flex-wrap gap-x-2 gap-y-1 border-b-[1.5px] border-ink bg-surface px-3 py-2 md:px-5 lg:gap-x-4 lg:px-6">
       <Link
@@ -257,13 +260,13 @@ export default function Header() {
       </Link>
       <RegionSelect />
 
-      {/* 태블릿에서는 둘째 줄로 내려간다 */}
+      {/* 핵심 탐색. 태블릿에서는 둘째 줄로 내려간다 */}
       <nav
         className="order-last hidden w-full items-center gap-1 md:flex lg:order-none lg:ml-2 lg:w-auto"
         aria-label="주 메뉴"
       >
-        {MAIN.map((n) => {
-          const on = isOn(path, n.href);
+        {CORE.map((n) => {
+          const on = isOn(path, n);
           return (
             <Link
               key={n.href}
@@ -281,36 +284,42 @@ export default function Header() {
         })}
       </nav>
 
-      <nav className="ml-auto flex shrink-0 items-center gap-1.5 whitespace-nowrap" aria-label="보조 메뉴">
-        {SIDE.map((n) => {
-          const on = isOn(path, n.href);
-          return (
-            <Link
-              key={n.href}
-              href={n.href}
-              aria-current={on ? "page" : undefined}
-              aria-label={n.label}
-              className={`flex h-11 items-center justify-center rounded-control text-[16px] ${
-                n.href === "/about" ? "min-w-11 md:px-3.5" : "px-3.5"
-              } ${
-                on
-                  ? "bg-ink font-bold text-white"
-                  : n.href === "/about"
-                    ? "bg-chip font-semibold text-ink md:bg-transparent md:hover:bg-chip"
-                    : "font-bold text-ink shadow-[inset_0_0_0_1.5px_var(--color-ink)] md:font-semibold md:shadow-none md:hover:bg-chip"
-              }`}
-            >
-              {n.href === "/about" ? (
-                <>
-                  <Icon name="info" size={22} className="md:hidden" />
-                  <span className="hidden md:inline">{n.label}</span>
-                </>
-              ) : (
-                n.label
-              )}
-            </Link>
-          );
-        })}
+      {/* 찾기와 개인·안내 영역 */}
+      <nav className="ml-auto flex shrink-0 items-center gap-1.5 whitespace-nowrap" aria-label="찾기와 내 메뉴">
+        <button
+          type="button"
+          onClick={() => setFinding(true)}
+          aria-label="행사 찾기"
+          aria-haspopup="dialog"
+          title="행사를 이름이나 장소로 찾기"
+          className={`${side} min-w-11 gap-1.5 bg-chip font-semibold text-ink xl:px-3.5`}
+        >
+          <Icon name="search" size={22} />
+          <span className="hidden xl:inline">행사 찾기</span>
+        </button>
+        <Link
+          href={SPOTS.href}
+          aria-current={spots ? "page" : undefined}
+          className={`${side} hidden gap-1 px-3 md:flex ${
+            spots ? `font-bold ${SPOTS.on}` : "font-semibold text-ink hover:bg-chip"
+          }`}
+        >
+          <StarSticker size={18} />
+          {SPOTS.label}
+        </Link>
+        <Link
+          href="/about"
+          aria-current={about ? "page" : undefined}
+          aria-label="안내"
+          className={`${side} min-w-11 md:px-3 ${
+            about
+              ? "bg-ink font-bold text-white"
+              : "bg-chip font-semibold text-ink md:bg-transparent md:hover:bg-chip"
+          }`}
+        >
+          <Icon name="info" size={22} className="md:hidden" />
+          <span className="hidden md:inline">안내</span>
+        </Link>
         <Link
           href="/me"
           aria-current={me ? "page" : undefined}
@@ -325,11 +334,13 @@ export default function Header() {
           <span className="hidden md:inline">내 정보</span>
         </Link>
       </nav>
+      {/* 머리글은 제 층(z-30)에 갇혀 있어, 대화상자는 body 에 바로 붙여야 아래 메뉴 위에 뜬다. */}
+      {finding && createPortal(<SearchDialog onClose={closeFinder} />, document.body)}
     </header>
   );
 }
 
-/** 모바일 하단 메뉴 (PC 에서는 숨긴다) */
+/** 모바일 하단 메뉴 (PC 에서는 숨긴다): 핵심 탐색 셋 + 관심 스팟 */
 export function BottomNav() {
   const path = usePathname();
   return (
@@ -337,8 +348,8 @@ export function BottomNav() {
       aria-label="주 메뉴"
       className="z-30 grid h-[66px] shrink-0 grid-cols-4 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] md:hidden"
     >
-      {MAIN.map((n) => {
-        const on = isOn(path, n.href);
+      {[...CORE, SPOTS].map((n) => {
+        const on = isOn(path, n);
         return (
           <Link
             key={n.href}

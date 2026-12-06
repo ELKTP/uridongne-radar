@@ -12,7 +12,7 @@ import DetailDrawer from "./DetailDrawer";
 import { StarSticker } from "./Icon";
 import ItemRow from "./ItemRow";
 import Icon from "./Icon";
-import { Band, Chip, EmptyBox, ErrorBox, Poster, Skeleton, mdw } from "./ui";
+import { Band, CalendarTabs, Chip, EmptyBox, ErrorBox, Poster, Skeleton, mdw } from "./ui";
 
 const PAGE = 30;
 // 혜택의 분야: 원문(공공서비스 목록)이 붙인 분류 그대로.
@@ -165,13 +165,14 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
       <div className="h-full overflow-y-auto">
         {mode === "benefits" ? (
           <>
-            <Band kicker={`${view.label} · 장소와 상관없이 받는 것`} title="동네 혜택">
+            <Band kicker={`${view.label} · 공공 혜택`} title="동네 혜택">
               {finder}
             </Band>
             <div className="polka" />
           </>
         ) : (
           <>
+            <CalendarTabs on="past" />
             <Band kicker={`${view.label} · 끝난 행사도 지우지 않고 보관`} title="지난 행사">
               {finder}
             </Band>
@@ -180,6 +181,16 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
         )}
 
         <div className="mx-auto max-w-[1200px] px-4 py-4 lg:px-8 lg:py-6">
+          {/* 여기서 말하는 '혜택'이 무엇인지 먼저 밝힌다 (2026-12-06 3차 베타테스트: 할인·쿠폰인지 공공 혜택인지 헷갈린다는 의견) */}
+          {mode === "benefits" && (
+            <p className="mb-3 flex gap-2 rounded-control bg-surface px-3.5 py-3 text-[15px] leading-[1.6] text-meta">
+              <Icon name="info" size={20} className="mt-0.5 shrink-0 text-blue" />
+              <span>
+                여기의 혜택은 <b className="text-ink">정부·지자체가 주는 지원금·감면·돌봄 같은 공공 서비스</b>예요(출처: 대한민국 공공서비스 정보). 가게
+                할인·쿠폰이나 행사 사은품은 싣지 않아요. 행사의 참가비·무료 여부는 행사 카드에서 볼 수 있어요.
+              </span>
+            </p>
+          )}
           {mode === "benefits" && (
             <div className="no-bar mb-3 flex items-center gap-2 overflow-x-auto pb-1" role="group" aria-label="범위">
               {scopes.map((s) => (
@@ -254,7 +265,7 @@ export default function ItemBrowser({ mode }: { mode: "benefits" | "past" }) {
                 </h2>
                 <ul className="mt-2 grid gap-2 lg:grid-cols-3">
                   {m.items.map((it) => (
-                    <li key={it.id}>
+                    <li key={it.id} className="min-w-0">
                       <button type="button" onClick={() => setOpen(it)} className="flex w-full items-center gap-3 rounded-card bg-surface p-2.5 text-left">
                         <span className="relative shrink-0">
                           <Poster item={it} past className="h-14 w-14" />

@@ -77,7 +77,7 @@ body {
   outline-color: var(--color-butter);
 }
 .pin:focus-visible {
-  outline-offset: 7px;
+  outline-offset: 4px;
 }
 
 /* 쓸 수 없는 단추·칩·입력 칸: 모두 같은 모습 */
@@ -191,111 +191,116 @@ select.field {
   box-shadow: none;
 }
 
-/* 지도 핀: 스티커 모양의 알약. 건수 배지 + 장소 이름. 공공은 파랑, 민간은 살구(ink 외곽선과 함께). */
+/* 지도 핀: 물방울 모양의 작은 핀. 안에는 건수만 적는다. 공공은 파랑, 민간은 살구.
+   장소 이름은 고른 핀과 마우스를 올린 핀에만 이름표로 보인다 (넓은 알약이 지도를 덮는다는 의견, 2026-12-06). */
 .pin {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
   position: relative;
-  height: 44px;
-  padding: 0 14px 0 5px;
-  font-size: 14px;
+  display: block;
+  width: 44px;
+  height: 48px;
+  cursor: pointer;
+  background: none;
+  transform-origin: 50% 100%;
+  transition: transform 0.15s;
+}
+.pin-body {
+  position: absolute;
+  left: 5px;
+  top: 3px;
+  width: 34px;
+  height: 34px;
+  background: var(--color-blue);
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  /* 흰 띠 + 먹색 외곽선 + 오른쪽 아래로 떨어지는 그림자 (도형을 돌렸으므로 그림자 방향도 돌려 적는다) */
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px var(--color-ink), 4px 1.5px 0 3px rgb(21 23 43 / 0.16);
+}
+.pin-num {
+  position: absolute;
+  left: 5px;
+  top: 3px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  font-family: var(--font-print);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--color-surface);
+}
+.pin-num-small {
+  font-size: 12px;
+  letter-spacing: -0.5px;
+}
+.pin-private .pin-body {
+  background: var(--color-apricot);
+}
+.pin-private .pin-num {
+  color: var(--color-ink);
+}
+/* '공지 확인불가'만 있는 곳: 외곽선을 점선으로 (색만으로 구별하지 않는다) */
+.pin-unconfirmed .pin-body {
+  box-shadow: 0 0 0 2px #ffffff;
+  outline: 2px dashed var(--color-ink);
+  outline-offset: 2px;
+}
+.pin-name {
+  display: none;
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 5px);
+  padding: 6px 9px;
+  font-size: 13px;
   font-weight: 700;
   line-height: 1;
   white-space: nowrap;
   color: var(--color-ink);
   background: var(--color-surface);
-  border-radius: 99px;
-  box-shadow: var(--shadow-sticker);
-  cursor: pointer;
-  transform: rotate(var(--tilt, -4deg));
-  transition: transform 0.15s;
-}
-.pin:hover {
-  transform: rotate(0deg);
-}
-.pin-count {
-  display: grid;
-  place-items: center;
-  min-width: 34px;
-  height: 34px;
-  padding: 0 6px;
-  font-family: var(--font-print);
-  font-size: 14px;
-  font-weight: 800;
-  border-radius: 99px;
-}
-.pin-public .pin-count {
-  color: var(--color-surface);
-  background: var(--color-blue);
-}
-.pin-private .pin-count {
-  color: var(--color-ink);
-  background: var(--color-apricot);
+  border-radius: 8px;
   box-shadow: 0 0 0 1.5px var(--color-ink);
+  transform: translateX(-50%);
+  pointer-events: none;
 }
-/* '공지 확인불가'만 있는 곳: 배지 둘레를 점선으로 (색만으로 구별하지 않는다) */
-.pin-unconfirmed .pin-count {
-  outline: 2px dashed var(--color-ink);
-  outline-offset: 1px;
+.pin-active .pin-name,
+.pin:focus-visible .pin-name {
+  display: block;
 }
-.pin-dot {
-  padding: 0 4px;
+@media (hover: hover) {
+  .pin:hover .pin-name {
+    display: block;
+  }
+  .pin:hover {
+    transform: scale(1.08);
+  }
 }
-.pin-active {
-  height: 48px;
-  color: var(--color-surface);
-  background: var(--color-blue);
-  transform: scale(1.1);
+.pin-active,
+.pin-active:hover {
+  transform: scale(1.22);
 }
-.pin-active .pin-count {
-  color: var(--color-blue-text);
-  background: var(--color-surface);
-  box-shadow: none;
+.pin-active .pin-body {
+  box-shadow: 0 0 0 2.5px var(--color-butter), 0 0 0 4.5px var(--color-ink), 4px 1.5px 0 4px rgb(21 23 43 / 0.2);
+}
+.pin-active.pin-unconfirmed .pin-body {
+  box-shadow: 0 0 0 2.5px var(--color-butter);
 }
 
-/* 관심 스팟: 핀의 왼쪽 위 모서리에 버터 별을 걸친다 */
+/* 관심 스팟: 핀의 왼쪽 위에 버터 별을 걸친다 */
 .pin-star {
   position: absolute;
-  left: -9px;
-  top: -12px;
-  width: 24px;
-  height: 24px;
+  left: -3px;
+  top: -8px;
+  width: 22px;
+  height: 22px;
   transform: rotate(8deg);
 }
-/* 행사가 없는 관심 스팟: 납작한 점선 알약. 그림자·기울임이 없다. 누르는 영역은 44px. */
-.pin-zero {
-  height: 36px;
-  padding: 0 12px 0 4px;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--color-meta);
-  border: 1.5px dashed var(--color-input-line);
-  box-shadow: none;
-  transform: none;
+/* 행사가 없는 관심 스팟: 흰 바탕에 옅은 점선. 그림자가 없다. */
+.pin-zero .pin-body {
+  background: var(--color-surface);
+  box-shadow: 0 0 0 2px #ffffff;
+  outline: 1.5px dashed var(--color-input-line);
+  outline-offset: 1px;
 }
-.pin-zero::before {
-  content: "";
-  position: absolute;
-  inset: -5px 0;
-}
-.pin-zero:hover {
-  transform: none;
-}
-.pin-zero .pin-count {
-  min-width: 26px;
-  height: 26px;
+.pin-zero .pin-num {
   color: var(--color-sub);
-  background: var(--color-chip);
-}
-.pin-zero .pin-star {
-  left: -8px;
-  top: -10px;
-  width: 20px;
-  height: 20px;
-}
-@media (min-width: 1024px) {
-  .pin-active {
-    height: 52px;
-  }
 }

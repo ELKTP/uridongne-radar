@@ -6,13 +6,14 @@ import { useUser } from "@/lib/auth";
 import { addDays, todayKST } from "@/lib/dates";
 import { useRegion } from "@/lib/region";
 import { atSpot, refreshPrefs, usePrefs } from "@/lib/relevance";
+import { rememberHere } from "@/lib/card";
 import { supabase } from "@/lib/supabase";
 import { useCard } from "@/lib/card";
 import { ITEM_COLUMNS, type Item } from "@/lib/types";
 import DetailDrawer from "./DetailDrawer";
 import Icon, { StarSticker } from "./Icon";
 import SpotAdd from "./SpotAdd";
-import { Badge, Band, EmptyBox, ErrorLine, Poster, Skeleton, isFree, mdw } from "./ui";
+import { Badge, Band, ErrorLine, Poster, Skeleton, isFree, mdw } from "./ui";
 
 function Count({ label, n, hot = false }: { label: string; n: number; hot?: boolean }) {
   return (
@@ -22,6 +23,13 @@ function Count({ label, n, hot = false }: { label: string; n: number; hot?: bool
     </div>
   );
 }
+
+const STEPS: [string, string][] = [
+  ["자주 가는 장소를 골라요", "도서관·미술관·광장·시장처럼 자주 가는 곳을 이름으로 찾아 넣어요. 개수 제한은 없어요."],
+  ["그곳의 행사만 모아 봐요", "장소마다 진행 중·예정·최근 종료 건수와 대표 행사를 이 화면에 모아 보여 줘요."],
+  ["지도와 목록에서 먼저 보여요", "지도에는 별이 붙고, 목록에서는 관심 스팟의 행사가 위로 올라와요."],
+];
+type Hot = { spot: { id: string; name: string }; count: number; lead: Item };
 
 /** 관심 스팟: 내가 고른 장소마다 진행 중·예정·종료 건수와 대표 행사를 보인다. */
 export default function SpotsPage() {
@@ -54,6 +62,46 @@ export default function SpotsPage() {
     );
   const spots = prefs?.spots;
   const has = Boolean(spots?.length);
+
+  // 아직 고른 장소가 없는 사람(로그인 전 포함)에게: 지금 보는 지역에서 행사가 많이 열리는 장소를 미리 보인다.
+  const [hot, setHot] = useState<{ key: string; rows: Hot[] } | null>(null);
+  const regionKey = view.ids.join(",");
+  const guide = user !== undefined && (!user || !has);
+  useEffect(() => {
+    if (!guide) return;
+    let alive = true;
+    (async () => {
+      const db = supabase();
+      const ids = regionKey.split(",");
+      const [places, events] = await Promise.all([
+        db.from("spot").select("id,name,type,aliases").in("region_id", ids).limit(1000),
+        db.from("item").select(ITEM_COLUMNS).in("region_id", ids).neq("category", "benefit").in("state", ["active", "changed"]).order("end_date").limit(1000),
+      ]);
+      if (!alive) return;
+      const live = ((events.data as unknown as Item[]) ?? []).filter((it) => (it.end_date ?? it.start_date ?? "") >= today);
+      const rows = ((places.data ?? []) as { id: string; name: string; type: string | null; aliases: string[] | null }[])
+        .filter((s) => s.type !== "지역")
+        .map((s) => {
+          const mine = live.filter((it) => atSpot(it, { id: s.id, name: s.name, aliases: s.aliases ?? [] }));
+          return { spot: s, count: mine.length, lead: mine[0] };
+        })
+        .filter((r) => r.count > 0)
+        .sort((a, b) => b.count - a.count || a.spot.name.localeCompare(b.spot.name))
+        .slice(0, 6);
+      setHot({ key: regionKey, rows });
+    })();
+    return () => {
+      alive = false;
+    };
+  }, [guide, regionKey, today]);
+  const hotRows = hot?.key === regionKey ? hot.rows : null;
+
+  async function pick(id: string) {
+    if (!user) return;
+    const { error } = await supabase().from("user_spot").insert({ user_id: user.id, spot_id: id });
+    setFail(error ? "관심 스팟에 넣지 못했어요. 잠시 뒤 다시 눌러 주세요." : "");
+    if (!error) refreshPrefs();
+  }
 
   useEffect(() => {
     if (!has) return;
@@ -113,13 +161,95 @@ export default function SpotsPage() {
           {user === undefined ? (
             <Skeleton rows={2} />
           ) : !user || !has ? (
-            <EmptyBox
-              icon={<StarSticker />}
-              title="관심 스팟이 아직 없어요"
-              action={addButton("press inline-flex h-12 items-center gap-1.5 rounded-control bg-blue px-4 text-[16px] font-bold text-white shadow-[inset_0_0_0_1.5px_var(--color-ink)]")}
-            >
-              자주 가는 장소를 넣어 두면 그곳의 새 행사를 모아 보여 줘요.
-            </EmptyBox>
+            <div className="space-y-4">
+              {/* 빈 화면 대신 쓰는 법과 다음에 할 일을 보인다 (2026-12-06 3차 베타테스트: 첫 방문자가 막막하다는 의견) */}
+              <section className="rounded-card bg-surface p-4 lg:p-5">
+                <h2 className="text-[19px] font-bold">관심 스팟은 이렇게 써요</h2>
+                <ol className="mt-3 grid gap-3 lg:grid-cols-3 lg:gap-4">
+                  {STEPS.map(([title, note], i) => (
+                    <li key={title} className="flex gap-3">
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-butter font-print text-[17px] font-extrabold shadow-[inset_0_0_0_1.5px_var(--color-ink)]">
+                        {i + 1}
+                      </span>
+                      <span className="min-w-0">
+                        <span className="block text-[16px] font-bold">{title}</span>
+                        <span className="mt-0.5 block text-[15px] leading-[1.55] text-meta">{note}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+                <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line pt-4">
+                  {user ? (
+                    addButton("press inline-flex h-12 items-center gap-1.5 rounded-control bg-blue px-4 text-[16px] font-bold text-white shadow-[inset_0_0_0_1.5px_var(--color-ink)]")
+                  ) : (
+                    <Link
+                      href="/me"
+                      onClick={rememberHere}
+                      className="press inline-flex h-12 items-center gap-1.5 rounded-control bg-blue px-4 text-[16px] font-bold text-white shadow-[inset_0_0_0_1.5px_var(--color-ink)]"
+                    >
+                      로그인하고 장소 고르기
+                    </Link>
+                  )}
+                  <p className="min-w-0 flex-1 basis-[220px] text-[14px] leading-[1.55] text-meta">
+                    {user
+                      ? "아직 고른 장소가 없어요. 이름으로 찾거나 아래에서 바로 담을 수 있어요."
+                      : "Google 계정으로 로그인하면 고른 장소가 저장돼요. 로그인하지 않아도 아래 장소의 행사는 눌러 볼 수 있어요."}
+                  </p>
+                </div>
+              </section>
+
+              <section>
+                <h2 className="px-1 text-[17px] font-bold">{view.label}에서 지금 행사가 많은 장소</h2>
+                {hotRows === null ? (
+                  <div className="mt-3">
+                    <Skeleton rows={2} />
+                  </div>
+                ) : hotRows.length === 0 ? (
+                  <p className="mt-2 rounded-card bg-surface px-4 py-4 text-[15px] leading-[1.6] text-meta">
+                    이 지역에는 아직 장소별로 모을 만큼 행사가 없어요. 위의 지역 단추에서 다른 지역을 골라 보세요.
+                  </p>
+                ) : (
+                  <ul className="mt-3 grid gap-3 lg:grid-cols-2">
+                    {hotRows.map(({ spot, count, lead }) => (
+                      <li key={spot.id} className="rounded-card bg-surface p-3.5">
+                        <div className="flex items-center gap-2">
+                          <h3 className="min-w-0 flex-1 font-print text-[19px] font-extrabold leading-[1.25]">{spot.name}</h3>
+                          <span className="shrink-0 rounded-tag bg-butter px-2 py-1 text-[14px] font-bold">진행·예정 {count}건</span>
+                        </div>
+                        <button type="button" onClick={() => setOpen(lead)} className="mt-2.5 flex w-full items-center gap-3 text-left">
+                          <Poster item={lead} className="h-12 w-12" />
+                          <span className="min-w-0 flex-1">
+                            <span className="line-clamp-1 text-[16px] font-bold">{lead.title}</span>
+                            <span className="block text-[14px] text-meta">
+                              {mdw(lead.end_date ?? lead.start_date)}까지{isFree(lead) ? " · 무료" : ""}
+                            </span>
+                          </span>
+                        </button>
+                        <div className="mt-3 border-t border-line pt-2.5">
+                          {user ? (
+                            <button
+                              type="button"
+                              onClick={() => pick(spot.id)}
+                              className="inline-flex h-11 items-center gap-1 rounded-control px-3 text-[15px] font-bold shadow-[inset_0_0_0_1.5px_var(--color-ink)]"
+                            >
+                              <StarSticker size={18} /> 관심 스팟에 담기
+                            </button>
+                          ) : (
+                            <Link
+                              href="/me"
+                              onClick={rememberHere}
+                              className="inline-flex h-11 items-center gap-1 rounded-control px-3 text-[15px] font-bold shadow-[inset_0_0_0_1px_var(--color-input-line)]"
+                            >
+                              <StarSticker size={18} /> 로그인하고 담기
+                            </Link>
+                          )}
+                        </div>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            </div>
           ) : (
             <ul className="grid gap-4 lg:grid-cols-2">
               {cards.map(({ spot, now, next, past, lead, upcoming }) => (
