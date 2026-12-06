@@ -121,6 +121,23 @@ def _env_secrets() -> list[str]:
     return out
 
 
+def _verify():
+    """인증서 검증에 쓸 것. 검증은 끄지 않는다.
+
+    본인 PC 에서는 운영체제의 인증서 저장소로 검증한다. 중간 인증서를 보내지 않는 관공서 누리집
+    (중구청, DDP 등)은 브라우저처럼 운영체제가 중간 인증서를 찾아 줘야 검증이 된다.
+    그 밖의 환경(GitHub)은 전과 같이 기본 인증서 묶음을 쓴다.
+    """
+    if config.run_env() != "pc":
+        return True
+    try:
+        import ssl
+        import truststore
+    except ImportError:
+        return True
+    return truststore.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
+
+
 class Fetcher:
     def __init__(self, source_id: str | None = None, secrets: list[str] | None = None):
         name = config.require("COLLECTOR_NAME")
@@ -134,6 +151,7 @@ class Fetcher:
             timeout=30.0,
             follow_redirects=False,
             limits=httpx.Limits(max_connections=1),
+            verify=_verify(),
         )
         self._robots: dict[str, RobotFileParser | None] = {}
         self._blocked: set[str] | None = None     # 처음 요청할 때 DB 의 열린 과제에서 읽는다

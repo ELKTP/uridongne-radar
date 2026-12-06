@@ -103,15 +103,16 @@ sources:
     group: 자치단체
     org: "중구청"
     name: "구청 누리집 (공지·행사)"
-    url: null
-    url_checked: false
-    path: [manual]
+    url: https://www.junggu.seoul.kr/content.do?cmsid=14231
+    url_checked: true
+    path: [manual, crawl]
     path_now: manual
     cadence: "주 2회"
     env: human
     automate_at: later
-    robots_status: unknown
-    notes: "후보 주소 https://www.junggu.seoul.kr/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+    robots_status: allowed
+    survey: done-2026-12-06
+    notes: "2026-12-06 본인 PC 에서 확인. 서버가 중간 인증서를 보내지 않아 12-05 에는 못 열었고, 운영체제 인증서 저장소로 검증하게 고친 뒤 열림. robots.txt 는 고시/공고(cmsid=14232)와 /search 만 불허. 공지사항 목록은 제목·담당부서·작성일만 있는 자유 글이라 정해진 칸이 없음. 자동화하려면 글 본문의 LLM 추출이 필요해 지금은 사람 확인."
 
   - id: junggu-culture-foundation
     group: 문화재단·시설
@@ -131,29 +132,31 @@ sources:
     group: 도서관
     org: "중구구립도서관"
     name: "도서관 누리집 (행사·강좌)"
-    url: null
+    url: https://www.junggulib.or.kr/
     url_checked: false
     path: [manual]
     path_now: manual
     cadence: "주 2회"
     env: human
-    automate_at: later
-    robots_status: unknown
-    notes: "후보 주소 https://www.e-junggulib.or.kr/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+    automate_at: never
+    robots_status: disallowed
+    survey: done-2026-12-06
+    notes: "2026-12-06 주소를 바로잡음(12-05 의 후보 주소는 없는 주소였다). robots.txt 가 일반 수집기에 전부 불허(Disallow: /)라 자동으로 열지 않음. 첫 화면도 열지 않았으므로 주소는 사람이 한 번 확인할 것."
 
   - id: junggu-ddp
     group: 문화재단·시설
     org: "서울디자인재단"
     name: "동대문디자인플라자(DDP) 누리집"
-    url: null
+    url: https://ddp.or.kr/
     url_checked: false
     path: [manual]
     path_now: manual
     cadence: "주 2회"
     env: human
-    automate_at: later
+    automate_at: never
     robots_status: unknown
-    notes: "후보 주소 https://ddp.or.kr/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+    survey: done-2026-12-06
+    notes: "2026-12-06 본인 PC 에서 확인. https 의 robots.txt 는 전부 허용이지만, 첫 화면이 http 주소로 넘겨지고 그 http 쪽 robots.txt 는 다시 넘겨져 요청 도구가 확인하지 못함. 확인되지 않은 호스트라 자동으로 열지 않음. 사람 확인."
 
   - id: junggu-national-theater
     group: 문화재단·시설
@@ -195,7 +198,7 @@ sources:
     env: human
     automate_at: later
     robots_status: unknown
-    notes: "후보 주소 https://www.hanokmaeul.or.kr/ 는 미확인(2026-12-05). robots.txt 를 읽지 못해 열지 않았다. 사람이 확인해 주소를 채울 것."
+    notes: "후보 주소 https://www.hanokmaeul.or.kr/ 는 2026-12-05, 12-06 두 번 모두 연결되지 않음(인증서 문제가 아니라 연결 자체가 안 됨). 맞는 주소는 미확인. 사람이 확인해 주소를 채울 것."
 
   - id: junggu-seoul284
     group: 문화재단·시설

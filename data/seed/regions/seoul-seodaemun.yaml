@@ -146,7 +146,7 @@ sources:
     group: 문화재단·시설
     org: "신촌문화발전소"
     name: "누리집 (공연·전시)"
-    url: https://www.scas.or.kr/
+    url: https://www.scas.or.kr/kr/program/program_list.php
     url_checked: true
     path: [crawl, manual]
     path_now: manual
@@ -154,4 +154,5 @@ sources:
     env: pc
     automate_at: later
     robots_status: allowed
-    notes: "2026-12-05 본인 PC 에서 첫 화면을 열어 확인. 화면 제목 '신촌문화발전소 | scas.or.kr'."
+    survey: done-2026-12-06
+    notes: "2026-12-06 실사. 프로그램 목록에 제목·기간·장소·티켓 칸이 있으나 그날 올라온 6건이 모두 '종료'였고, 기간 표기가 '2026.11.2(금), 12.3.(목)'처럼 연도 없는 날짜가 섞인 자유 형식이라 규칙으로 읽으면 틀릴 수 있음. 수집기는 새 프로그램이 올라온 뒤 표본을 더 받아 만든다. 그때까지 사람 확인."

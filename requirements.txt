@@ -5,3 +5,4 @@ supabase>=2.0
 pytest>=8.0
 tzdata>=2024.1
 anthropic>=2.0
+truststore>=0.10   # 본인 PC: 운영체제 인증서 저장소로 검증 (없어도 돌아감)

@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /
+User-agent: Yeti
+User-agent: Googlebot
+User-agent: Daumoa
+Allow: /SJGL/
+Disallow: /libcms/

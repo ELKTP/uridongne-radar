@@ -1,0 +1,3 @@
+User-agent: *
+Disallow: /content.do?cmsid=14232
+Disallow: /search
