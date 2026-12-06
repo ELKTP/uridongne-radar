@@ -533,12 +533,12 @@ sources:
     name: "장소 사용 모집 공고, 사용 승인 내역"
     url: null
     url_checked: false
-    path: [request, crawl]
-    path_now: request
+    path: [manual, crawl]
+    path_now: manual
     cadence: "월 1회"
     env: human
     automate_at: never
-    notes: "착수 전에 공공데이터 제공신청 또는 정보공개청구. 받으면 입력한다. 민간 행사(공공 공간)의 누락을 줄이는 핵심 경로."
+    notes: "정보공개청구와 API 가 아닌 제공신청은 쓰지 않는다(2026-12-06 사용자 결정: 한 번 받고 끝나 계속 갱신할 수 없음). 사용 모집 공고가 누리집에 올라오면 사람이 확인해 입력한다."
 
   # ── 10. 민간 주체의 공식 채널 ──────────────────────────────────────
   - id: private-official-sites
