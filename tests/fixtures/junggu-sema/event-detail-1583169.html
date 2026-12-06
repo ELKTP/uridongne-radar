@@ -1,0 +1,2221 @@
+
+
+
+
+
+
+
+
+
+
+	
+		
+	
+	
+
+
+<!DOCTYPE HTML>
+<html lang="ko-KR">
+
+
+
+
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<title>SeMA - 문화행사 상세</title>
+	<meta name="format-detection" content="telephone=no"><!-- iOS 전화 자동연결 방지 메타태그 -->
+	
+	<!-- Favicon -->
+	<link rel="SHORTCUT ICON" href="/resources/images/common/favicon.ico">
+	<link rel="apple-touch-icon" href="/resources/images/common/favicon_apple.png"><!-- 애플 아이콘 -->
+	<link rel="apple-touch-icon-precomposed" href="/resources/images/common/favicon_android.png"><!-- 안드로이드,아이폰 바탕화면 아이콘 -->
+
+	<!-- Javascript (필요없는 스크립트로 보임, 백업용도로 남겨둠. (20211021 kskang)
+	<script src="/resources/js/lib/jquery-1.11.3.min.js"></script>
+	<script src="/resources/js/lib/jquery-ui.min.js"></script>
+	<script src="/resources/js/lib/modernizr.custom.31356.js"></script>
+	<script src="/resources/js/new_common.js"></script> -->
+
+	<!-- NEW_CSS -->
+    <link rel="stylesheet" type="text/css" href="/resources/assets/css/pure/pure-min.css" integrity="sha384-Uu6IeWbM+gzNVXJcM9XV3SohHtmWE+3VGi496jvgX1jyvDTXfdK+rfZc8C1Aehk5" crossorigin="anonymous">
+    <link rel="stylesheet" type="text/css" href="/resources/assets/css/pure/grids-responsive-min.css" />
+    <link rel="stylesheet" type="text/css" href="/resources/assets/css/base.css">
+    <link rel="stylesheet" type="text/css" href="/resources/assets/css/style.css">
+    <link rel="stylesheet" type="text/css" href="/resources/assets/css/fe-common.min.css">
+    
+	<!-- NEW_JS -->
+	<script src="/resources/assets/js/jquery-3.6.0.min.js" integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+    <script src="/resources/assets/js/stickyfill.min.js"></script>
+    <script src="/resources/assets/js/base.js"></script>
+    <script src="/resources/assets/js/common.js"></script>
+    <script src="/resources/assets/js/common_util.js"></script>
+    <script src="/resources/assets/js/csi.min.js"></script>
+   	<script src="/resources/js/app.script.js?time_stamp"></script>
+   	<script src="/resources/assets/js/fe-common.min.js" defer></script>
+</head>
+
+
+<body>
+	<div id="load"></div>
+
+	<div id="skipNavigation">
+		<ul class="skipNav">
+			<li><a href="#contents">본문 바로가기</a></li>
+			<li><a href="#nav">전체메뉴 바로가기</a></li>
+			<li><a href="#footer">하단 바로가기</a></li>
+		</ul>
+	</div>
+
+	<div id="wrap" class="sub">
+		
+
+
+
+
+
+
+
+	<script src="//www.seoul.go.kr/seoulgnb/gnb.js"></script>
+	<script>
+	window.onload = function() {
+	Yjs.Gnb.init('G079', 'seoul-gnb');
+	};
+</script>
+
+
+
+<!-- header영역(s) -->
+
+
+	<div id="seoul-gnb"></div>
+
+
+<!-- //header영역(e) -->
+
+		<div class="l-global">
+			
+
+
+
+
+
+
+
+
+
+<input type="hidden" id="langStype" value="kr" />
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const submenuItems = document.querySelectorAll('.has-submenu');
+  let activeMenu = null;
+  let isClickOpen = false;
+
+  submenuItems.forEach(menu => {
+    menu.addEventListener('mouseenter', function () {
+      if (!isClickOpen) {
+        menu.classList.add('active');
+      }
+    });
+
+    menu.addEventListener('mouseleave', function () {
+      if (!isClickOpen || activeMenu !== menu) {
+        menu.classList.remove('active');
+      }
+    });
+
+    menu.addEventListener('click', function (e) {
+      e.stopPropagation();
+
+      if (activeMenu && activeMenu !== menu) {
+        activeMenu.classList.remove('active');
+      }
+
+      isClickOpen = !(activeMenu === menu && isClickOpen);
+      menu.classList.toggle('active', isClickOpen);
+      activeMenu = isClickOpen ? menu : null;
+    });
+  });
+
+  document.addEventListener('click', function () {
+    submenuItems.forEach(menu => menu.classList.remove('active'));
+    isClickOpen = false;
+    activeMenu = null;
+  });
+});
+</script>
+
+<script>
+$(document).ready(function(){
+	
+	/* fncMuseumTime(); */
+});
+	
+
+
+function fncMuseumTime(){
+	
+	var time = '';
+
+	$.ajax({
+		url: "/museumTimeAjax",
+		data: {},
+		processData: false,
+		contentType: false,
+		type: 'GET',
+		success: function(json){
+			var oplist = json.opList;
+			for(var i=0;i<oplist.length;i++){
+				time +='<li>';
+				time +='<a href="javascript:void(0)" onclick="fncRloadEeEx(\''+(oplist[i].museumCd)+'\');" class="cate_wrap '+chgOrg(oplist[i].museumCd)+'">\r';
+				time +='<div class="bgclr_black" id="leftOrg'+(oplist[i].museumCd)+'">\r';
+				/* time +='<span class="ing">'+chgOrgTxt(oplist[i].museumCd)+'</span>'; */
+				if(oplist[i].watchExtimeMemo != ''){
+					time +='<span class="category">'+(oplist[i].museumNm);
+				}else{
+					time +='<span class="category">'+(oplist[i].museumNm);
+				}
+				if(oplist[i].watchExtimeMemo != ''){
+					time +='<span class="di-tablet-gt">&nbsp;'+fncChgTxt(oplist[i].watchExtimeMemo)+'</span>';
+				}
+				time +='</span>';
+				time +='</div>';
+				time +='</a>';
+				time +='</li>';
+			}
+			$('#museumTime').html($('#museumTime').html()+time);
+
+			/* $('.tab_cont .btn_cal').on('click', function (){
+				$(this).toggleClass('on');
+				$(this).next().toggle();
+			}); */
+			
+			
+			
+				$('#t_div_tab_m').show(); 
+			
+		}
+	});
+}
+function chgOrg(v){
+
+	switch (v) {
+	  case 'ORG01': v= 'bgclr_bon'; break;
+	  case 'ORG02': v= 'bgclr_bon'; break;
+	  case 'ORG03': v= 'bgclr_nam'; break;
+	  case 'ORG04': v= 'bgclr_nan'; break;
+	  case 'ORG05': v= 'bgclr_bon'; break;
+	  case 'ORG06': v= 'bgclr_bon'; break;
+	  case 'ORG07': v= 'bgclr_bon'; break;
+	  case 'ORG08': v= 'bgclr_buk'; break;
+	  case 'ORG09': v= 'bgclr_bon'; break;
+	  case 'ORG10': v= 'bgclr_back'; break;
+	  case 'ORG11': v= 'bgclr_cang'; break;
+	  case 'ORG12': v= 'bgclr_bung'; break;
+	  case 'ORG16': v= 'bgclr_atr'; break;
+	  default    : v='bgclr_bon';
+	}
+	return v;
+}
+
+function chgOrgTxt(v){
+
+	switch (v) {
+	  case 'ORG01': v= '본'; break;
+	  case 'ORG02': v= '본'; break;
+	  case 'ORG03': v= '남'; break;
+	  case 'ORG04': v= '난'; break;
+	  case 'ORG05': v= '본'; break;
+	  case 'ORG06': v= '본'; break;
+	  case 'ORG07': v= '본'; break;
+	  case 'ORG08': v= '북'; break;
+	  case 'ORG09': v= '본'; break;
+	  case 'ORG10': v= '백'; break;
+	  case 'ORG11': v= '창'; break;
+	  case 'ORG12': v= '벙'; break;
+	  case 'ORG16': v= '미'; break;
+	  default    : v='본';
+	}
+	return v;
+}
+function fncChgTxt(v){
+	if(v == '휴관일'){
+		v = '휴관일';
+	}
+	return v;
+}
+
+</script>
+
+
+
+
+
+
+
+
+<!-- left 메뉴 영역(S) -->
+<div class="l-nav">
+	<h1 class="sr-only">서울시립미술관 SEOUL MUSEUM OF ART</h1>
+	<!-- 모바일용(S) -->
+	<div class="l-nav-mobile is-expandable">
+		<div class="l-nav-mobile-header">
+			<div class="i-lockup i-lockup-black">
+				<a href="/kr/index">
+					<img src="/resources/assets/svg/o_typo_b.svg" alt="서울시립미술관 SEOUL MUSEUM OF ART" class="i-lockup-type"> 
+				</a>
+			</div>
+			<div class="i-lockup i-lockup-white">
+				<a href="/kr/index">
+					<img src="/resources/assets/svg/o_typo_w.svg" alt="서울시립미술관 SEOUL MUSEUM OF ART" class="i-lockup-type"> 
+				</a>
+			</div>
+			<a class="l-nav-mobile-menu l-block is-expandable-toggle" href="javascript:;"><span class="blind">메뉴</span></a>
+		</div>
+		<div class="l-nav-mobile-content l-block is-expandable-content" style="margin-bottom: 0;">
+			<div class="t-nav pure-g">
+				
+					<div class="pure-u-2-3 pure-u-md-1-2">
+				
+				
+				<ul class="primary">
+					<li class="has-submenu">
+						<a href="/kr/sema/landing">소개</a><!-- 전시 -->
+					</li>
+					<li class="has-submenu">
+						<a href="#">전시</a><!-- 전시 -->
+						<ul class="submenu">
+							<li><a href="/kr/whatson/landing?whatsonMenuDivList=EX&whatChoice2=N&whatChoice3=N&whatChoice4=N&whatChoice5=N&whenType=FROM_TODAY">현재전시</a></li>
+							<li><a href="/kr/whatson/landing?whatsonMenuDivList=EX&whatChoice2=N&whatChoice3=N&whatChoice4=N&whatChoice5=N&whenType=PLAN_DAY">예정전시</a></li>
+							<li><a href="/kr/whatson/landing?whatsonMenuDivList=EX&whatChoice2=N&whatChoice3=N&whatChoice4=N&whatChoice5=N&whenType=PAST_DAY">과거전시</a></li>
+						</ul>
+					</li>
+					<li class="has-submenu">
+						<a href="#">교육·이벤트</a><!-- 교육,이벤트 -->
+						<ul class="submenu">
+							<li><a href="/kr/whatson/landing?whatsonMenuDivList=EC&whatChoice1=N&whatChoice3=N&whatChoice4=N&whatChoice5=N&whenType=ALL_DAY">모두</a></li>
+							<li><a href="/kr/whatson/landing?whatsonMenuDivList=EC&whatChoice1=N&whatChoice3=N&whatChoice4=N&whatChoice5=N&whenType=ALL_DAY&targetList=EDT05">어린이</a></li>
+							<li><a href="/kr/whatson/landing?whatsonMenuDivList=EC&whatChoice1=N&whatChoice3=N&whatChoice4=N&whatChoice5=N&whenType=ALL_DAY&targetList=EDT06">청소년</a></li>
+							<li><a href="/kr/whatson/landing?whatsonMenuDivList=EC&whatChoice1=N&whatChoice3=N&whatChoice4=N&whatChoice5=N&whenType=ALL_DAY&targetList=EDT07">성인</a></li>
+						</ul>
+					</li>
+					<li class="has-submenu">
+						<a href="#">소장품과 미술연구</a><!-- 소장품과 미술연구 -->
+						<ul class="submenu">
+							<li><a href="/kr/knowledge_research/collection/landing">SeMA 소장품</a></li>
+							<li><a href="https://sema.seoul.go.kr/semaaa" target="_blank" title="새창 열림">미술아카이브</a></li>
+							<li><a href="http://semacoral.org/" target="_blank" title="새창 열림">모두의 연구실 '코랄'</a></li>
+							<li><a href="/kr/knowledge_research/book/list">SeMA 도서와 자료</a></li>
+							
+								
+							
+						</ul>
+					</li>
+					<li class="has-submenu">
+						<a href="#">서울미디어시티비엔날레</a><!-- 서울미디어시티비엔날레 -->
+						<ul class="submenu">
+							
+							<li><a href="/kr/whatson/landing?whatsonMenuDivList=EB&whatChoice1=N&whatChoice2=N&whatChoice3=N&whatChoice5=N&whenType=ALL_DAY">모두</a></li>
+							
+								<li><a href="https://mediacityseoul.kr/ko/today" target="_blank" title="새창 열림">SMB 웹시스템</a></li>
+							
+							
+						</ul>
+					</li>
+					<li class="has-submenu">
+						<a href="#">서울사진축제</a><!-- 서울사진축제 -->
+						<ul class="submenu">
+							<li><a href="/kr/whatson/landing?whatsonMenuDivList=EO&whatChoice1=N&whatChoice2=N&whatChoice3=N&whatChoice4=N&whatChoice5=Y&whenType=ALL_DAY">모두</a></li>
+						</ul>
+					</li>
+					<li class="has-submenu">
+						<a href="#">방문하기</a><!-- 방문하기 -->
+						<ul class="submenu">
+							<li><a href="/kr/visit/webaccess">접근성 안내</a></li>
+							<li><a href="/kr/visit/seosomun">서소문본관</a></li>
+							<li><a href="/kr/visit/bukseoul">북서울미술관</a></li>
+							<li><a href="/kr/visit/seoseoul">서서울미술관</a></li>
+							<li><a href="/kr/visit/art_archive">미술아카이브</a></li>
+							<li><a href="/kr/visit/photosema">사진미술관</a></li>
+							<li><a href="/kr/visit/namseoul">남서울미술관</a></li>
+							<li><a href="/kr/visit/nanji_residency">난지미술창작스튜디오</a></li>
+							<li><a href="/kr/visit/nam_june_paik_house">백남준을 기억하는 집</a></li>
+							
+								<li><a href="/kr/visit/excmmntry">전시해설</a></li>
+							
+						</ul>
+					</li>					
+				</ul>				
+				</div>
+				
+					<div class="pure-u-1-3 pure-u-md-1-2">
+				
+				
+					<ul class="primary color-grey">
+						
+						
+						
+							<li><a href="/kr/login/login" class="grey">로그인</a></li>
+						
+						
+						<li><a href="/kr/sema/search/list" class="grey">검색</a></li>
+						
+						<li><a href="#footer" class="grey">사이트맵</a>
+					
+						
+							<li><a href="/en/index">EN</a></li>
+						
+						
+					</ul>
+					
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- 모바일용(E) -->
+	
+	<!-- PC용(S) -->
+	<div class="l-nav-pc">
+		<div class="l-nav-pc-header">	
+			<div class="l-nav-symbol l-block">
+				<a href="/kr/index">
+					<div class="i-lockup i-lockup-black">
+						<!-- <img src="/resources/assets/svg/o_symbol_b.svg" alt="서울시립미술관 SEOUL MUSEUM OF ART" class="i-lockup-symbol"> -->
+						<img src="/resources/assets/svg/o_symbol_b_v_2.svg" alt="서울시립미술관 SEOUL MUSEUM OF ART" class="i-lockup-type">
+					</div>
+					<div class="i-lockup i-lockup-white">
+						<!-- <img src="/resources/assets/svg/o_symbol_w.svg" alt="서울시립미술관 SEOUL MUSEUM OF ART" class="i-lockup-symbol"> -->
+						<img src="/resources/assets/svg/o_symbol_w_v.svg" alt="서울시립미술관 SEOUL MUSEUM OF ART" class="i-lockup-symbol">
+					</div>
+				</a>
+			</div>
+			<div class="_l-nav-sticky l-block">
+				<div>
+					<a href="/kr/index" class="o_bottom_logo">
+						<div class="i-lockup i-lockup-black">
+							<img src="/resources/assets/svg/o_type_b.svg" alt="서울시립미술관 SEOUL MUSEUM OF ART" class="i-lockup-type">
+						</div>
+						<div class="i-lockup i-lockup-white">
+							<img src="/resources/assets/svg/o_type_w.svg" alt="서울시립미술관 SEOUL MUSEUM OF ART" class="i-lockup-type">
+						</div>
+					</a>
+					<div class="t-nav" id="nav">
+	                  <ul class="primary color-grey header-util">
+						
+	                    <li>
+							
+							
+								<a href="/kr/login/login" class="grey">로그인<!--로그인--></a>
+							
+	                    </li>
+	                    <li>
+	                      <a href="/kr/sema/search/list" class="grey">
+	                        <i class="icon-search">
+	                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+	                            <path d="M15 15L21 21M10 17C6.13401 17 3 13.866 3 10C3 6.13401 6.13401 3 10 3C13.866 3 17 6.13401 17 10C17 13.866 13.866 17 10 17Z" stroke="#1A1A1A" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+	                          </svg>
+	                        </i>
+							검색
+	                      </a>
+	                    </li>
+	                    <li>
+	                      <a href="#footer" class="grey">사이트맵<!--사이트맵--></a>
+	                    </li>
+	                    <li>
+							
+								<a href="/en/index">
+			                        <i class="icon-lang">
+			                          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+			                            <path d="M3 12H8M3 12C3 16.9706 7.02944 21 12 21M3 12C3 7.02944 7.02944 3 12 3M8 12H16M8 12C8 16.9706 9.79086 21 12 21M8 12C8 7.02944 9.79086 3 12 3M16 12H21M16 12C16 7.02944 14.2091 3 12 3M16 12C16 16.9706 14.2091 21 12 21M21 12C21 7.02944 16.9706 3 12 3M21 12C21 16.9706 16.9706 21 12 21" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+			                          </svg>
+			                        </i>EN
+			                    </a><!--영문버튼-->
+							
+							
+	                    </li>
+	                  </ul>
+	                  <ul class="primary header-menu">
+	                    <li class="has-submenu">
+	                      <a href="/kr/sema/landing" style="">소개</a><!-- 소개 -->
+	                    </li>
+	                    <li class="has-submenu">
+	                      <a href="#" style="">전시</a><!-- 전시 -->
+	                      <ul class="submenu">
+	                        <li>
+	                          <a href="/kr/whatson/landing?whatsonMenuDivList=EX&whatChoice2=N&whatChoice3=N&whatChoice4=N&whatChoice5=N&whenType=FROM_TODAY">현재전시</a>
+	                        </li>
+	                        <li>
+	                          <a href="/kr/whatson/landing?whatsonMenuDivList=EX&whatChoice2=N&whatChoice3=N&whatChoice4=N&whatChoice5=N&whenType=PLAN_DAY">예정전시</a>
+	                        </li>
+	                        <li>
+	                          <a href="/kr/whatson/landing?whatsonMenuDivList=EX&whatChoice2=N&whatChoice3=N&whatChoice4=N&whatChoice5=N&whenType=PAST_DAY">과거전시</a>
+	                        </li>
+	                      </ul>
+	                    </li>
+	                    <li class="has-submenu">
+	                      <a href="#" style="">교육·이벤트</a><!-- 교육,이벤트 -->
+	                      <ul class="submenu">
+	                        <li>
+	                          <a href="/kr/whatson/landing?whatsonMenuDivList=EC&whatChoice1=N&whatChoice3=N&whatChoice4=N&whatChoice5=N&whenType=ALL_DAY">모두</a>
+	                        </li>
+	                        <li>
+	                          <a href="/kr/whatson/landing?whatsonMenuDivList=EC&whatChoice1=N&whatChoice3=N&whatChoice4=N&whatChoice5=N&whenType=ALL_DAY&targetList=EDT05">어린이</a>
+	                        </li>
+	                        <li>
+	                          <a href="/kr/whatson/landing?whatsonMenuDivList=EC&whatChoice1=N&whatChoice3=N&whatChoice4=N&whatChoice5=N&whenType=ALL_DAY&targetList=EDT06">청소년</a>
+	                        </li>
+	                        <li>
+	                          <a href="/kr/whatson/landing?whatsonMenuDivList=EC&whatChoice1=N&whatChoice3=N&whatChoice4=N&whatChoice5=N&whenType=ALL_DAY&targetList=EDT07">성인</a>
+	                        </li>
+	                      </ul>
+	                    </li>
+	                    <li class="has-submenu">
+	                      <a href="#" style="">소장품과 미술연구</a><!-- 소장품과 미술연구 -->
+	                      <ul class="submenu">
+	                        <li>
+	                          <a href="/kr/knowledge_research/collection/landing">SeMA 소장품</a>
+	                        </li>
+	                        <li>
+	                          <a href="https://sema.seoul.go.kr/semaaa" target="_blank" title="새창 열림">미술아카이브</a>
+	                        </li>
+	                        <li>
+	                          <a href="http://semacoral.org/" target="_blank" title="새창 열림">모두의 연구실 '코랄'</a>
+	                        </li>
+	                        <li>
+	                          <a href="/kr/knowledge_research/book/list">SeMA 도서와 자료</a>
+	                        </li>
+							
+								
+								
+	                      </ul>
+	                    </li>
+	                    <li class="has-submenu">
+	                      <a href="#" style="">서울미디어시티비엔날레</a><!-- 서울미디어시티비엔날레 -->
+	                      <ul class="submenu">
+	                        <li>
+	                          <a href="/kr/whatson/landing?whatsonMenuDivList=EB&whatChoice1=N&whatChoice2=N&whatChoice3=N&whatChoice4=Y&whatChoice5=N&whenType=ALL_DAY">모두</a>
+	                        </li>
+	                        <li>
+								
+									<a href="https://mediacityseoul.kr/ko/today" target="_blank" title="새창 열림">SMB 웹시스템</a>
+								
+								
+	                        </li>
+	                      </ul>
+	                    </li>
+	                    <li class="has-submenu">
+	                      <a href="#" style="">서울사진축제</a><!-- 서울사진축제 -->
+	                      <ul class="submenu">
+	                        <li>
+	                          <a href="/kr/whatson/landing?whatsonMenuDivList=EO&whatChoice1=N&whatChoice2=N&whatChoice3=N&whatChoice4=N&whatChoice5=Y&whenType=ALL_DAY">모두</a>
+	                        </li>
+	                      </ul>
+	                    </li>
+	                    <li class="has-submenu">
+	                      <a href="#">방문하기</a><!-- 방문하기 -->
+	                      <ul class="submenu">
+							<li><a href="/kr/visit/webaccess">접근성 안내</a></li>
+							<li><a href="/kr/visit/seosomun">서소문본관</a></li>
+							<li><a href="/kr/visit/bukseoul">북서울미술관</a></li>
+							<li><a href="/kr/visit/seoseoul">서서울미술관</a></li>
+							<li><a href="/kr/visit/art_archive">미술아카이브</a></li>
+							<li><a href="/kr/visit/photosema">사진미술관</a></li>
+							<li><a href="/kr/visit/namseoul">남서울미술관</a></li>
+							<li><a href="/kr/visit/nanji_residency">난지미술창작스튜디오</a></li>
+							<li><a href="/kr/visit/nam_june_paik_house">백남준을 기억하는 집</a></li>
+							
+								<li><a href="/kr/visit/excmmntry">전시해설</a></li>
+							
+	                      </ul>
+	                    </li>
+	                  </ul>
+		
+						
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- PC용(E) -->
+	
+	<!-- 도슨팅 앱용(S) -->
+	<div class="l-nav-app has-back"><!-- 뒤로가기 버튼 있을 때 has-back 사용 없을때 삭제 -->
+		<div class="l-nav-tit" id="appTitle"></div>
+		<a class="l-nav-back l-block"  href="javascript:history.back();" role="button"><span class="blind">뒤로가기</span></a>
+		<a class="l-nav-mobile-menu l-block" href="/kr/app_main" role="button"><span class="blind">메뉴</span></a>
+	</div>
+	<!-- 도슨팅 앱용(E) -->
+</div>
+<!-- left 메뉴 영역(E) -->
+
+			<!-- <script src="/resources/assets/js/like.js"></script> -->
+<script>
+var refer = "https://sema.seoul.go.kr/kr/whatson/event/detail?evtNo=1583169";
+
+$(function(){
+/* 	//관심있어요 체크
+	likeChk();
+	 */
+	$('body').on('click', '[name=applyBtn]', function(e){
+		var evtNo = $(this).data('evtNo');
+		var glolangType = $(this).data('glolangType');
+		var appcatAuth = $(this).data('appcatAuth');
+		
+		$.ajax({
+			url:'/whatson/event/getAppcatValid', 
+			data: { 'evtNo': evtNo, 
+					'glolangType': glolangType, 
+					'appcatAuth': appcatAuth},
+			type:'POST',
+			dataType:'json',
+			success: function(data) {
+				if(data.result=="LOGIN") {
+					if(confirm("로그인이 필요한 페이지 입니다.\n로그인 페이지로 이동하시겠습니까?")) { /*로그인이 필요한 페이지 입니다.\n로그인 페이지로 이동하시겠습니까?*/
+						document.location.href="/"+$('#langStype').val()+"/login/login?retUrl=/"+$('#langStype').val()+"/whatson/event/detail?evtNo="+evtNo+"&glolangType="+glolangType;
+					}
+				} else if(data.result=="NODATA") {
+					alert("등록된 행사가 없습니다.") /*등록된 행사가 없습니다.*/
+				} else if(data.result=="NOAUTH") {
+					alert("서울시회원만 신청하실 수 있습니다. 서울시 회원으로 다시 로그인/가입해 주십시오."); /*서울시회원만 신청하실 수 있습니다. 서울시 회원으로 다시 로그인/가입해 주십시오.*/
+				} else if(data.result=="DUPAPPCAT") {
+					alert("신청 이력이 있습니다.");/* 신청 이력이 있습니다. */				
+				} else if(data.result=="OK") {
+					$("input[name=seoulId]").val(data.uid);
+					//$("input[name=appcatNm]").attr("readonly", true);
+					//$("input[name=appcatNm]").val(data.uname);
+					changeCultInfo(evtNo, glolangType);
+					$(".modalCult").trigger('click', e.currentTarget);//접근성 처리를 위해 trigger 클릭으로 전송
+				} else {
+					alert("Error");
+				}
+			},
+			error:function(request,status,error){
+			    alert("code:"+request.status+"\n"+"message:"+request.responseText+"\n"+"error:"+error);
+			}
+		});
+    });
+	 
+	//미리보기
+	if('appcat' == ''){
+		debugger;
+	
+		var evtNo = '1583169';
+		var glolangType = 'KOR';
+		changeCultInfo(evtNo, glolangType);
+		$(".modalCult").trigger('click', $(this));
+	}
+	
+	/* //관심있어요 클릭시  by lyh
+	$("#likeBtn").on("click",function(){
+		var whatsonType = $(".whatsonType").val();
+		var whatsonNo = $(".whatsonNo").val();
+		var url = '';
+		if($('#likeBtn').hasClass('i-button_icon_bk') == true){
+			//체크되어있으면 체크 해체
+			url = '/whatson/event/deleteLike';
+
+		}else{
+			//체크되어 있지 않으면 체크 
+			url = '/whatson/event/insertLike';
+			
+		}
+			$.ajax({
+				url:url, 
+				data: { 'whatsonNo': whatsonNo, 
+						'whatsonType' : whatsonType},
+				type:'POST',
+				dataType:'json',
+				success: function(data) {
+					if(data.resultCode == 0){
+						if($('#likeBtn').hasClass('i-button_icon_bk') == true){
+							$('#likeBtn').removeClass('i-button_icon_bk');
+						}else{
+							$('#likeBtn').addClass('i-button_icon_bk');
+						}
+					}
+				},
+				error:function(request,status,error){
+				    alert("code:"+request.status+"\n"+"message:"+request.responseText+"\n"+"error:"+error);
+				}
+			});
+	});
+	
+	//관심있어요 데이터확인  by lyh
+	function likeChk(){
+		var whatsonNo = $(".whatsonNo").val();
+		
+		$.ajax({
+			url:'/whatson/event/chkLike', 
+			data: { 'whatsonNo': whatsonNo},
+			type:'POST',
+			dataType:'json',
+			success: function(data) {
+				var chk = data.likeDomain.chk;
+				if(chk >0){
+					$("#likeBtn").addClass('i-button_icon_bk');
+				}
+				
+			},
+			error:function(request,status,error){
+			    alert("code:"+request.status+"\n"+"message:"+request.responseText+"\n"+"error:"+error);
+			}
+		});
+		
+	}
+	
+	//관심있어요 점수 클릭시 by lyh
+	$(".likeBtn").on("click",function(){
+		var score = $(this).data("score");
+		var no = $(".whatsonNo").val();
+		var type= $('.whatsonType').val();
+		$.ajax({
+			url:'/whatson/event/updateLikeScore', 
+			data: { 'no': no, 
+					'score': score,
+					'type' : type},
+			type:'POST',
+			dataType:'json',
+			success: function(data) {
+				alert("점수가 반영되었습니다.");
+			},
+			error:function(request,status,error){
+			    alert("code:"+request.status+"\n"+"message:"+request.responseText+"\n"+"error:"+error);
+			}
+		});
+	}); */
+	
+	if(!$('.t-meta .i-button-group').find('a.i-button').length){//버튼영역 버튼 없을 시 아래 간격 제거
+		$('.i-button-group').css("margin-bottom", '0')
+	}
+});
+
+function goPlaceDetail(placeNo){
+	var mobile = (/iphone|ipad|ipod|android/i.test(navigator.userAgent.toLowerCase()));
+	if (!mobile) {
+		strPlace = "";
+		if(placeNo == "ORG01") strPlace = "seosomun";
+		else if(placeNo == "ORG08") strPlace = "bukseoul";
+		else if(placeNo == "ORG50") strPlace = "seoseoul";
+		else if(placeNo == "ORG03") strPlace = "namseoul";
+		else if(placeNo == "ORG52") strPlace = "art_archive";
+		else if(placeNo == "ORG51") strPlace = "photosema";
+		else if(placeNo == "ORG04") strPlace = "nanji_residency";
+		else if(placeNo == "ORG11") strPlace = "sema_warehouse";
+		else if(placeNo == "ORG12") strPlace = "sema_bunker";
+		else if(placeNo == "ORG10") strPlace = "nam_june_paik_house";
+		
+		url = '/'+$('#langStype').val()+"/visit/" + strPlace; //방문하기 링크
+		window.open(url, "_blank");  	
+		
+	}
+}
+
+function showAllAudio(obj){
+	$('#audioArea > .c-table.t-body.is-expandable-content > .c-table-row.c-table-row-tall.pure-g').show();
+	$(obj).parent().parent().hide();
+	
+}
+
+function goAudioDetail(audioNo){
+	$('#audioFrm').find('#audioNo').val(audioNo);
+	$('#audioFrm').attr('action','/'+$('#langStype').val()+'/whatson/event/audio_guide');
+	$('#audioFrm').submit();
+}
+
+function showAllImg(obj){
+	$('#imgArea > .is-expandable-content > .is-swappable.is-swappable-on > .c-connected.pure-g > .pure-u-1-2.pure-u-md-1-3').show();
+	$(obj).parent().parent().hide();
+	
+}
+
+function showImgView(sketchNo, flag){
+	$('#imgFrm').find('#sketchNo').val(sketchNo);
+	$('#imgFrm').find('#flag').val(flag);
+	$('#imgFrm').attr('action', '/'+$('#langStype').val()+'/whatson/event/view_image');
+	$('#imgFrm').submit();
+}
+</script>
+<input id="loginConfirm" type="hidden" value="로그인이 필요한 페이지 입니다.\n로그인 페이지로 이동하시겠습니까?">
+<input type="hidden" id="appTitleNm" value="서울시립 미술아카이브"/>
+
+
+<div class="l-block" id="contents">
+
+	<div class="c-section c-section-norule app-pd-0">
+		<div class="c-header t-header pure-g l-header-whitespace">
+			<div class="pure-u-1 pure-u-md-1-2 l-md-gutter-right o_h1">
+				<a class="grey app-none" href="/kr/whatson/landing">전시와 프로그램<!--전시와 프로그램--></a>
+				<br class="app-none test">
+				26/27 레퍼런스 라이브러리 ‘책 생각들’</div>
+			<div class="pure-u-1 pure-u-md-1-2 l-md-gutter-right o_h2 app-none">
+			2027년
+							06월
+							20일까지
+						서울시립 미술아카이브에서 진행합니다.</div>
+		</div>
+	</div>
+
+
+	<div class="c-section c-section-norule">
+		<div class="c-image-hero o_figure">
+			<a id="shareBtn" class="t-meta i-button i-button-float i-button-icon i-button-share app-none " href="#scrap" onclick="javascript:urlCopy()"><span class="visually-hidden">URL 주소복사</span></a>
+			<a id="likeBtn" class="t-meta i-button i-button-float i-button-icon i-button-favorite app-none " data-modal="#modalNps" href="javascript:;"><span class="visually-hidden">관심 있어요</span></a>
+			<div class="c-image-letterbox o_thumb o_img_mh100">
+				<img onerror="this.src='/resources/content/2x3.jpg'" alt="26/27 레퍼런스 라이브러리 ‘책 생각들’" src="/common/imgFileView?FILE_ID=1019137">
+			</div>
+		</div>
+	</div>
+
+	<div class="c-section c-section-norule app-none">
+		<div class="t-meta pure-g">
+			<div class="l-stacked l-md-inline pure-u-1 pure-u-md-1-2">
+				<div class="o_h1"><span class="o_no_visible">바로가기<!--이 페이지의 목차--></span></div>
+				<ul class="o_list contShortcuts">
+					<li>
+						<a href="#contentArea">행사안내<!--행사안내--></a>
+					</li>
+					<li>
+						<a href="#accordion_lnk_org">서울시립 미술아카이브</a>
+					</li>
+					<li class="app-none">
+						<a href="#accordion_lnk_ex">관련 전시와 프로그램<!--관련 전시와 프로그램--></a>
+					</li>
+					</ul>
+			</div>
+			<div class="l-stacked l-md-inline pure-u-1 pure-u-md-1-2">
+				<div class="i-button-group">
+					</div>
+				<div class="o_info">
+					<div class="o_h1">
+					</div>
+				</div>
+				<div class="o_info" style="margin-top:0px;">
+					<!-- 관람시간 기본  상세형 가장 윗 컬럼-->
+		<!-- 관람시간 기본 상세형 둘째컬럼 선택-->
+		<!-- 관람시간 기본 상세형 3~10월 -->
+		<!-- 관람시간 기본 상세형 11~2월-->
+		<!-- 관람시간 기본 참고형 텍스트 -->
+		<!-- 관람시간 연장  주기형-->
+		<!--  -->
+		<!-- 휴관일 상세형 -->
+		<!-- 휴관일 참고형  -->
+		<!-- 관람시간 기본  상세형 가장 윗 컬럼-->
+		<!-- 관람시간 기본 상세형 둘째컬럼 선택-->
+		<!-- 관람시간 기본 상세형 3~10월 -->
+		<!-- 관람시간 기본 상세형 11~2월-->
+		<!-- 관람시간 기본 참고형 텍스트 -->
+		<!-- 관람시간 연장  주기형-->
+		<!--  -->
+		<!-- 휴관일 상세형 -->
+		<!-- 휴관일 참고형  -->
+		<!-- 관람시간 기본  상세형 가장 윗 컬럼-->
+		<!-- 관람시간 기본 상세형 둘째컬럼 선택-->
+		<!-- 관람시간 기본 상세형 3~10월 -->
+		<!-- 관람시간 기본 상세형 11~2월-->
+		<!-- 관람시간 기본 참고형 텍스트 -->
+		<!-- 관람시간 연장  주기형-->
+		<!--  -->
+		<!-- 휴관일 상세형 -->
+		<!-- 휴관일 참고형  -->
+		<!-- 관람시간 기본  상세형 가장 윗 컬럼-->
+		<!-- 관람시간 기본 상세형 둘째컬럼 선택-->
+		<!-- 관람시간 기본 상세형 3~10월 -->
+		<!-- 관람시간 기본 상세형 11~2월-->
+		<!-- 관람시간 기본 참고형 텍스트 -->
+		<!-- 관람시간 연장  주기형-->
+		<!--  -->
+		<!-- 휴관일 상세형 -->
+		<!-- 휴관일 참고형  -->
+		<!-- 관람시간 기본  상세형 가장 윗 컬럼-->
+		<!-- 관람시간 기본 상세형 둘째컬럼 선택-->
+		<!-- 관람시간 기본 상세형 3~10월 -->
+		<!-- 관람시간 기본 상세형 11~2월-->
+		<!-- 관람시간 기본 참고형 텍스트 -->
+		<!-- 관람시간 연장  주기형-->
+		<!--  -->
+		<!-- 휴관일 상세형 -->
+		<!-- 휴관일 참고형  -->
+		<!-- 관람시간 기본  상세형 가장 윗 컬럼-->
+		<!-- 관람시간 기본 상세형 둘째컬럼 선택-->
+		<!-- 관람시간 기본 상세형 3~10월 -->
+		<!-- 관람시간 기본 상세형 11~2월-->
+		<!-- 관람시간 기본 참고형 텍스트 -->
+		<!-- 관람시간 연장  주기형-->
+		<!--  -->
+		<!-- 휴관일 상세형 -->
+		<!-- 휴관일 참고형  -->
+		<!-- 관람시간 기본  상세형 가장 윗 컬럼-->
+		<!-- 관람시간 기본 상세형 둘째컬럼 선택-->
+		<!-- 관람시간 기본 상세형 3~10월 -->
+		<!-- 관람시간 기본 상세형 11~2월-->
+		<!-- 관람시간 기본 참고형 텍스트 -->
+		<!-- 관람시간 연장  주기형-->
+		<!--  -->
+		<!-- 휴관일 상세형 -->
+		<!-- 휴관일 참고형  -->
+		<!-- 관람시간 기본  상세형 가장 윗 컬럼-->
+		<!-- 관람시간 기본 상세형 둘째컬럼 선택-->
+		<!-- 관람시간 기본 상세형 3~10월 -->
+		<!-- 관람시간 기본 상세형 11~2월-->
+		<!-- 관람시간 기본 참고형 텍스트 -->
+		<!-- 관람시간 연장  주기형-->
+		<!--  -->
+		<!-- 휴관일 상세형 -->
+		<!-- 휴관일 참고형  -->
+		<!-- 관람시간 기본  상세형 가장 윗 컬럼-->
+		<!-- 관람시간 기본 상세형 둘째컬럼 선택-->
+		<!-- 관람시간 기본 상세형 3~10월 -->
+		<!-- 관람시간 기본 상세형 11~2월-->
+		<!-- 관람시간 기본 참고형 텍스트 -->
+		<!-- 관람시간 연장  주기형-->
+		<!--  -->
+		<!-- 휴관일 상세형 -->
+		<!-- 휴관일 참고형  -->
+		<ul class="o_tbl_list o_tbl_long">
+						<!-- 관람시간 평일 ex:(월~토) -->
+									<li><span class=" "> 
+									평일(화&ndash;금)
+												</span> 
+									<!-- 관람시간 평일 ex:(월~토)end --> 
+									<!-- 관람시간 시간 ex: 오전 10시 - 오후 8시 -->
+										<span> 오전<!--오전-->&nbsp;10시&ndash;오후&nbsp;8시</span> <!-- 관람시간 시간 ex: 오전 10시 - 오후 8시 end  --></li>
+									
+									<!-- 서소문본관, 북서울미술관 관람시간 시간 추가  -->
+									<!-- 서소문본관, 북서울미술관 관람시간 시간 추가 end  -->	
+									
+									<li><span class=" "> 
+												토 · 일 · 공휴일</span>
+									<!-- 하절기 -->
+										<span>하절기(3–10월),
+										 오전<!--오전-->&nbsp;10시&ndash;오후&nbsp;7시</span>
+										<!-- 하절기 end-->
+										<!-- 동절기 -->
+										<li>
+										<span></span>
+										<span>동절기(11–2월),
+												오전<!--오전-->&nbsp;10시&ndash;오후&nbsp;6시</span></li>
+									<!-- 동절기 end-->
+									<!-- 입장시간 -->
+							<li>
+								<span>입장시간</span> 
+								<span> 관람 종료 1시간 전까지 입장</span>
+							</li>
+
+
+								<!-- 관람시간연장 주기형 마지막주 수요일(문화가 있는날)연장 체크 시-->
+<!-- 관람시간연장 주기형 마지막주 수요일(문화가 있는날)연장 체크 시 end-->
+							<!-- 관람시간 연장 주기형  end -->
+							<!-- 휴관일 참고형  text -->
+							<!-- 					</ul>
+					<ul class="o_tbl_list">
+					 -->
+							<!-- 휴관일 참고형  text end-->
+							<!-- 휴관일 상세형  text -->
+							<li class="first b">
+									<span> 
+										휴관일</span> 
+									<span>
+										<!-- 매주 월요일 운영일을 휴관일로 등록-->
+										<span></span>
+															<span>
+																	1월1일</span>
+																<!-- 매주 월요일 운영일을 휴관일로 등록end-->
+										, 매주 월요일</span>									
+								</li>
+								<!-- 매주 월요일 운영일을 휴관일로 등록-->
+								<li>
+											<span></span>
+													<span> 월요일이 공휴일인 경우 정상 개관</span>
+														</li>
+										<!-- 매주 월요일 운영일을 휴관일로 등록end-->
+							</ul>
+
+
+
+</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="c-section o_Ex_more app-none">
+		<div class="t-meta pure-g">
+			<div class="l-stacked l-md-inline pure-u-1 pure-u-md-1-3 l-md-gutter-right">
+			<div class="o_h1">행사장소<!--행사장소--></div>
+				<p>
+					서울시립 미술아카이브&nbsp;모음동 1층 레퍼런스 라이브러리<br>   
+					</p>
+				<div class="o_h1">행사기간<!--행사기간--></div>
+				<p>
+					2026.08.27&nbsp;오전<!--오전-->&nbsp;0:00&ndash;
+					2027.06.20&nbsp;오전<!--오전-->&nbsp;0:00</p>
+				<div class="o_h1">대상<!--대상--></div>
+				<p>
+					누구나<!--누구나-->
+						</p>
+				</div>
+			<div class="l-stacked l-md-inline pure-u-1 pure-u-md-1-3 l-md-gutter-right">
+				<div class="o_h1">참여구분<!-- 참여구분 --></div>
+				<p>
+					비회원<!-- 비회원 -->
+						</p>
+				</div>
+			<div class="l-stacked l-md-inline pure-u-1 pure-u-md-1-3">
+				</div>
+		</div>
+	</div>
+	
+	<div class="c-section app-none" id="contentArea">
+		<div class="c-header t-header">
+			<div class="o_h1">행사안내<!--행사안내--></div>
+		</div>
+		<div class="c-connected t-meta o_meta o_body">
+			<div class="pure-u-1">
+				<div class="o_textmore wordWrap">
+					<p dir="ltr">서울시립 미술아카이브의 레퍼런스 라이브러리는 책을 매개로 다양한 예술적 실천을 공유하는 공간입니다. 국내외 단행본부터 전시 출판물, 아티스트북, 소규모 출판물과 어린이책까지 폭넓게 수집하며, 책에 담긴 다채로운 관점을 통해 미술의 안과 밖을 탐구합니다.</p><p data-empty="true"><br></p><p dir="ltr">레퍼런스 라이브러리는 매년 한 차례 ‘책 생각들’을 선보입니다. 동시대에 활발히 활동하는 기획자, 작가, 비평가, 연구자 등을 초대해 각자의 관심과 문제의식을 에세이로 풀어내고, 함께 읽을 책을 추천합니다. 소개된 책은 레퍼런스 라이브러리의 장서로 새롭게 수집됩니다. 소책자와 추천 도서는 하나의 주제를 깊이 탐색하고, 서로 다른 생각과 관점을 이어보는 길잡이가 됩니다. &nbsp;</p><p data-empty="true"><br></p><p dir="ltr"><strong>2026 책 생각들</strong></p><p dir="ltr"><strong>안소연</strong> 「조각에 관한 새로운 제안들」</p><p dir="ltr"><strong>윤여일</strong> 「1990년대, 현재의 기원 혹은 증상」</p><p dir="ltr"><strong>이문석</strong> 「한쪽으로 쓰러진 책들」</p><p dir="ltr"><strong>정다영</strong> 「건축과 아이를 돌보는 시간」</p><p dir="ltr"><strong>황예지</strong> 「마녀, 내 배꼽의 나선」</p><p dir="ltr"><strong>장승연</strong> 「1990년대, 왜 이 글과 책이 번역되었을까?」</p><p dir="ltr"><strong>이경래</strong> 「생명 얽힘의 아카이브: 신체, 정동, 그리고 생태적 마주침의 자리」</p><p dir="ltr"><strong>조문영</strong> 「우리는 어쩌다 고착되었는가?」</p><p dir="ltr"><strong>스벤 스피커</strong> 「현대미술에서의 파괴」</p><p dir="ltr"><strong>아나-소피 스프링어</strong> 「다르게 감각하기: 책은 전시일 수 있을까?」</p><p data-empty="true"><br></p><p data-empty="true"><br></p><p dir="ltr">The Reference Library at AA SeMA is a place where people can explore and share a variety of artistic practices through books. The collection includes a variety of materials―such as domestic and international monographs, exhibition catalogues, artist books, independent publications, and children’s literature―inviting visitors to explore art through the diverse perspectives these works offer.</p><p data-empty="true"><br></p><p dir="ltr">Every year, the Reference Library presents Check―Minds. The program invites contemporary curators, artists, critics, and researchers engaged in contemporary cultural practice to share their interests and concerns through an essay and a list of recommended books, published together as a booklet. The recommended titles are subsequently acquired for the library's collection. Together, the booklets and book selections offer a way to look closely at particular fields while connecting different lines of thought.&nbsp;</p><p data-empty="true"><br></p><p dir="ltr"><strong>2026 Check―Minds</strong></p><p dir="ltr"><strong>Ahn Soyeon</strong>&nbsp;<em>On New Propositions for Sculpture</em></p><p dir="ltr"><strong>Yoon Yea-yl</strong>&nbsp;<em>The 1990s: The Origin, or Symptom, of the Present</em></p><p dir="ltr"><strong>Yi Moon-seok</strong>&nbsp;<em>Books Leaning to One Side</em></p><p dir="ltr"><strong>Chung Dahyung</strong>&nbsp;<em>Caring for Buildings and Children</em></p><p dir="ltr"><strong>Hwang Yegi</strong> <em>Witch, the Spiral of the Navel </em></p><p dir="ltr"><strong>Jang Seungyoun</strong>&nbsp;<em>Why was This text, or This book, Translated in the 1990s?</em></p><p dir="ltr"><strong>Lee Kyong Rae</strong>&nbsp;<em>An Archive of Entangled Life: A Site of Bodies, Affect, and Ecological Encounters</em></p><p dir="ltr"><strong>Cho MunYoung</strong>&nbsp;<em>How Did We Get Stuck?</em></p><p dir="ltr"><strong>Sven Spieker</strong>&nbsp;<em>Destruction in Contemporary Art</em></p><p dir="ltr"><strong>Anna-Sophie Springer</strong> <em>To Hear Differently: The Book as Exhibition? &nbsp;</em></p><!-- 관련자료 -->
+					<ul class="o_attach">
+						</ul>
+					<!-- //관련자료 -->
+				</div>
+				 <div class="t-meta pure-g o_btnwrap"> 
+					<div class="pure-u-1 pure-u-md-1-2 pure-u-lg-1-3  l-md-gutter-right">
+						<a class="i-button i-button-fill o_btn_textmore" href="javascript:;">더 보기<!--더보기--></a>
+					</div>
+				</div> 
+			</div>
+		</div>
+	</div>
+	<form name="audioFrm" id="audioFrm" method="get">
+		<input type="hidden" name="evtNo" class="whatsonNo" value="1583169"/>
+		<input type="hidden" class="whatsonType" value="CE" />
+		<input type="hidden" name="audioNo" id="audioNo" value=""/>
+		<input type="hidden" name="glolangType" value="KOR"/>
+	</form>
+	<!-- 영상 모음 -->
+	<form name="imgFrm" id="imgFrm" method="get">
+		<input type="hidden" name="evtNo" value="1583169"/>
+		<input type="hidden" name="sketchNo" id="sketchNo" value=""/>
+		<input type="hidden" name="flag" id="flag" value=""/>
+		<input type="hidden" name="glolangType" value="KOR"/>
+	</form>
+	
+	<!-- 행사스케치 -->
+	<!-- 관련분관정보 온라인/기타 제외-->
+	<!-- 관람시간 기본  상세형 가장 윗 컬럼-->
+		<!-- 관람시간 기본 상세형 둘째컬럼 선택-->
+		<!-- 관람시간 기본 상세형 3~10월 -->
+		<!-- 관람시간 기본 상세형 11~2월-->
+		<!-- 관람시간 기본 참고형 텍스트 -->
+		<!-- 관람시간 연장  주기형-->
+		<!--  -->
+		<!-- 휴관일 상세형 -->
+		<!-- 휴관일 참고형  -->
+		<!-- 관람시간 기본  상세형 가장 윗 컬럼-->
+		<!-- 관람시간 기본 상세형 둘째컬럼 선택-->
+		<!-- 관람시간 기본 상세형 3~10월 -->
+		<!-- 관람시간 기본 상세형 11~2월-->
+		<!-- 관람시간 기본 참고형 텍스트 -->
+		<!-- 관람시간 연장  주기형-->
+		<!--  -->
+		<!-- 휴관일 상세형 -->
+		<!-- 휴관일 참고형  -->
+		<!-- 관람시간 기본  상세형 가장 윗 컬럼-->
+		<!-- 관람시간 기본 상세형 둘째컬럼 선택-->
+		<!-- 관람시간 기본 상세형 3~10월 -->
+		<!-- 관람시간 기본 상세형 11~2월-->
+		<!-- 관람시간 기본 참고형 텍스트 -->
+		<!-- 관람시간 연장  주기형-->
+		<!--  -->
+		<!-- 휴관일 상세형 -->
+		<!-- 휴관일 참고형  -->
+		<!-- 관람시간 기본  상세형 가장 윗 컬럼-->
+		<!-- 관람시간 기본 상세형 둘째컬럼 선택-->
+		<!-- 관람시간 기본 상세형 3~10월 -->
+		<!-- 관람시간 기본 상세형 11~2월-->
+		<!-- 관람시간 기본 참고형 텍스트 -->
+		<!-- 관람시간 연장  주기형-->
+		<!--  -->
+		<!-- 휴관일 상세형 -->
+		<!-- 휴관일 참고형  -->
+		<!-- 관람시간 기본  상세형 가장 윗 컬럼-->
+		<!-- 관람시간 기본 상세형 둘째컬럼 선택-->
+		<!-- 관람시간 기본 상세형 3~10월 -->
+		<!-- 관람시간 기본 상세형 11~2월-->
+		<!-- 관람시간 기본 참고형 텍스트 -->
+		<!-- 관람시간 연장  주기형-->
+		<!--  -->
+		<!-- 휴관일 상세형 -->
+		<!-- 휴관일 참고형  -->
+		<!-- 관람시간 기본  상세형 가장 윗 컬럼-->
+		<!-- 관람시간 기본 상세형 둘째컬럼 선택-->
+		<!-- 관람시간 기본 상세형 3~10월 -->
+		<!-- 관람시간 기본 상세형 11~2월-->
+		<!-- 관람시간 기본 참고형 텍스트 -->
+		<!-- 관람시간 연장  주기형-->
+		<!--  -->
+		<!-- 휴관일 상세형 -->
+		<!-- 휴관일 참고형  -->
+		<!-- 관람시간 기본  상세형 가장 윗 컬럼-->
+		<!-- 관람시간 기본 상세형 둘째컬럼 선택-->
+		<!-- 관람시간 기본 상세형 3~10월 -->
+		<!-- 관람시간 기본 상세형 11~2월-->
+		<!-- 관람시간 기본 참고형 텍스트 -->
+		<!-- 관람시간 연장  주기형-->
+		<!--  -->
+		<!-- 휴관일 상세형 -->
+		<!-- 휴관일 참고형  -->
+		<!-- 관람시간 기본  상세형 가장 윗 컬럼-->
+		<!-- 관람시간 기본 상세형 둘째컬럼 선택-->
+		<!-- 관람시간 기본 상세형 3~10월 -->
+		<!-- 관람시간 기본 상세형 11~2월-->
+		<!-- 관람시간 기본 참고형 텍스트 -->
+		<!-- 관람시간 연장  주기형-->
+		<!--  -->
+		<!-- 휴관일 상세형 -->
+		<!-- 휴관일 참고형  -->
+		<!-- 관람시간 기본  상세형 가장 윗 컬럼-->
+		<!-- 관람시간 기본 상세형 둘째컬럼 선택-->
+		<!-- 관람시간 기본 상세형 3~10월 -->
+		<!-- 관람시간 기본 상세형 11~2월-->
+		<!-- 관람시간 기본 참고형 텍스트 -->
+		<!-- 관람시간 연장  주기형-->
+		<!--  -->
+		<!-- 휴관일 상세형 -->
+		<!-- 휴관일 참고형  -->
+		<div class="c-section is-expandable is-expanded app-none" id="accordion_lnk_org">
+	<div class="c-header t-header is-expandable-toggle">
+		<button class="is-expandable-caret o_h1">서울시립 미술아카이브</button>
+	</div>
+	<div class="t-meta pure-g is-expandable-content">
+		<div
+			class="l-stacked l-md-inline pure-u-1 pure-u-md-1-2 l-md-gutter-right">
+			<div class="o_figure">
+				<div class="o_thumb">
+					<img alt="서울시립 미술아카이브" id="idAuthorPhoto"
+						onerror="this.src='/resources/images/common/noimg_none.jpg'"
+						src="/common/imgFileView?FILE_ID=906549" />
+				</div>
+			</div>
+		</div>
+		<div class="l-stacked l-md-inline pure-u-1 pure-u-md-1-2">
+				<div class="o_info">
+					<ul class="o_tbl_list o_tbl_long o_tbl_visit">
+						<!-- 관람시간 평일 ex:(월~토) -->
+									<li><span class="o_h1"> 
+									평일(화&ndash;금)
+												</span> 
+									<!-- 관람시간 평일 ex:(월~토)end --> 
+									<!-- 관람시간 시간 ex: 오전 10시 - 오후 8시 -->
+										<span> 오전<!--오전-->&nbsp;10시&ndash;오후&nbsp;8시</span> <!-- 관람시간 시간 ex: 오전 10시 - 오후 8시 end  --></li>
+
+									<!-- 서소문본관, 북서울미술관 관람시간 시간 추가  -->
+									<!-- 서소문본관, 북서울미술관 관람시간 시간 추가 end  -->	
+
+									<li><span class="o_h1"> 
+												토 · 일 · 공휴일</span>
+									<!-- 하절기 -->
+										<li><span>&ndash;&nbsp;하절기(3–10월)</span><span>
+												오전<!--오전-->&nbsp;10시&ndash;오후7시</span></li>
+										<!-- 하절기 end-->
+										<!-- 동절기 -->
+										<li><span>&ndash;&nbsp;동절기(11–2월)</span> <span> 오전<!--오전-->&nbsp;10시&ndash;오후&nbsp;6시</span></li>
+									<!-- 동절기 end-->
+									<!-- 관람시간 연장 주기형  end -->
+							<!-- 휴관일 참고형  text -->
+							<!-- 					</ul>
+					<ul class="o_tbl_list">
+					 -->
+				<!-- 	 <br> -->
+							<!-- 휴관일 참고형  text end-->
+							<!-- 휴관일 상세형  text -->
+							<li class="first o_gap">
+									<span class="o_h1"> 
+										휴관</span>
+									<span>
+								<!-- 매주 월요일 운영일을 휴관일로 등록-->
+								<span></span>
+												<span>
+														1월1일</span>
+													<!-- 매주 월요일 운영일을 휴관일로 등록end-->
+								, 매주 월요일</span>
+								</li>
+								<!-- 매주 월요일 운영일을 휴관일로 등록-->
+								<li>
+											<span></span>
+													<span> 월요일이 공휴일인 경우 정상 개관</span>
+														</li>
+										<!-- 매주 월요일 운영일을 휴관일로 등록end-->
+							<!-- 아트라이브러리  -->
+						<!-- <br> -->
+						<!-- 입장시간  -->
+						<li class="first o_gap"><span class="o_h1"> 
+							입장시간</span> 
+							<span> 관람 종료 1시간 전까지 입장</span>
+						</li>
+
+
+						<!-- 관람료 -->
+						<li class="first">
+							<span class="o_h1"> 
+								관람료</span> 
+							<span> 무료, 특별전 유료</span>
+						</li>
+
+						<!-- 주소 -->
+
+						<li class="first"><span class="o_h1"> 주소</span> <span> 우편번호&nbsp;&nbsp;03004<br />
+									서울시 종로구 평창문화로 101(평창동)</span></li>
+
+						<!-- 대표번호 -->
+						<li class="first">
+							<span class="o_h1"> 대표번호</span> 
+							<span><a href="tel:02-2124-7400">02&ndash;2124&ndash;7400</a></span>
+						</li>
+						<!-- 이메일
+						<li class="first">
+							<span class="o_h1">이메일</span> 
+							<span> semaaa@seoul.go.kr</span>
+						</li> -->
+					</ul>
+				</div>
+		</div>
+	</div>
+	<div class="t-body is-expandable-content l-gutter-top">
+			<!-- SeMA 창고는 서울의 근대사가 살아 숨 쉬는 전시 공간입니다. 1962년 적벽돌로 쌓아 올려 지은 건물로 1990년대까지 옛 질병본부의 시약 창고로 사용되다가 시민들이 즐겨 찾을 수 있는 실험적인 전시 프로그램을 위한 공간으로 전환되었습니다. 자연광이 그대로 들어오는 목조 천장과 오래된 선반이 상징하는 근대사의 흔적과 현대미술의 실험성이 만나 새로운 경험을 제공합니다. -->
+			<p>서울시립 미술아카이브는 기록과 예술이 함께하는 국내 최초의 국공립 아카이브 전문 미술관입니다. 한국 현대미술의 발자취를 담은 기록과 자료를 수집·보존·연구하는 한편, 전시와 교육, 연구 프로그램을 통해 누구나 예술기록을 가까이에서 경험할 수 있는 열린 공간입니다. 레퍼런스 라이브러리에서는 국내외 미술 도서를 열람할 수 있으며, 리서치랩에서는 원본 아카이브 자료를 직접 살펴볼 수 있습니다. 모음동, 배움동, 나눔동으로 이루어진 공간에서는 전시, 학술행사, 교육·공공 프로그램, 국제교류 등 다양한 활동이 펼쳐지며, 아카이브를 매개로 한 활동을 통해 사용자들과 관계를 맺고 새로운 예술의 틀을 마련합니다.<br></p><div class="t-meta pure-g is-expandable-content o_btnwrap">
+			<div class="pure-u-1 pure-u-md-1-2 pure-u-lg-1-3 l-md-gutter-right">
+<a class="i-button i-button-fill app-none" href="/kr/visit/art_archive">자세히<!--자세히--></a> 
+			</div>
+		</div>
+	</div>
+</div><!-- 관련전시 -->
+	<script>
+	$(function(){
+		
+		$(".epEcPlaceNm").each(function(idx, item){
+		    $(item).text($(item).text().replace(/,\s*$/,''));
+		})
+		
+		$("[name='epCeEnddtVal']").each(function(idx, item){
+			var now = new Date();
+			var nYear = now.getFullYear();
+			var nMon = now.getMonth();
+			var nDate = now.getDate();
+			
+			var today  = new Date(nYear, nMon, nDate) ;
+			
+			// 신청기간 끝 날짜
+			var epCeRecruitEnddt = $(this).val();
+			var year = epCeRecruitEnddt.substr(0,4);
+			var mon = epCeRecruitEnddt.substr(4,2)-1;
+			var date = epCeRecruitEnddt.substr(6,2);
+		    var recruitEnddt = new Date(year, mon, date) ;
+		    
+		    var btMs =  today.getTime() - recruitEnddt.getTime();
+		    
+		    // 전시기간 끝 날짜
+		    var epCeEnddt = ''+$(this).data('exEnddt');
+			var year2 = epCeEnddt.substr(0,4);
+			var mon2 = epCeEnddt.substr(4,2)-1;
+			var date2 = epCeEnddt.substr(6,2);
+		    var enddt = new Date(year2, mon2, date2);
+		    
+		    var btMs2 =  today.getTime() - enddt.getTime();
+		    
+		 	// 신청기간 시작 날짜
+		    var epCeRecruitFromdt = ''+$(this).data('recruitFromdt');
+			var year3 = epCeRecruitFromdt.substr(0,4);
+			var mon3 = epCeRecruitFromdt.substr(4,2)-1;
+			var date3 = epCeRecruitFromdt.substr(6,2);
+		    var recruitFromdt = new Date(year3, mon3, date3) ;
+		    
+		    var btMs3 =  today.getTime() - recruitFromdt.getTime();
+		    
+	    	if(btMs3 < 0){
+	    		if($('#langStype').val() == 'en'){
+					$(this).parent().text("부터 모집 예정 "+year3+"/"+epCeRecruitFromdt.substr(4,2)+"/"+date3); /*--부터 모집 예정--*/
+				}else{
+					$(this).parent().text(year3+"/"+epCeRecruitFromdt.substr(4,2)+"/"+date3+"부터 모집 예정");
+				}
+	    	}else if(btMs > 0 && btMs2 < 0){
+		    	$(this).parent().text("모집완료"); /*--모집완료--*/
+		    }else if(btMs2 > 0){
+		    	$(this).parent().text("종료"); /*--종료--*/
+		    }
+		});
+	});
+	
+	function goLnkOrgProgramDetail(obj){
+		var vlu = $(obj).data('idx');
+		var watsonMenuDiv = $(obj).data('whatsonMenuDiv');
+		
+		// 전시관리,서울사진축제 ,디진털미디어 시티 비엔날레, 야외조각 구분
+		var exMenuDiv = $(obj).data('exMenuDiv');
+		var url = '';
+		
+		if(watsonMenuDiv == 'EX'){
+			$('#lnkOrgProgramFrm').find('[name=exNo]').val(vlu);
+			//1.전시
+			if(exMenuDiv == 'EXM01'){
+				url = '/'+$('#langStype').val()+'/whatson/exhibition/detail';
+			//2.비엔날레	
+			}else if(exMenuDiv == 'EBM01'){
+				url = '/'+$('#langStype').val()+'/whatson/series/detail';
+			//3.서울사진축제	
+			}else if(exMenuDiv == 'EPF01'){
+				url = '/'+$('#langStype').val()+'/whatson/series/detail';		
+			//4.야외조각전시
+			}else if(exMenuDiv == 'EOM01'){
+				url = '/'+$('#langStype').val()+'/whatson/outdoor/detail';	
+			}else{
+				return false;
+			}
+		}else if(watsonMenuDiv == 'EP'){
+			//5.교육
+			$('#lnkOrgProgramFrm').find('[name=acadmyEeNo]').val(vlu);
+			url = '/'+$('#langStype').val()+'/whatson/education/detail';
+		}else if(watsonMenuDiv == 'CE'){
+			//6.문화
+			$('#lnkOrgProgramFrm').find('[name=evtNo]').val(vlu);
+			url = '/'+$('#langStype').val()+'/whatson/event/detail';
+		}else{
+			alert("URL을 확인하세요!")/* URL을 확인하세요! */
+			return false;
+		}
+		
+		$('#lnkOrgProgramFrm').attr('action', url);
+		$('#lnkOrgProgramFrm').attr('method','get');
+		$('#lnkOrgProgramFrm').submit();
+	}
+	
+
+</script>
+
+<form name="lnkOrgProgramFrm" id="lnkOrgProgramFrm">
+		<input type="hidden" name="exNo" value="0"/>
+		<input type="hidden" name="acadmyEeNo" value="0"/>
+		<input type="hidden" name="evtNo" value="0"/>
+		<input type="hidden" name="glolangType" value="KOR"/>
+	</form>
+	<div class="c-section is-expandable is-expanded app-none" id="accordion_lnk_ex">
+				<!-- 타이틀 -->
+				<div class="c-header t-header is-expandable-toggle">
+					<button class="is-expandable-caret o_h1">
+						관련 전시와 프로그램<!--관련 전시와 프로그램-->
+					</button>
+				</div>
+				<div class="c-connected pure-g is-expandable-content">
+					<div class="pure-u-1-2 pure-u-md-1-6 " style="">
+							<a href="javascript:;" class="o_figure" onclick="goLnkOrgProgramDetail(this)" data-idx="1618601" data-whatson-menu-div="EP" data-ex-menu-div="EPG01">
+								<div class="o_thumb">
+									<img onerror="this.src='/resources/images/common/noimg_none.jpg'"
+										src="/common/imgFileView?FILE_ID=1038968"  
+										alt="아카이브 스터디: 시각성 탐구"
+										class="js-color-mask-el"/>						
+								</div>
+								<div class="t-metadata o_figcaption">
+									<strong class="o_h1 s_title">아카이브 스터디: 시각성 탐구</strong> 
+									<span class="o_h2">
+			                        	<span class="ico-edu">교육프로그램<!-- 교육프로그램 --></span>
+			                            </span>
+			                        <span class="o_h2 epEcPlaceNm"> 
+		                            	서울시립 미술아카이브,</span> 
+									<span class="o_h3">
+										2026/12/05~2026/12/17</span>
+									<span class="o_h3 grey">
+											2026/12/16까지 모집<!-- 까지 모집중-->
+													<input type="hidden" value="20261216" name="epCeEnddtVal" data-whatson-menu-div="EP" data-recruit-fromdt="20261126" data-ex-enddt="20261217">
+													</span>
+									</div>
+							</a>
+						</div>
+					<div class="pure-u-1-2 pure-u-md-1-6 " style="">
+							<a href="javascript:;" class="o_figure" onclick="goLnkOrgProgramDetail(this)" data-idx="1585083" data-whatson-menu-div="CE" data-ex-menu-div="">
+								<div class="o_thumb">
+									<img onerror="this.src='/resources/images/common/noimg_none.jpg'"
+										src="/common/imgFileView?FILE_ID=1019487"  
+										alt="《오윤》 연구 지원 프로그램"
+										class="js-color-mask-el"/>						
+								</div>
+								<div class="t-metadata o_figcaption">
+									<strong class="o_h1 s_title">《오윤》 연구 지원 프로그램</strong> 
+									<span class="o_h2">
+			                        	<span class="ico-event">문화행사<!-- 문화행사 --></span>
+			                            </span>
+			                        <span class="o_h2 epEcPlaceNm"> 
+		                            	서울시립 미술아카이브,</span> 
+									<span class="o_h3">
+										2026/09/22~2027/02/12</span>
+									<span class="o_h3 grey">
+											2026/09/30까지 모집<!-- 까지 모집중-->
+													<input type="hidden" value="20260930" name="epCeEnddtVal" data-whatson-menu-div="CE" data-recruit-fromdt="20260922" data-ex-enddt="20270212">
+													</span>
+									</div>
+							</a>
+						</div>
+					<div class="pure-u-1-2 pure-u-md-1-6 " style="">
+							<a href="javascript:;" class="o_figure" onclick="goLnkOrgProgramDetail(this)" data-idx="1576838" data-whatson-menu-div="EX" data-ex-menu-div="EXM01">
+								<div class="o_thumb">
+									<img onerror="this.src='/resources/images/common/noimg_none.jpg'"
+										src="/common/imgFileView?FILE_ID=1017814"  
+										alt="《오윤》"
+										class="js-color-mask-el"/>						
+								</div>
+								<div class="t-metadata o_figcaption">
+									<strong class="o_h1 s_title">《오윤》</strong> 
+									<span class="o_h2">
+			                        	<span class="ico-ex">전시<!-- 전시 --></span>
+			                            </span>
+			                        <span class="o_h2 epEcPlaceNm"> 
+		                            	서울시립 미술아카이브,</span> 
+									<span class="o_h3">
+										2026/08/27~2027/02/14</span>
+									</div>
+							</a>
+						</div>
+					<div class="pure-u-1-2 pure-u-md-1-6 " style="">
+							<a href="javascript:;" class="o_figure" onclick="goLnkOrgProgramDetail(this)" data-idx="1539186" data-whatson-menu-div="EX" data-ex-menu-div="EXM01">
+								<div class="o_thumb">
+									<img onerror="this.src='/resources/images/common/noimg_none.jpg'"
+										src="/common/imgFileView?FILE_ID=1036777"  
+										alt="2026 SeMA-프로젝트 A"
+										class="js-color-mask-el"/>						
+								</div>
+								<div class="t-metadata o_figcaption">
+									<strong class="o_h1 s_title">2026 SeMA-프로젝트 A</strong> 
+									<span class="o_h2">
+			                        	<span class="ico-ex">전시<!-- 전시 --></span>
+			                            </span>
+			                        <span class="o_h2 epEcPlaceNm"> 
+		                            	서울시립 미술아카이브,</span> 
+									<span class="o_h3">
+										상시<!--상시--></span>
+									</div>
+							</a>
+						</div>
+					<div class="pure-u-1-2 pure-u-md-1-6 " style="">
+							<a href="javascript:;" class="o_figure" onclick="goLnkOrgProgramDetail(this)" data-idx="1606856" data-whatson-menu-div="CE" data-ex-menu-div="">
+								<div class="o_thumb">
+									<img onerror="this.src='/resources/images/common/noimg_none.jpg'"
+										src="/common/imgFileView?FILE_ID=1035965"  
+										alt="밤마중 미술관"
+										class="js-color-mask-el"/>						
+								</div>
+								<div class="t-metadata o_figcaption">
+									<strong class="o_h1 s_title">밤마중 미술관</strong> 
+									<span class="o_h2">
+			                        	<span class="ico-event">문화행사<!-- 문화행사 --></span>
+			                            </span>
+			                        <span class="o_h2 epEcPlaceNm"> 
+		                            	서울시립 미술아카이브,</span> 
+									<span class="o_h3">
+										2026/11/20~2026/11/20</span>
+									<span class="o_h3 grey">
+											2026/11/05까지 모집<!-- 까지 모집중-->
+													<input type="hidden" value="20261105" name="epCeEnddtVal" data-whatson-menu-div="CE" data-recruit-fromdt="20261102" data-ex-enddt="20261120">
+													</span>
+									</div>
+							</a>
+						</div>
+					<div class="pure-u-1-2 pure-u-md-1-6 " style="">
+							<a href="javascript:;" class="o_figure" onclick="goLnkOrgProgramDetail(this)" data-idx="1602978" data-whatson-menu-div="EP" data-ex-menu-div="EPG01">
+								<div class="o_thumb">
+									<img onerror="this.src='/resources/images/common/noimg_none.jpg'"
+										src="/common/imgFileView?FILE_ID=1035111"  
+										alt="개도치 판화 공방"
+										class="js-color-mask-el"/>						
+								</div>
+								<div class="t-metadata o_figcaption">
+									<strong class="o_h1 s_title">개도치 판화 공방</strong> 
+									<span class="o_h2">
+			                        	<span class="ico-edu">교육프로그램<!-- 교육프로그램 --></span>
+			                            </span>
+			                        <span class="o_h2 epEcPlaceNm"> 
+		                            	서울시립 미술아카이브,</span> 
+									<span class="o_h3">
+										2026/11/07~2026/12/06</span>
+									<span class="o_h3 grey">
+											2026/12/03까지 모집<!-- 까지 모집중-->
+													<input type="hidden" value="20261203" name="epCeEnddtVal" data-whatson-menu-div="EP" data-recruit-fromdt="20261021" data-ex-enddt="20261206">
+													</span>
+									</div>
+							</a>
+						</div>
+					</div>
+				<!-- 하단 버튼 -->
+				<div class="t-meta pure-g is-expandable-content o_btnwrap">
+					<div class="pure-u-1 pure-u-md-1-2 pure-u-lg-1-3  l-md-gutter-right">
+						<a class="i-button i-button-fill" href="/kr/whatson/landing">모든 전시와 프로그램<!--모든 전시와 프로그램--></a>
+					</div>
+				</div>
+			</div>
+		<!-- 관련소장품 -->
+	<!-- 관련소식 -->
+	<!-- 관련출판물 -->
+	</div>
+	<!-- 관심있어요 버튼 클릭시 팝업  by lyh -->
+	<!-- 관심있어요 버튼 클릭시 -> 관심 전시 팝업창 노출 -->
+<div class="o_popwrap">
+	<div class="c-modal is-hidden" id="modalNps">
+		<div class="c-header t-header pure-g">
+			<div class="pure-u-3-4">
+				<div class="o_h1">나의 관심 전시 및 프로그램에 저장되었습니다.<!--나의 관심 전시 및 프로그램에 저장되었습니다.--></div>
+			</div>
+		</div>
+		<div class="t-body">
+			<p>이 전시를 동료나 친구들에게 추천할 의향이 얼마나 있으십니까?<!--이 전시를 동료나 친구들에게 추천할 의향이 얼마나 되시나요?--></p>
+		</div>
+		<div class="t-meta pure-u-1">
+			<div>
+				<div class="i-nps">
+					<a href="javascript:;">안함<!--안함--></a>
+					<a class="likeBtn modal-close" data-score="1" href="javascript:;">1</a>
+					<a class="likeBtn modal-close" data-score="2" href="javascript:;">2</a>
+					<a class="likeBtn modal-close" data-score="3" href="javascript:;">3</a>
+					<a class="likeBtn modal-close" data-score="4" href="javascript:;">4</a>
+					<a class="likeBtn modal-close" data-score="5" href="javascript:;">5</a>
+					<a class="likeBtn modal-close" data-score="6" href="javascript:;">6</a>
+					<a class="likeBtn modal-close" data-score="7" href="javascript:;">7</a>
+					<a class="likeBtn modal-close" data-score="8" href="javascript:;">8</a>
+					<a class="likeBtn modal-close" data-score="9" href="javascript:;">9</a>
+					<a class="likeBtn modal-close" data-score="10" href="javascript:;">10</a>
+					<a href="javascript:;">추천함<!--추천함--></a>
+				</div>
+			</div>
+		</div>
+		<div class="c-header t-header pure-g o_pfooter">
+			<div class="pure-u-3-4">
+			</div>
+			<div class="pure-u-1-4 l-align-right">
+				<a class="i-button i-button-float t-meta i-button-no-border modal-close" href="javascript:;">닫기<!--닫기--></a>
+			</div>
+		</div>
+	</div>
+	<div class="c-modal-bg"></div>
+</div>
+
+<!-- 행사 참여 -->
+<script src="//t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+<script>
+/********* 주소찾기 start ***************/
+var mapUrl = "https://ssl.daumcdn.net/dmaps/map_js_init/postcode.v2.js?autoload=false";
+if(location.protocol == "http:") mapUrl = "http://dmaps.daum.net/map_js_init/postcode.v2.js?autoload=false";
+var s = document.createElement("script");
+s.src = mapUrl;
+$("head").append(s);
+
+function findPost(objPost, objAdress) {
+	new daum.Postcode({
+	     oncomplete: function(data) {
+	    	 var fullRoadAddr = data.roadAddress; 
+	         var extraRoadAddr = ''; 
+	         if(data.bname !== '' && /[동|로|가]$/g.test(data.bname)){
+	             extraRoadAddr += data.bname;
+	         }
+	         if(data.buildingName !== '' && data.apartment === 'Y'){
+	            extraRoadAddr += (extraRoadAddr !== '' ? ', ' + data.buildingName : data.buildingName);
+	         }
+	         if(extraRoadAddr !== ''){
+	             extraRoadAddr = ' (' + extraRoadAddr + ')';
+	         }
+	         if(fullRoadAddr !== ''){
+	             fullRoadAddr += extraRoadAddr;
+	         }
+
+	         console.log("fullRoadAddr", fullRoadAddr);
+	         $(objPost).val(data.zonecode);
+	         $(objAdress).val(fullRoadAddr);
+	     }
+	 }).open();	
+}
+/********* 주소찾기 End ***************/
+
+$(function(){
+	$('body').on('click', '[name=cultSaveBtn]', function(e) {
+		e.preventDefault();
+		if(cultValidation() == false) {
+			return false;
+		}
+		if(confirm("저장하시겠습니까?")) {/* 저장하시겠습니까? */
+			$.each($('.appcat'), function(i){
+        		$(this).attr('name','eeCultEvtAppcatDomain.' + $(this).attr('name'));
+        	})
+        	var formData = $('[name=cultFrm]').serialize();
+	    	$.ajax({
+	    		 method: 'POST',
+	    		  'url'  : '/whatson/event/insertAppcatProc',
+	    		  'data' : formData
+	    	}).done(function(dataSet){
+	    		if(dataSet.result.msg == "SUCCESS"){
+	    			$.each($('.appcat'), function(i){
+		        		$(this).attr('name', $(this).attr('name').replace('eeCultEvtAppcatDomain.',''));
+		        	});
+	    			$('[name=appcatNo]').val(dataSet.appcatNo);
+	    			$('[name=cultCompleteFrm]').attr('action','/'+$('#langStype').val()+'/whatson/event/reservation_complete');
+	    			$('[name=cultCompleteFrm]').submit();
+	    		}else alert(dataSet.result.msg)
+	    		
+	    	}).fail(function(e){
+	    		alert('error');
+	    	}).always(function(){
+	    		$.each($('.appcat'), function(i){
+	        		$(this).attr('name', $(this).attr('name').replace('eeCultEvtAppcatDomain.',''));
+	        	})
+	    		readAjaxObj = false;
+	    	});
+		}
+	});
+	
+	$('body').on('click', '[name=cultModifyBtn]', function(e) {
+		e.preventDefault();
+		if(cultValidation() == false) {
+			return false;
+		}
+		if(confirm("수정하시겠습니까?")) {/* 수정하시겠습니까? */
+			$.each($('.appcat'), function(i){
+        		$(this).attr('name','eeCultEvtAppcatDomain.' + $(this).attr('name'));
+        	})
+        	var formData = $('[name=cultFrm]').serialize();
+	    	$.ajax({
+	    		 method: 'POST',
+	    		  'url'  : '/whatson/event/insertAppcatProc',
+	    		  'data' : formData
+	    	}).done(function(dataSet){
+	    		if(dataSet.result.msg == "SUCCESS"){
+	    			$.each($('.appcat'), function(i){
+		        		$(this).attr('name', $(this).attr('name').replace('eeCultEvtAppcatDomain.',''));
+		        	});
+	    			alert("수정되었습니다.");/* 수정되었습니다. */
+	    			document.location.reload();
+	    		}else alert(dataSet.result.msg)
+	    		
+	    	}).fail(function(e){
+	    		alert('error');
+	    	}).always(function(){
+	    		$.each($('.appcat'), function(i){
+	        		$(this).attr('name', $(this).attr('name').replace('eeCultEvtAppcatDomain.',''));
+	        	})
+	    		readAjaxObj = false;
+	    	});
+		}
+	});
+});
+
+function cultValidation() {
+	if($('input[name*=edu_reserve_ch01]:checked').val() == 'N' || $('input[name=edu_reserve_ch01]:checked').val() == '' || $('input[name*=edu_reserve_ch01]:checked').val() == undefined) {
+		alert('개인정보처리 동의(필수)에 동의해주시기 바랍니다.'); /*개인정보처리 동의(필수)에 동의해주시기 바랍니다.*/
+		$('input[name*=edu_reserve_ch01]').focus();
+		return false;
+	}
+	
+	if($('input[name*=edu_reserve_ch03]:checked').val() == '' || $('input[name*=edu_reserve_ch03]:checked').val() == undefined) {
+		alert('개인정보처리 동의(선택)을 선택해주시기 바랍니다.'); /*개인정보처리 동의(선택)을 선택해주시기 바랍니다.*/
+		$('input[name*=edu_reserve_ch03]').focus();
+		return false;
+	} else {
+		$('[name=cultFrm]').find('[name*=privacyUseAgreeSelect]').val($('[name=edu_reserve_ch03]:checked').val());
+	}
+		
+	if($("input[name=appcatNm]").val() == '') {
+		alert("신청자 이름 입력은 필수 항목입니다.");/* 신청자 이름 입력은 필수 항목입니다. */
+		return false;
+	}
+	if($("input[name=birthday]").val() == '') {
+		alert("생년월일 입력은 필수 항목입니다."); /*생년월일 입력은 필수 항목입니다.*/
+		return false;
+	} else {
+		if($("input[name=birthday]").val().indexOf("-") == -1) {
+			alert("생년월일 유형이 틀립니다.(YYYY-MM-DD)"); /*생년월일 유형이 틀립니다.(YYYY-MM-DD)*/
+		    return false;
+		}
+		$('input[name=birday]').val($('input[name=birthday]').val().replace(/\-/gi, ""));
+		if($('input[name=birday]').val().length != 8) {
+			alert("생년월일 유형이 틀립니다.(YYYY-MM-DD)"); /*생년월일 유형이 틀립니다.(YYYY-MM-DD)*/
+		    return false;
+		}
+		regNumber = /^[0-9]*$/;
+		if(!regNumber.test($('input[name=birday]').val())) {
+			alert("생년월일 유형이 틀립니다.(YYYY-MM-DD)"); /*생년월일 유형이 틀립니다.(YYYY-MM-DD)*/
+		    return false;
+		}
+	}
+	
+	
+	if($("input[name=phone]").val() != '') {
+		if($("input[name=phone]").val().indexOf("-") == -1) {
+			alert("휴대폰 유형이 틀립니다.(000-000-0000)");/* 휴대폰 유형이 틀립니다.(000-000-0000)*/
+		    return false;
+		}
+		sptPhone = $("input[name=phone]").val().split("-");
+		$("input[name=phone1]").val(sptPhone[0]);		
+		$("input[name=phone2]").val(sptPhone[1]);		
+		$("input[name=phone3]").val(sptPhone[2]);	
+		
+		regNumber = /^[0-9]*$/;
+		if(!regNumber.test($('input[name=phone1]').val()+$('input[name=phone2]').val()+$('input[name=phone3]').val())) {
+		    alert('휴대폰 유형이 틀립니다.');
+		    return false;
+		}
+	} else {
+		alert("휴대폰 입력은 필수 항목입니다."); /* 휴대폰 입력은 필수 항목입니다.  */
+		return false;
+	}
+	
+	if($("input[name=email]").val() == '') {
+		alert("이메일 입력은 필수 항목입니다.");/* 이메일 입력은 필수 항목입니다. */
+		return false;
+	} else {
+		var exptext = /^[A-Za-z0-9_\.\-]+@[A-Za-z0-9\-]+\.[A-Za-z0-9\-]+/;
+		if(exptext.test($("input[name=email]").val())==false){
+			alert("이메일 유형이 아닙니다.");/* 이메일 유형이 아닙니다. */
+			return false;
+		}
+	}
+	
+	if($("#eve_reserve_ch02").is(':visible')){
+		if($("#eve_reserve_ch02").is(":checked") == false) {
+			alert("행사참여 유의사항 동의(필수)에 동의해주시기 바랍니다.");/* 행사참여 유의사항 동의(필수)에 동의해주시기 바랍니다. */
+			return false;
+		}	
+	}
+	
+	return true;
+}
+
+function changeCultInfo(evtNo, glolangType) {
+	$('#cultInfo').load('/whatson/event/getCultInfo', {evtNo:evtNo, glolangType:glolangType});
+}
+
+function changeCultAppcat(appcatNo,appcatTypeQtty1,appcatTypeQtty2){
+	$.ajax({
+		'method':'POST',
+		'async':false,
+		'url':'/whatson/event/getAppcatDetail',
+		'data': {'appcatNo' : appcatNo}
+	}).done(function(dataSet) {
+		if(dataSet.eeCultEvtAppcatDomain != null){
+			$("#cultFrm [name=evtNo]").val(dataSet.eeCultEvtAppcatDomain.evtNo);
+			$("#cultFrm [name=glolangType]").val(dataSet.eeCultEvtAppcatDomain.glolangType);
+			$("#cultFrm [name=appcatNo]").val(dataSet.eeCultEvtAppcatDomain.appcatNo);
+			$("#cultFrm [name=appcatNm]").val(dataSet.eeCultEvtAppcatDomain.appcatNm);
+			$("#cultFrm [name=phone]").val(dataSet.eeCultEvtAppcatDomain.phone1 + "-" + dataSet.eeCultEvtAppcatDomain.phone2 + "-" + dataSet.eeCultEvtAppcatDomain.phone3);
+			if(dataSet.eeCultEvtAppcatDomain.tel1 != '' && dataSet.eeCultEvtAppcatDomain.tel1 != null 
+					&& dataSet.eeCultEvtAppcatDomain.tel2 != '' && dataSet.eeCultEvtAppcatDomain.tel2 != null 
+					&& dataSet.eeCultEvtAppcatDomain.tel3 != '' && dataSet.eeCultEvtAppcatDomain.tel3 != null ){
+				$("#cultFrm [name=tel]").val(dataSet.eeCultEvtAppcatDomain.tel1 + "-" + dataSet.eeCultEvtAppcatDomain.tel2 + "-" + dataSet.eeCultEvtAppcatDomain.tel3);	
+			}
+			$("#cultFrm [name=birthday]").val(dataSet.eeCultEvtAppcatDomain.birday.substring(0, 4)+"-"+dataSet.eeCultEvtAppcatDomain.birday.substring(4, 6) + "-" + dataSet.eeCultEvtAppcatDomain.birday.substring(6, 8));
+			$("#cultFrm [name=adres1]").val(dataSet.eeCultEvtAppcatDomain.adres1);
+			$("#cultFrm [name=adres2]").val(dataSet.eeCultEvtAppcatDomain.adres2);
+			$("#cultFrm [name=post]").val(dataSet.eeCultEvtAppcatDomain.post);
+			$("#cultFrm [name=email]").val(dataSet.eeCultEvtAppcatDomain.email);
+			// 참석자 수
+			var ateendeeNumpleHtml = '';
+			for(var i=appcatTypeQtty1;i<=appcatTypeQtty2;i++){
+				if(i==dataSet.eeCultEvtAppcatDomain.attendeeNumple){
+					ateendeeNumpleHtml += '<option value="'+i+'" selected>'+i+'</option>';
+				}else{
+					ateendeeNumpleHtml += '<option value="'+i+'" >'+i+'</option>';	
+				}	
+			}
+			$("#cultFrm [name=attendeeNumple]").html(ateendeeNumpleHtml);
+		}
+	}).fail(function(e){
+		alert("error:"+e);
+	}).always(function(){
+	});
+}
+
+</script>
+<!-- 문화행사>신청 -->
+<a class="i-button i-button-fill modal-open modalCult" style="display:none" href="javascript:;" data-modal="#modalCult"></a>
+<div class="o_popwrap">
+	<div class="c-modal is-hidden" id="modalCult">
+		<div class="c-header t-header pure-g">
+			<div class="pure-u-3-4">
+				<div class="o_h1">행사참여<!--행사참여--></div>
+			</div>
+		</div>
+		<div class="c-section">
+			<div class="t-body pure-g is-expandable-content" id="cultInfo">
+			<!--  문화행사 정보  -->
+			</div>
+		</div>
+
+		<!-- 개인정보처리방침 추가-->
+		<div class="c-section">
+			<div class="c-header t-header pure-g">
+				<div class="pure-u-3-4">
+					<div class="o_h1">개인정보 수집·이용 내역(필수사항)</div>
+				</div>
+			</div>
+			<div class="c-section c-section-norule" style="padding-bottom:0px;">
+				<div class="t-body is-expandable-content">
+					<table class="tbl_E">
+						<caption class="dpn">개인정보 수집·이용 내역(필수사항)</caption>
+						<colgroup>
+							<col style="width: 40%;">
+							<col style="width: 40%;">
+							<col style="width: 20%;">
+						</colgroup>
+						<thead>
+							<tr>
+								<th scope="col">수집·이용 항목</th>
+								<th scope="col">수집·이용 목적</th>
+								<th scope="col">보유기간</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>이름, 생년월일, 휴대폰, 이메일</td>
+								<td>이벤트 신청자 확인</td>
+								<td><b>2년</b></td>
+							</tr>
+						</tbody>
+					</table><br>
+					위의 개인정보 수집·이용에 대한 <b>동의를 거부할 권리</b>가 있습니다.<br> 
+					그러나 동의를 거부할 경우 프로그램에 참여할 수 없음을 알려드립니다.<br>
+					<b>위와 같이 개인정보를 수집·이용하는데 동의하십니까?</b><br>
+					<input type="radio" name="edu_reserve_ch01" title="신청구분 폼" value="Y" class="valueYw"/> <b>동의</b> &nbsp;&nbsp;
+                    <input type="radio" name="edu_reserve_ch01" title="신청구분 폼" value="N" class="valueYw"/> <b>비동의</b> &nbsp;&nbsp;
+				</div>
+			</div>
+		</div>
+
+		<div class="c-section">
+			<div class="c-header t-header pure-g">
+				<div class="pure-u-3-4">
+					<div class="o_h1">개인정보 수집·이용 내역(선택사항, 동의거부 가능)</div>
+				</div>
+			</div>
+			<div class="c-section c-section-norule" style="padding-bottom:0px;">
+				<div class="t-body is-expandable-content">
+					<table class="tbl_E">
+						<caption class="dpn">개인정보 수집·이용 내역(선택사항, 동의거부 가능)</caption>
+						<colgroup>
+							<col style="width: 40%;">
+							<col style="width: 40%;">
+							<col style="width: 20%;">
+						</colgroup>
+						<thead>
+							<tr>
+								<th scope="col">수집·이용 항목</th>
+								<th scope="col">수집·이용 목적</th>
+								<th scope="col">보유기간</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>주소</td>
+								<td>이벤트 신청자 확인</td>
+								<td><b>2년</b></td>
+							</tr>
+						</tbody>
+					</table><br>
+					위의 개인정보 수집·이용에 대한 <b>동의를 거부할 권리</b>가 있있으며, 동의를 거부해도 프로그램 참여에 제한은 없습니다.<br> 
+					<b>위와 같이 개인정보를 수집·이용하는데 동의하십니까?</b><br>
+					<input type="radio" name="edu_reserve_ch03" title="신청구분 폼" value="Y" class="valueYw"/> <b>동의</b> &nbsp;&nbsp;
+                    <input type="radio" name="edu_reserve_ch03" title="신청구분 폼" value="N" class="valueYw"/> <b>비동의</b> &nbsp;&nbsp;
+				</div>
+			</div>
+		</div>
+
+		<div class="c-section">
+			<form class="c-form t-meta pure-form pure-form-stacked" name="cultCompleteFrm" id="cultCompleteFrm">
+				<input type="hidden" class="appcat" name="evtNo" value="1583169"/>
+			   	<input type="hidden" class="appcat" name="appcatNo" value="0"/>
+			   	<input type="hidden" class="appcat" name="glolangType"  value="KOR"/>
+			</form>
+			<form class="c-form t-meta pure-form pure-form-stacked" name="cultFrm" id="cultFrm" method="post">
+				<input type="hidden" class="appcat" name="evtNo" value="1583169"/>
+			   	<input type="hidden" class="appcat" name="appcatNo" value="0"/>
+			   	<input type="hidden" class="appcat" name="glolangType"  value="KOR"/>
+			   	<input type="hidden" class="appcat" name="seoulId" value="" />
+			   	<input type="hidden" class="appcat" name="gGroup" value="EVT12" />
+			   	<input type="hidden" class="appcat" name="tel1" />
+				<input type="hidden" class="appcat" name="tel2" />
+				<input type="hidden" class="appcat" name="tel3" />
+			   	<input type="hidden" class="appcat" name="phone1" />
+				<input type="hidden" class="appcat" name="phone2" />
+				<input type="hidden" class="appcat" name="phone3" />
+				<input type="hidden" class="appcat" name="birday" />
+				<input type="hidden" class="appcat" name="privacyUseAgreeSelect" />
+				<fieldset>
+					<div class="pure-g">
+							<div class="c-form-row pure-u-1 pure-u-md-1-3 l-md-gutter-right en-u-md-1-2">
+								<label for="eve_reserve01_01">신청자 이름<!--신청자 이름-->*</label>
+								<input type="text" id="eve_reserve01_01" class="pure-u-1 appcat" name="appcatNm" value="" readonly>
+									</div>
+							<div class="c-form-row pure-u-1 pure-u-md-1-3 l-md-gutter-right en-u-md-1-2 en-no-right">
+								<label for="eve_reserve01_02">생년월일<!--생년월일--> *</label>
+								<input type="text" id="eve_reserve01_02" class="pure-u-1 numChkYMD" pattern="\d*" placeholder="YYYYMMDD" name="birthday">
+							</div>
+							<div class="c-form-row pure-u-1 pure-u-md-1-3 l-md-gutter-right en-u-md-1 en-no-right">
+								<label for="eve_reserve01_03">참석자 수(신청자 포함)<!--참석자 수(신청자 포함)--> *</label>
+								<select class="pure-u-1 appcat" id="eve_reserve01_03" name="attendeeNumple">
+									<option value="0" >0</option>
+							       	</select>
+							</div>
+						</div>
+						<div class="pure-g">
+							<div class="c-form-row pure-u-1 pure-u-md-1-3 l-md-gutter-right en-u-md-1-2">
+								<label for="eve_reserve01_04">휴대폰<!--휴대폰--> *</label>
+								<input type="text" id="eve_reserve01_04" class="pure-u-1 numChkPhone" pattern="\d*" placeholder='번호입력' name="phone" >
+							</div>
+							<div class="c-form-row pure-u-1 pure-u-md-2-3 l-md-gutter-right">
+								<label for="eve_reserve01_08">이메일<!--이메일--> *</label>
+								<input type="text" id="eve_reserve01_08" class="pure-u-1 appcat" name="email" pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,4}$">
+							</div>
+						</div>
+					
+					<div class="pure-g">
+						<div class="c-form-row pure-u-2-3 l-u-gutter-right l-md-gutter-right">
+							<label for="eve_reserve01_09">주소<!--주소--></label>
+							<input type="text" id="eve_reserve01_09" class="pure-u-1 appcat" name="adres1" readonly>
+						</div>
+						<div class="c-form-row pure-u-1-3 c-form-label-empty l-md-gutter-right">
+							<a class="i-button i-button-fill pure-u-1" href="javascript:;" onclick="findPost('input[name=post]', 'input[name=adres1]')" title="새창 열림">상세주소<!-- 도로명 주소 --></a>
+						</div>
+						<div class="c-form-row pure-u-2-3 l-u-gutter-right l-md-gutter-right">
+							<label for="eve_reserve01_10">상세주소<!--상세주소--></label>
+							<input type="text" id="eve_reserve01_10" class="pure-u-1 appcat" name="adres2">
+						</div>
+						<div class="c-form-row pure-u-1-3 l-md-gutter-right">
+							<label for="eve_reserve01_11">우편번호<!--우편번호--></label>
+							<input type="text" id="eve_reserve01_11" class="pure-u-1 appcat" name="post" readonly>
+						</div>
+					</div>
+				</fieldset>
+			</form>
+		</div>
+		
+		<div class="c-section pb0">
+			<form class="c-form t-meta pure-form pure-form-stacked">
+				<fieldset>
+					<div class="pure-g">
+						<div class="c-form-row pure-u-1 t-body">
+							<ul class="o_firdep">
+								<li id="chkEvtNoticeContent" style="display:none;">
+									<label class="o_inputwrap" for="eve_reserve_ch02"> <input type="checkbox" id="eve_reserve_ch02"> 
+										<span>
+											<a href="javascript:;" data-modal="#modalNotice" class="modal-open">행사참여 유의사항 동의 (필수)<!--행사참여 유의사항 동의 (필수)--></a>
+										</span>
+									</label>
+								</li>
+							</ul>
+						</div>
+					</div>
+				</fieldset>
+			</form>
+		</div>
+		<div class="t-header c-section c-section-norule c-section-last">
+			<a href="javascript:;" class="i-button i-button-submit" name="cultSaveBtn">신청하기<!--신청하기--></a>
+			<a href="javascript:;" class="i-button i-button-submit" name="cultModifyBtn" style="display:none;">신청하기<!--신청하기--></a>
+		</div>
+		<div class="c-header t-header pure-g o_pfooter">
+			<div class="pure-u-3-4">
+			</div>
+			<div class="pure-u-1-4 l-align-right">
+				<a class="i-button i-button-float t-meta i-button-no-border modal-close" href="javascript:;">닫기<!--닫기--></a>
+			</div>
+		</div>
+	</div>
+	<div class="c-modal-bg"></div>
+</div>
+	
+<!-- 개인정보처리방침 -->
+<div class="o_popwrap">
+	<div class="c-modal o_doublepop is-hidden" id="modalPrivacy">
+		<div class="c-header t-header pure-g">
+			<div class="pure-u-3-4">
+				<div class="o_h1">개인정보처리방침<!--개인정보처리방침--></div>
+			</div>
+		</div>		
+		<div class="c-section c-section-norule">
+			<div class="t-body is-expandable-content">
+				<div id="evtPrivacyContent">
+				</div>
+			</div>
+		</div>
+		<div class="c-header t-header pure-g o_pfooter">
+			<div class="pure-u-3-4">
+			</div>
+			<div class="pure-u-1-4 l-align-right">
+				<a class="i-button i-button-float t-meta i-button-no-border modal-close" href="javascript:;">닫기<!--닫기--></a>
+			</div>
+		</div>
+	</div>
+	<div class="c-modal-bg"></div>
+</div>
+	
+<!-- 관람시 유의사항 -->
+<div class="o_popwrap">
+	<div class="c-modal o_doublepop is-hidden" id="modalNotice">
+		<div class="c-header t-header pure-g">
+			<div class="pure-u-3-4">
+				<div class="o_h1">관람시 유의사항</div>
+			</div>
+		</div>		
+		<div class="c-section c-section-norule">
+			<div class="t-body is-expandable-content">
+				<div id="evtNoticeContent">
+				</div>
+			</div>
+		</div>
+		<div class="c-header t-header pure-g o_pfooter">
+			<div class="pure-u-3-4">
+			</div>
+			<div class="pure-u-1-4 l-align-right">
+				<a class="i-button i-button-float t-meta i-button-no-border modal-close" href="javascript:;">닫기<!--닫기--></a>
+			</div>
+		</div>
+	</div>
+	<div class="c-modal-bg"></div>
+</div>
+<script>
+var topTitle = $(document).attr('title');
+$(document).attr('title', topTitle + ' - 26/27 레퍼런스 라이브러리 ‘책 생각들’');
+</script>
+		</div>
+
+		
+
+
+
+
+
+
+
+
+<script>
+$(document).ready(function(){
+	//푸터 FAQ 목록
+	/* console.log("getFooterFaqList(6)");
+	getFooterFaqList(6);  */
+});
+
+function getFooterFaqList(aCount) {
+	//푸터 FAQ 목록 aCount개
+	$.ajax({
+		method: 'get',
+		url: '/nj/faq/getListAjax',
+		data: {gGroup:'FAC01', organCd:'', qstion:'', TopSer:'', showArticleCount: aCount},
+		type : 'post'
+	}).done(function(d) {
+		$('#faqArea').empty();
+		var ytList = d.faqList;
+		var str = '';
+		if(ytList != null && ytList != ""){
+			str = '';
+			for(var i = 0; i<6; i++){
+				str += '<li>- ' + ytList[i].qstion + '</li>';
+			}
+			/* if(str != '') str = "<ul>" + str + "</ul>"; */
+			$('#faqArea').html(str);
+		}
+	}).fail(function(e){
+		alert('error');
+	}).always(function(){
+	});
+}
+</script>
+
+
+
+<input type="hidden" id="commFooterLangStype" value="kr" /><!-- 삭제 하지 마세요 -->
+
+
+
+
+
+
+
+
+<div class="footer l-block pure-g" id="footer">
+	<div class="pure-u-1 pure-u-md-1-2 pure-u-lg-1-4">
+		<div class="i-lockup i-lockup-black">
+			<a href="/kr/index"> 
+				<img class="i-lockup-type" src="/resources/assets/svg/o_typo_b.svg" alt="서울시립미술관 SEOUL MUSEUM OF ART">
+			</a>
+		</div>
+		<div class="i-lockup i-lockup-white">
+			<a href="/kr/index">
+				<img class="i-lockup-type" src="/resources/assets/svg/o_typo_w.svg" alt="서울시립미술관 SEOUL MUSEUM OF ART">
+			</a>
+		</div>
+	</div>
+	<div class="pure-u-1 pure-u-md-1-2 pure-u-lg-1-4 t-nav">
+		<ul class="primary">
+			<li><a href="/kr/sema/landing" title="비전과 전략, 연혁, MI, 조직구성, 신규 기관 소개, 미술관 관련 규정을 보실 수 있습니다.">미술관 소개</a></li><!--미술관 소개-->
+			
+			<li><a href="/kr/sema/news/landing" title="공지사항, 보도자료, 입찰공고, 채용시험 정보를 보실 수 있습니다.">뉴스와 공지</a></li><!--뉴스와 공지-->
+			
+			<li><a href="/kr/support/landing" title="신진미술인 지원, 난지미술창작스튜디오 입주지원, 시민큐레이터 양성, 도슨트 양성, 하나미술상에 대한 정보를 보실 수 있습니다.">지원과 양성</a></li><!--지원과 양성-->
+			
+			
+				<li><a href="/kr/sema/rental/info">시설대관</a></li><!--시설대관-->
+			
+			
+			
+				<li><a href="/kr/sema/sema_in">후원회 SeMA人[in]</a></li><!--후원회 SeMA人[in]-->
+			
+			<li><a href="/kr/knowledge_research/donorhall">기증자 전당</a></li><!--기증자 전당-->
+		</ul>
+	</div>
+	<div class="pure-u-1 pure-u-md-1-2 pure-u-lg-1-4 t-nav">
+		<ul class="primary">
+		
+			
+	
+			
+			
+				<li><a href="https://eungdapso.seoul.go.kr/" style="display: unset;font-weight: bold;" target="_blank" title="새창 열림">응답소</a></li>
+			
+			
+				<li><a href="/kr/sema/newsletters/list">SeMA 뉴스레터</a></li>
+			
+			<li><a href="/kr/sema/app_download">도슨팅앱 다운로드</a></li>
+		</ul>
+	</div>
+	<div class="pure-u-1 pure-u-md-1-2 pure-u-lg-1-4 t-nav">
+		<div class="o_h1"><a href="/kr/sema/faq/list">자주 묻는 질문</a></div>
+		<ul class="tertiary" id="faqArea">
+			
+				<li><a href="/kr/sema/faq/list?search=173584#0173584">전시실에서 사진 촬영이 가능한가요?</a></li>
+			
+				<li><a href="/kr/sema/faq/list?search=309862#0309862">시립미술관에서 발간한 전시 관련 도서 및 도록은 어디서 구매하나요?</a></li>
+			
+				<li><a href="/kr/sema/faq/list?search=173747#0173747">소장품의 수집은 어떻게 이루어지나요?</a></li>
+			
+				<li><a href="/kr/sema/faq/list?search=1161779#01161779">서울시립 미술아카이브는 어떤곳인가요?</a></li>
+			
+		</ul>
+	</div>
+	
+	<div class="pure-u-1 pure-u-md-1-2 pure-u-lg-1-4 t-nav"><span class="o_h1">사이트맵</span><br><span style="color: #767676;">SITE MAP</span></div>
+	<div class="pure-u-1 pure-u-md-1-2 pure-u-lg-1-4 t-nav">
+		<div class="o_h1"><a href="/kr/whatson/landing?whatsonMenuDivList=EX&whatChoice2=N&whatChoice3=N&whatChoice4=N&whatChoice5=N&whenType=FROM_TODAY">전시</a></div><!-- 전시 -->
+		<ul class="secondary">
+           <li><a href="/kr/whatson/landing?whatsonMenuDivList=EX&whatChoice2=N&whatChoice3=N&whatChoice4=N&whatChoice5=N&whenType=FROM_TODAY">현재전시</a></li>
+           <li><a href="/kr/whatson/landing?whatsonMenuDivList=EX&whatChoice2=N&whatChoice3=N&whatChoice4=N&whatChoice5=N&whenType=PLAN_DAY">예정전시</a></li>
+           <li><a href="/kr/whatson/landing?whatsonMenuDivList=EX&whatChoice2=N&whatChoice3=N&whatChoice4=N&whatChoice5=N&whenType=PAST_DAY">과거전시</a></li>
+		</ul>
+	</div>
+	<div class="pure-u-1 pure-u-md-1-2 pure-u-lg-1-4 t-nav">
+		<div class="o_h1"><a href="/kr/whatson/landing?whatsonMenuDivList=EC&whatChoice1=N&whatChoice3=N&whatChoice4=N&whatChoice5=N&whenType=ALL_DAY">교육·이벤트</a></div><!-- 교육,이벤트 -->
+		<ul class="secondary">
+           <li><a href="/kr/whatson/landing?whatsonMenuDivList=EC&whatChoice1=N&whatChoice3=N&whatChoice4=N&whatChoice5=N&whenType=ALL_DAY">모두</a></li>
+           <li><a href="/kr/whatson/landing?whatsonMenuDivList=EC&whatChoice1=N&whatChoice3=N&whatChoice4=N&whatChoice5=N&whenType=ALL_DAY&targetList=EDT05">어린이</a></li>
+           <li><a href="/kr/whatson/landing?whatsonMenuDivList=EC&whatChoice1=N&whatChoice3=N&whatChoice4=N&whatChoice5=N&whenType=ALL_DAY&targetList=EDT06">청소년</a></li>
+           <li><a href="/kr/whatson/landing?whatsonMenuDivList=EC&whatChoice1=N&whatChoice3=N&whatChoice4=N&whatChoice5=N&whenType=ALL_DAY&targetList=EDT07">성인</a></li>
+		</ul>
+	</div>
+	<div class="pure-u-1 pure-u-md-1-2 pure-u-lg-1-4 t-nav">
+		<div class="o_h1"><a href="/kr/knowledge_research/landing">소장품과 미술연구</a></div><!--소장품과 미술연구-->
+		<ul class="secondary">
+			<li><a href="/kr/knowledge_research/collection/landing">SeMA 소장품<!--SeMA소장품--></a></li>
+			<li><a class="i-button-icon i-button-arrow-ne i-button-no-hover" href="https://sema.seoul.go.kr/semaaa" target="_blank" title="새창 열림">미술아카이브<!--미술아카이브--></a></li>
+			<li><a class="i-button-icon i-button-arrow-ne i-button-no-hover" href="http://semacoral.org/" target="_blank" title="새창 열림">모두의 연구실 '코랄'<!--모두의 연구실 '코랄'--></a></li>
+			<li><a href="/kr/knowledge_research/book/list">SeMA 도서와 자료</a></li><!--SeMA 도서와 자료-->
+			
+				
+			
+		</ul>
+	</div>
+	<div class="pure-u-1 pure-u-md-1-2 pure-u-lg-1-4 t-nav"></div>	
+	<div class="pure-u-1 pure-u-md-1-2 pure-u-lg-1-4 t-nav">
+		<div class="o_h1"><a href="/kr/whatson/landing?whatsonMenuDivList=EB&whatChoice1=N&whatChoice2=N&whatChoice3=N&whatChoice4=Y&whatChoice5=N&whenType=ALL_DAY">서울미디어시티비엔날레</a></div><!-- 서울미디어시티비엔날레 -->
+		<ul class="secondary">
+			<li><a href="/kr/whatson/landing?whatsonMenuDivList=EB&whatChoice1=N&whatChoice2=N&whatChoice3=N&whatChoice4=Y&whatChoice5=N&whenType=ALL_DAY">모두</a></li>
+			<li>
+				
+					<a href="https://mediacityseoul.kr/ko/today" target="_blank" title="새창 열림">SMB 웹시스템</a>
+				
+				
+			</li>
+		</ul>
+	</div>
+	<div class="pure-u-1 pure-u-md-1-2 pure-u-lg-1-4 t-nav">
+		<div class="o_h1"><a href="/kr/whatson/landing?whatsonMenuDivList=EO&whatChoice1=N&whatChoice2=N&whatChoice3=N&whatChoice4=N&whatChoice5=Y&whenType=ALL_DAY">서울사진축제</a><!-- 서울사진축제 --></div>
+		<ul class="secondary">
+			<li><a href="/kr/whatson/landing?whatsonMenuDivList=EO&whatChoice1=N&whatChoice2=N&whatChoice3=N&whatChoice4=N&whatChoice5=Y&whenType=ALL_DAY">모두</a></li>
+		</ul>
+	</div>
+	<div class="pure-u-1 pure-u-md-1-2 pure-u-lg-1-4 t-nav">
+		<div class="o_h1">방문하기</div><!--방문하기-->
+		<ul class="secondary">
+			<li><a href="/kr/visit/webaccess">접근성 안내</a></li><!--접근성 안내-->
+			<li><a href="/kr/visit/seosomun">서소문본관</a></li><!--서소문본관-->
+			<li><a href="/kr/visit/bukseoul">북서울미술관</a></li><!--북서울미술관-->
+			<li><a href="/kr/visit/seoseoul">서서울미술관</a></li><!--서서울미술관-->
+			<li><a href="/kr/visit/art_archive">미술아카이브</a></li><!--미술아카이브-->
+			<li><a href="/kr/visit/photosema">사진미술관</a></li><!--사진미술관-->
+			<li><a href="/kr/visit/namseoul">남서울미술관</a></li><!--남서울미술관-->
+			<li><a href="/kr/visit/nanji_residency">난지미술창작스튜디오</a></li><!--난지미술창작스튜디오-->
+			<li><a href="/kr/visit/nam_june_paik_house">백남준을 기억하는 집</a></li><!--백남준을 기억하는 집-->
+			
+				<li><a href="/kr/visit/excmmntry">전시해설</a></li><!--전시해설-->
+			
+		</ul>
+	</div>
+	<div class="pure-u-1 pure-u-md-1-2 pure-u-lg-1-4 t-nav">
+		<a class="i-logo i-logo-facebook" href="https://www.facebook.com/SeoulMuseumofArt.kr" target="_blank" title="새창 열림"><span class="blind">서울시립미술관 공식 페이스북</span></a> 
+		<a class="i-logo i-logo-twitter" href="https://twitter.com/SeoulSema" target="_blank" title="새창 열림"><span class="blind">서울시립미술관 공식 트위터</span></a> 
+		<a class="i-logo i-logo-instagram" href="https://www.instagram.com/seoulmuseumofart/" target="_blank" title="새창 열림"><span class="blind">서울시립미술관 공식 인스타그램</span></a> 
+		<a class="i-logo i-logo-youtube" href="https://www.youtube.com/user/SeoulMuseumofArt" target="_blank" title="새창 열림"><span class="blind">서울시립미술관 공식 유튜브</span></a> 
+		<a class="i-logo i-logo-kakao" href="https://pf.kakao.com/_QgRPn" target="_blank" title="새창 열림"><span class="blind">서울시립미술관 공식 카카오 채널</span></a> 
+		<a class="i-logo i-logo-naverblog" href="https://blog.naver.com/semaofficial" target="_blank" title="새창 열림"><span class="blind">서울시립미술관 공식 네이버 블로그</span></a>
+	</div>
+	<div class="pure-u-1 pure-u-md-1-2 pure-u-lg-1-4 t-nav t-nav-micro">
+		<p>
+			서울 중구 덕수궁길 61<!-- 주소 --><br>
+			
+				 (대표자) 최은주, (사업자등록번호) 101-83-02866<br>
+				 (대표번호)<!-- 대표번호 -->
+						
+			02–2124–8800<!-- 전화번호 -->
+			
+				 , 02–120<br> <!-- 전화번호2 -->
+			
+			
+				(직원찾기)<!-- 직원찾기 --> <a href="https://sema.seoul.go.kr/kr/sema/landing#orgArea" style="display: unset;font-weight: bold;">직원 및 연락처</a><br>
+			
+		</p>
+	</div>
+	<div class="pure-u-1 pure-u-md-1-2 pure-u-lg-1-4 t-nav t-nav-micro">
+		<ul>
+			
+				<li><a href="/kr/sema/privacy"><b>개인정보처리방침</b></a></li>
+				<li><a href="/kr/sema/email_refuse">이메일무단수집거부</a></li>
+			
+			
+		</ul>
+	</div>
+	<div class="pure-u-1 pure-u-md-1-2 pure-u-lg-1-4 t-nav t-etc">
+		<div>
+			
+				<a class="i-logo i-logo-01" href="http://webwatch.or.kr/Situation/WA_Situation.html?MenuCD=110&npp=9&skey=1&sval=%EC%84%9C%EC%9A%B8%EC%8B%9C%EB%A6%BD%EB%AF%B8%EC%88%A0%EA%B4%80" target="_blank" title="새창 열림 - 과학기술정보통신부 WA(WEB접근성) 품질인증 마크, 웹와치(WebWatch) 2026.2.22 ~ 2027.2.21">
+					<span class="blind">과학기술정보통신부 WA(WEB접근성) 품질인증 마크, 웹와치(WebWatch) 2026.2.22 ~ 2027.2.21</span>
+				</a>
+			 
+			
+			
+		</div>
+	</div>
+	<div class="l-nav-top">
+		<a class="btn_top" href="#main"><span class="blind">Back to top</span></a>
+	</div>
+</div>
+
+
+<!-- weblog.eseoul.go.kr(S) -->
+
+<script src="//weblog.eseoul.go.kr/wlo/js/install.js" ></script>
+<!-- weblog.eseoul.go.kr(E) -->
+
+	</div>
+
+</body>
+</html>

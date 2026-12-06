@@ -317,3 +317,31 @@ def test_seoul_library_list_and_detail():
     # 포스터는 robots.txt 가 막은 경로(/apload/)에 있어 싣지 않는다.
     assert x["poster_status"] == "missing" and x["poster_source"] is None and "apload" not in str(x)
     assert "​" not in str(x["_details"])
+
+
+def test_sema_education_and_event():
+    from pathlib import Path
+    from collector.sources import sema
+
+    d = Path(__file__).parent / "fixtures" / "junggu-sema"
+    read = lambda name: (d / name).read_text(encoding="utf-8")
+    rows = sema.list_rows(read("whatson-ec.html"))
+    assert len(rows) == 12 and rows[1] == ("EP", "1618601") and ("CE", "1583169") in rows
+    assert len(sema.list_rows(read("whatson-ec-p2.html"))) == 9 and not set(rows) & set(sema.list_rows(read("whatson-ec-p2.html")))
+
+    x = sema.normalize(read("edu-detail-1618601.html"), "EP", "1618601", today=date(2026, 12, 6))
+    assert x["title"] == "아카이브 스터디: 시각성 탐구"                  # 아래쪽 '관련 프로그램'의 제목을 집지 않는다
+    assert x["region_id"] == "seoul-jongno" and x["_library"] == "서울시립 미술아카이브"   # 분관이 있는 구로 넣는다
+    assert (x["start_date"], x["end_date"]) == (date(2026, 12, 5), date(2026, 12, 17))
+    assert (x["apply_start"], x["apply_end"]) == (date(2026, 11, 26), date(2026, 12, 16))
+    assert x["place_text"] == "서울시립 미술아카이브 나눔동 2층 다목적홀" and x["time_text"] == "오후 2:00 ~ 오후 4:00"
+    assert x["target_text"] == "성인" and x["cost_text"] == "무료" and x["apply_method"] == "서울시립미술관 누리집에서 신청"
+    assert x["external_id"] == "ep-1618601" and x["_link"].endswith("education/detail?acadmyEeNo=1618601")
+
+    y = sema.normalize(read("event-detail-1583169.html"), "CE", "1583169", today=date(2026, 12, 6))
+    assert y["title"] == "26/27 레퍼런스 라이브러리 ‘책 생각들’" and y["target_text"] == "누구나"
+    assert (y["start_date"], y["end_date"]) == (date(2026, 8, 27), date(2027, 6, 20))
+    assert y["apply_method"] is None and y["cost_text"] is None       # 화면에 없는 값은 지어내지 않는다
+
+    assert sema.branch_of("서울시립미술관 서소문본관 지하1층 세마홀")[0] == "seoul-jung"
+    assert sema.branch_of("서울시립 북서울미술관")[0] == "seoul-nowon" and sema.branch_of("온라인") is None

@@ -6,7 +6,7 @@
     python -m collector.jobs.collect_boards --only <출처 id>      한 게시판만
 
 게시판: 종로구립도서관(달력 2쪽 + 상세 30~40건), 서대문구립도서관(목록 2~6쪽 + 끝나지 않은 글의 상세 10~30건),
-서울도서관(목록 1~3쪽 + 끝나지 않은 글의 상세 5~20건).
+서울도서관(목록 1~3쪽 + 끝나지 않은 글의 상세 5~20건), 서울시립미술관 교육·행사(목록 2~4쪽 + 상세 20~40건).
 호스트당 3초 간격이라 게시판 하나에 2~3분 걸린다. 한 곳이 실패해도 다른 곳은 계속한다.
 """
 
@@ -18,10 +18,11 @@ from collections import Counter
 
 from collector.common import config, db
 from collector.common.http import Fetcher, HostBlocked, RobotsDisallowed
-from collector.sources import jongno_library, seodaemun_library, seoul_library
+from collector.sources import jongno_library, sema, seodaemun_library, seoul_library
 
 # 게시판 모듈의 약속: SOURCE_ID, REGION_ID, fetch_drafts(fetcher, today=, limit=) -> (초안들, 읽지 못한 글 수)
-BOARDS = [jongno_library, seodaemun_library, seoul_library]
+# 항목의 지역은 초안의 region_id 를 따른다 (시립미술관처럼 분관이 여러 구에 있는 곳이 있다).
+BOARDS = [jongno_library, seodaemun_library, seoul_library, sema]
 
 
 def _key(name: str | None) -> str:
@@ -56,12 +57,13 @@ def collect(board, *, dry_run: bool, limit: int) -> None:
         fetcher.close()
     for d in drafts:
         d["_raw_kind"] = "notice"
-    attach_places(drafts, _place_index(board.REGION_ID))
+    for region_id in sorted({d["region_id"] for d in drafts}):
+        attach_places([d for d in drafts if d["region_id"] == region_id], _place_index(region_id))
 
     states = Counter(d["state"] for d in drafts)
     on_map = sum(1 for d in drafts if d["_place"])
     print(f"[{board.SOURCE_ID}] 항목 {len(drafts)}건 (진행·예정 {states['active']}, 만료 {states['expired']}), "
-          f"지도에 찍히는 것 {on_map}건, 읽지 못한 글 {skipped}건")
+          f"지도에 찍히는 것 {on_map}건, 넣지 못한 글 {skipped}건 (날짜가 없거나 칸을 읽지 못함)")
     no_place = Counter(d["place_text"] for d in drafts if not d["_place"])
     if no_place:
         print("    장소 사전에 없는 장소:", dict(no_place))

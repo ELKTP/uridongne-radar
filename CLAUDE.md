@@ -94,7 +94,7 @@ Python은 프로젝트 폴더의 가상 환경(`.venv`)을 쓴다. 처음 한 �
 - 웹 실행: `cd web` 후 `npm run dev` (빌드 확인은 `npm run build`)
 - 감시 목록·spot 적재: `.venv\Scripts\python -m collector.jobs.load_seed` (시범 지역은 `data/seed/registry.yaml`·`spots.yaml`, 그 밖의 지역은 `data/seed/regions/<지역 id>.yaml` 한 파일에 spot·등급 올림(promote)·공식 채널. 지역 파일이 있는 곳은 상태가 running 으로 올라감)
 - 수집기 실행: `.venv\Scripts\python -m collector.jobs.collect_apis` (공공 API 7종: 서울시 문화행사·공공서비스예약·세종문화회관 공연·관광공사 축제·문화포털 공연전시·경기도 문화 행사·혜택. 요청 약 100건에 처음 보는 행사의 상세가 더해져 5~25분. `--dry-run`은 DB에 쓰지 않음, `--cache`는 받아 둔 응답 사용, `--only <출처 id>`)
-- 게시판 수집(본인 PC 전용): `.venv\Scripts\python -m collector.jobs.collect_boards` (종로구립도서관·서대문구립도서관·서울도서관. 게시판마다 요청 5~40건·1~3분. `--dry-run`, `--limit N`, `--only <출처 id>`)
+- 게시판 수집(본인 PC 전용): `.venv\Scripts\python -m collector.jobs.collect_boards` (종로구립도서관·서대문구립도서관·서울도서관·서울시립미술관 교육·행사. 게시판마다 요청 5~40건·1~3분. `--dry-run`, `--limit N`, `--only <출처 id>`)
 - 도서관 좌표 적재: `.venv\Scripts\python -m collector.jobs.load_library_places`
 - 실사용 표본 받기: `.venv\Scripts\python -m collector.jobs.survey_fetch <채널 id> <저장 이름>=<주소>`
 - LLM 추출(유료, 본인 PC): `.venv\Scripts\python -m collector.jobs.extract_notices` (도서관 글의 대상·참가비·신청 방법. 30건에 약 0.1달러. `--dry-run`은 호출 없이 건수만, `--limit N`, `--force`)
