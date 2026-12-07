@@ -80,11 +80,11 @@ sources:
     url: https://www.data.go.kr/data/15108347/openapi.do
     url_checked: true
     path: [api]
-    path_now: manual
+    path_now: api
     cadence: "매일 1회"
     env: actions
     automate_at: w2
-    notes: "개발계정 1일 1,000건, XML."
+    notes: "개발계정 1일 1,000건, XML. 2026-12-08 활용신청·실제 호출 확인. 목록만 받아(요청 약 10건) 수도권만 넣음. 지역 조건을 붙인 호출은 시간 초과."
 
   - id: api-central-welfare
     group: 공공 API

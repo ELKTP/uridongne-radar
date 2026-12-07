@@ -384,3 +384,18 @@ def test_std_data_event_row_becomes_a_draft():
     assert d["_link"] == "http://www.anseong.go.kr/arthall" and d["_place"]["coord_source"] == "public_data"
     assert event.normalize({**row, "homepageUrl": ""}, today=date(2020, 10, 1)) is None    # 원문 주소가 없으면 넣지 않는다
     assert event.normalize({**row, "rdnmadr": "부산광역시 중구 1", "lnmadr": "", "insttNm": "부산광역시 중구"}, today=date(2020, 10, 1)) is None
+
+
+def test_local_welfare_row_becomes_a_benefit():
+    import xml.etree.ElementTree as ET
+    from datetime import date
+    from collector.common import config
+    from collector.sources import local_welfare as m
+    root = ET.fromstring((config.ROOT / "tests/fixtures/api/local-welfare.list.xml").read_text(encoding="utf-8"))
+    rows = [{c.tag: (c.text or "") for c in item} for item in root.findall("servList")]
+    d = m.normalize(rows[0], today=date(2026, 12, 8))
+    assert d["region_id"] == "gyeonggi-hwaseong" and d["category"] == "benefit" and d["interests"] == ["일자리"]
+    assert d["_link"].startswith("https://www.bokjiro.go.kr/") and d["_place"] is None
+    assert m.region_of(rows[1]) is None                       # 수도권 밖
+    same = [{"region_id": "gyeonggi-hwaseong", "source_id": "api-gov-benefit", "title": d["title"]}]
+    assert m.prepare([d], [], same) == [] and m.prepare([d], [], []) == [d]
