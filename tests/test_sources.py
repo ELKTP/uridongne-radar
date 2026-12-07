@@ -368,3 +368,19 @@ def test_seodaemun_culture_hall_list_and_detail():
     assert x["contact"] == "360-8664" and x["region_id"] == "seoul-seodaemun"
     assert "<호두까기 인형>" in x["_raw"]["body"]                         # 꺾쇠 제목이 지워지지 않는다
     assert x["_link"] == "https://cs.sscmc.or.kr/sdmcs/11?action=read&action-value=16601.0"
+
+
+def test_std_data_event_row_becomes_a_draft():
+    import json
+    from datetime import date
+    from collector.common import config
+    from collector.sources import std_data
+    event = std_data.SOURCES[0]
+    data = json.loads((config.ROOT / "tests/fixtures/api/std.tn_pubr_public_pblprfr_event_info_api.json").read_text(encoding="utf-8"))
+    row = data["body"]["items"]["item"][0]
+    assert event.keep(row, "2020-10-01") and not event.keep(row, "2026-12-08")      # 지난 행사는 받지 않는다
+    d = event.normalize(row, today=date(2020, 10, 1))
+    assert d["region_id"] == "gyeonggi-anseong" and d["start_date"] == date(2020, 10, 28)
+    assert d["_link"] == "http://www.anseong.go.kr/arthall" and d["_place"]["coord_source"] == "public_data"
+    assert event.normalize({**row, "homepageUrl": ""}, today=date(2020, 10, 1)) is None    # 원문 주소가 없으면 넣지 않는다
+    assert event.normalize({**row, "rdnmadr": "부산광역시 중구 1", "lnmadr": "", "insttNm": "부산광역시 중구"}, today=date(2020, 10, 1)) is None

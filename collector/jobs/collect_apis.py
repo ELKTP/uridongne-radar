@@ -17,11 +17,12 @@ from collections import Counter
 
 from collector.common import config
 from collector.sources import (gg_culture, gov_benefit, kcisa_culture, sejong_perform, seoul_culture,
-                               seoul_reservation, tour_festival)
+                               seoul_reservation, std_data, tour_festival)
 from collector.sources._fetch import api_fetcher
 
 # 순서가 뜻이 있다: 뒤의 출처는 앞의 출처에 이미 있는 행사를 대조해 뺀다.
-SOURCES = [seoul_culture, seoul_reservation, sejong_perform, tour_festival, kcisa_culture, gg_culture, gov_benefit]
+SOURCES = [seoul_culture, seoul_reservation, sejong_perform, tour_festival, kcisa_culture, gg_culture,
+           *std_data.SOURCES, gov_benefit]
 CACHE_DIR = config.ROOT / "tmp" / "api_cache"
 
 

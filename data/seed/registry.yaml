@@ -151,6 +151,45 @@ sources:
     automate_at: w1
     notes: "한국문화정보원 '한눈에보는문화정보'(B553457/cultureinfo). 2026-12-05 활용신청·실제 호출 확인. 수도권의 공연·전시만 넣음."
 
+  - id: api-std-event
+    group: 공공 API
+    org: "공공데이터포털"
+    name: "전국공연행사정보표준데이터"
+    url: null
+    url_checked: false
+    path: [api]
+    path_now: api
+    cadence: "매일 1회"
+    env: actions
+    automate_at: w1
+    notes: "api.data.go.kr/openapi/tn_pubr_public_pblprfr_event_info_api. 2026-12-08 활용신청·실제 호출 확인. 전국 자료를 전부 받아 수도권의 끝나지 않은 것만 넣음. 원문 주소가 없는 행은 넣지 않음."
+
+  - id: api-std-festival
+    group: 공공 API
+    org: "공공데이터포털"
+    name: "전국문화축제표준데이터"
+    url: null
+    url_checked: false
+    path: [api]
+    path_now: api
+    cadence: "매일 1회"
+    env: actions
+    automate_at: w1
+    notes: "api.data.go.kr/openapi/tn_pubr_public_cltur_fstvl_api. 2026-12-08 활용신청·실제 호출 확인. 전국 자료를 전부 받아 수도권의 끝나지 않은 것만 넣음. 원문 주소가 없는 행은 넣지 않음."
+
+  - id: api-std-course
+    group: 공공 API
+    org: "공공데이터포털"
+    name: "전국평생학습강좌표준데이터"
+    url: null
+    url_checked: false
+    path: [api]
+    path_now: api
+    cadence: "매일 1회"
+    env: actions
+    automate_at: w1
+    notes: "api.data.go.kr/openapi/tn_pubr_public_lftm_lrn_lctre_api. 2026-12-08 활용신청·실제 호출 확인. 전국 자료를 전부 받아 수도권의 끝나지 않은 것만 넣음. 원문 주소가 없는 행은 넣지 않음."
+
   - id: api-gg-culture
     group: 공공 API
     org: "경기도"
