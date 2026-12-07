@@ -203,7 +203,7 @@ class Fetcher:
         except Exception as e:
             print("경고: 차단 과제를 남기지 못함 (", type(e).__name__, "):", host)
 
-    def _send(self, url: str, params: dict | None) -> httpx.Response:
+    def _send(self, url: str, params: dict | None, kind: str = "web") -> httpx.Response:
         host = urlsplit(url).netloc
         if self._host(url) in self._stopped():
             raise HostBlocked(host)
