@@ -39,6 +39,41 @@ type Panel =
   | { kind: "mine"; id: string; name: string };
 const NONE: string[] = [];
 
+// 고른 지역의 행사가 이보다 적으면 가까운 지역의 행사도 함께 보인다 (경기·인천은 공공 자료가 적다. 2026-12-07).
+const FEW = 10;
+const NEAR_LAT = 0.09; // 위도 약 10km
+const NEAR_LNG = 0.11; // 경도 약 10km
+const NEAR_MAX = 80;
+const middle = (xs: number[]) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
+
+/** 지역의 장소 좌표 한가운데에서 가까운, 다른 지역의 행사. 가까운 순. 좌표를 모르면 빈 목록. */
+async function nearbyItems(regionIds: string[], own: Item[]): Promise<Item[]> {
+  let spots = own.flatMap((it) => (it.place ? [{ lat: it.place.lat, lng: it.place.lng }] : []));
+  if (spots.length < 3) {
+    const { data } = await supabase().from("place").select("lat,lng").in("region_id", regionIds).limit(80);
+    spots = (data as { lat: number; lng: number }[]) ?? [];
+  }
+  if (!spots.length) return [];
+  const lat = middle(spots.map((p) => p.lat));
+  const lng = middle(spots.map((p) => p.lng));
+  const { data, error } = await supabase()
+    .from("item")
+    .select(`${ITEM_COLUMNS},place:place_id!inner(id,name,lat,lng)`)
+    .not("region_id", "in", `(${regionIds.join(",")})`)
+    .neq("category", "benefit")
+    .in("state", ["active", "changed", "cancelled"])
+    .gte("place.lat", lat - NEAR_LAT)
+    .lte("place.lat", lat + NEAR_LAT)
+    .gte("place.lng", lng - NEAR_LNG)
+    .lte("place.lng", lng + NEAR_LNG)
+    .limit(500);
+  if (error) return [];
+  const far = (it: Item) => (it.place ? (it.place.lat - lat) ** 2 + ((it.place.lng - lng) * 0.8) ** 2 : 9);
+  return mergeSame((data as unknown as Item[]) ?? [])
+    .sort((a, b) => far(a) - far(b))
+    .slice(0, NEAR_MAX);
+}
+
 const ALL: Panel = { kind: "all" };
 
 /** 화면이 조건에 맞는가 (처음 그릴 때는 아니라고 본다). */
@@ -62,7 +97,7 @@ const TALL = "(min-height: 760px)";
 /** 지도(홈): 지도 위 아이콘 → 왼쪽 목록 패널 → 상세 카드. */
 export default function MapHome() {
   // 받아 온 행사와 그 지역. 지역을 바꾸면 새 자료가 올 때까지 옛 목록을 쓰지 않는다.
-  const [loaded, setLoaded] = useState<{ key: string; rows: Item[] } | null>(null);
+  const [loaded, setLoaded] = useState<{ key: string; rows: Item[]; near: Set<string> } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [period, setPeriod] = useState<Period>("week");
   const [picked, setPicked] = useState(todayKST());
@@ -79,6 +114,7 @@ export default function MapHome() {
   const prefs = usePrefs();
   const regionKey = view.ids.join(",");
   const items = loaded?.key === regionKey ? loaded.rows : null;
+  const near = loaded?.key === regionKey ? loaded.near : null; // 가까운 다른 지역에서 가져온 행사
   const statuses = view.ids.map(view.status);
   // 직접 찾아보는 탐색을 아직 하지 않는 지역: 공공 자료(공공 API)로 받은 것만 있다. 그 자료에는 민간 공연장의 행사도 들어 있다.
   const partial = statuses.some((s) => s === "waiting" || s === "building") ? " · 이 지역은 공공 자료로 받은 행사만 있어요" : "";
@@ -97,8 +133,11 @@ export default function MapHome() {
           .order("start_date")
           .limit(1000);
         if (error) throw error;
+        const own = mergeSame((data as unknown as Item[]) ?? []);
+        // 이 지역의 행사가 적으면 가까운 지역의 행사를 뒤에 붙인다 (못 받아도 이 지역 것은 그대로 보인다).
+        const extra = own.length < FEW ? await nearbyItems(regionKey.split(","), own).catch(() => []) : [];
         if (alive) {
-          setLoaded({ key: regionKey, rows: mergeSame((data as unknown as Item[]) ?? []) });
+          setLoaded({ key: regionKey, rows: [...own, ...extra], near: new Set(extra.map((it) => it.id)) });
           setPanel(null);
           if (!firstLoad.current) setOpen(null); // 주소로 바로 연 카드는 첫 불러오기에서 닫지 않는다
           firstLoad.current = false;
@@ -205,6 +244,9 @@ export default function MapHome() {
     // 나와 관련된 것 먼저 → 진행 중 → 예정 순
     const score = new Map(rows.map((it) => [it.id, relevance(it, prefs).score]));
     return [...rows].sort((a, b) => {
+      const an = near?.has(a.id) ? 1 : 0; // 고른 지역의 행사가 먼저
+      const bn = near?.has(b.id) ? 1 : 0;
+      if (an !== bn) return an - bn;
       const ag = (a.start_date ?? "") <= today ? 0 : 1;
       const bg = (b.start_date ?? "") <= today ? 0 : 1;
       return (
@@ -213,7 +255,7 @@ export default function MapHome() {
         (a.start_date ?? "").localeCompare(b.start_date ?? "")
       );
     });
-  }, [current, shown, noPlace, prefs]);
+  }, [current, shown, noPlace, prefs, near]);
 
   const panelTitle = !current
     ? ""
@@ -244,7 +286,7 @@ export default function MapHome() {
 
   const rangeLabel = from === to ? formatDay(from) : `${formatDay(from)} ~ ${formatDay(to)}`;
 
-  const count = error ? error : items === null ? "불러오는 중…" : `${rangeLabel} · ${shown.length}건${partial}`;
+  const count = error ? error : items === null ? "불러오는 중…" : `${rangeLabel} · ${shown.length}건${near?.size ? " · 이 지역 행사가 적어 가까운 지역(약 10km 안)의 행사도 함께 보여요" : partial}`;
 
   const chips = (
     <div className="no-bar more-right flex items-center gap-2 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible" role="group" aria-label="시기와 구분">
