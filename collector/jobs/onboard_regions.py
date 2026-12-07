@@ -80,6 +80,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--max-regions", type=int, default=3, help="한 번 실행에 새로 여는 지역 수")
+    ap.add_argument("--thin", type=int, default=0,
+                    help="고른 사람이 없어도, 진행·예정 행사가 이 수보다 적은 경기·인천 지역을 함께 연다 (0 이면 끔)")
     args = ap.parse_args()
     config.load_env()
     table = db.client().table
@@ -88,6 +90,13 @@ def main() -> int:
     done = {s["region_id"] for s in db.select_all("spot", "id,region_id") if s["id"].endswith("-area")}
     todo = sorted(r for r in wanted_regions() if r in all_regions and r != regions.PILOT and r not in done)
     print(f"처음 고른 사람이 생긴 지역 {len(todo)}곳: {[all_regions[r]['name'] for r in todo]}")
+    if args.thin:
+        live = Counter(r["region_id"] for r in db.select_all("item", "region_id,state,category")
+                       if r["state"] in ("active", "changed") and r["category"] != "benefit")
+        thin = sorted((r for r in all_regions if r.startswith(("gyeonggi-", "incheon-")) and r not in done
+                       and r not in todo and live[r] < args.thin), key=lambda r: live[r])
+        print(f"행사가 {args.thin}건보다 적은 경기·인천 지역 {len(thin)}곳: {[all_regions[r]['name'] for r in thin]}")
+        todo += thin
     todo = todo[: args.max_regions]
     if not todo:
         return 0
