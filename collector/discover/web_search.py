@@ -13,7 +13,7 @@ from collector.pipeline.mentions import normalize_url
 
 KIND = "search-discover"
 USD_PER_SEARCH = 0.01      # 검색 1,000회당 10달러 (2026-12-02 공식 가격표에서 확인). 토큰 값은 따로 든다
-DEFAULT_CAP = 3000         # 월 검색 횟수 상한 (CAP_SEARCH_MONTHLY)
+DEFAULT_CAP = 5000         # 월 검색 횟수 상한 (CAP_SEARCH_MONTHLY)
 
 
 def blocked_domains() -> list[str]:

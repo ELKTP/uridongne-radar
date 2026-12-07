@@ -36,7 +36,7 @@ jobs:
       LLM_MODEL_LIGHT: claude-haiku-5-5
       LLM_MODEL_STRONG: claude-sonnet-5-5
       CAP_LLM_MONTHLY_USD: "70"
-      CAP_SEARCH_MONTHLY: "3000"
+      CAP_SEARCH_MONTHLY: "5000"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
