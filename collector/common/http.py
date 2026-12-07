@@ -216,6 +216,10 @@ class Fetcher:
                 raise RuntimeError(f"요청 실패: {self._redact(str(req.url))} ({type(e).__name__})") from None
         self._record(str(req.url), resp.status_code)
         if resp.status_code in BLOCK_CODES:
+            if kind == "api":
+                # 인증키로 쓰는 공공 API 의 403·429 는 그 API 하나의 권한(활용신청)·한도 문제다.
+                # 같은 호스트의 다른 API 까지 멈추지 않도록 과제로 남기지 않고, 이번 요청만 실패로 돌린다.
+                raise HostBlocked(f"{host} 응답 {resp.status_code} (API 권한 또는 한도)")
             self._block(self._host(url), resp.status_code)
             raise HostBlocked(f"{host} 응답 {resp.status_code}")
         return resp
@@ -287,7 +291,7 @@ class Fetcher:
                 status = self.robots_status(url)
                 if status != "allowed":
                     raise RobotsDisallowed(f"{urlsplit(url).netloc}: robots {status}")
-            resp = self._send(url, params)
+            resp = self._send(url, params, kind)
             if resp.status_code not in (301, 302, 303, 307, 308) or "location" not in resp.headers:
                 return resp
             url, params = urljoin(str(resp.url), resp.headers["location"]), None

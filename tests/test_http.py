@@ -126,3 +126,15 @@ def test_robots_redirect_is_followed_only_within_the_same_site(fetcher, monkeypa
     f.replies = [reply(302, "https://c.kr/main.do", url="https://c.kr/robots.txt")]
     assert f.robots_status("https://c.kr/list") == "unknown"
     assert len(f.sent) == 5
+
+
+def test_api_permission_error_does_not_stop_the_whole_host(fetcher):
+    fetcher.replies = [reply(403, url="https://apis.a.kr/one"), reply(200, url="https://apis.a.kr/two")]
+    with pytest.raises(http.HostBlocked):
+        fetcher.get("https://apis.a.kr/one", kind="api")        # 활용신청을 하지 않은 API
+    assert fetcher.blocked_tasks == []
+    assert fetcher.get("https://apis.a.kr/two", kind="api").status_code == 200    # 같은 호스트의 다른 API 는 계속 된다
+    fetcher.replies = [reply(403, url="https://b.kr/1")]
+    with pytest.raises(http.HostBlocked):
+        fetcher.get("https://b.kr/1")                           # 기관 누리집의 차단 응답은 그대로 멈춘다
+    assert fetcher.blocked_tasks == ["b.kr"]
