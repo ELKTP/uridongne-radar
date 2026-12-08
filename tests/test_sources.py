@@ -418,6 +418,21 @@ def test_incheon_reserve_rows_become_drafts():
     assert s.region_of("연수 담당", "3층 연수실") == "incheon" and s.region_of("강화박물관", None) == "incheon-ganghwa"
 
 
+def test_gg_foundation_lists_become_drafts():
+    from datetime import date
+    from collector.common import config
+    from collector.sources import gg_foundations as g
+    today = date(2026, 12, 8)
+    drafts, bad = g.ANYANG.parse((config.ROOT / "tests/fixtures/ayac/list").read_text(encoding="utf-8"), today=today)
+    assert bad == 0 and drafts and drafts[0]["region_id"] == "gyeonggi-anyang" and drafts[0]["external_id"] == "3332"
+    assert drafts[0]["place_text"] == "관악홀" and drafts[0]["start_date"] == date(2026, 12, 12)
+    assert drafts[0]["_link"] == "https://ayac.or.kr/base/ayac/performance/read?performanceNo=3332&menuLevel=2&menuNo=1"
+    drafts, bad = g.GUNPO.parse((config.ROOT / "tests/fixtures/gunpocf/list").read_text(encoding="utf-8"), today=today)
+    assert bad == 0 and len(drafts) == 6 and drafts[0]["region_id"] == "gyeonggi-gunpo"      # 끝난 4건은 넣지 않는다
+    assert drafts[0]["title"] == "2027 신년음악회" and drafts[0]["place_text"] == "군포문화예술회관 수리홀"
+    assert drafts[0]["subtype"] == "클래식,발레" and drafts[0]["_link"].endswith("advantkList#420")
+
+
 def test_std_data_event_row_becomes_a_draft():
     import json
     from datetime import date

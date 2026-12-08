@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="description" content="경기도 군포시고산로 위치, 군포문화예술회관, 군포시평생학습마을, 공연, 대관, 군포시생활문화센터, 군포시평생학습원 안내">
+<meta name="keywords" content="경기도 군포시고산로 위치, 군포문화예술회관, 군포시평생학습마을, 공연, 대관, 군포시생활문화센터, 군포시평생학습원 안내">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta property="og:url" content="https://gunpocf.or.kr">
+<meta property="og:title" content="군포문화재단">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://gunpocf.or.kr/images/front/header/header_md_logo_colored.png">
+<meta property="og:description" content="시민이 행복한 문화도시 - 군포문화재단">
+<link type="text/css" rel="stylesheet" href="/js/plugin/css/animate.css">
+<link type="text/css" rel="stylesheet" href="/js/plugin/css/magnific-popup.css">
+<!-- <link type="text/css" rel="stylesheet" href="/js/plugin/css/owl.carousel.min.css">
+<link type="text/css" rel="stylesheet" href="/js/plugin/css/owl.theme.default.min.css"> -->
+<link type="text/css" rel="stylesheet" href="/js/swiper/swiper-bundle.min.css">
+<link type="text/css" rel="stylesheet" href="/css/datepicker/daterangepicker.css">
+<link type="text/css" rel="stylesheet" href="/css/gp1_common.css?v=20261113">
+<link type="text/css" rel="stylesheet" href="/css/gp1_responsive.css">
+
+<script src="/js/plugin/js/jquery.js"></script>
+<script src="/js/plugin/js/jquery-ui.js"></script>
+<script src="/js/plugin/js/bootstrap.min.js"></script>
+<script src="/js/plugin/js/jquery.appear.js"></script>
+<script src="/js/plugin/js/jquery.shuffle.min.js"></script>
+<script src="/js/plugin/js/jquery.magnific-popup.min.js"></script>
+<script src="/js/plugin/js/modernizr.custom.js"></script>
+<!-- <script src="/js/plugin/js/owl.carousel.min.js"></script> -->
+<script src="/js/swiper/swiper-bundle.min.js"></script>
+<script src="/js/jquery/jquery.form.js"></script>
+<script src="/js/jquery/jquery.bpopup.min.js"></script>
+<script src="/js/jquery/jquery.blockUI.js"></script>
+<script src="/js/jquery/jquery.cookie.js"></script>
+<script src="/js/datepicker/moment.min.js"></script>
+<script src="/js/datepicker/daterangepicker.js"></script>
+<script src="/js/common.js"></script>
+<script src="/js/dateUtil.js"></script>
+<link rel="shortcut icon" href="/images/favicon.ico">
+
+<script src="/js/tracer/tracerapi.js"></script>
+<style>
+#waitPage{
+	position:fixed;
+	width:100%;
+	height:100%;
+	z-index:9999;
+	top:0;
+}
+</style>
+<script>
+$(document).ready(function() {
+	checkAPI();
+});
+
+var showRealPage = function() {
+	$("#waitPage").css("display", "none");
+}
+
+var showWaitPage = function(type) {
+	$("#waitPage").css("display", "block");
+
+	$("#isWaitPage").css("display", "none");
+	$("#isRejectPage").css("display", "none");
+	$("#isNotUse").css("display", "none");
+
+	if (type == "W") {
+		$("#isWaitPage").css("display", "block");
+	} else if (type == "NE") {
+		$("#isNotUse").css("display", "block");
+	} else if (type == "R") {
+		$("#isRejectPage").css("display", "block");
+	}
+}
+
+var checkAPI = function() {
+	var host = "www.gunpocf.or.kr"; // www.gunpocf.or.kr
+	var loginId = "121.129.31.134";
+	var port = "80"; // 443
+	var pageUrl = "/cf/pblprfr/advantkList";
+	var ip = "121.129.31.134";
+	callTracerApiInput(host, ip, loginId, port, pageUrl, this);
+}
+
+var callBackTracer = function() {
+
+}
+</script>
+<script>
+gfnPathUtil.setContextPath("");
+</script><title>군포문화재단</title>
+</head>
+<body>
+
+	<div class="skipNav">
+		<a href="javascript:void(0);">메뉴 바로가기</a>
+		<a href="javascript:void(0);">콘텐츠 바로가기</a>
+		<a href="javascript:void(0);">퀵메뉴 바로가기</a>
+	</div>
+
+	<script>
+var seemSize = 1, zoomSize = 1;
+
+$(document).ready(function() {
+	// 이벤트 초기화
+	fnInitHeaderEvent();
+});
+
+//이벤트 초기화
+var fnInitHeaderEvent = function() {
+
+	console.log("siteInfo ::" + "{naverUrl=https://blog.naver.com/gunpo_cf, facebookUrl=https://www.facebook.com/gunpocf, youtubeUrl=https://www.youtube.com/c/군포문화재단, kakaoUrl=, direc=cf, instagramUrl=https://www.instagram.com/gunpocf, siteNm=군포문화재단}");
+
+	// 로그인 버튼
+	$("#btnLogin,#btnLoginMob").on("click", function() {
+		var loginUrl = "/cmmn/login";
+		loginUrl += "?callback=/cf/pblprfr/advantkList";
+		location.href = loginUrl;
+	});
+
+	// 화면 확대 버튼
+	$("#btnZoomIn").on("click", function() {
+		seemSize += 0.05;
+		zoomSize *= 1.2;
+		fnZoom();
+	});
+
+	// 화면 확대/축소 초기화 버튼
+	$("#btnZoomReset").on("click", function() {
+		seemSize = 1;
+		zoomSize = 1;
+		fnZoom();
+	});
+
+	// 화면 축소 버튼
+	$("#btnZoomOut").on("click", function() {
+		seemSize -= 0.05;
+		zoomSize /= 1.2;
+		fnZoom();
+	});
+};
+
+// 줌 처리
+var fnZoom = function() {
+	var browser = navigator.userAgent.toLowerCase();
+	// 브라우저가 firefox일때
+	if (browser.indexOf("firefox") != -1) {
+		document.body.style.webkitTransform = "scale("+seemSize+")";
+		document.body.style.webkitTransformOrigin = "50% 0 0"; // 늘리고 줄였을때위치,
+		document.body.style.msTransform = "scale("+seemSize+")";
+		document.body.style.msTransformOrigin = "50% 0 0";
+		document.body.style.transform = "scale("+seemSize+")";
+		document.body.style.transformOrigin = "50% 0 0";
+		document.body.style.OTransform = "scale("+seemSize+")";
+		document.body.style.OTransformOrigin = "50% 0 0";
+	} else {
+		document.body.style.zoom = zoomSize;
+	}
+}
+</script>
+
+<header id="topHeader" class="top-header">
+	<!-- Header Logto -->
+	<section class="topbar">
+		<div class="container header-container">
+			<div class="logo">
+				<a href="/cf">
+					<img src="/images/front/header/header_logo.png" alt="군포문화재단" />
+						</a>
+			</div>
+			<div class="topbar-left">
+				<div class="topbar-ele topbar-social">
+					<a href="https://blog.naver.com/gunpo_cf" class="naverblog" title="새 창" target="_blank">네이버 블로그</a>
+					<a href="https://www.instagram.com/gunpocf" class="instagram" title="새 창" target="_blank">인스타그램</a>
+					<a href="https://www.facebook.com/gunpocf" class="facebook" title="새 창" target="_blank">페이스북</a>
+					<a href="https://www.youtube.com/c/군포문화재단" class="youtube" title="새 창" target="_blank">유튜브</a>
+					</div>
+			</div>
+			<div class="topbar-right">
+				<div class="topbar-ele zoom-ele">
+					<a href="javascript:void(0);" id="btnZoomIn" class="zoomin">A+</a>
+					<a href="javascript:void(0);" id="btnZoomReset" class="normal">A</a>
+					<a href="javascript:void(0);" id="btnZoomOut" class="zoomout">A-</a>
+				</div>
+				<div class="topbar-ele topbar-menu">
+					<a href="javascript:void(0);" id="btnLoginMob">로그인</a>
+						<a href="/cf/user/joinStep1">회원가입</a>
+						<a href="/cf/user/searchIdForm">아이디&middot;비밀번호찾기</a>
+					<a href="/cf/sitemap">사이트맵</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Global Menu -->
+	<section class="nav-bar" id="fix_nav">
+		<div class="container header-container">
+			<div class="allMenu">
+				<a href="javascript: void(0);" title="menu" class="hamburger" id="open-overlay-nav">
+					<span>Menu</span>
+				</a>
+			</div>
+			<nav class="mainmenu">
+				<ul>
+					<li class="menu-item-has-children">
+								<a href="/cf/pblprfr/advantkList">공연·전시</a>
+								<ul class="sub_menu">
+									<li><a href="/cf/pblprfr/advantkList">공연·전시 안내</a></li>
+										<li><a href="/cf/pblprfr/advantGuidance">예매·할인 안내</a></li>
+										<li><a href="/cf/pblprfr/pchrgMberGuidance">유료회원 안내</a></li>
+										<li><a href="/cf/pblprfr/seatPostng1">좌석배치도</a></li>
+										<li><a href="/cf/pblprfr/directions">관람안내</a></li>
+										</ul>
+							</li>
+						<li class="menu-item-has-children">
+								<a href="/cf/lctre/lctreOperGuidance3">교육·체험</a>
+								<ul class="sub_menu">
+									<li><a href="/cf/lctre/lctreOperGuidance3">교육운영 및 환불안내</a></li>
+										<li><a href="/cf/lctre/regularLctreList">교육신청 및 안내</a></li>
+										</ul>
+							</li>
+						<li class="menu-item-has-children">
+								<a href="/cf/lease/leaseSchdulCheck">대관</a>
+								<ul class="sub_menu">
+									<li><a href="/cf/lease/leaseSchdulCheck">대관신청</a></li>
+										<li><a href="/cf/lease/leaseGuidance1">대관안내</a></li>
+										<li><a href="/cf/lease/leaseFcltyGuidance1">대관시설안내</a></li>
+										<li><a href="/cf/lease/leaseVirtlEstmt/100002">대관가상견적</a></li>
+										</ul>
+							</li>
+						<li class="menu-item-has-children">
+								<a href="/cf/ntt/nttList/BBS001">열린마당</a>
+								<ul class="sub_menu">
+									<li><a href="/cf/ntt/nttList/BBS001">공지사항</a></li>
+										<li><a href="/cf/ntt/nttList/BBS009">홍보</a></li>
+										<li><a href="/cf/ntt/nttList/BBS015">행정정보공개</a></li>
+										<li><a href="/cf/ntt/qestnarList/100001">설문조사</a></li>
+										<li><a href="/cf/ntt/nttList/BBS011">자료실</a></li>
+										<li><a href="/cf/cntnts/GP1-050701">주민참여예산</a></li>
+										</ul>
+							</li>
+						<li class="menu-item-has-children">
+								<a href="/cf/fndt/grt">재단소개</a>
+								<ul class="sub_menu">
+									<li><a href="/cf/fndt/grt">인사말</a></li>
+										<li><a href="/cf/fndt/vsn">비전/연혁/CI</a></li>
+										<li><a href="/cf/fndt/orgnztIntrcn">조직소개</a></li>
+										<li><a href="/cf/fndt/fcltyIntrcn1">시설 소개</a></li>
+										<li><a href="/cf/cntnts/GP1-060501">ESG 경영</a></li>
+										<li><a href="/cf/cntnts/GP1-060606">윤리 경영</a></li>
+										<li><a href="/cf/fndt/hnrtMngntDclr">인권 경영</a></li>
+										<li><a href="/cf/cntnts/GP1-060811">안전 경영</a></li>
+										<li><a href="/cf/fndt/cstmrSvcCnstt">고객서비스헌장</a></li>
+										<li><a href="/cf/fndt/operMclnc">조례규정</a></li>
+										</ul>
+							</li>
+						<li class="menu-item-has-children">
+								<a href="/cf/bsns/clturArt">주요사업</a>
+								<ul class="sub_menu">
+									<li><a href="/cf/bsns/clturArt">공연·전시</a></li>
+										<li><a href="/cf/bsns/lftmLrn">평생학습</a></li>
+										<li><a href="/cf/bsns/lvlhCltur">예술진흥</a></li>
+										<li><a href="/cf/bsns/areaCltur">지역문화</a></li>
+										<li><a href="/cf/fstvl/fstvlIntrcn1">축제</a></li>
+										</ul>
+							</li>
+						</ul>
+			</nav>
+
+			<div class="search-btn">
+					<a href="#none"><span>검색</span></a>
+				</div>
+	            <div class="popup popup__totalsearch_form" style="display: none;">
+	                <form id="searchFrm" name="searchFrm" action="/cmmn/search" class="form-inline totalsearch-form">
+	                    <div class="form-group">
+	                        <label for="inputsearch">통합검색</label>
+	                        <input type="text" id="inputsearch" name="keyword" class="form-control" placeholder="검색어를 입력하세요.">
+	                    </div>
+	                    <button type="submit" class="btn btn-white btn-search">검색</button>
+	                    <a href="" id="close_totalsearch_popup" class="close-popup">
+	                        <span>닫기</span>
+	                    </a>
+	                </form>
+	            </div>
+            </div>
+	</section>
+
+	<!-- Overlay Menu -->
+	<div class="popup popup__menu" style="display: none;">
+		<div class="fullMenuContainer">
+			<div class="popup-inner">
+				<div class="dl-menu__wrap dl-menuwrapper">
+					<ul class="dl-menu dl-menuopen">
+						<li class="menu-item-has-children">
+									<a href="javascript:void(0);">공연·전시</a>
+									<ul class="dl-submenu">
+										<li >
+													<a href="/cf/pblprfr/advantkList">공연·전시 안내</a>
+													</li>
+											<li class="menu-item-has-children">
+													<a href="/cf/pblprfr/advantGuidance">예매·할인 안내</a>
+													<ul class="sub_menu">
+															<li><a href="/cf/pblprfr/advantGuidance">군포문화예술회관</a></li>
+																<li><a href="/cf/pblprfr/saleGuidance">군포문화예술회관 할인안내</a></li>
+																<li><a href="/cf/pblprfr/imagineTheat">군포시평생학습원 상상극장</a></li>
+																</ul>
+													</li>
+											<li class="menu-item-has-children">
+													<a href="/cf/pblprfr/pchrgMberGuidance">유료회원 안내</a>
+													<ul class="sub_menu">
+															<li><a href="/cf/pblprfr/pchrgMberGuidance">군포문화예술회관 문화회원</a></li>
+																<li><a href="/cf/pblprfr/imagineMber">군포시평생학습원 상상극장 상상회원</a></li>
+																</ul>
+													</li>
+											<li class="menu-item-has-children">
+													<a href="/cf/pblprfr/seatPostng1">좌석배치도</a>
+													<ul class="sub_menu">
+															<li><a href="/cf/pblprfr/seatPostng1">군포문화예술회관 수리홀</a></li>
+																<li><a href="/cf/pblprfr/seatPostng2">군포문화예술회관 철쭉홀</a></li>
+																<li><a href="/cf/pblprfr/seatPostng3">군포시평생학습원 상상극장</a></li>
+																</ul>
+													</li>
+											<li class="menu-item-has-children">
+													<a href="/cf/pblprfr/directions">관람안내</a>
+													<ul class="sub_menu">
+															<li><a href="/cf/pblprfr/directions">오시는 길</a></li>
+																<li><a href="/cf/pblprfr/cvntl">편의시설</a></li>
+																<li><a href="/cf/pblprfr/dspsnSvc">장애인 서비스</a></li>
+																<li><a href="/cf/pblprfr/viewngGuidance">공연/전시 관람안내</a></li>
+																</ul>
+													</li>
+											</ul>
+								</li>
+							<li class="menu-item-has-children">
+									<a href="javascript:void(0);">교육·체험</a>
+									<ul class="dl-submenu">
+										<li class="menu-item-has-children">
+													<a href="/cf/lctre/lctreOperGuidance3">교육운영 및 환불안내</a>
+													<ul class="sub_menu">
+															<li><a href="/cf/lctre/lctreOperGuidance3">군포시평생학습마을</a></li>
+																<li><a href="/cf/lctre/lctreOperGuidance2">군포시평생학습원</a></li>
+																<li><a href="/cf/lctre/lctreOperGuidance1">군포문화예술회관</a></li>
+																<li><a href="/cf/lctre/lctreOperGuidance4">군포시생활문화센터</a></li>
+																</ul>
+													</li>
+											<li class="menu-item-has-children">
+													<a href="/cf/lctre/regularLctreList">교육신청 및 안내</a>
+													<ul class="sub_menu">
+															<li><a href="/cf/lctre/regularLctre/100004">군포시평생학습마을</a></li>
+																<li><a href="/cf/lctre/regularLctre/100005">군포시평생학습원</a></li>
+																<li><a href="/cf/lctre/regularLctre/100002">군포문화예술회관</a></li>
+																<li><a href="/cf/lctre/regularLctre/100003">군포시생활문화센터</a></li>
+																</ul>
+													</li>
+											</ul>
+								</li>
+							<li class="menu-item-has-children">
+									<a href="javascript:void(0);">대관</a>
+									<ul class="dl-submenu">
+										<li class="menu-item-has-children">
+													<a href="/cf/lease/leaseSchdulCheck">대관신청</a>
+													<ul class="sub_menu">
+															<li><a href="/cf/lease/leaseSchdul/100002">군포문화예술회관</a></li>
+																<li><a href="/cf/lease/leaseSchdul/100003">군포시생활문화센터</a></li>
+																<li><a href="/cf/lease/leaseSchdul/100004">군포시평생학습마을</a></li>
+																</ul>
+													</li>
+											<li class="menu-item-has-children">
+													<a href="/cf/lease/leaseGuidance1">대관안내</a>
+													<ul class="sub_menu">
+															<li><a href="/cf/lease/leaseGuidance1">군포문화예술회관</a></li>
+																<li><a href="/cf/lease/leaseGuidance2">군포시생활문화센터</a></li>
+																<li><a href="/cf/lease/leaseGuidance3">군포시평생학습마을</a></li>
+																</ul>
+													</li>
+											<li class="menu-item-has-children">
+													<a href="/cf/lease/leaseFcltyGuidance1">대관시설안내</a>
+													<ul class="sub_menu">
+															<li><a href="/cf/lease/leaseFcltyGuidance1">군포문화예술회관</a></li>
+																<li><a href="/cf/lease/leaseFcltyGuidance2">군포시생활문화센터</a></li>
+																<li><a href="/cf/lease/leaseFcltyGuidance3">군포시평생학습마을</a></li>
+																</ul>
+													</li>
+											<li class="menu-item-has-children">
+													<a href="/cf/lease/leaseVirtlEstmt/100002">대관가상견적</a>
+													<ul class="sub_menu">
+															<li><a href="/cf/lease/leaseVirtlEstmt/100002">군포문화예술회관</a></li>
+																<li><a href="/cf/lease/leaseVirtlEstmt/100004">군포시평생학습마을</a></li>
+																</ul>
+													</li>
+											</ul>
+								</li>
+							<li class="menu-item-has-children">
+									<a href="javascript:void(0);">열린마당</a>
+									<ul class="dl-submenu">
+										<li class="menu-item-has-children">
+													<a href="/cf/ntt/nttList/BBS001">공지사항</a>
+													<ul class="sub_menu">
+															<li><a href="/cf/ntt/nttList/BBS001">공지사항</a></li>
+																<li><a href="/cf/ntt/nttList/BBS002">일반공고</a></li>
+																<li><a href="/cf/ntt/nttList/BBS007">채용공고</a></li>
+																<li><a href="/cf/ntt/nttList/BBS008">입찰계약공고</a></li>
+																</ul>
+													</li>
+											<li class="menu-item-has-children">
+													<a href="/cf/ntt/nttList/BBS009">홍보</a>
+													<ul class="sub_menu">
+															<li><a href="/cf/ntt/nttList/BBS009">보도자료</a></li>
+																<li><a href="/cf/ntt/nttList/BBS010">언론보도</a></li>
+																<li><a href="/cf/ntt/nttList/BBS052">군포시·유관기관 소식</a></li>
+																</ul>
+													</li>
+											<li class="menu-item-has-children">
+													<a href="/cf/ntt/nttList/BBS015">행정정보공개</a>
+													<ul class="sub_menu">
+															<li><a href="/cf/ntt/nttList/BBS015">경영공시</a></li>
+																<li><a href="/cf/ntt/nttList/BBS016">업무추진비</a></li>
+																<li><a href="/cf/ntt/nttList/BBS018">복리후생비</a></li>
+																<li><a href="/cf/ntt/nttList/BBS019">기부금 활용실적</a></li>
+																</ul>
+													</li>
+											<li >
+													<a href="/cf/ntt/qestnarList/100001">설문조사</a>
+													</li>
+											<li class="menu-item-has-children">
+													<a href="/cf/ntt/nttList/BBS011">자료실</a>
+													<ul class="sub_menu">
+															<li><a href="/cf/ntt/nttList/BBS011">소식지</a></li>
+																<li><a href="/cf/ntt/nttList/BBS033">발간자료</a></li>
+																<li><a href="/cf/fstvl/fstvlList/106001/109001">축제자료</a></li>
+																</ul>
+													</li>
+											<li >
+													<a href="/cf/cntnts/GP1-050701">주민참여예산</a>
+													</li>
+											</ul>
+								</li>
+							<li class="menu-item-has-children">
+									<a href="javascript:void(0);">재단소개</a>
+									<ul class="dl-submenu">
+										<li >
+													<a href="/cf/fndt/grt">인사말</a>
+													</li>
+											<li class="menu-item-has-children">
+													<a href="/cf/fndt/vsn">비전/연혁/CI</a>
+													<ul class="sub_menu">
+															<li><a href="/cf/fndt/vsn">비전</a></li>
+																<li><a href="/cf/fndt/hist">연혁</a></li>
+																<li><a href="/cf/fndt/ci">CI</a></li>
+																</ul>
+													</li>
+											<li >
+													<a href="/cf/fndt/orgnztIntrcn">조직소개</a>
+													</li>
+											<li class="menu-item-has-children">
+													<a href="/cf/fndt/fcltyIntrcn1">시설 소개</a>
+													<ul class="sub_menu">
+															<li><a href="/cf/fndt/fcltyIntrcn1">군포문화예술회관</a></li>
+																<li><a href="/cf/fndt/fcltyIntrcn4">군포시생활문화센터</a></li>
+																<li><a href="/cf/fndt/fcltyIntrcn3">군포시평생학습마을</a></li>
+																<li><a href="/cf/fndt/fcltyIntrcn2">군포시평생학습원</a></li>
+																</ul>
+													</li>
+											<li class="menu-item-has-children">
+													<a href="/cf/cntnts/GP1-060501">ESG 경영</a>
+													<ul class="sub_menu">
+															<li><a href="/cf/cntnts/GP1-060501">ESG 경영선언문</a></li>
+																<li><a href="/cf/cntnts/GP1-060502">ESG 경영지침</a></li>
+																<li><a href="/cf/cntnts/GP1-060503">전략체계도 및 추진체계</a></li>
+																</ul>
+													</li>
+											<li class="menu-item-has-children">
+													<a href="/cf/cntnts/GP1-060606">윤리 경영</a>
+													<ul class="sub_menu">
+															<li><a href="/cf/cntnts/GP1-060606">윤리경영선언문</a></li>
+																<li><a href="/cf/fndt/empCdcndt">임직원행동강령</a></li>
+																<li><a href="/cf/fndt/cleanSttemntCenter">클린신고센터</a></li>
+																<li><a href="/cf/fndt/pblbnfSttemntCenter">공익신고센터</a></li>
+																</ul>
+													</li>
+											<li class="menu-item-has-children">
+													<a href="/cf/fndt/hnrtMngntDclr">인권 경영</a>
+													<ul class="sub_menu">
+															<li><a href="/cf/fndt/hnrtMngntDclr">인권경영선언문</a></li>
+																<li><a href="/cf/cntnts/GP1-060903">노사공동 인권경영선언문</a></li>
+																<li><a href="/cf/ntt/nttList/BBS041">인권경영소식</a></li>
+																<li><a href="/cf/cntnts/GP1-060901">인권경영내규</a></li>
+																<li><a href="/cf/cntnts/GP1-060902">협력사 행동규범</a></li>
+																<li><a href="/cf/fndt/hnrtInfrSttemntCenter">인권침해 신고 및 구제절차</a></li>
+																</ul>
+													</li>
+											<li class="menu-item-has-children">
+													<a href="/cf/cntnts/GP1-060811">안전 경영</a>
+													<ul class="sub_menu">
+															<li><a href="/cf/cntnts/GP1-060811">안전·보건 경영방침</a></li>
+																<li><a href="/cf/ntt/nttList/BBS047">안전·보건 종합관리계획</a></li>
+																<li><a href="/cf/ntt/nttList/BBS048">안전·보건 이행 실적</a></li>
+																<li><a href="/cf/ntt/nttList/BBS049">산업재해현황</a></li>
+																<li><a href="/cf/ntt/nttList/BBS050">안전점검결과</a></li>
+																<li><a href="/cf/ntt/nttList/BBS054">안전 · 보건 가이드</a></li>
+																</ul>
+													</li>
+											<li class="menu-item-has-children">
+													<a href="/cf/fndt/cstmrSvcCnstt">고객서비스헌장</a>
+													<ul class="sub_menu">
+															<li><a href="/cf/fndt/cstmrSvcCnstt">고객서비스헌장</a></li>
+																<li><a href="/cf/fndt/cmmnMgrtStdr">공통이행기준</a></li>
+																<li><a href="/cf/fndt/fcltyMgrtStdr">시설별이행기준</a></li>
+																</ul>
+													</li>
+											<li class="menu-item-has-children">
+													<a href="/cf/fndt/operMclnc">조례규정</a>
+													<ul class="sub_menu">
+															<li><a href="/cf/fndt/operMclnc">운영조례</a></li>
+																<li><a href="/cf/fndt/atcsc">정관</a></li>
+																<li><a href="/cf/ntt/nttList/BBS037">운영규정</a></li>
+																<li><a href="/cf/ntt/nttList/BBS038">운영내규</a></li>
+																</ul>
+													</li>
+											</ul>
+								</li>
+							<li class="menu-item-has-children">
+									<a href="javascript:void(0);">주요사업</a>
+									<ul class="dl-submenu">
+										<li >
+													<a href="/cf/bsns/clturArt">공연·전시</a>
+													</li>
+											<li >
+													<a href="/cf/bsns/lftmLrn">평생학습</a>
+													</li>
+											<li >
+													<a href="/cf/bsns/lvlhCltur">예술진흥</a>
+													</li>
+											<li >
+													<a href="/cf/bsns/areaCltur">지역문화</a>
+													</li>
+											<li class="menu-item-has-children">
+													<a href="/cf/fstvl/fstvlIntrcn1">축제</a>
+													<ul class="sub_menu">
+															<li><a href="/cf/fstvl/fstvlIntrcn1">군포철쭉축제</a></li>
+																<li><a href="/cf/fstvl/fstvlIntrcn3">군포생활문화축제</a></li>
+																<li><a href="/cf/fstvl/fstvlIntrcn4">평생학습축제</a></li>
+																</ul>
+													</li>
+											</ul>
+								</li>
+							</ul>
+				</div>
+			</div>
+			<!-- Mobile - top menu -->
+			<div class="mobile-topbar-menu">
+				<p class="greeting-msg">로그인 후 이용할 수 있습니다.</p>
+					<a href="#none" id="btnLogin">로그인</a>
+					<a href="/cf/user/joinStep1">회원가입</a>
+					<a href="/cf/user/searchIdForm">아이디&middot;비밀번호찾기</a>
+				</div>
+
+			<a href="#none" id="close-popup" class="close-popup">
+				<span>전체메뉴닫기</span>
+				<i class="btn-popup-close"></i>
+			</a>
+		</div>
+	</div>
+	<!-- /Overlay Menu -->
+</header><!-- page banner  -->
+<section class="page-banner page-notice cf">
+	<div class="container">
+		<div class="header">
+			<h2 class="header-title">
+				공연·전시 안내</h2>
+			<nav aria-label="breadcrumb">
+				<ol class="breadcrumb">
+					<li class="breadcrumb-item home"><a href="/cf">군포문화재단</a></li>
+						<li class="breadcrumb-item"><a href="/cf/pblprfr/advantkList">공연·전시</a></li>
+						<li class="breadcrumb-item active" aria-current="page"><span>공연·전시 안내</span></li>
+						</ol>
+			</nav>
+		</div>
+		<div class="sub-menu-depth2">
+				<ul>
+					<li class="active">
+								<a href="/cf/pblprfr/advantkList"  title="선택됨">공연·전시 안내</a>
+							</li>
+						<li >
+								<a href="/cf/pblprfr/advantGuidance"  title="선택됨">예매·할인 안내</a>
+							</li>
+						<li >
+								<a href="/cf/pblprfr/pchrgMberGuidance"  title="선택됨">유료회원 안내</a>
+							</li>
+						<li >
+								<a href="/cf/pblprfr/seatPostng1"  title="선택됨">좌석배치도</a>
+							</li>
+						<li >
+								<a href="/cf/pblprfr/directions"  title="선택됨">관람안내</a>
+							</li>
+						</ul>
+			</div>
+		</div>
+</section>
+<!-- page banner  -->
+
+<script>
+var items = $('nav[aria-label="breadcrumb"] .breadcrumb-item')
+			.not('.home') // 홈 제거
+			.map(function () {
+			    return $(this).text().trim();
+			})
+			.get();
+$("title").html(items.join(" > "));
+</script><!-- Page Container -->
+	<div class="page-container">
+
+		<!-- main content -->
+		<div class="main-content" id="contents">
+			<div class="container">
+				<!-- content -->
+				<script type="text/javascript">
+$(document).ready(function() {
+	fnInitEvent();
+});
+
+//이벤트 초기화
+var fnInitEvent = function() {
+	// 검색영역 엔터키 이벤트 설정
+	$("#frm [name^=search]").keydown(function(key) {
+		if (key.keyCode == 13) {
+			$("#btnSearch").trigger("click");
+		}
+	});
+
+	// 조회 버튼
+	$("#btnSearch").on("click", function() {
+		// 페이징 초기화
+		$("#frm #pageIndex").val("1");
+		$("#frm").attr("action", "/cf/pblprfr/advantkList");
+		$("#frm").submit();
+	});
+};
+
+// 상세 페이지 이동
+var fnGoDetPage = function(pblprfrNo , type) {
+	$("#frm #pblprfrNo").val(pblprfrNo);
+
+	if (type == "PBLPRFR") {
+		$("#frm").attr("action", "/cf/pblprfr/advantkPblprfrDetail");
+	} else {
+		$("#frm").attr("action", "/cf/pblprfr/advantkDspyDetail");
+	}
+
+	$("#frm").submit();
+}
+
+//페이지 번호 클릭
+var fnLinkPage = function(page) {
+	$("#frm #pageIndex").val(page);
+	$("#frm").attr("action", "/cf/pblprfr/advantkList");
+	$("#frm").submit();
+}
+</script>
+
+	<div class="tabs-container">
+		<ul class="tabs-list mypage_lecture">
+			<li class="tab-item active">
+				<a href="/cf/pblprfr/advantkList">포스터 보기</a>
+			</li>
+			<li class="tab-item">
+				<a href="/cf/pblprfr/advantkCanlendar">월간 일정</a>
+			</li>
+			<li class="tab-item">
+				<a href="/cf/pblprfr/advantkAnnual">연간 일정</a>
+			</li>
+		</ul>
+	</div>
+
+	<!-- content -->
+	<form class="form-inline search-list-form search-list-type2-form search-show-form" id="frm">
+		<input type="hidden" id="pageIndex" name="pageIndex" value="1"/>
+		<input type="hidden" id="pblprfrNo" name="pblprfrNo"/>
+		<input type="hidden" id="type" name="type"/>
+		<input type="hidden" id="viewMode" name="viewMode" value="card"/>
+		<div class="form-group">
+			<label for="stDt">공연&middot;전시 기간</label>
+			<div class="input-affix input-date">
+				<input type="text" class="form-control s_datepicker" id="stDt" name="stDt" value="" title="공연전시시작일">
+				<a href="javascript:;" class="suffix-icon icon-calendar"><span>날짜선택</span></a>
+			</div>
+			<span class="datebetweenmark">~</span>
+			<div class="input-affix input-date">
+				<input type="text" class="form-control s_datepicker" id="edDt" name="edDt" value="" title="공연전시종료일">
+				<a href="javascript:;" class="suffix-icon icon-calendar"><span>날짜선택</span></a>
+			</div>
+		</div>
+		<div class="form-group mr-sm-2">
+			<label for="searchText">공연&middot;전시명</label>
+			<input type="text" class="form-control search-input-word" id="searchText" name="searchText" value="" placeholder="검색어를 입력하세요." title="공연전시명">
+		</div>
+		<button type="button" id="btnSearch" class="btn btn-primary btn-search">검색</button>
+	</form>
+
+	<div class="board-list-container">
+		<div class="board-list-group list-gallery-group list-gallery-show">
+			<!-- gallery item-->
+			<div class="gallery-item performance">
+				<figure class="figure">
+						<a href="javascript:fnGoDetPage('420', 'PBLPRFR')" class="img-wrap"><img src="/upload/202612/BcYohvdxeH.jpg" class="figure-img img-fluid" alt="2027 신년음악회"></a>
+						<figcaption class="figure-caption"><a href="javascript:fnGoDetPage('420', 'PBLPRFR')">2027 신년음악회</a></figcaption>
+						<div class="figure-info">
+							<p class="date">2027-01-16 ~ 2027-01-16</p>
+							<p class="group">군포문화예술회관 수리홀/클래식,발레</p>
+							<p class="group"></p>
+						</div>
+						<a href="javascript:;" class="show-group">공연</a>
+							<a href="javascript:fnGoDetPage('420', 'PBLPRFR')" class="btn btn-outline-white show-detail">자세히보기</a>
+					</figure>
+				</div>
+			<div class="gallery-item performance">
+				<figure class="figure">
+						<a href="javascript:fnGoDetPage('419', 'PBLPRFR')" class="img-wrap"><img src="/upload/202611/EAhhEpLLnO.jpg" class="figure-img img-fluid" alt="굿바이 2026! 〈쎄시봉 송년 콘서트〉"></a>
+						<figcaption class="figure-caption"><a href="javascript:fnGoDetPage('419', 'PBLPRFR')">굿바이 2026! 〈쎄시봉 송년 콘서트〉</a></figcaption>
+						<div class="figure-info">
+							<p class="date">2026-12-27 ~ 2026-12-27</p>
+							<p class="group">군포문화예술회관 수리홀/포크 콘서트</p>
+							<p class="group"></p>
+						</div>
+						<a href="javascript:;" class="show-group">공연</a>
+							<a href="javascript:fnGoDetPage('419', 'PBLPRFR')" class="btn btn-outline-white show-detail">자세히보기</a>
+					</figure>
+				</div>
+			<div class="gallery-item performance">
+				<figure class="figure">
+						<a href="javascript:fnGoDetPage('413', 'PBLPRFR')" class="img-wrap"><img src="/upload/202611/gFZVlUEVxz.jpg" class="figure-img img-fluid" alt="<CHRISTMAS CONCERT : 정선아&하모나이즈> "></a>
+						<figcaption class="figure-caption"><a href="javascript:fnGoDetPage('413', 'PBLPRFR')">&lt;CHRISTMAS CONCERT : 정선아&amp;하모나이즈&gt; </a></figcaption>
+						<div class="figure-info">
+							<p class="date">2026-12-23 ~ 2026-12-23</p>
+							<p class="group">군포문화예술회관 수리홀/콘서트</p>
+							<p class="group"></p>
+						</div>
+						<a href="javascript:;" class="show-group">공연</a>
+							<a href="javascript:fnGoDetPage('413', 'PBLPRFR')" class="btn btn-outline-white show-detail">자세히보기</a>
+					</figure>
+				</div>
+			<div class="gallery-item performance">
+				<figure class="figure">
+						<a href="javascript:fnGoDetPage('412', 'PBLPRFR')" class="img-wrap"><img src="/upload/202611/maZBPZKXWK.jpg" class="figure-img img-fluid" alt="국립오페라단 국립오페라스튜디오 <라 보엠 La Boheme> "></a>
+						<figcaption class="figure-caption"><a href="javascript:fnGoDetPage('412', 'PBLPRFR')">국립오페라단 국립오페라스튜디오 &lt;라 보엠 La Boheme&gt; </a></figcaption>
+						<div class="figure-info">
+							<p class="date">2026-12-18 ~ 2026-12-19</p>
+							<p class="group">군포문화예술회관 수리홀/오페라</p>
+							<p class="group"></p>
+						</div>
+						<a href="javascript:;" class="show-group">공연</a>
+							<a href="javascript:fnGoDetPage('412', 'PBLPRFR')" class="btn btn-outline-white show-detail">자세히보기</a>
+					</figure>
+				</div>
+			<div class="gallery-item performance">
+				<figure class="figure">
+						<a href="javascript:fnGoDetPage('414', 'PBLPRFR')" class="img-wrap"><img src="/upload/202611/ipJYaxJGfC.jpg" class="figure-img img-fluid" alt="[제259회 정기공연] 함께하는 양말 인형 극장 <돈키호테의 모험 이야기>"></a>
+						<figcaption class="figure-caption"><a href="javascript:fnGoDetPage('414', 'PBLPRFR')">[제259회 정기공연] 함께하는 양말 인형 극장 &lt;돈키호테의 모험 이야기&gt;</a></figcaption>
+						<div class="figure-info">
+							<p class="date">2026-12-17 ~ 2026-12-19</p>
+							<p class="group">상상극장/인형극</p>
+							<p class="group"></p>
+						</div>
+						<a href="javascript:;" class="show-group">공연</a>
+							<a href="javascript:fnGoDetPage('414', 'PBLPRFR')" class="btn btn-outline-white show-detail">자세히보기</a>
+					</figure>
+				</div>
+			<div class="gallery-item exhibition">
+				<figure class="figure">
+						<a href="javascript:fnGoDetPage('102', 'DSPY')" class="img-wrap"><img src="/upload/202611/oLhoMyUBau.jpg" class="figure-img img-fluid" alt="제6회 군포청년작가전 GYAP1939"></a>
+						<figcaption class="figure-caption"><a href="javascript:fnGoDetPage('102', 'DSPY')">제6회 군포청년작가전 GYAP1939</a></figcaption>
+						<div class="figure-info">
+							<p class="date">2026-12-10 ~ 2026-12-20</p>
+							<p class="group">제1·2전시실/시각(회화·공예·사진)</p>
+							<p class="group"></p>
+						</div>
+						<a href="javascript:;" class="show-group">전시</a>
+							<a href="javascript:fnGoDetPage('102', 'DSPY')" class="btn btn-outline-white show-detail">자세히보기</a>
+					</figure>
+				</div>
+			<div class="gallery-item performance">
+				<figure class="figure">
+						<a href="javascript:fnGoDetPage('409', 'PBLPRFR')" class="img-wrap"><img src="/upload/202610/mwlMSDyeop.jpg" class="figure-img img-fluid" alt="2026년 송년음악회"></a>
+						<figcaption class="figure-caption"><a href="javascript:fnGoDetPage('409', 'PBLPRFR')">2026년 송년음악회</a></figcaption>
+						<div class="figure-info">
+							<p class="date">2026-12-05 ~ 2026-12-05</p>
+							<p class="group">군포문화예술회관 수리홀/클래식, 합창</p>
+							<p class="group">종료</p>
+						</div>
+						<a href="javascript:;" class="show-group end">공연<br>종료</a>
+							<a href="javascript:fnGoDetPage('409', 'PBLPRFR')" class="btn btn-outline-white show-detail">자세히보기</a>
+					</figure>
+				</div>
+			<div class="gallery-item performance">
+				<figure class="figure">
+						<a href="javascript:fnGoDetPage('415', 'PBLPRFR')" class="img-wrap"><img src="/upload/202611/dykBqYBTnY.jpg" class="figure-img img-fluid" alt="(대관) 제47회 군포시립여성합창단 정기공연  <비발디 글로리아>"></a>
+						<figcaption class="figure-caption"><a href="javascript:fnGoDetPage('415', 'PBLPRFR')">(대관) 제47회 군포시립여성합창단 정기공연  &lt;비발디 글로리아&gt;</a></figcaption>
+						<div class="figure-info">
+							<p class="date">2026-11-26 ~ 2026-11-26</p>
+							<p class="group">군포문화예술회관 수리홀/합창, 클래식</p>
+							<p class="group">종료</p>
+						</div>
+						<a href="javascript:;" class="show-group end">공연<br>종료</a>
+							<a href="javascript:fnGoDetPage('415', 'PBLPRFR')" class="btn btn-outline-white show-detail">자세히보기</a>
+					</figure>
+				</div>
+			<div class="gallery-item performance">
+				<figure class="figure">
+						<a href="javascript:fnGoDetPage('416', 'PBLPRFR')" class="img-wrap"><img src="/upload/202611/AJxRWhhbBH.jpg" class="figure-img img-fluid" alt="(대관) 군포시니어합창단X군포남성합창단 연합 정기연주회"></a>
+						<figcaption class="figure-caption"><a href="javascript:fnGoDetPage('416', 'PBLPRFR')">(대관) 군포시니어합창단X군포남성합창단 연합 정기연주회</a></figcaption>
+						<div class="figure-info">
+							<p class="date">2026-11-21 ~ 2026-11-21</p>
+							<p class="group">군포문화예술회관 수리홀/합창, 클래식</p>
+							<p class="group">종료</p>
+						</div>
+						<a href="javascript:;" class="show-group end">공연<br>종료</a>
+							<a href="javascript:fnGoDetPage('416', 'PBLPRFR')" class="btn btn-outline-white show-detail">자세히보기</a>
+					</figure>
+				</div>
+			<div class="gallery-item performance">
+				<figure class="figure">
+						<a href="javascript:fnGoDetPage('418', 'PBLPRFR')" class="img-wrap"><img src="/upload/202611/MyWJVYYMIV.jpg" class="figure-img img-fluid" alt="(공동기획) 소리음악극 - 꽃이 지고 피듯이 "></a>
+						<figcaption class="figure-caption"><a href="javascript:fnGoDetPage('418', 'PBLPRFR')">(공동기획) 소리음악극 - 꽃이 지고 피듯이 </a></figcaption>
+						<div class="figure-info">
+							<p class="date">2026-11-20 ~ 2026-11-20</p>
+							<p class="group">군포문화예술회관 철쭉홀/음악극</p>
+							<p class="group">종료</p>
+						</div>
+						<a href="javascript:;" class="show-group end">공연<br>종료</a>
+							<a href="javascript:fnGoDetPage('418', 'PBLPRFR')" class="btn btn-outline-white show-detail">자세히보기</a>
+					</figure>
+				</div>
+			</div>
+		<!-- //board-list-group list-gallery-group -->
+		<nav class="pagination_wrap">
+				<div class="pagination pc_ver">
+					<li class="page-item first"><a class="page-link" href="#" onclick="fnLinkPage(1); return false;" aria-label="Previous"><span aria-hidden="true">처음</span></a></li>&#160;<li class="page-item pre"><a class="page-link" href="#" onclick="fnLinkPage(1); return false;" aria-label="Previous"><span aria-hidden="true">이전</span></a></li>&#160;<li class="page-item active"><a class="page-link" href="#">1</a></li>&#160;<li class="page-item"><a class="page-link" href="#" onclick="fnLinkPage(2); return false;" >2</a></li>&#160;<li class="page-item"><a class="page-link" href="#" onclick="fnLinkPage(3); return false;" >3</a></li>&#160;<li class="page-item"><a class="page-link" href="#" onclick="fnLinkPage(4); return false;" >4</a></li>&#160;<li class="page-item"><a class="page-link" href="#" onclick="fnLinkPage(5); return false;" >5</a></li>&#160;<li class="page-item"><a class="page-link" href="#" onclick="fnLinkPage(6); return false;" >6</a></li>&#160;<li class="page-item"><a class="page-link" href="#" onclick="fnLinkPage(7); return false;" >7</a></li>&#160;<li class="page-item"><a class="page-link" href="#" onclick="fnLinkPage(8); return false;" >8</a></li>&#160;<li class="page-item"><a class="page-link" href="#" onclick="fnLinkPage(9); return false;" >9</a></li>&#160;<li class="page-item"><a class="page-link" href="#" onclick="fnLinkPage(10); return false;" >10</a></li>&#160;<li class="page-item next"><a class="page-link" href="#" onclick="fnLinkPage(11); return false;" aria-label="Next"><span aria-hidden="true">다음</span></a></li>&#160;<li class="page-item last"><a class="page-link" href="#" onclick="fnLinkPage(39); return false;" aria-label="Next"><span aria-hidden="true">마지막</span></a></li>
+</div>
+			</nav>
+		</div>
+	<!-- //content --><!-- //content -->
+			</div>
+		</div>
+		<!-- /main content -->
+
+	</div>
+	<!-- /Page Container -->
+
+	<!-- footer -->
+<footer class="footer">
+	<div class="container">
+		<div class="row">
+			<div class="col-xl-6">
+				<ul class="list-dots">
+					<li><a href="/cf/polcy/indvdlinfo">개인정보처리방침</a></li>
+					<li><a href="/cf/polcy/emailColct">이메일주소무단수집방지정책</a></li>
+					<li><a href="/cf/polcy/cctvOper">CCTV 운영관리방침</a></li>
+					<li><a href="/cf/pblprfr/directions">찾아오시는길</a></li>
+					<li><a href="/${siteInfo.direc}/sitemap">사이트맵</a></li>
+				</ul>
+			</div>
+			<div class="col-xl-6">
+				<ul>
+					<li><a href="/cult">군포시생활문화센터<br>031-390-3040</a></li>
+					<li><a href="/happy">군포시평생학습원<br>031-390-3050</a></li>
+					<li><a href="/sang">군포시평생학습마을<br>031-390-3080</a></li>
+					<li><a href="/art">군포문화예술회관<br>031-390-3500</a></li>
+				</ul>
+			</div>
+		</div>
+	</div>
+</footer>
+<section class="copyright_section">
+	<div class="container">
+		<div class="row">
+			<div class="col-xl-5">
+				<address>우)15820 경기도 군포시 고산로 599(산본동)
+<p>재단법인 군포문화재단 대표자 : 한대희</p></address>
+				<div class="siteinfo">
+					<p>사업자등록증: 123-82-14711 Tel. 031-390-3599 FAX: 031-395-3585</p>
+					<p>Copyright(C) Gunpo Cultural Foundation All Rights Reserved.</p>
+				</div>
+			</div>
+			<div class="col-xl-7 manage_list manage_list_footer">
+				<div class="manage_list_con footer" onclick="window.open('https://www.gunpocf.or.kr/')">
+					<img src="/images/front/footer/logo.png" alt="군포문화재단"/>
+				</div>
+				<div class="manage_list_con footer" onclick="window.open('https://www.nts.go.kr/')">
+					<img src="/images/front/footer/link_tax_sevice.png" alt="새 창 열림"/>
+				</div>
+				<div class="manage_list_con footer" onclick="window.open('https://acrc.go.kr/')">
+					<img src="/images/front/footer/link_acrc.png" alt="새 창 열림"/>
+				</div>
+				<div class="manage_list_con footer" onclick="window.open('https://www.epeople.go.kr/index.jsp')">
+					<img src="/images/front/footer/link_epeople.png" alt="새 창 열림"/>
+				</div>
+				<div class="manage_list_con footer" onclick="window.open('https://www.gg.go.kr/')">
+					<img src="/images/front/footer/link_ggd.png" alt="새 창 열림"/>
+				</div>
+			</div>
+		</div>
+	</div>
+</section><!-- /footer -->
+
+<!-- front JS -->
+<script src="/js/front_common.js"></script><!-- Quick liNK -->
+<div class="quick-link" id="quickMenu">
+			<ul class="quick-cf">
+						<li>
+							<a href="/cf/pblprfr/advantkList">
+								<span class="icon icon-1"><img src="/images/front/quickview/01.png" alt="공연·전시안내" /></span>
+								<span class="text">공연·전시<br>안내</span>
+							</a>
+						</li>
+						<li>
+							<a href="/cf/lctre/regularLctreList">
+								<span class="icon icon-2"><img src="/images/front/quickview/02.png" alt="교육신청 및 안내" /></span>
+								<span class="text">교육신청 <br>및 안내</span>
+							</a>
+						</li>
+						<li>
+							<a href="/cf/lease/leaseSchdul/100002">
+								<span class="icon icon-3"><img src="/images/front/quickview/03.png" alt="대관 신청" /></span>
+								<span class="text">대관 신청</span>
+							</a>
+						</li>
+						<li>
+							<a href="/cf/ntt/qnaList/100001">
+								<span class="icon icon-4"><img src="/images/front/quickview/04.png" alt="의견게시판" /></span>
+								<span class="text">의견게시판</span>
+							</a>
+						</li>
+						<li>
+							<a href="/cf/ntt/nttList/BBS001">
+								<span class="icon icon-5"><img src="/images/front/quickview/05.png" alt="공지사항" /></span>
+								<span class="text">공지사항</span>
+							</a>
+						</li>
+						<li>
+							<a href="/cf/fndt/orgnztIntrcn">
+								<span class="icon icon-6"><img src="/images/front/quickview/06.png" alt="조직도" /></span>
+								<span class="text">조직도</span>
+							</a>
+						</li>
+						<li>
+							<a href="#">
+								<span class="text">위로</span>
+								<span class="icon"><img src="/images/front/quickview/ic_arrow_circle_up.png" alt="위로" /></span>
+							</a>
+						</li>
+					</ul>
+				</div>
+	<div id="waitPage" style="display:none">
+		<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+<style>
+
+		#waitBackground{position:absolute;background-color:rgba(0,0,0,0.4);width:100%;height:100%;}
+		@media (max-width :420px) {
+			body{
+				background-position:50%;
+
+			}
+			.login-containerT{width:100%!important;
+
+			}
+			.mobile-size {
+				width:90%!important;
+				margin: 0 auto;
+
+			}
+			.text-center h3 {
+				margin-top: 52px!important;
+				font-size: 20px!important;
+			}
+			.hpanel {
+				margin-top: 20px!important;
+				padding: 16px 0 16px 0!important;
+
+			}
+			.sub_text {
+				font-size:0.8em!important;
+			}
+			#loading3 {
+				width:70%!important;
+			}
+			.main_logo {
+				right:50%!important;
+				transform: translate(50%)!important;
+			}
+			.main_logo img {
+				width: 110px!important;
+				height: auto!important;
+			}
+
+
+
+
+		}
+		.login-containerT{max-width:none;width:560px;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:99;}
+
+		.login-containerT, .row, .col-md-12, .hpanel{margin:0;padding:0;}
+		.panel-bodyT{text-align:center;padding:0px 2it_default.jsp0px 10px!important;border-radius:0;}
+
+		#boxHeadLine{background:#4486d4;width:100%;height:4px;}
+		#wait_value{
+			color:#1e1e1e;
+			font-weight:bold;
+			font-size:1.2em;
+			margin: 0 0 20px 0;
+
+		}
+
+		#loading3{display:flex;width:50%;justify-content:space-between;margin:30px auto 49px;}
+	    #loading3>div{width:8px;height:40px;margin-right:7px;background-color:#033074;border-radius: 3px;
+	        -webkit-animation:strechdelay 1.5s ease-in-out infinite;
+	        animation:strechdelay 1.5s ease-in-out infinite;
+	    }
+	    #loading3 .line2{
+	        -webkit-animation-delay:-1.4s;
+	        animation-delay:-1.4s;
+	    } #loading3 .line3{
+	        -webkit-animation-delay:-1.3s;
+	        animation-delay:-1.3s;
+	    }#loading3 .line4{
+	        -webkit-animation-delay:-1.2s;
+	        animation-delay:-1.2s;
+	    }#loading3 .line5{
+	        -webkit-animation-delay:-1.1s;
+	        animation-delay:-1.1s;
+	    }#loading3 .line6{
+	        -webkit-animation-delay:-1.0s;
+	        animation-delay:-1.0s;
+	    }#loading3 .line7{
+	        -webkit-animation-delay:-0.9s;
+	        animation-delay:-0.9s;
+	    }#loading3 .line8{
+	        -webkit-animation-delay:-0.8s;
+	        animation-delay:-0.8s;
+	    }#loading3 .line9{
+	        -webkit-animation-delay:-0.7s;
+	        animation-delay:-0.7s;
+	    }#loading3 .line10{
+	        -webkit-animation-delay:-0.6s;
+	        animation-delay:-0.6s;
+	    }#loading3 .line11{
+	        -webkit-animation-delay:-0.5s;
+	        animation-delay:-0.5s;
+	    }#loading3 .line12{
+	        -webkit-animation-delay:-0.4s;
+	        animation-delay:-0.4s;
+	    }#loading3 .line13{
+	        -webkit-animation-delay:-0.3s;
+	        animation-delay:-0.3s;
+	    }#loading3 .line14{
+	        -webkit-animation-delay:-0.2s;
+	        animation-delay:-0.2s;
+	    }#loading3 .line15{
+	        -webkit-animation-delay:-0.1s;
+	        animation-delay:-0.1s;
+	    }#loading3 .line16{
+	        -webkit-animation-delay:-0.0s;
+	        animation-delay:-0.0s;
+	    }
+
+	    @keyframes strechdelay{
+	        0%,50%,100%{
+	            transform:scaleY(.7);
+	        }
+	        20%{
+	            transform:scaleY(1);
+	            background-color:#2d69c2;
+	        }
+	    }
+
+	    @-webkit-keyframes strechdelay{
+	        0%,50%,100%{
+	            -webkit-transform:scaleY(.7);
+	        }
+	        20%{
+	            -webkit-transform:scaleY(1);
+	            background-color:#72a5f5;
+	        }
+	    }
+	</style>
+
+<script type="text/javascript">
+
+function checkCntData() {
+    var host = this_host;
+    var ip =  this_ip;
+    var loginId = this_loginId;
+    var port = this_port;
+    var pageUrl = this_pageUrl;
+    var sendThis = this_sendThis
+
+    callTracerApiInputData(host, ip, loginId, port, pageUrl, sendThis);
+
+    var waitCnt = this_waitCnt;
+
+    var limitCnt = this_limitCnt;
+    var session_time_out = this_session_time_out;
+    var waitQueueSize = this_waitQueueSize;
+    var waitMyCnt = this_waitMyCnt;
+    var wait_time = getWaitTime(session_time_out, limitCnt, waitCnt);
+
+
+    if ( waitCnt == "0" || waitCnt == "E") {
+      showRealPage();
+      callBackTracer();
+    } else {
+
+
+         var $el = $("#wait_value");
+	 var $el2 = $("#wait_time_value");
+         var waitCnt = this_waitCnt;
+	 if ( $.isNumeric(waitCnt) ) {
+	     $el.html("고객님의 대기열은 <span style=\"font-size:22px;color:red;font-weight:bold;\">"+comma(Math.floor(waitCnt))+"</span> 명입니다.");
+	     $el2.html(wait_time);
+	} else {
+	  // alert("AAA"+opener.this_waitCnt+"AAA");
+
+	}
+    }
+
+}
+
+playAlert = setInterval(function() {
+    if ( this_isWait == "T" ) {
+	 checkCntData();
+    }
+}, 1000);
+
+$(document).ready(function() {
+    var $el = $("#wait_value");
+    $el.html("고객님의 대기열을 확인중입니다.");
+    //checkCntData();
+});
+
+
+function createCookie() {
+	var now = new Date();
+	  var time = now.getTime();
+	  var expireTime = time + 1000*36000;
+	  now.setTime(expireTime);
+	  var tempExp = 'Wed, 31 Oct 2020 08:50:17 GMT';
+	  document.cookie = 'SESSIONID=hjpark123;expires='+now.toGMTString()+';path=/';
+	  //console.log(document.cookie);
+}
+
+
+/* setInterval(function() {
+	window.location.href='login.do';
+		}, 20000); */
+
+function comma(num){
+    var len, point, str;
+
+    num = num + "";
+    point = num.length % 3 ;
+    len = num.length;
+
+    str = num.substring(0, point);
+    while (point < len) {
+        if (str != "") str += ",";
+        str += num.substring(point, point + 3);
+        point += 3;
+    }
+
+    return str;
+}
+
+function getWaitTime(session_time_out, limitCnt, waitCnt) {
+
+   if ( limitCnt == 0 ) return '알수없음';
+   var aa = session_time_out/limitCnt * waitCnt;
+   aa = Math.round(aa);
+
+   var hour='00';
+   var min='00'
+   var sec='00';
+
+   if ( aa >=3600 ) {
+      hour=Math.floor(aa/3600);
+      if ( hour < 10 ) hour = '0'+hour;
+      aa=aa-hour*3600;
+   }
+
+   if ( aa >=60 ) {
+      min=Math.floor(aa/60);
+      if ( min < 10 ) min = '0'+min;
+      aa=aa-min*60;
+   }
+
+   if ( aa < 10 ) sec = '0'+aa;
+   else  sec = aa;
+
+   var result = hour + ":" + min + ":" + sec;
+   return result;
+}
+
+</script>
+
+</head>
+<body class="blank">
+
+<form id="listForm" method="POST" class="mt-repeater form-horizontal" action="">
+</form>
+<div class="login-containerT" style="">
+    <div class="row" id="isWaitPage" style="display:none">
+	<div class="mobile-size" style="border: 4px solid #033074;width:100%;height:auto;overflow:hidden;">
+        <div class="col-md-12" style="width:100%;height:auto;background:#fff;border: 8px solid #d0dcea;">
+		<div class="main_logo"style="position:absolute;right:2%;top:12px;"> <img src="/images/tracer/logo2.png" alt="GUNPO Good for you" style="width:90px;height:auto;margin-top: 20px;"> </div>
+        	<div class="text-center" style="padding-top:20px;"></div>
+            <div class="text-center m-b-md">
+                <h3 style="font-weight:bold;font-size:22px;color:#033074;margin-top:5px;letter-spacing: -0.04em;text-align: center;">서비스 접속 대기 중입니다. </h3>
+            </div>
+		<div id="loading3" style="margin-bottom:30px;">
+                                                <div class="line1"></div><div class="line2"></div><div class="line3"></div><div class="line4"></div>
+                                                <div class="line5"></div><div class="line6"></div><div class="line7"></div><div class="line8"></div>
+                                                <div class="line9"></div><div class="line10"></div><div class="line11"></div><div class="line12"></div>
+                                                <div class="line13"></div><div class="line14"></div><div class="line15"></div><div class="line16"></div>
+                                        </div>
+
+            <div class="hpanel" style="width:88%;margin: 0 auto;background:#d0dcea;padding: 14px 0 14px 0;margin-top:20px;">
+	                <div class="panel-bodyT" style="border:none;">
+			<div style="text-align: right;font-size: 12px;margin-bottom: 10px;margin-right: 16px;font-weight: bold;">예상대기시간 : <span id="wait_time_value">--:--:--</span></div>
+			<div id="wait_value"></div>
+                   <div class="sub_text"style="letter-spacing: -0.04em;font-weight:600;font-size:0.8em;color:#1e1e1e;padding: 0 20px 0 20px;"><span id="notice_message">현재 접속 사용자가 많아 대기중이며, <br> 잠시만 기다리시면 자동 접속됩니다.</span></div>
+               </div>
+            </div>
+		<div style="text-align:right;padding:10px 10px 6px;font-size:10px;opacity:0.8;">TRACER - Copyright 2018-2021 WELLCONN Corp.</div>
+        </div>
+	</div>
+    </div>
+
+
+	<div class="row" id="isRejectPage" style="display:none">
+	<div class="mobile-size" style="border: 4px solid #033074;width:100%;height:auto;overflow:hidden;">
+        <div class="col-md-12" style="width:100%;background:#fff;border: 8px solid #d0dcea;">
+		<div class="main_logo" style="position:absolute;right:2%;top:12px;"> <img src="/images/tracer/logo2.png" alt="GUNPO Good for you" style="width:90px;height:auto;margin-top: 10px;"> </div>
+        	<div class="text-center" style="padding-top:20px;"></div>
+            <div class="text-center m-b-md">
+                <h3 style="font-weight:bold;font-size:22px;color:#033074;margin-top:5px;letter-spacing: -0.04em;text-align: center;">서비스 접속이 차단 되었습니다. </h3>
+            </div>
+            <div class="hpanel" style="width:88%;margin: 0 auto;background:#d0dcea;padding: 16px 0 16px 0;margin-top:0px;">
+                <div class="panel-bodyT" style="border:none;">
+			<div id="wait_value1"></div>
+                   <div class="sub_text"style="letter-spacing: -0.04em;font-weight:600;font-size:1.0em;color:#1e1e1e;">현재 접속하신 아이피에서는<br> 접속이 불가능합니다.</div>
+                </div>
+            </div>
+		<div style="text-align:right;padding:16px 10px 6px;font-size:10px;opacity:0.8;">TRACER - Copyright 2018-2021  WELLCONN Corp.</div>
+        </div>
+	</div>
+    </div>
+
+	<div class="row" id="isNotUse" style="display:none">
+	<div class="mobile-size" style="border: 4px solid #033074;width:100%;height:auto;overflow:hidden;">
+        <div class="col-md-12" style="width:100%;background:#fff;border: 8px solid #d0dcea;">
+		<div class="main_logo" style="position:absolute;right:2%;top:12px;"> <img src="/images/tracer/logo2.png" alt="GUNPO Good for you" style="width:90px;height:auto;margin-top: 10px;"> </div>
+        	<div class="text-center" style="padding-top:20px;"></div>
+            <div class="text-center m-b-md">
+                <h3 style="font-weight:bold;font-size:22px;color:#033074;margin-top:5px;letter-spacing: -0.04em;text-align: center;">서비스 접속이 불가합니다. </h3>
+            </div>
+            <div class="hpanel" style="width:88%;margin: 0 auto;background:#d0dcea;padding: 16px 0 16px 0;margin-top:0px;">
+                <div class="panel-bodyT" style="border:none;">
+			<div id="wait_value2"></div>
+                   <div class="sub_text"style="letter-spacing: -0.04em;font-weight:600;font-size:1.0em;color:#1e1e1e;">접속량이 많아 접속이 불가능합니다.<br> 잠시 후 다시 접속해주세요</div>
+                </div>
+            </div>
+		<div style="text-align:right;padding:16px 10px 6px;font-size:10px;opacity:0.8;">TRACER - Copyright 2018-2021  WELLCONN Corp.</div>
+        </div>
+	</div>
+    </div>
+
+
+</div>
+<div id="waitBackground"></div>
+</body>
+</html>
+</div>
+</body>
+</html>

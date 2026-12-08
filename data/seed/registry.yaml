@@ -146,6 +146,36 @@ sources:
     survey: done-2026-12-08
     notes: "자동 수집(2026-12-08, collector/sources/incheon_reserve.py). robots.txt 없음(404). 로그인 없이 열리는 목록만 읽음(요청 약 15건). 주소가 없어 지역은 기관·장소에 구·군 이름이 있거나 기관이 장소 사전에 있을 때만 구·군으로, 아니면 인천(광역)으로 둠."
 
+  - id: ayac
+    group: 문화재단
+    org: "안양문화예술재단"
+    name: "공연·전시 목록"
+    url: https://ayac.or.kr/base/ayac/performance/calendarList?menuLevel=2&menuNo=1
+    url_checked: true
+    path: [crawl, manual]
+    path_now: crawl
+    cadence: "매일 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    survey: done-2026-12-08
+    notes: "자동 수집(2026-12-08, collector/sources/gg_foundations.py). robots.txt 전체 허용. 이번 달부터 석 달의 목록만 읽음(요청 3건)."
+
+  - id: gunpocf
+    group: 문화재단
+    org: "군포문화재단"
+    name: "공연·전시 목록"
+    url: https://www.gunpocf.or.kr/cf/pblprfr/advantkList
+    url_checked: true
+    path: [crawl, manual]
+    path_now: crawl
+    cadence: "매일 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    survey: done-2026-12-08
+    notes: "자동 수집(2026-12-08, collector/sources/gg_foundations.py). robots.txt 는 묻고 답하기 게시판만 불허. 목록 첫 쪽만 읽음(요청 1건). 상세 주소를 알 수 없어 원문 링크는 목록 주소. 의왕시청(uiwang.go.kr)은 robots.txt 가 전체 불허라 수집하지 않음."
+
   - id: api-central-welfare
     group: 공공 API
     org: "한국사회보장정보원"

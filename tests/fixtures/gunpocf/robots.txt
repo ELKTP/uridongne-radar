@@ -1,0 +1,2 @@
+User-agent: *
+Disallow: /cf/ntt/qnaList/100001

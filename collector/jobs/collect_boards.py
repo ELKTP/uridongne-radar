@@ -19,13 +19,13 @@ from collections import Counter
 
 from collector.common import config, db
 from collector.common.http import Fetcher, HostBlocked, RobotsDisallowed
-from collector.sources import (edu_library, ifac_events, incheon_reserve, jongno_library, sema, seodaemun_culture_hall, seodaemun_library,
+from collector.sources import (edu_library, gg_foundations, ifac_events, incheon_reserve, jongno_library, sema, seodaemun_culture_hall, seodaemun_library,
                                seoul_library)
 
 # 게시판 모듈의 약속: SOURCE_ID, REGION_ID, fetch_drafts(fetcher, today=, limit=) -> (초안들, 읽지 못한 글 수)
 # 항목의 지역은 초안의 region_id 를 따른다 (시립미술관처럼 분관이 여러 구에 있는 곳이 있다).
 BOARDS = [jongno_library, seodaemun_library, seoul_library, sema, seodaemun_culture_hall, *edu_library.BOARDS,
-          ifac_events, incheon_reserve]
+          ifac_events, incheon_reserve, *gg_foundations.BOARDS]
 
 
 def _key(name: str | None) -> str:
