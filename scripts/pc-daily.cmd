@@ -15,6 +15,7 @@ ping -n 11 127.0.0.1 >nul
 goto wait
 :go
 .venv\Scripts\python -m collector.jobs.collect_boards >> tmp\pc-daily.log 2>&1
+.venv\Scripts\python -m collector.jobs.promote_places >> tmp\pc-daily.log 2>&1
 .venv\Scripts\python -m collector.jobs.extract_notices >> tmp\pc-daily.log 2>&1
 .venv\Scripts\python -m collector.jobs.read_deferred >> tmp\pc-daily.log 2>&1
 echo ==== done %time% ==== >> tmp\pc-daily.log

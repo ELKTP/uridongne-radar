@@ -103,6 +103,7 @@ Python은 프로젝트 폴더의 가상 환경(`.venv`)을 쓴다. 처음 한 �
 - 본인 PC 하루 작업 묶음: `scripts\pc-daily.cmd` (게시판 수집 → LLM 추출 → 미뤄 둔 기관 누리집 열기. 기록은 `tmp\pc-daily.log`)
 - GitHub 실행 깨우기(본인 PC): `scripts\gh-trigger.cmd collect-apis.yml` 또는 `onboard.yml` (GitHub 의 예약 실행이 늦거나 빠져서, PC 의 작업 스케줄러가 대신 깨운다. 작업 이름: uridongne-radar-wake-collect(매일 08:50), uridongne-radar-wake-onboard(30분마다), uridongne-radar-daily(매일 09:30, PC 하루 작업). 기록은 `tmp\gh-trigger.log`)
 - 문화시설로 장소·관심 장소 채우기(무료): `.venv\Scripts\python -m collector.jobs.load_facilities` (한국문화정보원 문화시설 조회서비스. 수도권의 공연장·미술관·박물관·문화회관·도서관을 장소 사전과 spot 에 넣음. 한 번에 상세 400곳·약 20분, 이미 넣은 곳은 건너뛰므로 여러 번 나눠 돌림. `--limit N`, `--dry-run`)
+- 행사가 열리는 장소를 관심 장소와 잇기(무료): `.venv\Scripts\python -m collector.jobs.promote_places` (관심 장소의 세부 공간은 그 관심 장소에 잇고, 어디에도 속하지 않는데 끝나지 않은 행사가 3건 이상인 장소는 새 관심 장소(등급 하)로 올린 뒤, 항목의 빈 관심 장소 칸을 채움. PC 하루 작업에서 매일 돎. `--dry-run`, `--min N`)
 - 지표 집계(무료): `.venv\Scripts\python -m collector.jobs.metrics` (경로 지정률·가동률·사람 확인 대기·채널별 최종 점검일을 계산해 서비스 안내 화면에 공개. 관심 장소 등록자 수도 맞춤. 정기 실행에서 매일 돎. `--dry-run`)
 - 정답 채점(무료): `.venv\Scripts\python -m collector.jobs.score_golden` (`data/golden/` 의 확정된 정답과 DB 를 비교)
 - 새 지역의 첫 조사(유료): `.venv\Scripts\python -m collector.jobs.onboard_regions` (거주·관심 지역으로 고른 사람이 처음 생긴 지역에 spot 을 만들고 바로 탐색. 지역 하나에 검색 3~12회, 약 0.1~0.4달러. GitHub 에서 20분마다 돎. `--dry-run`)

@@ -433,6 +433,19 @@ def test_gg_foundation_lists_become_drafts():
     assert drafts[0]["subtype"] == "클래식,발레" and drafts[0]["_link"].endswith("advantkList#420")
 
 
+def test_promote_places_links_halls_and_makes_new_spots():
+    from collections import Counter
+    from collector.jobs import promote_places as pp
+    spots = [{"id": "s1", "name": "예술의전당 [서울]", "region_id": "seoul-seocho", "type": "공연장"}]
+    place = lambda i, name, **kw: {"id": i, "name": name, "region_id": "seoul-seocho", "lat": 37.4, "lng": 127.0, "spot_id": None, **kw}
+    places = [place("a", "예술의전당 콘서트홀"), place("b", "서울청년센터 서초(2층 강의실)"), place("c", "온라인"),
+              place("d", "한 번만 열린 곳"), place("e", "좌표 없는 곳", lat=None)]
+    link, make = pp.plan(places, spots, Counter({"a": 4, "b": 3, "c": 9, "d": 1, "e": 5}), 3)
+    assert [(p["id"], s["id"]) for p, s in link] == [("a", "s1")]                 # 세부 공간은 있던 관심 장소에 잇는다
+    assert [(p["id"], s["name"], s["grade"]) for p, s in make] == [("b", "서울청년센터 서초", "하")]
+    assert pp.spot_name("○○공원 관리사무소 앞") is None and pp.spot_type("마포아트센터") == "공연장"
+
+
 def test_std_data_event_row_becomes_a_draft():
     import json
     from datetime import date

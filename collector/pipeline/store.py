@@ -19,6 +19,28 @@ def _jsonable(row: dict) -> dict:
     return {k: (v.isoformat() if isinstance(v, date) else v) for k, v in row.items()}
 
 
+def spots_of_places(place_ids: list[str]) -> dict[str, str]:
+    """장소 번호 → 그 장소가 속한 관심 장소 번호. 관심 장소에 속하지 않은 장소는 빠진다."""
+    out: dict[str, str] = {}
+    for part in db.chunks(place_ids, 100):
+        for p in db.client().table("place").select("id,spot_id").in_("id", part).execute().data:
+            if p["spot_id"]:
+                out[p["id"]] = p["spot_id"]
+    return out
+
+
+def link_spots() -> int:
+    """이미 들어 있는 항목 가운데 장소는 있는데 관심 장소가 비어 있는 것을 채운다. 채운 건수를 돌려준다."""
+    rows = [r for r in db.select_all("item", "id,place_id,spot_id") if r["place_id"] and not r["spot_id"]]
+    spot_of = spots_of_places(sorted({r["place_id"] for r in rows}))
+    done = 0
+    for r in rows:
+        if spot_of.get(r["place_id"]):
+            db.client().table("item").update({"spot_id": spot_of[r["place_id"]]}).eq("id", r["id"]).execute()
+            done += 1
+    return done
+
+
 def save_drafts(source_id: str, drafts: list[dict]) -> dict:
     """한 출처의 항목 초안 전체를 저장하고 건수를 돌려준다."""
     now = config.now_kst().isoformat(timespec="seconds")
@@ -33,6 +55,7 @@ def save_drafts(source_id: str, drafts: list[dict]) -> dict:
 
     places = {d["_place"]["id"]: d["_place"] for d in drafts if d["_place"]}
     db.upsert("place", places.values(), "id")
+    spot_of = spots_of_places(list(places))
 
     # 모델이나 사람이 채운 칸. 다시 수집해도 지우지 않는다.
     filled: dict[str, dict[str, set]] = {}
@@ -55,6 +78,8 @@ def save_drafts(source_id: str, drafts: list[dict]) -> dict:
         row = {k: v for k, v in d.items() if not k.startswith("_")}
         row.update(id=item_id, place_id=d["_place"]["id"] if d["_place"] else None,
                    last_verified_at=now, updated_at=now)
+        if d["_place"] and not row.get("spot_id") and spot_of.get(d["_place"]["id"]):
+            row["spot_id"] = spot_of[d["_place"]["id"]]      # 장소가 관심 장소에 속하면 항목도 그 관심 장소에 붙인다
         if not old:
             # 처음 들어올 때 이미 끝난 항목은 최초 구축분으로 표시한다.
             row["from_backfill"] = bool(d.get("end_date") and d["end_date"] < today)
