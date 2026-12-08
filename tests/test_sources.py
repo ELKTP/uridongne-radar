@@ -446,6 +446,25 @@ def test_promote_places_links_halls_and_makes_new_spots():
     assert pp.spot_name("○○공원 관리사무소 앞") is None and pp.spot_type("마포아트센터") == "공연장"
 
 
+def test_merge_spots_plan_merges_clear_parents_and_asks_about_the_rest():
+    from collector.jobs import merge_spots as ms
+    spot = lambda i, name, region="seoul-seocho": {"id": i, "name": name, "region_id": region}
+    home = lambda addr, lat=37.48, lng=127.01: {"address": addr, "lat": lat, "lng": lng}
+    spots = [spot("a", "예술의전당(한가람미술관)"), spot("b", "예술의전당 [서울]"), spot("c", "갤러리현대", "seoul-jongno"),
+             spot("d", "갤러리현대 신관", "seoul-jongno"), spot("e", "서울광장", "seoul-jung"), spot("f", "서울도서관", "seoul-jung"),
+             spot("g", "신안산대학교", "gyeonggi-ansan"), spot("h", "안산대학교", "gyeonggi-ansan"),
+             spot("i", "갤러리현대 부산점", "seoul-jongno")]
+    homes = {"a": home("서울특별시 서초구 남부순환로 2406 한가람미술관"), "b": home("서울 서초구 남부순환로 2406"),
+             "c": home("서울 종로구 삼청로 14", 37.5780, 126.9800), "d": home("서울 종로구 삼청로 8", 37.5778, 126.9801),
+             "e": home("서울 중구 세종대로 110"), "f": home("서울특별시 중구 세종대로 110 서울도서관"),
+             "g": home("경기 안산시 단원구 신안산대학로 135", 37.30, 126.80), "h": home("경기 안산시 상록구 안산대학로 155", 37.31, 126.87),
+             "i": home("서울 종로구 평창길 1", 37.61, 126.97)}
+    auto, ask = ms.plan(spots, homes)
+    assert auto == {"a": "b", "d": "c"}                  # 같은 주소·같은 앞 이름, 그리고 300m 안의 '○○ 신관'
+    assert ask == [["e", "f"]]                           # 주소는 같지만 이름이 다르면 사람에게 묻는다
+    assert ms.building("서울 종로구 대학로10길 5 지하1층") == ("대학로10길", "5")
+
+
 def test_std_data_event_row_becomes_a_draft():
     import json
     from datetime import date

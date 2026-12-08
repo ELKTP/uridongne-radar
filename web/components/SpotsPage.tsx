@@ -74,7 +74,7 @@ export default function SpotsPage() {
       const db = supabase();
       const ids = regionKey.split(",");
       const [places, events] = await Promise.all([
-        db.from("spot").select("id,name,type,aliases").in("region_id", ids).limit(1000),
+        db.from("spot").select("id,name,type,aliases").eq("status", "active").in("region_id", ids).limit(1000),
         db.from("item").select(ITEM_COLUMNS).in("region_id", ids).neq("category", "benefit").in("state", ["active", "changed"]).order("end_date").limit(1000),
       ]);
       if (!alive) return;

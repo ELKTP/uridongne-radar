@@ -28,9 +28,9 @@ const KINDS = [
 ] as const;
 type Kind = (typeof KINDS)[number]["key"];
 
-// 같은 건물이 다른 이름으로 등록된 경우가 많아, 약 10m 안의 장소는 아이콘 하나로 묶는다.
+// 지도 표시는 건물·공원 단위(관심 스팟)로 묶는다. 스팟에 속하지 않은 장소는 약 10m 안의 것끼리 아이콘 하나로 묶는다.
 const spotKey = (it: Item) =>
-  it.place ? `${it.place.lat.toFixed(4)},${it.place.lng.toFixed(4)}` : null;
+  !it.place ? null : it.spot_id ? `s:${it.spot_id}` : `${it.place.lat.toFixed(4)},${it.place.lng.toFixed(4)}`;
 
 type Panel =
   | { kind: "all" }
@@ -61,7 +61,7 @@ async function nearbyItems(regionIds: string[], own: Item[]): Promise<{ rows: It
   for (const wide of [1, 2.5]) {
     const { data, error } = await supabase()
       .from("item")
-      .select(`${ITEM_COLUMNS},place:place_id!inner(id,name,lat,lng)`)
+      .select(`${ITEM_COLUMNS},place:place_id!inner(id,name,lat,lng),spot:spot_id(name)`)
       .not("region_id", "in", `(${regionIds.join(",")})`)
       .neq("category", "benefit")
       .in("state", ["active", "changed", "cancelled"])
@@ -131,7 +131,7 @@ export default function MapHome() {
         // 만료되지 않은 행사만. 혜택은 혜택 탭에서 본다.
         const { data, error } = await supabase()
           .from("item")
-          .select(`${ITEM_COLUMNS},place:place_id(id,name,lat,lng)`)
+          .select(`${ITEM_COLUMNS},place:place_id(id,name,lat,lng),spot:spot_id(name)`)
           .in("region_id", regionKey.split(","))
           .neq("category", "benefit")
           .in("state", ["active", "changed", "cancelled"])
@@ -214,7 +214,7 @@ export default function MapHome() {
       if (!it.place || !key) continue;
       const p = by.get(key) ?? {
         key,
-        name: it.place.name,
+        name: it.spot?.name ?? it.place.name,
         lat: it.place.lat,
         lng: it.place.lng,
         count: 0,

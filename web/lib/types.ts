@@ -37,6 +37,7 @@ export type Item = {
   manual_checked_on: string | null;
   last_verified_at: string;
   place?: Place | null;
+  spot?: { name: string } | null; // 지도 표시를 건물·공원 단위로 묶을 때 쓰는 관심 스팟 이름
 };
 
 export type ItemLink = { url: string; role: "latest" | "previous"; checked_at: string };
