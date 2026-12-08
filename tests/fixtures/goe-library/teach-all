@@ -1,0 +1,2219 @@
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta name="google-site-verification" content="eqRoc6mD5sHUu2CjGR9LjL2ejc3KKOrmxrWQQgXbts4"/>
+<meta name="keywords" content="경기도교육청통합도서관"/>
+<meta name="description" content="경기도교육청통합도서관" />
+<meta charset="utf-8"/>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta http-equiv="Content-Security-Policy" content="base-uri 'none';">
+<meta name="referrer" content="strict-origin-when-cross-origin" />
+<meta property="og:type" content="website"/>
+<meta property="og:title" content="경기도교육청통합도서관"/>
+<meta property="og:description" content="경기도교육청통합도서관"/>
+<meta property="og:url" content="https://lib.goe.go.kr/lib/index.do"/>
+<link rel="canonical" href="https://lib.goe.go.kr/lib/index.do">
+<title>경기도교육청통합도서관 > 독서진흥 > 평생교육강좌</title>
+<!--[if IE]>
+<meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+<![endif]-->
+<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=0,maximum-scale=10"/>
+<link rel="stylesheet" type="text/css" href="/resources/common/css/fontawesome.min.css"/>
+<link rel="stylesheet" type="text/css" href="/resources/common/css/select2.min.css"/>
+<link rel="stylesheet" type="text/css" href="/resources/common/css/jquery.mmenu.css"/>
+<link rel="stylesheet" type="text/css" href="/resources/common/css/default_new_lib_fullpage.css?260729"/>
+<link rel="stylesheet" type="text/css" href="/resources/common/css/login.css"/>
+<link rel="stylesheet" type="text/css" href="/resources/board/css/default.css?20240403"/>
+<link rel="stylesheet" type="text/css" href="/resources/book/css/common.css"/>
+
+<link rel="stylesheet" type="text/css" href="/resources/homepage/lib/css/default.css?20250226"/>
+<link rel="stylesheet" type="text/css" href="/resources/homepage/lib/css/main.css?20250306"/>
+<link rel="stylesheet" type="text/css" href="/resources/homepage/lib/css/sub_design.css?20240221"/>
+<!--link rel="stylesheet" type="text/css" href="/resources/common/css/sub_contents.css"/-->
+<!--link rel="stylesheet" type="text/css" href="/resources/common/css/dgportal_default.css"/-->
+<!--link rel="stylesheet" type="text/css" href="/resources/common/css/sub_design_new.css"/-->
+<!--[if lte IE 7]>
+<link rel="stylesheet" type="text/css" href="/resources/common/css/fontawesome-ie7.min.css"/-->
+<!--[endif]-->
+<!--[if lte IE 8]>
+<link rel="stylesheet" type="text/css" href="/resources/homepage/jungang/css/ie.css"/-->
+<!--[endif]-->
+<script type="text/javascript" src="/resources/common/js/jquery-1.12.4.min.js"></script>
+<script type="text/javascript" src="/resources/common/js/jquery-ui-1.12.0.min.js"></script>
+<script type="text/javascript" src="/resources/common/js/jquery-ui-1.12.0-datepicker.min.js"></script>
+<script type="text/javascript" src="/resources/common/js/jquery.bxslider.min.js"></script>
+<script type="text/javascript" src="/resources/common/js/jquery.mmenu.min.js"></script>
+<script type="text/javascript" src="/resources/common/js/default-new-fullpage.js"></script>
+<script type="text/javascript" src="/resources/common/js/common.js"></script>
+<script type="text/javascript" src="/resources/homepage/lib/js/common.js"></script>
+<script type="text/javascript" src="/resources/common/js/kakao.min.js"></script>
+</head>
+<body>
+
+<a href="#container" class="skip-to">본문 바로가기</a>
+<a href="#navi" class="skip-to">메뉴 바로가기</a>
+<link rel="stylesheet" type="text/css" href="/resources/homepage/lib/css/sub.css?20250228"/>
+<script type="text/javascript">
+$(function() {
+	$('#homeup').click(function () {
+		$('body,html').animate({
+			scrollTop: 0
+		}, 800);
+		return false;
+	});
+
+	$('#homeup-mobile').click(function () {
+		$('body,html').animate({
+			scrollTop: 0
+		}, 800);
+		return false;
+	});
+
+	$('li#menu_3').addClass('active');
+	$('li#menu_29').addClass('active');
+	var halbaeNode = $('li#menu_3').parent().parent()[0];
+	if ( halbaeNode != null && halbaeNode.nodeName == 'LI' ) {
+		$(halbaeNode).addClass('active');
+	}
+
+	if('N' == 'Y'){
+ 		$('div#menuRatingDiv').load('/lib/module/menuRating/index.do?menu_idx=29');
+	}
+
+	$('li.menu_8').css('display','none');
+});
+</script>
+
+<div id="wrap">
+	
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+<div id="header">
+	<nav id="menu"></nav>
+
+	<div class="tnb">
+		<div class="wide-sections">
+			
+					<h1 class="web-logo header-logo-new"><a href="/lib/index.do">경기도교육청통합도서관</a></h1>
+				
+
+			<div class="util">
+				<div class="txt-left" style="float:left;">
+					<a href="https://lib.goe.go.kr/elib/index.do" title="전자도서관 홈페이지 바로가기(새창 열림)" target="_blank">전자도서관</a>
+					<a href="https://lib.goe.go.kr/school/index.do" title="학교도서관 북돋움 홈페이지 바로가기(새창 열림)" target="_blank" style="margin:0 15px;">학교도서관 북돋움</a>
+					<a href="https://lib.goe.go.kr/gg/html.do?menu_idx=118" title="사서와함께행복한책읽기 홈페이지 바로가기(새창 열림)" target="_blank">사서와함께행복한책읽기</a>
+				</div>
+				<ul>
+					
+						<li>
+							<a href="/lib/index.do">홈으로</a>
+						</li>
+						<li>
+							<a href="/lib/intro/login/index.do?menu_idx=69" title="로그인">로그인</a>
+						</li>
+						<li>
+							<a href="/lib/intro/join/index.do?menu_idx=70" title="경기교육통합도서관 회원가입 바로가기(새창열림)" target="_blank" >회원가입</a>
+						</li>
+						<li>	
+							<a href="/lib/intro/join/regularMember.do?menu_idx=84">정회원전환</a>
+						</li>
+					
+
+				</ul>
+			</div>
+		</div>
+	</div>
+
+
+	
+
+
+
+	<div class="head">
+		<div class="Gnb">
+			<h2 class="blind">주메뉴</h2>
+			<div class="wide-sections">
+				
+						<h1 class="mobile-logo header-logo-new"><a href="/lib/index.do">경기도교육청통합도서관</a></h1>
+					
+
+				<div class="mmode m-menu">
+					<a href="#menu"><img src="/resources/homepage/lib/img/sitemap_icon_b.png" alt="메뉴"></a>
+				</div>
+
+				<!-- menu S -->
+				<div class="g-menu">
+					<ul class="gnb-menu">
+<li class="List 1Depth menu1 menu_90"><a href="/lib/html.do?menu_idx=90" ><span>도서추천</span></a>
+<ul class="SubMenu">
+<li class="2Depth menu_91"><a href="/lib/html.do?menu_idx=91" ><span>기관별도서추천</span></a></li>
+<li class="2Depth menu_86"><a href="https://geo.flybookscreen.kr/" target="_blank"><span>AI도서추천</span></a></li>
+<li class="2Depth menu_20"><a href="/lib/html.do?menu_idx=20" ><span>사서와 함께 행복한 책읽기</span></a></li></ul></li>
+<li class="List 1Depth menu2 menu_1"><a href="/lib/html.do?menu_idx=1" ><span>자료검색</span></a>
+<ul class="SubMenu">
+<li class="2Depth menu_10"><a href="/lib/intro/search/index.do?menu_idx=10" ><span>통합자료검색</span></a></li>
+<li class="2Depth menu_12"><a href="/lib/intro/search/bestBook/index.do?menu_idx=12" ><span>대출베스트</span></a></li>
+<li class="2Depth menu_83"><a href="/lib/intro/search/publicPopularBook/index.do?menu_idx=83" ><span>전국인기도서</span></a></li>
+<li class="2Depth menu_87"><a href="https://lib.goe.go.kr/elib/html/moazine.do?menu_idx=21" target="_blank"><span>전자잡지</span></a></li>
+<li class="2Depth menu_88"><a href="https://lib.goe.go.kr/elib/html.do?menu_idx=107" target="_blank"><span>학술DB</span></a></li></ul></li>
+<li class="List 1Depth menu3 menu_3"><a href="/lib/html.do?menu_idx=3" ><span>프로그램</span></a>
+<ul class="SubMenu">
+<li class="2Depth menu_29"><a href="/lib/module/teach/indexAll.do?menu_idx=29&search_large_code_list=10,11,12,23,14,16,19,21,5,22,1,2,3,4,27,28,25,26,50" ><span>평생교육강좌</span></a></li>
+<li class="2Depth menu_32"><a href="/lib/module/teach/indexAll.do?menu_idx=32&search_large_code_list=13,24,15,17,18,20,6,54,55,56,57" ><span>독서문화행사</span></a></li>
+<li class="2Depth menu_92"><a href="/lib/module/teach/indexAll.do?menu_idx=92&search_large_code_list=62,63,64,65,66,67,68,69,71,75" ><span>학부모독서아카데미</span></a></li></ul></li>
+<li class="List 1Depth menu4 menu_2"><a href="/lib/html.do?menu_idx=2" ><span>도서관서비스</span></a>
+<ul class="SubMenu">
+<li class="2Depth menu_19"><a href="/lib/html.do?menu_idx=19" ><span>좌석예약</span></a></li>
+<li class="2Depth menu_18"><a href="http://lib.goe.go.kr/elib/index.do" target="_blank"><span>전자도서관</span></a></li>
+<li class="2Depth menu_21"><a href="/lib/html.do?menu_idx=21" ><span>상호대차</span></a>
+<ul>
+<li class="3Depth menu_22"><a href="/lib/html.do?menu_idx=22" ><span>책바다</span></a></li>
+<li class="3Depth menu_23"><a href="/lib/html.do?menu_idx=23" ><span>책나래</span></a></li>
+<li class="3Depth menu_25"><a href="/lib/html.do?menu_idx=25" ><span>두루두루</span></a></li></ul></li>
+<li class="2Depth menu_24"><a href="/lib/html.do?menu_idx=24" ><span>책이음서비스</span></a></li>
+<li class="2Depth menu_26"><a href="/lib/html.do?menu_idx=26" ><span>사서에게물어보세요</span></a></li>
+<li class="2Depth menu_94"><a href="/lib/board/index.do?menu_idx=94&manage_idx=363" ><span>기증도서안내</span></a></li></ul></li>
+<li class="List 1Depth menu5 menu_4"><a href="/lib/html.do?menu_idx=4" ><span>학교도서관지원</span></a>
+<ul class="SubMenu">
+<li class="2Depth menu_40"><a href="/lib/html.do?menu_idx=40" ><span>사업소개</span></a></li></ul></li>
+<li class="List 1Depth menu6 menu_6"><a href="/lib/html.do?menu_idx=6" ><span>통합도서관</span></a>
+<ul class="SubMenu">
+<li class="2Depth menu_55"><a href="/lib/html.do?menu_idx=55" ><span>통합도서관소개</span></a></li>
+<li class="2Depth menu_93"><a href="/lib/html.do?menu_idx=93" ><span>도서관별 특색사업</span></a></li>
+<li class="2Depth menu_59"><a href="/lib/board/index.do?menu_idx=59&manage_idx=127" ><span>도서관별 공지사항</span></a></li></ul></li>
+<li class="List 1Depth menu7 menu_7"><a href="/lib/html.do?menu_idx=7" ><span>나의도서관</span></a>
+<ul class="SubMenu">
+<li class="2Depth menu_61"><a href="/lib/html.do?menu_idx=61" ><span>대출현황</span></a>
+<ul>
+<li class="3Depth menu_62"><a href="/lib/intro/search/loan/index.do?menu_idx=62" ><span>대출중도서</span></a></li>
+<li class="3Depth menu_63"><a href="/lib/intro/search/loan/history.do?menu_idx=63" ><span>대출이력</span></a></li></ul></li>
+<li class="2Depth menu_64"><a href="/lib/intro/search/resve/index.do?menu_idx=64" ><span>예약현황</span></a></li>
+<li class="2Depth menu_65"><a href="/lib/intro/search/hope/index.do?menu_idx=65" ><span>희망도서신청현황</span></a></li>
+<li class="2Depth menu_66"><a href="/lib/module/teach/applyList.do?menu_idx=66" ><span>수강신청현황</span></a></li>
+<li class="2Depth menu_67"><a href="/lib/module/bookBasket/index.do?menu_idx=67" ><span>나의관심도서</span></a></li>
+<li class="2Depth menu_68"><a href="/lib/intro/login/mobileCard.do?menu_idx=68" ><span>모바일회원증</span></a></li>
+<li class="2Depth menu_84"><a href="/lib/intro/join/regularMember.do?menu_idx=84" ><span>정회원전환</span></a></li></ul></li>
+<li class="List 1Depth menu8 menu_8"><a href="/lib/html.do?menu_idx=8" ><span>회원관리</span></a>
+<ul class="SubMenu">
+<li class="2Depth menu_69"><a href="/lib/intro/login/index.do?menu_idx=69" ><span>로그인</span></a></li>
+<li class="2Depth menu_70"><a href="/lib/intro/join/index.do?menu_idx=70" ><span>회원가입</span></a></li>
+<li class="2Depth menu_71"><a href="/lib/intro/join/findIdForm.do?menu_idx=71" ><span>아이디찾기</span></a></li>
+<li class="2Depth menu_72"><a href="/lib/intro/join/findPwForm.do?menu_idx=72" ><span>비밀번호찾기</span></a></li>
+<li class="2Depth menu_73"><a href="/lib/intro/join/integration.do?menu_idx=73" ><span>통합회원인증</span></a></li>
+<li class="2Depth menu_74"><a href="/lib/intro/join/modifyCheck.do?menu_idx=74" ><span>정보수정</span></a></li>
+<li class="2Depth menu_82"><a href="/lib/intro/join/reAgree.do?menu_idx=82" ><span>개인정보재동의</span></a></li>
+<li class="2Depth menu_75"><a href="/lib/intro/join/secessionForm.do?menu_idx=75" ><span>회원탈퇴</span></a></li></ul></li></ul>
+
+					
+					<a href="/lib/sitemap/index.do?menu_idx=81" class="last-box-a"><img src="/resources/homepage/lib/img/sitemap_icon_b.png" alt="사이트맵" class="last-box"></a>
+
+					<div class="mmode">
+							<a href="/lib/intro/login/mobileCard.do?menu_idx=170" class="btn4">
+								<i class="fa fa-bookmark"></i>
+								<span>모바일회원증</span>
+							</a>
+						
+							<a href="/lib/intro/login/index.do?menu_idx=69" class="btn1">
+								<i class="fa fa-lock"></i>
+								<span style='letter-spacing:-1.5px;'>로그인</span>
+							</a>
+							<a href="/lib/intro/join/index.do?menu_idx=70" class="btn2">
+								<i class="fa fa-user-plus"></i>
+								<span style='letter-spacing:-1.5px;'>회원가입</span>
+							</a>
+							<a href="/lib/intro/join/integration.do?menu_idx=73" class="btn2">
+								<i class="fa fa-user-plus"></i>
+								<span style='letter-spacing:-1.5px;'>통합인증</span>
+							</a>
+						
+					</div>
+				</div>
+				<!-- menu E -->
+			</div>
+			<div class="mask">&nbsp;</div>
+		</div>
+	</div>
+
+
+</div>
+
+	<div id="container" class="subpage">
+
+		<div class="doc-info-bg">
+			<div class="doc-info">
+				<ol>
+					<li class="first"><a href="/lib/index.do">HOME</a></li>
+					<li><a href="/lib/module/teach/indexAll.do?menu_idx=29">프로그램</a></li>
+<li><a href="/lib/module/teach/indexAll.do?menu_idx=29&search_large_code_list=10,11,12,23,14,16,19,21,5,22,1,2,3,4,27,28,25,26,50">평생교육강좌</a></li>
+
+				</ol>
+				<div class="end"></div>
+			</div>
+		</div>
+
+		<div class="sections">
+			
+			<div class="lnb">
+				<h2 style="margin-top:-52px;"><b>프로그램</b></h2>
+				<ul class="SubMenu">
+<li id="menu_29"><a href="/lib/module/teach/indexAll.do?menu_idx=29&search_large_code_list=10,11,12,23,14,16,19,21,5,22,1,2,3,4,27,28,25,26,50" ><span>평생교육강좌</span></a></li>
+<li id="menu_32"><a href="/lib/module/teach/indexAll.do?menu_idx=32&search_large_code_list=13,24,15,17,18,20,6,54,55,56,57" ><span>독서문화행사</span></a></li>
+<li id="menu_92"><a href="/lib/module/teach/indexAll.do?menu_idx=92&search_large_code_list=62,63,64,65,66,67,68,69,71,75" ><span>학부모독서아카데미</span></a></li></ul>
+
+			</div>
+			
+			<div class="content">
+				<div class="doc">
+					<div class="doc-head">
+						<div class="doc-title">
+							
+							<h3>평생교육강좌</h3>
+							
+							<!-- <div class="v-img" ></div> -->
+						</div>
+						
+
+
+
+
+
+<script>
+$(document).ready(function() {
+	$('div#share_layer').css('display','none');
+
+	$('a.shareBtn').on('click', function(e) {
+
+		if($('div#share_layer').css('display') == 'none') {
+			$('div#share_layer').show();
+			e.preventDefault();
+		} else {
+			$('div#share_layer').hide();
+			e.preventDefault();
+		}
+
+	});
+
+	$('a#closeshareBox').on('click', function(e) {
+		e.preventDefault();
+		$('div#share_layer').hide();
+	});
+
+	$(window).scroll(function(){
+		if($(this).scrollTop() > 0 ) {
+			$('div#share_layer').hide();
+		}
+	});
+});
+</script>
+
+					<div class="shareArea">
+						<ul>
+							<li><a href="#" onclick="contentPrint();"><img src="/resources/common/img/pr_icon.png" alt="현재페이지 인쇄"></a></li>
+							<li><a href="#" class="shareBtn snsBtn"><img src="/resources/common/img/sns_icon.png" alt="sns 바로가기"></a>
+
+									<div id="share_layer">
+										<div class="shareAllBtns" >
+											<ul class="shareBox">
+												<li><a href="" class="sub-facebook" keyValue1="h1" keyValue2="29" keyValue3="평생교육강좌" keyValue4="경기도교육청통합도서관"><img src="/resources/common/img/sns_facebook_btn.png" alt="경기도교육청통합도서관 페이스북 바로가기" class="shareIcon" style="padding-left:3px;padding-right:3px;margin:0"></a></li>
+
+												<li><a href="" class="sub-twitter" keyValue1="h1" keyValue2="29" keyValue3="평생교육강좌" keyValue4="경기도교육청통합도서관"><img src="/resources/common/img/sns_twitter_btn.png?251113" alt="경기도교육청통합도서관 트위터로 공유하기" class="shareIcon" style="padding-left:3px;padding-right:3px;margin:0"></a></li>
+
+												<!--<li class="last"><a href="" class="sub-kakao" keyValue1="h1" keyValue2="29" keyValue3="평생교육강좌" keyValue4="경기도교육청통합도서관"><img src="/resources/common/img/sns_kakaostory_btn.png" alt="경기도교육청통합도서관 카카오스토리 바로가기" class="shareIcon" style="padding-left:3px;padding-right:3px;margin:0"></a></li>-->
+
+												<li><a href="#" id="closeshareBox" class="close shareIconArea" title="닫기" ><img src="/resources/common/img/sns-close.png" alt="sns-close" class="shareIcon" style="margin:0"/></a></li>
+											</ul>
+										</div>
+									</div>
+
+							</li>
+							<!-- <li class="last"><a href="" class="sub-qrcode" keyValue="true"><img src="/resources/common/img/qr_icon.png" alt="qr코드 보기"></a></li> -->
+						</ul>
+					</div>
+						<div class="end"></div>
+					</div>
+					<div class="doc-body con29" id="contentArea">
+						<div class="body">
+							
+
+
+
+
+<link rel="stylesheet" type="text/css" 	href="/resources/common/css/culture-list.css" />
+<script type="text/javascript">
+
+	let homepageArr = new Array();
+	
+		homepageArr.push({homepage_id: "h2", homepage_name: "경기도교육청전자도서관", context_path: "elib"});
+	
+		homepageArr.push({homepage_id: "h3", homepage_name: "경기도교육청중앙도서관", context_path: "gg"});
+	
+		homepageArr.push({homepage_id: "h11", homepage_name: "경기도교육청성남도서관", context_path: "sn"});
+	
+		homepageArr.push({homepage_id: "h10", homepage_name: "경기도교육청과천도서관", context_path: "kwa"});
+	
+		homepageArr.push({homepage_id: "h4", homepage_name: "경기도교육청화성도서관", context_path: "hs"});
+	
+		homepageArr.push({homepage_id: "h12", homepage_name: "경기도교육청의정부도서관", context_path: "ujb"});
+	
+		homepageArr.push({homepage_id: "h5", homepage_name: "경기도교육청평택도서관", context_path: "pt"});
+	
+		homepageArr.push({homepage_id: "h8", homepage_name: "경기도교육청포천도서관", context_path: "pc"});
+	
+		homepageArr.push({homepage_id: "h6", homepage_name: "경기도교육청광주도서관", context_path: "gj"});
+	
+		homepageArr.push({homepage_id: "h9", homepage_name: "경기도교육청김포도서관", context_path: "gimpo"});
+	
+		homepageArr.push({homepage_id: "h7", homepage_name: "경기도교육청여주가남도서관", context_path: "gn"});
+	
+		homepageArr.push({homepage_id: "h13", homepage_name: "경기도교육청평생학습관", context_path: "gglec"});
+	
+		homepageArr.push({homepage_id: "h14", homepage_name: "경기도교육청 학교도서관 북돋움", context_path: "school"});
+	
+
+$(function(){
+
+	console.log(homepageArr);
+
+	$('a.detail-btn').on('click', function(e) {
+		let homepage_context_path;
+
+		homepageArr.forEach(item => {
+			if(item.homepage_id == $(this).attr("keyValue6")) {
+				homepage_context_path = item.context_path;
+			}
+		});
+
+		var formData = 'group_idx='+$(this).attr('keyValue1')+'&category_idx='+$(this).attr('keyValue2')+'&teach_idx='+$(this).attr('keyValue3')
+				+'&viewPage='+$(this).attr("keyValue4")+'&large_code='+$(this).attr("keyValue5")
+				+'&menu_idx='+getMenuIdx($(this).attr("keyValue5"), $(this).attr("keyValue6"))
+				+'&search_mid_code='+$('#search_mid_code').val()
+				+'&search_type='+$('#search_type').val()
+				+'&search_text='+$('#search_text').val()
+				+'&search_status='+$('#search_status').val();
+		doGetLoad('/'+homepage_context_path+'/module/teach/detail.do', formData);
+		e.preventDefault();
+	});
+
+	function getMenuIdx(a, b) {
+		var conditions = {
+	        "62:h9": 123,
+	        "63:h8": 117,
+	        "64:h7": 116,
+	        "65:h5": 120,
+	        "66:h12": 140,
+	        "67:h4": 128,
+	        "68:h11": 169,
+	        "69:h10": 114,
+	        "70:h13": 195,
+	        "71:h3": 154,
+	        "75:h6": 122
+	    };
+	    var key = a + ":" + b;
+	    return conditions[key] || $('#menu_idx').val();
+	}
+	
+	$('a.add').on('click', function(e) {
+		let homepage_context_path;
+
+		homepageArr.forEach(item => {
+			if(item.homepage_id == $(this).attr("keyValue6")) {
+				homepage_context_path = item.context_path;
+			}
+		});
+
+		var formData = 'group_idx='+$(this).attr('keyValue1')+'&category_idx='+$(this).attr('keyValue2')+'&teach_idx='+$(this).attr('keyValue3')
+				+'&viewPage='+$(this).attr("keyValue4")+'&large_code='+$(this).attr("keyValue5")
+				+'&menu_idx='+getMenuIdx($(this).attr("keyValue5"), $(this).attr("keyValue6"))
+				+'&search_mid_code='+$('#search_mid_code').val()
+				+'&search_type='+$('#search_type').val()
+				+'&search_text='+$('#search_text').val()
+				+'&search_status='+$('#search_status').val();
+		doGetLoad('/'+homepage_context_path+'/module/teach/detail.do', formData);
+		e.preventDefault();
+
+		e.preventDefault();
+	});
+	
+	$('a#search_btn').on('click', function(e) {
+		doGetLoad('indexAll.do', serializeCustom($('form#teach')));
+		e.preventDefault();
+	});
+
+	$('input#search_text').keydown(function(key) {
+		if (key.keyCode == 13) {
+			$('a#search_btn').click();
+		}
+	});
+	
+	$('a.homepageInfo').on('click', function(e) {
+		var homepage_info = $(this).attr("keyValue");   	
+		$('#teach #homepage_id').val(homepage_info);
+		$('#teach #viewPage').val(1);
+		doGetLoad('indexAll.do', serializeCustom($('form#teach')));
+		e.preventDefault();	
+	});
+
+	// 홈페이지 변경
+	$('select#homepage_id').on('change', function() {
+		$('#teach #search_text').val('');
+		$('#teach #search_mid_code').val('');
+		$('#teach #search_status').val('');
+		$('#teach #viewPage').val(1);
+		doGetLoad('indexAll.do', serializeCustom($('form#teach')));
+	});
+
+	// 하위 프로그램 변경
+	$('select#search_mid_code').on('change', function() {
+		$('#teach #search_text').val('');
+		$('#teach #viewPage').val(1);
+		doGetLoad('indexAll.do', serializeCustom($('form#teach')));
+	});
+
+	// 접수상태 변경
+	$('select#search_status').on('change', function() {
+		$('#teach #search_text').val('');
+		$('#teach #viewPage').val(1);
+		doGetLoad('indexAll.do', serializeCustom($('form#teach')));
+	});
+
+	/*$('select#select_status').on('change', function() {
+		var v = $(this).val();
+		
+		if(v == '') {
+			$('tbody#teach_list tr').show();
+			return false;
+		}
+		
+		v = v.split(',');
+		$('tbody#teach_list tr').hide();
+		
+		for(var i = 0; i < v.length; i++) {
+			$('tr.status_' + v[i]).show();
+		}
+	});*/
+});
+</script>
+
+
+
+
+<form id="teach" action="/lib/module/teach/student/save.do" method="POST" onsubmit="return false">
+	<input id="teach_idx" name="teach_idx" type="hidden" value="0"/>
+	<input id="menu_idx" name="menu_idx" type="hidden" value="29"/>
+	<input id="search_large_code_list" name="search_large_code_list" type="hidden" value="10,11,12,23,14,16,19,21,5,22,1,2,3,4,27,28,25,26,50"/>
+
+			<div class="bbs-notice2" style="margin-top:10px;margin-bottom:20px;">
+				<ul>
+					<li style="padding-bottom: 5px; display: none;">
+						도&nbsp;&nbsp;&nbsp;&nbsp;서&nbsp;&nbsp;&nbsp;&nbsp;관&nbsp; :
+						<select id="homepage_id" name="homepage_id" style="min-width: 250px;">
+							<option class="all" value="">전체</option>
+							
+								
+							
+								
+									<option value="h3">경기도교육청중앙도서관</option>
+								
+							
+								
+									<option value="h11">경기도교육청성남도서관</option>
+								
+							
+								
+									<option value="h10">경기도교육청과천도서관</option>
+								
+							
+								
+									<option value="h4">경기도교육청화성도서관</option>
+								
+							
+								
+									<option value="h12">경기도교육청의정부도서관</option>
+								
+							
+								
+									<option value="h5">경기도교육청평택도서관</option>
+								
+							
+								
+									<option value="h8">경기도교육청포천도서관</option>
+								
+							
+								
+									<option value="h6">경기도교육청광주도서관</option>
+								
+							
+								
+									<option value="h9">경기도교육청김포도서관</option>
+								
+							
+								
+									<option value="h7">경기도교육청여주가남도서관</option>
+								
+							
+								
+									<option value="h13">경기도교육청평생학습관</option>
+								
+							
+								
+							
+					</select>
+					</li>				
+					<li style="padding-bottom: 5px; display: none;">
+						하위 프로그램 :
+						<select id="search_mid_code" name="search_mid_code" style="min-width: 250px;">
+							<option class="all" value="">전체</option>
+							
+						</select>
+					</li>
+					
+					<li style="padding-bottom: 5px;">
+						<span>접&nbsp;&nbsp;수&nbsp;&nbsp;상&nbsp;&nbsp;태 :</span>
+						<select id="search_status" name="search_status" class="new_select_box">
+							<option class="all" value="">전체</option>
+							<option value="0,1">수강신청</option>
+							
+							<option value="2,10">신청완료</option>
+							<option value="3">대기자신청완료</option>
+							<option value="4">접수마감</option>
+							<option value="5">정원마감</option>
+							<option value="6">신청대기</option>
+							<option value="9">수강종료</option>
+						</select>
+					</li>
+					<li style="padding-bottom: 5px;">
+						<select id="search_type" name="search_type" class="selectmenu new_select_box">
+							<option value="teach_name">강좌명</option>
+							<option value="a.teacher_name">강사명</option>
+						</select>
+						<p class="m_br"></p>
+						<input id="search_text" name="search_text" class="text new_text01" type="text" value=""/>
+						<a href="#" class="btn btn1" id="search_btn"><i class="fa fa-search"></i><span>검색</span></a>
+					</li>
+				</ul>
+			</div>
+			<div class="srch_day_box" style="display: none;">
+				
+					<input type="checkbox" id="teach_day1" name="teach_day" value="1"  style="width: 13px;">
+					<label for="teach_day1" style="background:none;padding-right:5px;">
+						일
+						
+						
+						
+						
+						
+						
+					</label>
+				
+					<input type="checkbox" id="teach_day2" name="teach_day" value="2"  style="width: 13px;">
+					<label for="teach_day2" style="background:none;padding-right:5px;">
+						
+						월
+						
+						
+						
+						
+						
+					</label>
+				
+					<input type="checkbox" id="teach_day3" name="teach_day" value="3"  style="width: 13px;">
+					<label for="teach_day3" style="background:none;padding-right:5px;">
+						
+						
+						화
+						
+						
+						
+						
+					</label>
+				
+					<input type="checkbox" id="teach_day4" name="teach_day" value="4"  style="width: 13px;">
+					<label for="teach_day4" style="background:none;padding-right:5px;">
+						
+						
+						
+						수
+						
+						
+						
+					</label>
+				
+					<input type="checkbox" id="teach_day5" name="teach_day" value="5"  style="width: 13px;">
+					<label for="teach_day5" style="background:none;padding-right:5px;">
+						
+						
+						
+						
+						목
+						
+						
+					</label>
+				
+					<input type="checkbox" id="teach_day6" name="teach_day" value="6"  style="width: 13px;">
+					<label for="teach_day6" style="background:none;padding-right:5px;">
+						
+						
+						
+						
+						
+						금
+						
+					</label>
+				
+					<input type="checkbox" id="teach_day7" name="teach_day" value="7"  style="width: 13px;">
+					<label for="teach_day7" style="background:none;padding-right:5px;">
+						
+						
+						
+						
+						
+						
+						토
+					</label>
+				
+			</div>
+
+
+	
+	
+	<div class="tabmenu tab1" style="margin-top:30px;">
+		<ul>
+			<li class="active"><a href="" class="homepageInfo" keyValue="" style="font-size: 14px;">전체</a></li>
+			
+				
+			
+								
+					<li class=""><a href="" class="homepageInfo" keyValue="h3" style="font-size: 14px;">
+					중앙
+					</a></li>
+				
+			
+								
+					<li class=""><a href="" class="homepageInfo" keyValue="h11" style="font-size: 14px;">
+					성남
+					</a></li>
+				
+			
+								
+					<li class=""><a href="" class="homepageInfo" keyValue="h10" style="font-size: 14px;">
+					과천
+					</a></li>
+				
+			
+								
+					<li class=""><a href="" class="homepageInfo" keyValue="h4" style="font-size: 14px;">
+					화성
+					</a></li>
+				
+			
+								
+					<li class=""><a href="" class="homepageInfo" keyValue="h12" style="font-size: 14px;">
+					의정부
+					</a></li>
+				
+			
+								
+					<li class=""><a href="" class="homepageInfo" keyValue="h5" style="font-size: 14px;">
+					평택
+					</a></li>
+				
+			
+								
+					<li class=""><a href="" class="homepageInfo" keyValue="h8" style="font-size: 14px;">
+					포천
+					</a></li>
+				
+			
+								
+					<li class=""><a href="" class="homepageInfo" keyValue="h6" style="font-size: 14px;">
+					광주
+					</a></li>
+				
+			
+								
+					<li class=""><a href="" class="homepageInfo" keyValue="h9" style="font-size: 14px;">
+					김포
+					</a></li>
+				
+			
+								
+					<li class=""><a href="" class="homepageInfo" keyValue="h7" style="font-size: 14px;">
+					여주가남
+					</a></li>
+				
+			
+								
+					<li class=""><a href="" class="homepageInfo" keyValue="h13" style="font-size: 14px;">
+					평생학습관
+					</a></li>
+				
+			
+				
+			
+		</ul>
+	</div>
+	
+	
+
+
+
+<div class="op_wrap">
+	<div class="smain">
+		<table class="list01 rwd-table">
+			<caption>문화행사신청 목록 페이지</caption>
+			<!-- <colgroup>
+			<col />
+			<col width="15%" />
+			<col width="25%"/>
+			<col width="20%" />
+			<col width="10%" />
+			</colgroup> -->
+			<thead>
+				<tr>
+					<th scope="col" class="center">강좌명</th>
+					<th scope="col" class="center">접수인원</th>
+					<th scope="col" class="center">강좌기간</th>
+					<th scope="col" class="center">접수기간</th>
+					<th scope="col" class="center">접수상태</th>
+				</tr>
+			</thead>
+
+			
+			<tbody id="teach_list">
+					
+					<tr class="status_1">
+						<td data-th="제목" class="title left" style="padding-left:5px;">
+							
+								
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+											<span class="category"><span class="ca bg-h13">평생학습관</span></span><div style="height:4px;"></div>
+										
+									
+										
+									
+									<span class="ca ty2">성인 프로그램</span>
+								
+								<p class="title">
+									<a href="#" title="강좌 상세정보 보기" class="detail-btn" keyValue1="228"
+									   keyValue2="0" keyValue3="4217" keyValue4="1" keyValue5="1" keyValue6="h13">
+										[달빛독서] 연말 북토크(김민영 작가 강연)
+									</a>
+								</p>
+								<!-- <dd class="con">장소 : 제2강의실</dd> -->
+								
+								
+									<span class="con">대상 : 청소년 및 일반</span>
+								
+								<span class="con mobile-view">
+								<span>온라인
+									<span style="color:red;">15</span> / 15<br/>
+								</span>
+								
+								
+								<span>(대기자
+									<span style="color:#e55832">1</span> / 5)
+								</span>
+								
+								</span>
+								
+							
+						</td>
+						<td data-th="정원 및 신청현황" class="visit">
+								<p>선착순</p>
+								<!--
+								<span><strong>온라인</strong> 15명 </span>
+								
+								<span>, ( <strong>대기자</strong> 5명 )</span>
+								<br/>
+								-->
+								<span>온라인
+									<span style="color:red;">15</span> / 15<br/>
+								</span>
+								
+								<span>대기자 <span style="color:#e55832">1</span> / 5<br/>
+								</span>
+								
+								
+								<!--
+								<span style="color:red;padding:0;">12</span> / 12</span><br/>
+								<span>
+									(
+									대기자 :
+									<span style="color:orange">1</span> / 5
+									)
+								</span>
+								-->
+						</td>
+						<td data-th="강좌기간">
+							<span>2026-12-12 </span>
+							
+							<br class=''/>
+							<span>
+							(
+							
+								
+								토
+								
+								
+								
+							)
+							</span>
+							<br/>
+							<span class="">14:00 ~ 15:30</span>
+							
+						</td>
+						<td data-th="접수기간">
+							<span class="">2026-12-02&nbsp;10:00&nbsp;&nbsp;~ <br/>2026-12-09&nbsp;18:00</span>
+						</td>
+						<td data-th="접수상태">
+							
+									
+											<a href="" class="btn btn1 add" keyValue1="228"
+											   keyValue2="0" keyValue3="4217" keyValue4="1" keyValue5="1" keyValue6="h13">
+											<i class="fa fa-pencil-square-o"></i><span>대기자신청</span></a>
+										
+								
+						</td>
+					</tr>
+					
+					<tr class="status_5">
+						<td data-th="제목" class="title left" style="padding-left:5px;">
+							
+								
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+											<span class="category"><span class="ca bg-h13">평생학습관</span></span><div style="height:4px;"></div>
+										
+									
+										
+									
+									<span class="ca ty2">아동ㆍ청소년 프로그램</span>
+								
+								<p class="title">
+									<a href="#" title="강좌 상세정보 보기" class="detail-btn" keyValue1="240"
+									   keyValue2="0" keyValue3="4212" keyValue4="1" keyValue5="1" keyValue6="h13">
+										[책으로 크는 아이들] 앗~뜨거! 겨울간식 미니어처 만들기
+									</a>
+								</p>
+								<!-- <dd class="con">장소 : 제2강의실(3층)</dd> -->
+								
+								
+									<span class="con">대상 : 초등 3~6학년</span>
+								
+								<span class="con mobile-view">
+								<span>온라인
+									<span style="color:red;">20</span> / 20<br/>
+								</span>
+								
+								
+								<span>(대기자
+									<span style="color:red;">10</span> / 10)
+								</span>
+								
+								</span>
+								
+							
+						</td>
+						<td data-th="정원 및 신청현황" class="visit">
+								<p>선착순</p>
+								<!--
+								<span><strong>온라인</strong> 20명 </span>
+								
+								<span>, ( <strong>대기자</strong> 10명 )</span>
+								<br/>
+								-->
+								<span>온라인
+									<span style="color:red;">20</span> / 20<br/>
+								</span>
+								
+								<span>대기자 <span style="color:red;">10</span> / 10<br/>
+								</span>
+								
+								
+								<!--
+								<span style="color:red;padding:0;">12</span> / 12</span><br/>
+								<span>
+									(
+									대기자 :
+									<span style="color:orange">1</span> / 5
+									)
+								</span>
+								-->
+						</td>
+						<td data-th="강좌기간">
+							<span>2026-12-20 </span>
+							
+							<br class=''/>
+							<span>
+							(
+							
+								
+								일
+								
+								
+								
+							)
+							</span>
+							<br/>
+							<span class="">10:30 ~ 12:30</span>
+							
+						</td>
+						<td data-th="접수기간">
+							<span class="">2026-12-01&nbsp;10:00&nbsp;&nbsp;~ <br/>2026-12-11&nbsp;18:00</span>
+						</td>
+						<td data-th="접수상태">
+							
+									
+											<a href="javascript:void(0);" class="btn btn8" style="cursor: default;">
+											<i class="fa fa-user"></i><span>정원마감</span></a>
+										
+								
+						</td>
+					</tr>
+					
+					<tr class="status_5">
+						<td data-th="제목" class="title left" style="padding-left:5px;">
+							
+								
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+											<span class="category"><span class="ca bg-h13">평생학습관</span></span><div style="height:4px;"></div>
+										
+									
+										
+									
+									<span class="ca ty2">아동ㆍ청소년 프로그램</span>
+								
+								<p class="title">
+									<a href="#" title="강좌 상세정보 보기" class="detail-btn" keyValue1="240"
+									   keyValue2="0" keyValue3="4211" keyValue4="1" keyValue5="1" keyValue6="h13">
+										[책으로 크는 아이들] 슈크림트리 케이크 만들기
+									</a>
+								</p>
+								<!-- <dd class="con">장소 : 제1회의실(4층)</dd> -->
+								
+								
+									<span class="con">대상 : 유아, 초등1~2학년+보호자</span>
+								
+								<span class="con mobile-view">
+								<span>온라인
+									<span style="color:red;">15</span> / 15<br/>
+								</span>
+								
+								
+								<span>(대기자
+									<span style="color:#e55832">11</span> / 10)
+								</span>
+								
+								</span>
+								
+							
+						</td>
+						<td data-th="정원 및 신청현황" class="visit">
+								<p>선착순</p>
+								<!--
+								<span><strong>온라인</strong> 15명 </span>
+								
+								<span>, ( <strong>대기자</strong> 10명 )</span>
+								<br/>
+								-->
+								<span>온라인
+									<span style="color:red;">15</span> / 15<br/>
+								</span>
+								
+								<span>대기자 <span style="color:#e55832">11</span> / 10<br/>
+								</span>
+								
+								
+								<!--
+								<span style="color:red;padding:0;">12</span> / 12</span><br/>
+								<span>
+									(
+									대기자 :
+									<span style="color:orange">1</span> / 5
+									)
+								</span>
+								-->
+						</td>
+						<td data-th="강좌기간">
+							<span>2026-12-19 </span>
+							
+							<br class=''/>
+							<span>
+							(
+							
+								
+								토
+								
+								
+								
+							)
+							</span>
+							<br/>
+							<span class="">13:30 ~ 15:30</span>
+							
+						</td>
+						<td data-th="접수기간">
+							<span class="">2026-12-01&nbsp;10:00&nbsp;&nbsp;~ <br/>2026-12-11&nbsp;18:00</span>
+						</td>
+						<td data-th="접수상태">
+							
+									
+											<a href="javascript:void(0);" class="btn btn8" style="cursor: default;">
+											<i class="fa fa-user"></i><span>정원마감</span></a>
+										
+								
+						</td>
+					</tr>
+					
+					<tr class="status_5">
+						<td data-th="제목" class="title left" style="padding-left:5px;">
+							
+								
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+											<span class="category"><span class="ca bg-h13">평생학습관</span></span><div style="height:4px;"></div>
+										
+									
+										
+									
+									<span class="ca ty2">아동ㆍ청소년 프로그램</span>
+								
+								<p class="title">
+									<a href="#" title="강좌 상세정보 보기" class="detail-btn" keyValue1="240"
+									   keyValue2="0" keyValue3="4210" keyValue4="1" keyValue5="1" keyValue6="h13">
+										[책으로 크는 아이들] 크리스마스 도넛 만들기
+									</a>
+								</p>
+								<!-- <dd class="con">장소 : 제1회의실(4층)</dd> -->
+								
+								
+									<span class="con">대상 : 초등 3~6학년</span>
+								
+								<span class="con mobile-view">
+								<span>온라인
+									<span style="color:red;">20</span> / 20<br/>
+								</span>
+								
+								
+								<span>(대기자
+									<span style="color:red;">10</span> / 10)
+								</span>
+								
+								</span>
+								
+							
+						</td>
+						<td data-th="정원 및 신청현황" class="visit">
+								<p>선착순</p>
+								<!--
+								<span><strong>온라인</strong> 20명 </span>
+								
+								<span>, ( <strong>대기자</strong> 10명 )</span>
+								<br/>
+								-->
+								<span>온라인
+									<span style="color:red;">20</span> / 20<br/>
+								</span>
+								
+								<span>대기자 <span style="color:red;">10</span> / 10<br/>
+								</span>
+								
+								
+								<!--
+								<span style="color:red;padding:0;">12</span> / 12</span><br/>
+								<span>
+									(
+									대기자 :
+									<span style="color:orange">1</span> / 5
+									)
+								</span>
+								-->
+						</td>
+						<td data-th="강좌기간">
+							<span>2026-12-19 </span>
+							
+							<br class=''/>
+							<span>
+							(
+							
+								
+								토
+								
+								
+								
+							)
+							</span>
+							<br/>
+							<span class="">10:30 ~ 12:30</span>
+							
+						</td>
+						<td data-th="접수기간">
+							<span class="">2026-12-01&nbsp;10:00&nbsp;&nbsp;~ <br/>2026-12-11&nbsp;18:00</span>
+						</td>
+						<td data-th="접수상태">
+							
+									
+											<a href="javascript:void(0);" class="btn btn8" style="cursor: default;">
+											<i class="fa fa-user"></i><span>정원마감</span></a>
+										
+								
+						</td>
+					</tr>
+					
+					<tr class="status_4">
+						<td data-th="제목" class="title left" style="padding-left:5px;">
+							
+								
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+											<span class="category"><span class="ca bg-h8">포천</span></span><div style="height:4px;"></div>
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+									<span class="ca ty2">초등 문해력특강</span>
+								
+								<p class="title">
+									<a href="#" title="강좌 상세정보 보기" class="detail-btn" keyValue1="21"
+									   keyValue2="0" keyValue3="4206" keyValue4="1" keyValue5="14" keyValue6="h8">
+										[초3~4] AI 생각 문해력 탐험대
+									</a>
+								</p>
+								<!-- <dd class="con">장소 : 2층 이룸실</dd> -->
+								
+								
+									<span class="con">대상 : 초등 3~4학년</span>
+								
+								<span class="con mobile-view">
+								<span>온라인
+									<span style="color:red;">10</span> / 10<br/>
+								</span>
+								
+								
+								<span>(대기자
+									<span style="color:red;">5</span> / 5)
+								</span>
+								
+								</span>
+								
+								<!-- <dd class="con">강의계획서 : <a style="color:#00f" href="download/h8/21/0/4206.do"><i class="fa fa-floppy-o"></i> </a>
+								</dd> -->
+								
+							
+						</td>
+						<td data-th="정원 및 신청현황" class="visit">
+								<p>선착순</p>
+								<!--
+								<span><strong>온라인</strong> 10명 </span>
+								
+								<span>, ( <strong>대기자</strong> 5명 )</span>
+								<br/>
+								-->
+								<span>온라인
+									<span style="color:red;">10</span> / 10<br/>
+								</span>
+								
+								<span>대기자 <span style="color:red;">5</span> / 5<br/>
+								</span>
+								
+								
+								<!--
+								<span style="color:red;padding:0;">12</span> / 12</span><br/>
+								<span>
+									(
+									대기자 :
+									<span style="color:orange">1</span> / 5
+									)
+								</span>
+								-->
+						</td>
+						<td data-th="강좌기간">
+							<span>2026-11-21 ~ 2026-12-12</span>
+							
+							<br class=''/>
+							<span>
+							(
+							매주 토
+							)
+							</span>
+							<br/>
+							<span class="">13:30 ~ 15:00</span>
+							
+						</td>
+						<td data-th="접수기간">
+							<span class="">2026-11-03&nbsp;10:00&nbsp;&nbsp;~ <br/>2026-11-17&nbsp;23:00</span>
+						</td>
+						<td data-th="접수상태">
+							
+									
+											<a href="javascript:void(0);" class="btn btn8" style="cursor: default;">
+											<i class="fa fa-user"></i><span>접수마감</span></a>
+										
+								
+						</td>
+					</tr>
+					
+					<tr class="status_4">
+						<td data-th="제목" class="title left" style="padding-left:5px;">
+							
+								
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+											<span class="category"><span class="ca bg-h8">포천</span></span><div style="height:4px;"></div>
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+									<span class="ca ty2">초등 문해력특강</span>
+								
+								<p class="title">
+									<a href="#" title="강좌 상세정보 보기" class="detail-btn" keyValue1="27"
+									   keyValue2="0" keyValue3="4205" keyValue4="1" keyValue5="14" keyValue6="h8">
+										[초1~2] 놀이로 키우는 수학 문해력
+									</a>
+								</p>
+								<!-- <dd class="con">장소 : 2층 이룸실</dd> -->
+								
+								
+									<span class="con">대상 : 초등 1~2학년</span>
+								
+								<span class="con mobile-view">
+								<span>온라인
+									<span style="color:red;">8</span> / 8<br/>
+								</span>
+								
+								
+								<span>(대기자
+									<span style="color:red;">4</span> / 4)
+								</span>
+								
+								</span>
+								
+								<!-- <dd class="con">강의계획서 : <a style="color:#00f" href="download/h8/27/0/4205.do"><i class="fa fa-floppy-o"></i> </a>
+								</dd> -->
+								
+							
+						</td>
+						<td data-th="정원 및 신청현황" class="visit">
+								<p>선착순</p>
+								<!--
+								<span><strong>온라인</strong> 8명 </span>
+								
+								<span>, ( <strong>대기자</strong> 4명 )</span>
+								<br/>
+								-->
+								<span>온라인
+									<span style="color:red;">8</span> / 8<br/>
+								</span>
+								
+								<span>대기자 <span style="color:red;">4</span> / 4<br/>
+								</span>
+								
+								
+								<!--
+								<span style="color:red;padding:0;">12</span> / 12</span><br/>
+								<span>
+									(
+									대기자 :
+									<span style="color:orange">1</span> / 5
+									)
+								</span>
+								-->
+						</td>
+						<td data-th="강좌기간">
+							<span>2026-11-21 ~ 2026-12-12</span>
+							
+							<br class=''/>
+							<span>
+							(
+							매주 토
+							)
+							</span>
+							<br/>
+							<span class="">10:30 ~ 12:00</span>
+							
+						</td>
+						<td data-th="접수기간">
+							<span class="">2026-11-03&nbsp;10:00&nbsp;&nbsp;~ <br/>2026-11-17&nbsp;23:00</span>
+						</td>
+						<td data-th="접수상태">
+							
+									
+											<a href="javascript:void(0);" class="btn btn8" style="cursor: default;">
+											<i class="fa fa-user"></i><span>접수마감</span></a>
+										
+								
+						</td>
+					</tr>
+					
+					<tr class="status_9">
+						<td data-th="제목" class="title left" style="padding-left:5px;">
+							
+								
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+											<span class="category"><span class="ca bg-h12">의정부</span></span><div style="height:4px;"></div>
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+									<span class="ca ty2">하반기</span>
+								
+								<p class="title">
+									<a href="#" title="강좌 상세정보 보기" class="detail-btn" keyValue1="48"
+									   keyValue2="0" keyValue3="4194" keyValue4="1" keyValue5="22" keyValue6="h12">
+										독서는 너의 힘
+									</a>
+								</p>
+								<!-- <dd class="con">장소 : 3층 강의실</dd> -->
+								
+								
+									<span class="con">대상 : 유치원, 초등 자녀를 둔 학부모</span>
+								
+								<span class="con mobile-view">
+								<span>온라인
+									<span style="color:#e55832">0</span> / 20<br/>
+								</span>
+								
+								
+								<span>(대기자
+									<span style="color:#e55832">0</span> / 10)
+								</span>
+								
+								</span>
+								
+								<!-- <dd class="con">강의계획서 : <a style="color:#00f" href="download/h12/48/0/4194.do"><i class="fa fa-floppy-o"></i> </a>
+								</dd> -->
+								
+							
+						</td>
+						<td data-th="정원 및 신청현황" class="visit">
+								<p>선착순</p>
+								<!--
+								<span><strong>온라인</strong> 20명 </span>
+								
+								<span>, ( <strong>대기자</strong> 10명 )</span>
+								<br/>
+								-->
+								<span>온라인
+									<span style="color:#e55832">0</span> / 20<br/>
+								</span>
+								
+								<span>대기자 <span style="color:#e55832">0</span> / 10<br/>
+								</span>
+								
+								
+								<!--
+								<span style="color:red;padding:0;">12</span> / 12</span><br/>
+								<span>
+									(
+									대기자 :
+									<span style="color:orange">1</span> / 5
+									)
+								</span>
+								-->
+						</td>
+						<td data-th="강좌기간">
+							<span>2026-11-19 </span>
+							
+							<br class=''/>
+							<span>
+							(
+							
+								
+								목
+								
+								
+								
+							)
+							</span>
+							<br/>
+							<span class="">10:00 ~ 11:30</span>
+							
+						</td>
+						<td data-th="접수기간">
+							<span class="">2026-10-23&nbsp;10:00&nbsp;&nbsp;~ <br/>2026-11-10&nbsp;17:00</span>
+						</td>
+						<td data-th="접수상태">
+							
+									
+											<a href="javascript:void(0);" class="btn btn6" style="cursor: default;">
+											<i class="fa fa-pencil"></i><span>수강종료</span></a>
+										
+								
+						</td>
+					</tr>
+					
+					<tr class="status_9">
+						<td data-th="제목" class="title left" style="padding-left:5px;">
+							
+								
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+											<span class="category"><span class="ca bg-h12">의정부</span></span><div style="height:4px;"></div>
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+									<span class="ca ty2">하반기</span>
+								
+								<p class="title">
+									<a href="#" title="강좌 상세정보 보기" class="detail-btn" keyValue1="48"
+									   keyValue2="0" keyValue3="4193" keyValue4="1" keyValue5="22" keyValue6="h12">
+										부모인 나, 뭘 좋아하는 사람일까?
+									</a>
+								</p>
+								<!-- <dd class="con">장소 : 3층 강의실</dd> -->
+								
+								
+									<span class="con">대상 : 초등~중학생 자녀를 둔 학부모</span>
+								
+								<span class="con mobile-view">
+								<span>온라인
+									<span style="color:#e55832">0</span> / 20<br/>
+								</span>
+								
+								
+								<span>(대기자
+									<span style="color:#e55832">0</span> / 10)
+								</span>
+								
+								</span>
+								
+								<!-- <dd class="con">강의계획서 : <a style="color:#00f" href="download/h12/48/0/4193.do"><i class="fa fa-floppy-o"></i> </a>
+								</dd> -->
+								
+							
+						</td>
+						<td data-th="정원 및 신청현황" class="visit">
+								<p>선착순</p>
+								<!--
+								<span><strong>온라인</strong> 20명 </span>
+								
+								<span>, ( <strong>대기자</strong> 10명 )</span>
+								<br/>
+								-->
+								<span>온라인
+									<span style="color:#e55832">0</span> / 20<br/>
+								</span>
+								
+								<span>대기자 <span style="color:#e55832">0</span> / 10<br/>
+								</span>
+								
+								
+								<!--
+								<span style="color:red;padding:0;">12</span> / 12</span><br/>
+								<span>
+									(
+									대기자 :
+									<span style="color:orange">1</span> / 5
+									)
+								</span>
+								-->
+						</td>
+						<td data-th="강좌기간">
+							<span>2026-11-12 </span>
+							
+							<br class=''/>
+							<span>
+							(
+							
+								
+								목
+								
+								
+								
+							)
+							</span>
+							<br/>
+							<span class="">10:00 ~ 11:30</span>
+							
+						</td>
+						<td data-th="접수기간">
+							<span class="">2026-10-23&nbsp;10:00&nbsp;&nbsp;~ <br/>2026-11-10&nbsp;17:00</span>
+						</td>
+						<td data-th="접수상태">
+							
+									
+											<a href="javascript:void(0);" class="btn btn6" style="cursor: default;">
+											<i class="fa fa-pencil"></i><span>수강종료</span></a>
+										
+								
+						</td>
+					</tr>
+					
+					<tr class="status_9">
+						<td data-th="제목" class="title left" style="padding-left:5px;">
+							
+								
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+											<span class="category"><span class="ca bg-h12">의정부</span></span><div style="height:4px;"></div>
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+									<span class="ca ty2">하반기</span>
+								
+								<p class="title">
+									<a href="#" title="강좌 상세정보 보기" class="detail-btn" keyValue1="48"
+									   keyValue2="0" keyValue3="4190" keyValue4="1" keyValue5="22" keyValue6="h12">
+										자녀의 속도에 로그인되었습니다
+									</a>
+								</p>
+								<!-- <dd class="con">장소 : 3층 강의실</dd> -->
+								
+								
+									<span class="con">대상 : 학부모</span>
+								
+								<span class="con mobile-view">
+								<span>온라인
+									<span style="color:#e55832">0</span> / 20<br/>
+								</span>
+								
+								
+								<span>(대기자
+									<span style="color:#e55832">0</span> / 10)
+								</span>
+								
+								</span>
+								
+								<!-- <dd class="con">강의계획서 : <a style="color:#00f" href="download/h12/48/0/4190.do"><i class="fa fa-floppy-o"></i> </a>
+								</dd> -->
+								
+							
+						</td>
+						<td data-th="정원 및 신청현황" class="visit">
+								<p>선착순</p>
+								<!--
+								<span><strong>온라인</strong> 20명 </span>
+								
+								<span>, ( <strong>대기자</strong> 10명 )</span>
+								<br/>
+								-->
+								<span>온라인
+									<span style="color:#e55832">0</span> / 20<br/>
+								</span>
+								
+								<span>대기자 <span style="color:#e55832">0</span> / 10<br/>
+								</span>
+								
+								
+								<!--
+								<span style="color:red;padding:0;">12</span> / 12</span><br/>
+								<span>
+									(
+									대기자 :
+									<span style="color:orange">1</span> / 5
+									)
+								</span>
+								-->
+						</td>
+						<td data-th="강좌기간">
+							<span>2026-11-05 </span>
+							
+							<br class=''/>
+							<span>
+							(
+							
+								
+								목
+								
+								
+								
+							)
+							</span>
+							<br/>
+							<span class="">10:00 ~ 11:30</span>
+							
+						</td>
+						<td data-th="접수기간">
+							<span class="">2026-10-23&nbsp;10:00&nbsp;&nbsp;~ <br/>2026-11-01&nbsp;17:00</span>
+						</td>
+						<td data-th="접수상태">
+							
+									
+											<a href="javascript:void(0);" class="btn btn6" style="cursor: default;">
+											<i class="fa fa-pencil"></i><span>수강종료</span></a>
+										
+								
+						</td>
+					</tr>
+					
+					<tr class="status_4">
+						<td data-th="제목" class="title left" style="padding-left:5px;">
+							
+								
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+											<span class="category"><span class="ca bg-h12">의정부</span></span><div style="height:4px;"></div>
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+										
+									
+									<span class="ca ty2">미디어창작공간</span>
+								
+								<p class="title">
+									<a href="#" title="강좌 상세정보 보기" class="detail-btn" keyValue1="47"
+									   keyValue2="0" keyValue3="4189" keyValue4="1" keyValue5="22" keyValue6="h12">
+										온에어 우리집(4회차)
+									</a>
+								</p>
+								<!-- <dd class="con">장소 : 3층 강의실 및 미디어창작공간</dd> -->
+								
+								
+									<span class="con">대상 : 초등학생을 포함한 3~4인 가족</span>
+								
+								<span class="con mobile-view">
+								<span>온라인
+									<span style="color:red;">3</span> / 3<br/>
+								</span>
+								
+								
+								<span>(대기자
+									<span style="color:#e55832">3</span> / 5)
+								</span>
+								
+								</span>
+								
+								<!-- <dd class="con">강의계획서 : <a style="color:#00f" href="download/h12/47/0/4189.do"><i class="fa fa-floppy-o"></i> </a>
+								</dd> -->
+								
+							
+						</td>
+						<td data-th="정원 및 신청현황" class="visit">
+								<p>선착순</p>
+								<!--
+								<span><strong>온라인</strong> 3명 </span>
+								
+								<span>, ( <strong>대기자</strong> 5명 )</span>
+								<br/>
+								-->
+								<span>온라인
+									<span style="color:red;">3</span> / 3<br/>
+								</span>
+								
+								<span>대기자 <span style="color:#e55832">3</span> / 5<br/>
+								</span>
+								
+								
+								<!--
+								<span style="color:red;padding:0;">12</span> / 12</span><br/>
+								<span>
+									(
+									대기자 :
+									<span style="color:orange">1</span> / 5
+									)
+								</span>
+								-->
+						</td>
+						<td data-th="강좌기간">
+							<span>2026-12-13 </span>
+							
+							<br class=''/>
+							<span>
+							(
+							
+								
+								일
+								
+								
+								
+							)
+							</span>
+							<br/>
+							<span class="">10:00 ~ 12:00</span>
+							
+						</td>
+						<td data-th="접수기간">
+							<span class="">2026-10-27&nbsp;09:00&nbsp;&nbsp;~ <br/>2026-11-21&nbsp;18:00</span>
+						</td>
+						<td data-th="접수상태">
+							
+									
+											<a href="javascript:void(0);" class="btn btn8" style="cursor: default;">
+											<i class="fa fa-user"></i><span>접수마감</span></a>
+										
+								
+						</td>
+					</tr>
+					
+			</tbody>
+
+			
+		</table>
+	</div>
+</div>
+
+	
+
+
+
+
+<input id="viewPage" name="viewPage" type="hidden" value="1"/>
+<div id="cms_paging" class="dataTables_paginate">
+
+	
+	<span>
+
+	
+	<a href="" class="paginate_button current" keyValue="1">1</a>
+
+
+
+	<a href="" class="paginate_button" keyValue="2">2</a>
+
+
+
+	<a href="" class="paginate_button" keyValue="3">3</a>
+
+
+
+	<a href="" class="paginate_button" keyValue="4">4</a>
+
+
+
+	<a href="" class="paginate_button" keyValue="5">5</a>
+
+
+
+	<a href="" class="paginate_button" keyValue="6">6</a>
+
+
+
+	<a href="" class="paginate_button" keyValue="7">7</a>
+
+
+
+	<a href="" class="paginate_button" keyValue="8">8</a>
+
+
+
+	<a href="" class="paginate_button" keyValue="9">9</a>
+
+
+
+	<a href="" class="paginate_button" keyValue="10">10</a>
+
+
+
+	<a href="" class="paginate_button next" keyValue="11">다음</a>
+
+
+	<a href="" class="paginate_button next" keyValue="30">맨끝</a>
+
+	</span>
+</div>
+
+
+<script type="text/javascript">
+$(document).ready(function() {
+	$('div#cms_paging a').on('click', function(e) {
+		$('#viewPage').attr('value', $(this).attr('keyValue'));
+		var param = $('#teach').serialize();
+		doGetLoad('indexAll.do', param);
+		e.preventDefault();
+	});
+});
+</script>
+
+</form>
+
+<div id="dialog-1" class="dialog-common" title="수강생 정보"></div>
+
+							<div id="menuRatingDiv"></div>
+						</div>
+					</div>
+					
+				</div>
+			</div>
+		</div>
+
+		<div class="end"></div>
+
+	</div>
+
+	<div id="foot_section">
+		
+
+
+
+	<div class="mFooter">
+		<div class="middle">
+			<div class="wide-sections">
+				<div class="scroll-x">
+					<div class="info">
+						<a href="/gg/html.do?menu_idx=159" target="_blank"><b>개인정보처리방침</b></a>
+						<span class="barss">|</span>
+						<!--<a href="/lib/html.do?menu_idx=77">영상정보처리기기운영관리방침</a>
+						<span class="barss">|</span>-->
+						<a href="/lib/html.do?menu_idx=78">행정서비스헌장</a>
+					</div>
+				</div>
+
+				<div class="address">
+					<p>
+						<em>(16279) 경기 수원시 장안구 조원로 18 (조원동, 경기도교육청)</em><br class="mobileBr"/>
+					</p>
+					<p class="copyright">Copyright 2021. 경기도교육청통합도서관 All Rights Reserved.</p>
+				</div>
+
+				<div class="site_link">
+					<div>
+						<!-- <div>
+<a class="fsite type1">
+<span class="f1">대구광역시 공공도서관</span>
+<span class="f2"><i></i></span></a>
+<ul style="display:none">
+<li class="disabled"><a href="#">대구광역시 공공도서관</a></li>
+<li class="disabled"><a title="경기도교육청전자도서관" href="https://lib.goe.go.kr/elib/index.do">경기도교육청전자도서관</a></li>
+<li class="disabled"><a title="경기도교육청중앙도서관" href="https://lib.goe.go.kr/gg/index.do">경기도교육청중앙도서관</a></li>
+<li class="disabled"><a title="경기도교육청성남도서관" href="https://lib.goe.go.kr/sn/index.do">경기도교육청성남도서관</a></li>
+<li class="disabled"><a title="경기도교육청과천도서관" href="https://lib.goe.go.kr/kwa/index.do">경기도교육청과천도서관</a></li>
+<li class="disabled"><a title="경기도교육청화성도서관" href="https://lib.goe.go.kr/hs/index.do">경기도교육청화성도서관</a></li>
+<li class="disabled"><a title="경기도교육청의정부도서관" href="https://lib.goe.go.kr/ujb/index.do">경기도교육청의정부도서관</a></li>
+<li class="disabled"><a title="경기도교육청평택도서관" href="https://lib.goe.go.kr/pt/index.do">경기도교육청평택도서관</a></li>
+<li class="disabled"><a title="경기도교육청포천도서관" href="https://lib.goe.go.kr/pc/index.do">경기도교육청포천도서관</a></li>
+<li class="disabled"><a title="경기도교육청광주도서관" href="https://lib.goe.go.kr/gj/index.do">경기도교육청광주도서관</a></li>
+<li class="disabled"><a title="경기도교육청김포도서관" href="https://lib.goe.go.kr/gimpo/index.do">경기도교육청김포도서관</a></li>
+<li class="disabled"><a title="경기도교육청여주가남도서관" href="https://lib.goe.go.kr/gn/index.do">경기도교육청여주가남도서관</a></li>
+<li class="disabled"><a title="경기도교육청평생학습관" href="https://lib.goe.go.kr/gglec/index.do">경기도교육청평생학습관</a></li>
+<li class="disabled"><a title="경기도교육청 학교도서관 북돋움" href="https://lib.goe.go.kr/school/index.do">경기도교육청 학교도서관 북돋움</a></li></ul></div>
+<a href="#" class="btn">이동</a>
+ -->
+						<!-- <div>
+							<a class="fsite type1">
+							<span class="f1">경기도교육청통합도서관</span>
+							<span class="f2"><i></i></span></a>
+							<ul style="display:none">
+							<li class="disabled"><a href="#">경기도지역교육지원청</a></li>
+							<li class="disabled"><a title="" href="//index.do"></a></li>
+							</ul>
+						</div> -->
+							<div>
+<a class="fsite type1">
+<span class="f1">경기도교육청도서관</span>
+<span class="f2"><i></i></span></a>
+<ul style="display:none">
+<li class="disabled"><a href="#">경기도교육청도서관</a></li>
+<li class="disabled"><a title="경기도교육청전자도서관" href="https://lib.goe.go.kr/elib/index.do">경기도교육청전자도서관</a></li>
+<li class="disabled"><a title="경기도교육청중앙도서관" href="https://lib.goe.go.kr/gg/index.do">경기도교육청중앙도서관</a></li>
+<li class="disabled"><a title="경기도교육청성남도서관" href="https://lib.goe.go.kr/sn/index.do">경기도교육청성남도서관</a></li>
+<li class="disabled"><a title="경기도교육청과천도서관" href="https://lib.goe.go.kr/kwa/index.do">경기도교육청과천도서관</a></li>
+<li class="disabled"><a title="경기도교육청화성도서관" href="https://lib.goe.go.kr/hs/index.do">경기도교육청화성도서관</a></li>
+<li class="disabled"><a title="경기도교육청의정부도서관" href="https://lib.goe.go.kr/ujb/index.do">경기도교육청의정부도서관</a></li>
+<li class="disabled"><a title="경기도교육청평택도서관" href="https://lib.goe.go.kr/pt/index.do">경기도교육청평택도서관</a></li>
+<li class="disabled"><a title="경기도교육청포천도서관" href="https://lib.goe.go.kr/pc/index.do">경기도교육청포천도서관</a></li>
+<li class="disabled"><a title="경기도교육청광주도서관" href="https://lib.goe.go.kr/gj/index.do">경기도교육청광주도서관</a></li>
+<li class="disabled"><a title="경기도교육청김포도서관" href="https://lib.goe.go.kr/gimpo/index.do">경기도교육청김포도서관</a></li>
+<li class="disabled"><a title="경기도교육청여주가남도서관" href="https://lib.goe.go.kr/gn/index.do">경기도교육청여주가남도서관</a></li>
+<li class="disabled"><a title="경기도교육청평생학습관" href="https://lib.goe.go.kr/gglec/index.do">경기도교육청평생학습관</a></li>
+<li class="disabled"><a title="경기도교육청 학교도서관 북돋움" href="https://lib.goe.go.kr/school/index.do">경기도교육청 학교도서관 북돋움</a></li></ul></div>
+<a href="#" class="btn">이동</a>
+
+					</div>
+					<div>
+						<div>
+<a class="fsite type1">
+<span class="f1">경기도지역교육지원청</span>
+<span class="f2"><i></i></span></a>
+<ul style="display:none">
+<li class="disabled"><a href="#">경기도지역교육지원청</a></li>
+<li class="disabled"><a title="경기도가평교육지원청" href="https://www.goegp.kr/goegp/main.do">경기도가평교육지원청</a></li>
+<li class="disabled"><a title="경기도고양교육지원청" href="https://www.goegy.kr/goegy/main.do">경기도고양교육지원청</a></li>
+<li class="disabled"><a title="경기도군포의왕교육지원청" href="https://goegu.kr/index.do">경기도군포의왕교육지원청</a></li>
+<li class="disabled"><a title="경기도김포교육지원청" href="https://www.gpoe.kr/">경기도김포교육지원청</a></li>
+<li class="disabled"><a title="경기도광명교육지원청" href="https://www.goegm.kr/goegm/main.do">경기도광명교육지원청</a></li>
+<li class="disabled"><a title="경기도광주하남교육지원청" href="https://www.goegh.kr/goegh/main.do">경기도광주하남교육지원청</a></li>
+<li class="disabled"><a title="경기도구리남양주교육지원청" href="http://www.goegn.kr/">경기도구리남양주교육지원청</a></li>
+<li class="disabled"><a title="경기도동두천양주교육지원청" href="https://www.goedy.kr/goedy/main.do">경기도동두천양주교육지원청</a></li>
+<li class="disabled"><a title="경기도부천교육지원청" href="https://www.goebc.kr/goebc/main.do">경기도부천교육지원청</a></li>
+<li class="disabled"><a title="경기도수원교육지원청" href="https://www.goesw.kr/index.do">경기도수원교육지원청</a></li>
+<li class="disabled"><a title="경기도성남교육지원청" href="https://www.goesn.kr/">경기도성남교육지원청</a></li>
+<li class="disabled"><a title="경기도시흥교육지원청" href="https://www.goesh.kr/base/main/view">경기도시흥교육지원청</a></li>
+<li class="disabled"><a title="경기도안산교육지원청" href="https://www.goeas.kr/index.do">경기도안산교육지원청</a></li>
+<li class="disabled"><a title="경기도안성교육지원청" href="https://www.goean.kr/">경기도안성교육지원청</a></li>
+<li class="disabled"><a title="경기도안양과천교육지원청" href="https://www.goeay.kr/main.php">경기도안양과천교육지원청</a></li>
+<li class="disabled"><a title="경기도양평교육지원청" href="https://www.goeyp.kr/goeyp/main.do">경기도양평교육지원청</a></li>
+<li class="disabled"><a title="경기도여주교육지원청" href="https://www.goeyj.kr/goeyj/main.do">경기도여주교육지원청</a></li>
+<li class="disabled"><a title="경기도연천교육지원청" href="https://www.goeyc.kr/goeyc/main.do">경기도연천교육지원청</a></li>
+<li class="disabled"><a title="경기도의정부교육지원청" href="http://www.goeujb.kr/">경기도의정부교육지원청</a></li>
+<li class="disabled"><a title="경기도이천교육지원청" href="https://www.goeic.kr/home/index.do">경기도이천교육지원청</a></li>
+<li class="disabled"><a title="경기도파주교육지원청" href="http://www.goepj.kr/goepj/main.do">경기도파주교육지원청</a></li>
+<li class="disabled"><a title="경기도평택교육지원청" href="https://www.goept.kr/index.html">경기도평택교육지원청</a></li>
+<li class="disabled"><a title="경기도포천교육지원청" href="https://www.goepc.kr/goepc/main.do">경기도포천교육지원청</a></li>
+<li class="disabled"><a title="경기도화성오산교육지원청" href="https://www.goehs.kr/home/index.do">경기도화성오산교육지원청</a></li>
+<li class="disabled"><a title="경기도용인교육지원청" href="http://www.goeyi.kr/">경기도용인교육지원청</a></li></ul></div>
+<a href="#" class="btn">이동</a>
+
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="end"></div>
+	</div>
+
+	
+
+<script type="text/javascript" src="//wcs.naver.net/wcslog.js"></script>
+<script type="text/javascript">
+if(!wcs_add) var wcs_add = {};
+wcs_add["wa"] = "105d2011db954e0";
+if(window.wcs) {
+wcs_do();
+}
+</script>
+
+	</div>
+
+</div>
+
+
+</body>
+</html>
+
+

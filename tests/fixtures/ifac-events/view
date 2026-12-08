@@ -1,0 +1,1549 @@
+
+
+
+
+
+
+
+	
+	
+	
+	
+	
+	
+	
+	
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<meta name="title" content="인천문화재단">
+	<meta name="keywords" content="재단소개, 지원사업, 사업안내, 문화예술DB, 아트레인, 자료실, 열린문화, 인천문화재단">
+	<meta name="description" content="인천의 문화예술진흥을 위해 인천광역시가 기금을 출연해 2004년에 설립한 비영리 재단 법인">
+	<meta property="og:title" content="인천문화재단">
+	<meta property="og:site_name" content="인천문화재단">
+	<meta property="og:author" content="인천문화재단">
+	<meta property="og:image" content="/resource/www/images/layout/og_images.png">
+	<meta property="og:description" content="인천의 문화예술진흥을 위해 인천광역시가 기금을 출연해 2004년에 설립한 비영리 재단 법인">
+	<title>
+		인천문화재단 :
+		
+			문화정보
+		
+		
+			> 문화정보 아이큐
+		
+		
+			> 문화행사
+		
+		
+
+
+	</title>
+	<link rel="shortcut icon" href="/resource/www/images/layout/favicon.ico">
+
+	<link rel="stylesheet" type="text/css" href="/resource/www/css/fonts.css">
+	<link rel="stylesheet" type="text/css" href="/resource/www/css/reset.css?ver=20260226">
+	<link rel="stylesheet" type="text/css" href="/resource/www/css/swiper.min.css">
+	<link rel="stylesheet" type="text/css" href="/resource/www/css/slick-theme.css">
+	<link rel="stylesheet" type="text/css" href="/resource/www/css/slick.css">
+	<link rel="stylesheet" type="text/css" href="/resource/www/css/layout.css?ver=20260226_2">
+	<link rel="stylesheet" type="text/css" href="/resource/www/css/sub.css">
+	<link rel="stylesheet" type="text/css" href="/resource/cmm/css/loding.css">
+
+	<script src="/resource/www/js/lib/jquery-1.12.4.min.js"></script>
+	<script src="/resource/www/js/lib/swiper.min.js"></script>
+	<script src="/resource/www/js/lib/slick.min.js"></script>
+	<script src="/resource/www/js/ui.js"></script>
+	<script src="/resource/www/js/sub.js"></script>
+	<script src="/resource/www/js/common.js"></script>
+
+	<link rel="stylesheet" href="/resource/mngr/js/plugins/sweetalert2/sweetalert2.min.css">
+	<script src="/resource/mngr/js/plugins/sweetalert2/sweetalert2.min.js"></script>
+	<script src="https://js.tosspayments.com/v2/standard"></script>
+</head>
+<body>
+
+<div id="skipNav">
+	<a href="#contentsFocus">본문 바로가기</a>
+	<a href="#gnb" id="skipGnb">주메뉴 바로가기</a>
+</div>
+
+<header id="header" tabindex="-1">
+	<div class="inner">
+		<h1 class="logo"><a href="/"><img src="/resource/www/images/layout/logo.svg" alt="인천문화재단 INCHEON FOUNDATION ARTS & CULTURE"></a></h1>
+		<div class="tabletHeader">
+			<div class="channelLink">
+				<a href="https://pf.kakao.com/_gdhSxd" target="_blank" title="인천문화재단 카카오채널 새창열림"><span>인천문화재단</span></a>
+			</div>
+			<button type="button" id="btnGnbOpen">메뉴열기</button>
+		</div>
+
+		
+
+
+
+
+
+
+	
+	
+
+
+<nav>
+	<ul id="gnb">
+		
+		<li>
+			
+			<a href="/sub.do?key=m2501136383344" target="_self" class="lnb_title deplink">재단소개</a>
+			
+			<ul>
+				
+				<li>
+					
+						<a href="/ifacintro/intro/about.do?key=m2501136422568" target="_self" >소개 및 인사말</a>
+						
+						<ul>
+							
+							<li>
+								
+								<a href="/ifacintro/intro/about.do?key=m2501136422568" target="_self">재단소개</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/ifacintro/intro/hist/2025.do?key=m2602029861472" target="_self">재단연혁</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/ifacintro/intro/mgmtStrategySys.do?key=m2501143803587" target="_self">경영전략체계</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/ifacintro/intro/institutionSymbol.do?key=m2501143803899" target="_self">기관상징소개</a>
+								
+							</li>
+							
+						</ul>
+						
+					
+				</li>
+				
+				<li>
+					
+						<a href="/ifacintro/organizations.do?key=m2501143809919" target="_self" >조직도 및 부서 안내</a>
+						
+					
+				</li>
+				
+				<li>
+					
+						<a href="/ifacintro/mainSupProjects/artCreation.do?key=m2501143830408" target="_self" >주요 지원사업</a>
+						
+						<ul>
+							
+							<li>
+								
+								<a href="/ifacintro/mainSupProjects/artCreation.do?key=m2501143830408" target="_self">예술창작활동 지원</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/ifacintro/mainSupProjects/residentOrganization.do?key=m2501143833614" target="_self">공연장상주단체 지원</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/ifacintro/mainSupProjects/artActivation/about.do?key=m2501143848514" target="_self">미술활성화 기획지원</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/ifacintro/mainSupProjects/civicCulture.do?key=m2501143833943" target="_self">시민문화 프로젝트</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/ifacintro/mainSupProjects/livingCulture.do?key=m2501143834103" target="_self">생활문화활동</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/ifacintro/mainSupProjects/educationCulture.do?key=m2501143834258" target="_self">문화예술교육 지원</a>
+								
+							</li>
+							
+						</ul>
+						
+					
+				</li>
+				
+				<li>
+					
+						<a href="/ifacintro/mainProjects/nuricard/about.do?key=m2501143879094" target="_self" >주요 사업</a>
+						
+						<ul>
+							
+							<li>
+								
+								<a href="/ifacintro/mainProjects/nuricard/about.do?key=m2501143879094" target="_self">문화누리카드</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/ifacintro/mainProjects/youthCulture/about.do?key=m2501143880431" target="_self">청년문화사업(시작공간일부)</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/ifacintro/mainProjects/educationSupCenter/about.do?key=m2501143881005" target="_self">문화예술교육지원센터</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/ifacintro/mainProjects/artsPlanningProjects.do?key=m2501143867701" target="_self">문화예술기획사업</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/ifacintro/mainProjects/heritageCenter.do?key=m2501143867198" target="_self">문화유산센터</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/ifacintro/mainProjects/polResearch.do?key=m2501143867537" target="_self">정책연구/아카이빙</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/ifacintro/mainProjects/cooperationNetwork.do?key=m2501143867365" target="_self">문화협력네트워크</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/ifacintro/mainProjects/artrain/about.do?key=m2501143882377" target="_self">예술기부 아트레인</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/ifacintro/mainProjects/InternationalProjects.do?key=m2501143868036" target="_self">국제교류</a>
+								
+							</li>
+							
+						</ul>
+						
+					
+				</li>
+				
+				<li>
+					
+						<a href="/ifacintro/facilities/artplatform.do?key=m2502106873134" target="_self" >재단 운영 시설 소개</a>
+						
+						<ul>
+							
+							<li>
+								
+								<a href="/ifacintro/facilities/artplatform.do?key=m2502106873134" target="_self">인천아트플랫폼</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/ifacintro/facilities/tribowl.do?key=m2502106873402" target="_self">트라이보울</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/ifacintro/facilities/museum.do?key=m2502106873592" target="_self">한국근대문학관</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/ifacintro/facilities/appci.do?key=m2502106873549" target="_self">인천공연예술연습공간</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/ifacintro/facilities/space1bu.do?key=m2502106873697" target="_self">청년문화창작소</a>
+								
+							</li>
+							
+						</ul>
+						
+					
+				</li>
+				
+				<li>
+					
+						<a href="/ifacintro/location/all.do?key=m2501143904285" target="_self" >오시는길</a>
+						
+						<ul>
+							
+							<li>
+								
+								<a href="/ifacintro/location/all.do?key=m2501143904285" target="_self">전체</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/ifacintro/location/ifac.do?key=m2501143904397" target="_self">인천문화재단</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/ifacintro/location/artplatform.do?key=m2501143904579" target="_self">인천아트플랫폼</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/ifacintro/location/museum.do?key=m2501143904728" target="_self">한국근대문학관</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/ifacintro/location/artsEducationCenter.do?key=m2501143904826" target="_self">인천문화예술교육지원센터</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/ifacintro/location/space1bu.do?key=m2501143904476" target="_self">시작공간일부</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/ifacintro/location/tribowl.do?key=m2501143904669" target="_self">트라이보울</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/ifacintro/location/appci.do?key=m2501143939253" target="_self">인천공연예술연습공간</a>
+								
+							</li>
+							
+						</ul>
+						
+					
+				</li>
+				
+
+			</ul>
+			
+			
+		</li>
+		
+		<li>
+			
+			<a href="/sub.do?key=m2501143757117" target="_self" class="lnb_title deplink">지원사업</a>
+			
+			<ul>
+				
+				<li>
+					
+						<a href="/artsSupProjects/supProjects/about.do?key=m2501143953150" target="_self" >지원사업 공모</a>
+						
+						<ul>
+							
+							<li>
+								
+								<a href="/artsSupProjects/supProjects/about.do?key=m2501143953150" target="_self">지원사업 안내</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/artsSupProjects/supProjects/list.do?key=m2501143953255" target="_self">지원사업 공고</a>
+								
+							</li>
+							
+						</ul>
+						
+					
+				</li>
+				
+
+			</ul>
+			
+			
+		</li>
+		
+		<li>
+			
+			<a href="/sub.do?key=m2503274273647" target="_self" class="lnb_title deplink">예술창작</a>
+			
+			<ul>
+				
+				<li>
+					
+						<a href="/sub.do?key=m2501143944961" target="_self" >예술인 복지사업</a>
+						
+						<ul>
+							
+							<li>
+								
+								<a href="/artCreation/welfare/accidentInsurance.do?key=m2501152270927" target="_self">상해보험</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/artCreation/welfare/healthCheckup.do?key=m2501152270691" target="_self">종합건강검진</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/artCreation/welfare/psychologicalCounseling.do?key=m2501152270865" target="_self">심리상담</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/artCreation/welfare/legalCounseling.do?key=m2501152271004" target="_self">법률상담</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/artCreation/welfare/capacityBuilding.do?key=m2501152271074" target="_self">역량강화</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/artCreation/welfare/spaceRentalSup.do?key=m2501152271327" target="_self">창작공간임차료지원</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/artCreation/welfare/eumcard.do?key=m2501152271426" target="_self">예술인이음카드</a>
+								
+							</li>
+							
+						</ul>
+						
+					
+				</li>
+				
+
+			</ul>
+			
+			
+		</li>
+		
+		<li>
+			
+			<a href="/sub.do?key=m2501143763646" target="_self" class="lnb_title deplink">시민문화</a>
+			
+			<ul>
+				
+				<li>
+					
+						<a href="/civicCulture/clubs/culturalClubs/list.do?key=m2501152291177" target="_self" >인천생활문화</a>
+						
+						<ul>
+							
+							<li>
+								
+								<a href="/civicCulture/clubs/culturalClubs/list.do?key=m2501152291177" target="_self">생활문화동아리</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/civicCulture/clubs/reg.do?key=m2501152291374" target="_self">동아리 등록</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/civicCulture/clubs/teacher/list.do?key=m2502176366909" target="_self">강사안내</a>
+								
+							</li>
+							
+						</ul>
+						
+					
+				</li>
+				
+				<li>
+					
+						<a href="/sub.do?key=m2501152288874" target="_self" >청년생활360</a>
+						
+						<ul>
+							
+							<li>
+								
+								<a href="/civicCulture/youthLife360/youthEvents/list.do?key=m2501152299275" target="_self">청년문화행사</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/civicCulture/youthLife360/youthArtistSup/list.do?key=m2501153393717" target="_self">청년예술인지원사업</a>
+								
+							</li>
+							
+						</ul>
+						
+					
+				</li>
+				
+
+			</ul>
+			
+			
+		</li>
+		
+		<li>
+			
+			<a href="/sub.do?key=m2501143766462" target="_self" class="lnb_title deplink">문화정보</a>
+			
+			<ul>
+				
+				<li>
+					
+						<a href="/culturalInfo/cuturalEvents/performanceSrch/list.do?key=m2501152621396" target="_self" >문화정보 아이큐</a>
+						
+						<ul>
+							
+							<li>
+								
+								<a href="/culturalInfo/cuturalEvents/performanceSrch/list.do?key=m2501152621396" target="_self">문화행사</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/culturalInfo/cuturalEvents/monthlySched.do?key=m2501152619820" target="_self">월간일정</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/culturalInfo/cuturalEvents/yearlySched.do?key=m2501152620512" target="_self">연간일정</a>
+								
+							</li>
+							
+						</ul>
+						
+					
+				</li>
+				
+				<li>
+					
+						<a href="/culturalInfo/cuturalSpaces/list.do?key=m2501152556246" target="_self" >문화자원</a>
+						
+						<ul>
+							
+							<li>
+								
+								<a href="/culturalInfo/cuturalSpaces/list.do?key=m2501152556246" target="_self">문화공간</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/culturalInfo/culturalRes/humanRes/list.do?key=m2501152557774" target="_self">문화예술인</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/culturalInfo/culturalRes/artsOrganizations/list.do?key=m2501152751300" target="_self">문화예술단체</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/culturalInfo/culturalRes/assets/list.do?key=m2501152750212" target="_self">문화유산</a>
+								
+							</li>
+							
+						</ul>
+						
+					
+				</li>
+				
+				<li>
+					
+						<a href="/sub.do?key=m2501152556997" target="_self" >재단운영공간</a>
+						
+						<ul>
+							
+							<li>
+								
+								<a href="/culturalInfo/ifacSpaces/about/list.do?key=m2501152704495" target="_self">재단운영공간소개</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/culturalInfo/ifacSpaces/museum.do?key=m2504115076902" target="_self">대관안내</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/culturalInfo/ifacSpaces/spaceRental/list.do?key=m2501152727850" target="_self">재단공간대관</a>
+								
+							</li>
+							
+						</ul>
+						
+					
+				</li>
+				
+				<li>
+					
+						<a href=" /culturalInfo/culturalRes/ifacarch/ifacRes/list.do?key=m2501152785922" target="_self" >재단자료실</a>
+						
+						<ul>
+							
+							<li>
+								
+								<a href="/culturalInfo/culturalRes/ifacarch/ifacRes/list.do?key=m2501152785922" target="_self">재단관련자료</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/bbs/list.do?key=m2501152786008" target="_self">재단발행도서</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/bbs/list.do?key=m2501152786146" target="_self">문화유산 자료실</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/bbs/list.do?key=m2501152786238" target="_self">문화정책 자료실</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/bbs/list.do?key=m2501152770724" target="_self">문화예술교육자료</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/bbs/list.do?key=m2503274331927" target="_self">한국근대문학관자료</a>
+								
+							</li>
+							
+							<li>
+								
+								<a href="/bbs/list.do?key=m2501152786296" target="_self">인천문화재단 뉴스레터</a>
+								
+							</li>
+							
+						</ul>
+						
+					
+				</li>
+				
+
+			</ul>
+			
+			
+		</li>
+		
+		<li>
+			
+			<a href="/bbs/list.do?key=m2501152808232" target="_self" class="lnb_title deplink">알림</a>
+			
+			<ul>
+				
+				<li>
+					
+						<a href="/bbs/list.do?key=m2501152808232" target="_self" >재단소식</a>
+						
+					
+				</li>
+				
+				<li>
+					
+						<a href="/bbs/list.do?key=m2503274391193" target="_self" >보도자료</a>
+						
+					
+				</li>
+				
+				<li>
+					
+						<a href="/bbs/list.do?key=m2501152808367" target="_self" >타기관 소식</a>
+						
+					
+				</li>
+				
+				<li>
+					
+						<a href="/notice/contactUs/contact.do?key=m2501179316993" target="_self" >고객 문의</a>
+						
+						<ul>
+							
+							<li>
+								
+								<a href="/notice/contactUs/contact.do?key=m2501179316993" target="_self">문의하기</a>
+								
+							</li>
+							
+						</ul>
+						
+					
+				</li>
+				
+
+			</ul>
+			
+			
+		</li>
+		
+
+	</ul>
+	<ul class="tabletSnsList">
+		<li class="kakao">
+			<a href="https://pf.kakao.com/_gdhSxd" target="_blank" rel="noopener noreferrer">카카오채널(새 창)</a>
+		</li>
+		<li class="blog">
+			<a href="https://blog.naver.com/ifacpr" target="_blank" rel="noopener noreferrer">블로그(새 창)</a>
+		</li>
+		<li class="facebook">
+			<a href="https://www.facebook.com/IFACifacIFAC/" target="_blank" rel="noopener noreferrer">페이스북(새 창)</a>
+		</li>
+		<li class="youtube">
+			<a href="https://www.youtube.com/channel/UCnfdluLsBb7z2dDV_9TAOxg" target="_blank" rel="noopener noreferrer">유튜브(새 창)</a>
+		</li>
+		<li class="insta">
+			<a href="https://www.instagram.com/ifacpr/" target="_blank" rel="noopener noreferrer">인스타그램(새 창)</a>
+		</li>
+	</ul>
+</nav>
+		<ul class="memberMenu">
+			
+				<li><a href="/sso/form.do?key=m2501153154066">로그인</a></li>
+				<li><a href="/user/join/s1.do?key=m2501153150281">회원가입</a></li>
+			
+			
+		</ul>
+		<div class="channelLink">
+			<a href="https://pf.kakao.com/_gdhSxd" target="_blank" title="인천문화재단 카카오채널 새창열림"><span>인천문화재단</span></a>
+		</div>
+		<button type="button" id="btnGnbClose">메뉴닫기</button>
+		<div class="blackBg"></div>
+	</div><!-- inner END -->
+</header>
+
+<div id="container">
+
+	<div id="contents">
+		<div class="inner">
+			<div class="subTopGroup">
+				<div class="subTitleGroup">
+					<ul class="breadcrumbList">
+						<li><a href="/" id="contentsFocus">홈</a></li>
+						
+							<li><a href="/sub.do?key=m2501143766462">문화정보</a></li>
+						
+						
+							<li><a href="/culturalInfo/cuturalEvents/performanceSrch/list.do?key=m2501152621396">문화정보 아이큐</a></li>
+						
+						
+							<li><a href="/culturalInfo/cuturalEvents/performanceSrch/list.do?key=m2501152621396">문화행사</a></li>
+						
+						
+					</ul>
+					
+						<h3 class="subTitle">문화정보 아이큐</h3>
+					
+
+					
+
+
+				</div>
+				<ul class="shareList">
+					<li><button type="button" id="btnPrint" class="btnShare" onclick="shareToPrint();"><i class="ico--common ico--print"></i>인쇄하기</button></li>
+					<li>
+						<button type="button" id="btnShareOpen" class="btnShare" title="공유하기 레이어 열기"><i class="ico--common ico--share"></i>공유하기</button>
+						<div class="layerShare">
+							<h5>공유하기</h5>
+							<div class="urlBox">
+								<input type="text" id="urlText" value="" class="input" readonly="readonly" title="공유링크 : 텍스트를 전체 선택 후 복사 하여 주세요.">
+								<button type="button" class="btnUrlCopy" onclick="shareToLink();return false;">복사</button>
+							</div>
+							<button type="button" id="btnShareClose">닫기</button>
+						</div>
+					</li>
+				</ul><!-- shareList END -->
+			</div><!-- subTopGroup END -->
+			<div class="depthList--3">
+				
+				
+				
+				
+				
+				
+					
+					
+						
+
+<div class="swiper-container">
+	<ul class="swiper-wrapper" role="listbox">
+		
+			<li class="swiper-slide
+				
+					
+						on
+					
+				"
+				role="option">
+				<!-- <a href="/culturalInfo/cuturalEvents/performanceSrch/list.do?key=m2501152621396" target="_self">문화행사</a> -->
+				<a href="/culturalInfo/cuturalEvents/performanceSrch/list.do?key=m2501152621396" target="_self"
+					
+						title="선택됨"
+					>
+						문화행사
+				</a>
+			</li>
+		
+			<li class="swiper-slide
+				
+					
+				"
+				role="option">
+				<!-- <a href="/culturalInfo/cuturalEvents/monthlySched.do?key=m2501152619820" target="_self">월간일정</a> -->
+				<a href="/culturalInfo/cuturalEvents/monthlySched.do?key=m2501152619820" target="_self"
+					>
+						월간일정
+				</a>
+			</li>
+		
+			<li class="swiper-slide
+				
+					
+				"
+				role="option">
+				<!-- <a href="/culturalInfo/cuturalEvents/yearlySched.do?key=m2501152620512" target="_self">연간일정</a> -->
+				<a href="/culturalInfo/cuturalEvents/yearlySched.do?key=m2501152620512" target="_self"
+					>
+						연간일정
+				</a>
+			</li>
+		
+	</ul>
+</div>
+					
+				
+			</div><!-- depthList--3 END -->
+
+			
+
+
+
+			
+
+
+
+
+
+
+
+ <!--
+    [전달사항] 개발check
+    1. 썸네일 alt 값 예시대로 정보 넣어주세요. (alt="공연/전시 제목 포스터")
+    2. [홈페이지 바로가기]와 [예약/신청 바로가기] 버튼의 경우 행사에 따라 유동적으로 제공되어 사용하지 않을시 disabled 추가하여 제한
+    3. .cultureViewDetails 영역 탭 본문내용은 모두 관리자에서 등록된 정보를 가져옵니다.
+-->
+<form id="frm" name="frm" action="/culturalInfo/cuturalEvents/performanceSrch/view.do?key=m2501152621396&amp;eventSn=13928" method="post">
+    
+        
+            <input id="sc" name="sc" type="hidden" value=""/>
+        
+            <input id="sw" name="sw" type="hidden" value=""/>
+        
+            <input id="pageIndex" name="pageIndex" type="hidden" value="1"/>
+        
+            <input id="orderBy" name="orderBy" type="hidden" value="REGIST_DE desc"/>
+        
+            <input id="maxList" name="maxList" type="hidden" value="10"/>
+        
+            <input id="sc_wDateS" name="sc_wDateS" type="hidden" value=""/>
+        
+            <input id="sc_wDateE" name="sc_wDateE" type="hidden" value=""/>
+        
+            <input id="sc_state" name="sc_state" type="hidden" value=""/>
+        
+            <input id="sc_mState" name="sc_mState" type="hidden" value=""/>
+        
+            <input id="sc_category" name="sc_category" type="hidden" value=""/>
+        
+            <input id="sc_gu" name="sc_gu" type="hidden" value=""/>
+        
+            <input id="perGbn" name="perGbn" type="hidden" value=""/>
+        
+            <input id="sc_eDateS" name="sc_eDateS" type="hidden" value=""/>
+        
+            <input id="sc_eDateE" name="sc_eDateE" type="hidden" value=""/>
+        
+    
+    <input type="hidden" name="year"    value="" />
+    <input type="hidden" name="month"   value="" />
+    <input type="hidden" name="day"     value="" />
+    <input type="hidden" name="eventSn"  value="13928"/>
+</form>
+<div class="cultureViewWrap">
+    <div class="cultureViewVisual" style="background-image: url('/common/image.do?key=229854');">
+        <div class="img">
+            
+
+            <img src="/common/image.do?key=229854" alt="예술의전당 공연영상 무료 상영 오페라&lt;The Rising World : 물의 정령&gt; 포스터" onerror="this.src='/resource/www/images/sub/no_image.png';"/>
+        </div>
+        <div class="info">
+            <h6>예술의전당 공연영상 무료 상영 오페라&lt;The Rising World : 물의 정령&gt;</h6>
+            <ul>
+                <li><b>구분</b><span>기타</span></li>
+                <li><b>기간</b><span>2026.12.08 ~ 2026.12.08</span></li>
+                <li><b>시간</b><span>
+                    
+                        평일(
+                        
+                            1회:10:00~12:17
+                                
+                        
+                        )
+                        
+                    
+                    </span>
+                </li>
+                <li><b>장소</b><span>문학시어터</span></li>
+                <li><b>분류</b><span>기타</span></li>
+                <li><b>주최</b><span>문학시어터, (사)인천예총, 인천광역시 / 예술의전당</span></li>
+                <li><b>문의</b><span>@munhak_theater (인스타그램)</span></li>
+                <li><b>관람연령</b><span>7세 이상</span></li>
+                <li><b>공연가격</b><span>무료 (문학시어터 홈페이지 &#39;아트살롱 - The Rising World : 물의 정령&#39;
+포스터 클릭시 예약 링크 연결)</span></li>
+            </ul>
+            <div class="btnGroup">
+                
+                    
+                    <a href="https://mhtheater.kr/" class="btnHomepage" target="_blank" title="새창열림">홈페이지 바로가기</a>
+                
+                
+                    
+                    <a href="https://mhtheater.kr/" class="btnReservation" target="_blank" title="새창열림">예약/신청 바로가기</a>
+                
+            </div>
+        </div>
+    </div>
+    <div class="cultureViewDetails">
+        <div class="inTabsWrap">
+            <ul class="tabs" role="tablist">
+                <li role="presentation">
+                    <button role="tab" id="tab1" aria-controls="panel1" aria-selected="true" tabindex="0" title="선택됨">세부정보</button>
+                </li>
+                <li role="presentation">
+                    <button role="tab" id="tab2" aria-controls="panel2" aria-selected="false" tabindex="-1">장소정보</button>
+                </li>
+                <li role="presentation">
+                    <button role="tab" id="tab3" aria-controls="panel3" aria-selected="false" tabindex="-1">관련 이미지</button>
+                </li>
+                <li role="presentation">
+                    <button role="tab" id="tab4" aria-controls="panel4" aria-selected="false" tabindex="-1">유튜브</button>
+                </li>
+            </ul>
+            <div id="panel1" class="tabPanel" role="tabpanel" aria-labelledby="tab1" aria-hidden="false">
+                <h4 class="blind">세부정보 본문</h4>
+                <p>문학시어터 홈페이지 '아트살롱 - The Rising World : 물의 정령'</p><p>포스터 클릭시 예약 링크 연결</p>
+            </div>
+            <div id="panel2" class="tabPanel" role="tabpanel" aria-labelledby="tab3" aria-hidden="true" hidden>
+                <h4 class="blind">모임장소안내 본문</h4>
+                <div class="cultureAddress">
+                    <ul>
+                        <li><b>장소</b><span>문학시어터 </span></li>
+                        <li><b>주소</b><span>인천 미추홀구 매소홀로 618&nbsp;문학야구장 1루 지하1층</span></li>
+                        <li><b>홈페이지</b><span>
+                            
+                                <a href="http://mhtheater.kr/" target="_blank" title="새창열림">http://mhtheater.kr/</a>
+                            
+                        </span></li>
+                        <li><b>문의</b><span>@munhak_theater (인스타그램)</span></li>
+                    </ul>
+                    <div id="mapArea" class="mapArea" style="width:100%;height:350px;"></div>
+                </div>
+            </div>
+            <div id="panel3" class="tabPanel" role="tabpanel" aria-labelledby="tab3" aria-hidden="true" hidden>
+                <h4 class="blind">관련 이미지 본문</h4>
+                <div class="cultureSliderGroup">
+                    <div class="cultureSliderCount">
+                        <span class="index"></span> / <span class="total"></span>
+                    </div><!-- cultureSliderCount END -->
+                    <div class="cultureSliderArrow">
+                        <button type="button" class="prev">이전</button>
+                        <button type="button" class="play" style="display: none;">재생</button>
+                        <button type="button" class="stop">정지</button>
+                        <button type="button" class="next">다음</button>
+                    </div><!-- cultureSliderArrow END -->
+                    <div class="cultureSlider">
+                        
+                            <div><img src="/common/image.do?key=229855" alt="예술의전당 공연영상 무료 상영 오페라&lt;The Rising World : 물의 정령&gt; 1" onerror="this.src='/resource/www/images/sub/no_image.png';"></div>
+                        
+                            <div><img src="/common/image.do?key=229856" alt="예술의전당 공연영상 무료 상영 오페라&lt;The Rising World : 물의 정령&gt; 2" onerror="this.src='/resource/www/images/sub/no_image.png';"></div>
+                        
+                    </div><!-- cultureSlider END -->
+                </div><!-- cultureSliderGroup END -->
+            </div>
+            <div id="panel4" class="tabPanel" role="tabpanel" aria-labelledby="tab4" aria-hidden="true" hidden>
+                <h4 class="blind">유튜브 본문</h4>
+                
+                <!-- <h4 class="hide">기타세부정보 내용 시작</h4> -->
+                <div style="white-space:pre-wrap;text-align:left;"><p>문학시어터 홈페이지 '아트살롱 - The Rising World : 물의 정령'</p><p>포스터 클릭시 예약 링크 연결</p></div>
+            </div>
+        </div><!-- inTabsWrap END -->
+    </div><!-- cultureViewDetails END -->
+    <div class="boardBottom">
+        
+        <button type="button" class="btnSet btnBgWhite btnMd" onclick="goList();">목록</button>
+    </div>
+
+    <!-- 쿠폰받기 START -->
+    
+    <!-- 쿠폰받기 END -->
+</div><!-- cultureViewWrap END -->
+
+<script src="/resource/mngr/js/plugins/jquery-validate/jquery.validate.min.js"></script>
+<script src="/resource/mngr/js/plugins/parsley/dist/parsley.js"></script>
+<script src="/resource/mngr/js/plugins/parsley/src/i18n/ko.js"></script>
+
+<!--레이어 팝업 오류로 추가 -->
+<script src="/resource/cmm/js/jquery_utils.js"></script>
+<!--레이어 팝업 오류로 추가 -->
+
+<!-- services와 clusterer, drawing 라이브러리 불러오기 -->
+<script type="text/javascript" src="//dapi.kakao.com/v2/maps/sdk.js?appkey=fdbfd7bf4cccd2199fe075b281232362&libraries=services"></script>
+
+<script type="text/javascript">
+
+
+    $(document).ready(function() {
+        addCategoryToTitle();
+    });
+
+    function addCategoryToTitle() {
+
+        var currentTitle = document.title;
+        // 이미 카테고리가 추가되어 있지 않은 경우에만 추가
+        if (currentTitle.indexOf(" | 상세") === -1) {
+            document.title = currentTitle+ " | 상세";
+        }
+
+    }
+
+    
+        var container = document.getElementById('mapArea'); //지도를 담을 영역의 DOM 레퍼런스
+        var mapOptions = { //지도를 생성할 때 필요한 기본 옵션
+            center: new kakao.maps.LatLng(33.450701, 126.570667), //지도의 중심좌표.
+            level: 6 //지도의 레벨(확대, 축소 정도)
+        };
+
+        var map = new kakao.maps.Map(container, mapOptions); //지도 생성 및 객체 리턴
+
+        var geocoder = new kakao.maps.services.Geocoder();
+        var searchOption = { //주소-좌표 변환 옵션
+                analyze_type: 'exact'
+            };
+        var LatLon;
+        var callback = function(result, status) {
+            if (status === kakao.maps.services.Status.OK) {
+                LatLon = new kakao.maps.LatLng(result[0].y,result[0].x)
+                map.setCenter(LatLon)
+
+                // 마커를 생성합니다
+                var marker = new kakao.maps.Marker({
+                    position: LatLon
+                });
+
+                // 마커가 지도 위에 표시되도록 설정합니다
+                marker.setMap(map);
+                map.setCenter(LatLon);
+            }
+        };
+
+        geocoder.addressSearch('인천 미추홀구 매소홀로 618', callback, searchOption);
+    
+
+    $(document).ready(function () {
+        //카카오 지도 리로드 안하면 짤림
+        $("#tab2").on("click", function(){
+            window.setTimeout(function() {
+                if(typeof map !== 'undefined'){
+                    map.relayout();
+                    map.setCenter(LatLon);
+                }
+            }, 0);
+        });
+    });
+
+    function couponDownloadPopup() {
+        // 쿠폰 팝업 열기
+        $(".btnCoupon").addClass("btnModalOpen");
+        // 비회원시 로그인 유도 코드 입력
+    }
+    function couponDownload() {
+        // 쿠폰 팝업 닫기
+        $(".btnModalMaincolor").addClass("btnModalClose");
+        // 쿠폰 다운로드를 위한 코드 입력
+    }
+
+    function couponPrint() {
+		$("#couponArea").print({
+			globalStyles : true,
+			mediaPrint : false,
+			iframe : true,
+			noPrintSelector : ".avoid-this",
+		});
+	}
+
+	//쿠폰다운로드여부체크
+	function couponDownChk(key, m){
+		$.ajax({
+			url     : "/culturalInfo/cuturalEvents/performanceSrch/couponDownChk.do?key=m2501152621396",
+			type    : "POST",
+			data    : {
+				"couponSn" : key
+			},
+			dataType: "json",
+			error   : function(request, status, error) {
+				alert(request.responseText);
+				lodingOff(document.body);
+			},
+			success:function(result) {
+
+				if(result == null || result == ''){
+					couponDown(key, m);
+				} else {
+					if(m == 'print'){
+						couponPrint();
+					}else{
+						alert("이미 다운받은 쿠폰입니다.");
+					}
+				}
+			}
+		});
+	}
+
+	function couponDown(key, m){
+		$.ajax({
+			url     : "/culturalInfo/cuturalEvents/performanceSrch/couponDown.do?key=m2501152621396",
+			type    : "POST",
+			data    : {
+				"couponSn" : key
+			},
+			dataType: "json",
+			error   : function(request, status, error) {
+				alert(request.responseText);
+				lodingOff(document.body);
+			},
+			success:function(result) {
+				alert( result[0].couponDownResult);
+			}
+		});
+
+	}
+
+    //목록 이동
+    function goList(){
+        var f = document.forms['frm'];
+        f.action = '/culturalInfo/cuturalEvents/performanceSrch/list.do?key=m2501152621396';
+        
+        
+        f.submit();
+    }
+
+    //정보 삭제
+    function onDelete() {
+        var f = document.forms['frm'];
+        f.action = '/culturalInfo/cuturalEvents/performanceSrch/delete.do?key=m2501152621396';
+        f.submit();
+    }
+
+    //수정화면 이동
+    function goModify() {
+        var f = document.forms['frm'];
+        f.action = '/culturalInfo/cuturalEvents/performanceSrch/form.do?key=m2501152621396';
+        f.submit();
+    }
+</script>
+
+		</div><!-- inner END -->
+
+		<!-- 회원가입 페이지에서는 만족도 조사 제외 하드코딩 / currentPageUrl는 filter에서 설정함 -->
+		
+			<form:form id="commSurveyFrm" name="commSurveyFrm" method="post">
+				<div class="satisfyWrap">
+					<div class="inner">
+						<fieldset>
+							<legend>만족도평가</legend>
+							<div class="satisfyheader">
+								<p class="question">현재 페이지의 내용과 사용 편의성에 만족하십니까?</p>
+								<!-- <ul class="satisfyInfo">
+                                    <li><span>담당부서</span><span>인천문화재단 정책연구실</span></li>
+                                    <li><span>문의</span><span>032-455-7168</span></li>
+                                </ul> -->
+							</div>
+							<div class="satisfyScore">
+								<ul class="checkList">
+									<li><input type="radio" name="responseCd" id="responseCd_1" value="SUR01" checked><label for="responseCd_1">매우만족</label></li>
+									<li><input type="radio" name="responseCd" id="responseCd_2" value="SUR02"><label for="responseCd_2">만족</label></li>
+									<li><input type="radio" name="responseCd" id="responseCd_3" value="SUR03"><label for="responseCd_3">보통</label></li>
+									<li><input type="radio" name="responseCd" id="responseCd_4" value="SUR04"><label for="responseCd_4">불만족</label></li>
+									<li><input type="radio" name="responseCd" id="responseCd_5" value="SUR05"><label for="responseCd_5">매우불만족</label></li>
+								</ul>
+							</div>
+							<div class="satisfyComment">
+								<label for="responseCn" style="position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); border: 0;">만족도 평가 메시지를 입력하세요</label>
+								<textarea id="responseCn" name="responseCn" aria-label="만족도 평가 메시지를 입력하세요" placeholder="이 페이지 이용 중 불편사항이나 기능오류 등 개선이 필요한 부분에 대한 의견을 주시면, 지속적으로 개선하겠습니다."></textarea>
+								<button type="button" class="btnSatisfy" onclick="commSurveyAdd();">평가하기</button>
+							</div>
+						</fieldset>
+					</div><!-- satisfaction END -->
+				</div><!-- satisfaction END -->
+			</form:form>
+		
+	</div><!-- contents END -->
+
+	<div class="quickGroup">
+		<div class="quickSnsGroup">
+			<button type="button" class="btnQuickSnsOpen" aria-expanded="false" aria-controls="snsList">SNS 목록 열기</button>
+			<ul id="snsList" class="snsList">
+				<li class="kakao">
+					<a href="https://pf.kakao.com/_gdhSxd" target="_blank" rel="noopener noreferrer">카카오채널(새 창)</a>
+				</li>
+				<li class="blog">
+					<a href="https://blog.naver.com/ifacpr" target="_blank" rel="noopener noreferrer">블로그(새 창)</a>
+				</li>
+				<li class="facebook">
+					<a href="https://www.facebook.com/IFACifacIFAC/" target="_blank" rel="noopener noreferrer">페이스북(새 창)</a>
+				</li>
+				<li class="youtube">
+					<a href="https://www.youtube.com/channel/UCnfdluLsBb7z2dDV_9TAOxg" target="_blank" rel="noopener noreferrer">유튜브(새 창)</a>
+				</li>
+				<li class="insta">
+					<a href="https://www.instagram.com/ifacpr/" target="_blank" rel="noopener noreferrer">인스타그램(새 창)</a>
+				</li>
+			</ul>
+		</div>
+		<div class="goTop">
+			<a href="#header" role="button">상단으로</a>
+		</div>
+	</div><!-- quickGroup END -->
+
+</div>
+
+<footer id="footer">
+	<div class="inner">
+		<div class="footerBanner">
+			<ul>
+				<li>
+					<a href="/artsSupProjects/supProjects/about.do?key=m2501143953150">
+						<strong>인천문화재단 지원사업</strong>
+						<p>인천문화재단과 함께 다양한 사업을 함께하세요.</p>
+						<span class="more"></span>
+					</a>
+				</li>
+                <li>
+                    <a href="https://i-archive.ifac.or.kr/" target="_blank" title="새창열림">
+                        <strong><img src="/resource/www/images/layout/logo_archive.png" alt="인천기록담길" class="defaultImg"><img src="/resource/www/images/layout/logo_archive_on.png" alt="인천기록담길" class="hoverImg"></strong>
+                        <p>인천문화예술 디지털 아카이브 플랫폼</p>
+                        <span class="more"></span>
+                    </a>
+                </li>
+				<li>
+					<a href="https://www.incheon.go.kr/index" target="_blank" title="새창열림">
+						<img src="/resource/www/images/layout/logo_incheon.svg" alt="인천광역시">
+					</a>
+				</li>
+				<!-- <li>
+				    <a href="/civicCulture/clubs/culturalClubs/list.do?key=m2501152291177">
+				        <strong>생활문화동아리</strong>
+				        <p>인천 시민의 생활문화동아리 활동을 함께하세요.</p>
+				        <span class="more"></span>
+				    </a>
+				</li> -->
+				<!-- <li>
+					<a href="/ifacintro/mainProjects/supCenter/about.do?key=m2501143879870">
+						<strong>예술인지원센터</strong>
+						<p>예술 생태계 조성을 위한 종합 지원을 목표로 합니다.</p>
+						<span class="more"></span>
+					</a>
+				</li> -->
+			</ul>
+		</div><!-- footerBanner END -->
+		<div class="footerInfo">
+			<div class="footerAddress">
+				<a href="/" class="footerLogo"><img src="/resource/www/images/layout/logo_white.svg" alt="인천문화재단 INCHEON FOUNDATION ARTS & CULTURE"></a>
+				<ul class="footerNav">
+					<!-- <li><a href="/sitemap.do?key=m2501170014667">사이트맵</a></li> -->
+					<li><a href="/ifacintro/location/all.do?key=m2501143904285">찾아오시는 길</a></li>
+					<li><a href="/noemail.do?key=m2501170014820">이메일 무단수집거부</a></li>
+					<li><a href="/priv.do?key=m2501170014912" class="fb700">개인정보처리방침</a></li>
+				</ul>
+				<div class="bizInfo">
+					<span>사업자등록번호 : 131-82-09806</span>
+					<span>주소 : [22313] 인천광역시 제물포구 제물량로 195 (항동5가 13)</span>
+				</div>
+				<ul class="callList">
+					<li>
+						<span>Tel</span>
+						<a href="tel:032-455-7100">032-455-7100</a>
+					</li>
+					<li>
+						<span>Fax</span>
+						<em>032-772-7190</em>
+					</li>
+				</ul>
+				<p class="copyright"><em>©Incheon Foundation For Arts & Culture.</em> all rights reserved</p>
+			</div><!-- footerAddress END -->
+			<ul class="footerMenu">
+				<li>
+					<strong>정보공개</strong>
+					<ul>
+						<li><a href="/infoDisclosure/infoDisclosureGuide/infoDisclosureSummary.do?key=m2501152900580">정보공개 제도 안내</a></li>
+						<li><a href="/infoDisclosure/adminInfo/adminInfoList.do?key=m2501152906475">행정정보 사전공표</a></li>
+						<li><a href="/bbs/list.do?key=m2501152867423">정보목록</a></li>
+						<li><a href="/infoDisclosure/openData.do?key=m2501152868648">공공데이터개방</a></li>
+						<li><a href="/bbs/list.do?key=m2501152869006">혁신위원회 회의결과</a></li>
+						<li><a href="/infoDisclosure/openApi/about.do?key=m2501152968339">OPEN API</a></li>
+					</ul>
+				</li>
+				<li>
+					<strong>경영철학</strong>
+					<ul>
+						<li><a href="/philosophy/esgDeclaration.do?key=m2501152879940">ESG경영선언</a></li>
+						<li><a href="/philosophy/humanRightsMgmt.do?key=m2501152880101">인권경영</a></li>
+						<li><a href="/philosophy/custSatisfaction.do?key=m2501152880226">고객만족경영</a></li>
+						<li><a href="/philosophy/cleanCenter.do?key=m2501152880351">통합신고센터</a></li>
+					</ul>
+				</li>
+			</ul>
+		</div><!-- footerInfo END -->
+		<div class="footerBottom">
+			<div class="familysiteGroup">
+				<button type="button" class="btnSiteOpen" title="관련 사이트 목록 열기" aria-expanded="false"><span>관련 사이트 바로가기</span></button>
+				<div class="familysiteList">
+					<ul>
+						<li><a href="https://i-archive.ifac.or.kr/" target="_blank" title="새창열림"><span>인천문화예술 디지털 아카이브</span></a></li>
+						<li><a href="https://iharchive.ifac.or.kr/archives/main" target="_blank" title="새창열림"><span>인천문화유산 디지털 아카이브 </span></a></li>
+						<li><a href="https://inartplatform.kr/home/home" target="_blank" title="새창열림"><span>인천아트플랫폼</span></a></li>
+						<li><a href="https://www.tribowl.kr/" target="_blank" title="새창열림"><span>예술공간 트라이보울</span></a></li>
+						<li><a href="https://www.acrc.go.kr/" target="_blank" title="새창열림"><span>국민권익위원회</span></a></li>
+						<!-- li><a href="https://www.ilcp.or.kr/user/index.php" target="_blank" title="새창열림"><span>인천생활문화플랫폼</span></a></li -->
+						<!-- <li><a href="https://news2.ifac.or.kr/" target="_blank" title="새창열림"><span>인천문화통신 3.0</span></a></li> -->
+					</ul>
+				</div>
+			</div><!-- familysiteGroup END -->
+			<ul class="symbolGroup">
+				<li>
+					<a href="https://www.kogl.or.kr/index.do" target="_blank" title="공공누리 포털 새창열림">
+						<img src="/resource/www/images/layout/img_open.png" alt="공공누리 공공저작물 자유이용허락 마크">
+					</a>
+				</li>
+				<li>
+					<a href="https://www.wa.or.kr/board/list.asp?search=total&SearchString=%C0%CE%C3%B5%B9%AE%C8%AD%C0%E7%B4%DC&BoardID=0006" target="_blank" title="과학기술정보통신부 WA 새창열림">
+						<img src="/resource/www/images/layout/img_wa2026.png" alt="과학기술정보통신부 WA(WEB접근성) 품질인증, 한국정보접근성인증평가원 2026.08.26 ~ 2027.08.25">
+					</a>
+				</li>
+			</ul><!-- symbolGroup END -->
+		</div><!-- footerBottom END -->
+	</div><!-- inner END -->
+</footer>
+
+</body>
+</html>
+
+
+    
+
+
+
+<script>
+$(window).load(function() {
+	var statAt = getCookie("SITE_STAT");
+	if(statAt == null || statAt != "Y") {
+		$.ajax({
+			url     : "/conectr/stats/insert.do",
+			type    : "POST",
+			error   : function(request, status, error) {
+				swalAlert("error", request.status, request.responseText);
+			},
+			success:function() {
+				SetCookie("SITE_STAT", "Y", new Date(getDatePlus(1)), "/");
+			}
+		});
+	}
+});
+</script>
+
+    
+
+
+<script src="/resource/cmm/js/dates.js"></script>
+<script src="/resource/cmm/js/utils.js"></script>
+<script>
+var menuKey = "m2501152621396";
+
+$(window).load(function() {
+	if(menuKey != null && menuKey != "") {
+		// var statAt = getCookie("SITE_STAT_MENU_" + menuKey);
+		// if(statAt == null || statAt != "Y") {
+			$.ajax({
+				url     : "/conectr/stats/menu/insert.do",
+				type    : "POST",
+				data    : {
+					"menuSn" : menuKey
+				},
+				error   : function(request, status, error) {
+					swalAlert("error", request.status, request.responseText);
+				},
+				success:function() {
+					// SetCookie("SITE_STAT_MENU_" + menuKey, "Y", new Date(getDatePlus(1)));
+				}
+			});
+		// }
+	}
+});
+</script>
+
+
+
+<script>
+
+	//만족도 조사
+	function commSurveyAdd(){
+		var frm = document.forms['commSurveyFrm'];
+		var currentURL = window.location.hostname + window.location.pathname;
+
+		$.ajax({
+			url     : "/comm/survey/insert.do",
+			type    : "POST",
+			data    : {
+				"pageUrl" 		: currentURL,
+				"responseCd"    : $("input[name='responseCd']:checked").val(),
+				"responseCn" 	: $("#responseCn").val(),
+				"key"			: "m2501152621396",
+			},
+			error   : function(request, status, error) {
+				alert(request.responseText);
+			},
+			success:function() {
+				alert("평가가 완료되었습니다.");
+			}
+		});
+	}
+
+	(function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+		(i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+			m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	})(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+	ga('create', 'UA-54127770-2', 'auto');
+	ga('send', 'pageview');
+	(function () {
+	    const timer = document.getElementById("sessionTimer");
+
+	    if (!timer) {
+	        return;
+	    }
+
+	    let remaining = Number(timer.dataset.timeout);
+	    let intervalId = null;
+
+	    function render() {
+	        if (remaining <= 0) {
+	            timer.textContent = "세션 만료";
+
+	            if (intervalId !== null) {
+	                clearInterval(intervalId);
+	            }
+
+	            showSessionExpiredPopup();
+	            return;
+	        }
+
+	        const minutes = Math.floor(remaining / 60);
+	        const seconds = remaining % 60;
+
+	        timer.textContent =
+	            "남은 시간 " +
+	            String(minutes).padStart(2, "0") + ":" +
+	            String(seconds).padStart(2, "0");
+
+	        remaining--;
+	    }
+
+	    render();
+	    intervalId = setInterval(render, 1000);
+	})();
+	
+	function showSessionExpiredPopup() {
+	    const loginUrl = "/sso/logout.do";
+
+	    if (typeof Swal !== "undefined") {
+	        Swal.fire({
+	            icon: "warning",
+	            title: "자동 로그아웃",
+	            text: "장시간 미사용하여 로그아웃되었습니다.",
+	            confirmButtonText: "확인",
+	            allowOutsideClick: false,
+	            allowEscapeKey: false
+	        }).then(function () {
+	            location.href = loginUrl;
+	        });
+	    } else {
+	        alert("장시간 미사용하여 로그아웃되었습니다.");
+	        location.href = loginUrl;
+	    }
+	}
+</script>
+</body>
+</html>

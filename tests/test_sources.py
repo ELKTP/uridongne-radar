@@ -370,6 +370,39 @@ def test_seodaemun_culture_hall_list_and_detail():
     assert x["_link"] == "https://cs.sscmc.or.kr/sdmcs/11?action=read&action-value=16601.0"
 
 
+def test_edu_library_lists_become_drafts():
+    from datetime import date
+    from collector.common import config
+    from collector.sources import edu_library as e
+    today = date(2026, 12, 8)
+    page = (config.ROOT / "tests/fixtures/goe-library/teach-all").read_text(encoding="utf-8")
+    drafts, rows, bad = e.GOE.parse(page, 29, today=today)
+    assert rows == 10 and bad == 0 and len(drafts) == 7                 # 끝난 강좌 3건은 넣지 않는다
+    d = drafts[0]
+    assert d["region_id"] == "gyeonggi-suwon" and d["external_id"] == "h13-4217" and d["time_text"] == "14:00~15:30"
+    assert d["start_date"] == date(2026, 12, 12) and d["apply_end"] == date(2026, 12, 9)
+    assert d["_link"].startswith("https://lib.goe.go.kr/gglec/module/teach/detail.do?homepage_id=h13&group_idx=228&teach_idx=4217")
+    page = (config.ROOT / "tests/fixtures/ice-library/teach-gyeyang").read_text(encoding="utf-8")
+    drafts, bad = e.ICE.parse(page, e.ICE.LIBS[1], today=today)
+    assert bad == 0 and len(drafts) == 3 and drafts[0]["region_id"] == "incheon-gyeyang"
+    assert drafts[0]["target_text"] == "인천시민" and drafts[0]["_link"].endswith("menu_idx=222#9841")
+    assert "강사" not in str(drafts[0]["_raw"])                           # 강사 이름은 읽지 않는다
+
+
+def test_ifac_event_becomes_a_draft_with_region_from_address():
+    from datetime import date
+    from collector.common import config
+    from collector.sources import ifac_events as s
+    rows = s.list_rows((config.ROOT / "tests/fixtures/ifac-events/list").read_text(encoding="utf-8"))
+    assert len(rows) == 12 and rows[0] == ("13928", "2026.12.08 ~ 2026.12.08")
+    f = s.detail_fields((config.ROOT / "tests/fixtures/ifac-events/view").read_text(encoding="utf-8"))
+    d = s.normalize("13928", f, today=date(2026, 12, 8))
+    assert d["region_id"] == "incheon-michuhol" and d["place_text"] == "문학시어터" and d["target_text"] == "7세 이상"
+    assert d["_link"].endswith("eventSn=13928") and d["poster_source"].startswith("https://www.ifac.or.kr/common/image.do")
+    assert s.normalize("1", {**f, "address": None}, today=date(2026, 12, 8)) is None      # 주소가 없으면 넣지 않는다
+    assert s.normalize("1", f, today=date(2026, 12, 9)) is None                           # 끝난 행사
+
+
 def test_std_data_event_row_becomes_a_draft():
     import json
     from datetime import date
