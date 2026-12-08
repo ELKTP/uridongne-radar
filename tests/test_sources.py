@@ -403,6 +403,21 @@ def test_ifac_event_becomes_a_draft_with_region_from_address():
     assert s.normalize("1", f, today=date(2026, 12, 9)) is None                           # 끝난 행사
 
 
+def test_incheon_reserve_rows_become_drafts():
+    from datetime import date
+    from collector.common import config
+    from collector.sources import incheon_reserve as s
+    page = (config.ROOT / "tests/fixtures/incheon-reserve/edu").read_text(encoding="utf-8")
+    drafts, rows, bad = s.parse(page, "RE010101", today=date(2026, 12, 8))
+    assert rows == 6 and bad == 0 and len(drafts) == 6
+    by = {d["external_id"]: d for d in drafts}
+    assert by["L-37229"]["region_id"] == "incheon-michuhol" and by["L-37229"]["time_text"] == "15:00~16:00"
+    assert by["L-37228"]["region_id"] == "incheon-geomdan"              # 기관 이름 '검단선사박물관'
+    assert by["L-37116"]["region_id"] == "incheon"                      # 구를 알 수 없으면 광역으로 둔다
+    assert by["L-37229"]["_link"].startswith("https://www.incheon.go.kr/res/RE010101/lctreEdcView?resveGroupSn=")
+    assert s.region_of("연수 담당", "3층 연수실") == "incheon" and s.region_of("강화박물관", None) == "incheon-ganghwa"
+
+
 def test_std_data_event_row_becomes_a_draft():
     import json
     from datetime import date

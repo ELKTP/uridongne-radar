@@ -1,0 +1,2819 @@
+<!DOCTYPE html>
+<html lang="ko" class="ko
+		dv-pc
+		
+			sub
+		">
+<head>
+	<meta charset="utf-8">	
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width,initial-scale=1.0,minimum-scale=1.0,maximum-scale=10.0,user-scalable=yes">	
+	<!-- <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests"> -->
+	<!-- !!!!!!global-ui!!!!!!!!!!!!!!!!!! -->
+	<link rel="stylesheet" href="/humanframe/globaltheme/assets/style/content/global-ui.css">	
+	<!-- Favicon -->
+	<link rel="apple-touch-icon" sizes="180x180" href="/humanframe/globaltheme/assets/image/favicon/apple-touch-icon.png">
+	<link rel="icon" type="image/png" sizes="32x32" href="/humanframe/globaltheme/assets/image/favicon/favicon-32x32.png">
+	<link rel="icon" type="image/png" sizes="194x194" href="/humanframe/globaltheme/assets/image/favicon/favicon-194x194.png">
+	<link rel="icon" type="image/png" sizes="192x192" href="/humanframe/globaltheme/assets/image/favicon/android-chrome-192x192.png">
+	<link rel="icon" type="image/png" sizes="16x16" href="/humanframe/globaltheme/assets/image/favicon/favicon-16x16.png">
+	<link rel="mask-icon" href="/humanframe/globaltheme/assets/image/favicon/safari-pinned-tab.svg" color="#0070bd">
+	<link rel="shortcut icon" href="/humanframe/globaltheme/assets/image/favicon/favicon.ico">		
+	<link rel="manifest" href="/humanframe/globaltheme/assets/image/favicon/site.webmanifest">
+	
+	<script type="text/javascript" src="//wcs.pstatic.net/wcslog.js"></script>
+	<script type="text/javascript">
+		if(!wcs_add) var wcs_add = {};
+		wcs_add["wa"] = "af05b1b11804a8";
+		if(window.wcs) {
+		  wcs_do();
+		}
+	</script>
+	<meta name="msapplication-TileColor" content="#ffffff">
+	<meta name="msapplication-TileImage" content="/humanframe/globaltheme/assets/image/favicon/mstile-144x144.png">
+	<meta name="msapplication-config" content="/humanframe/globaltheme/assets/image/favicon/browserconfig.xml">
+	<meta name="theme-color" content="#ffffff">  		
+	<meta name="google-site-verification" content="wXM7wGKSUVwHg94zy-jdVTDwVGTL_ZQ8pOpeOzr4l4c">
+	<script src="/humanframe/globaltheme/assets/plugin/jquery/jquery-2.2.2.min.js"></script>
+	<script src="/humanframe/globaltheme/assets/script/device.js"></script>
+	
+	<!-- Theme Style -->
+	<!-- <link rel="stylesheet" href="/humanframe/theme/res/assets/style/style.css?ver=941.0"> -->
+
+<!-- 폰트 미리 로드 -->
+<link rel="preload" href="/humanframe/globaltheme/assets/font/notosanskr-medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/humanframe/globaltheme/assets/font/notosanskr-bold.woff2" as="font" type="font/woff2" crossorigin>
+	
+<link rel="stylesheet" href="/humanframe/globaltheme/assets/style/_layout/layout-field.css?ver=941.0">
+<link rel="stylesheet" href="/humanframe/globaltheme/assets/style/module/board.css?ver=941.0">
+<link rel="stylesheet" href="/humanframe/globaltheme/assets/style/element/button.css?ver=941.0">
+<link rel="stylesheet" href="/humanframe/theme/res/assets/style/theme.css?ver=941.0">
+
+	<link rel="stylesheet" href="/humanframe/globaltheme/assets/plugin/fullcalendar/jquery-ui.min.css">
+			<script src="/humanframe/globaltheme/assets/plugin/jquery/jquery-ui-1.9.2.min.js"></script>		
+			<link rel="stylesheet" href="/humanframe/globaltheme/assets/plugin/datetimepicker/build/jquery.datetimepicker.min.css"><!-- Konan Use css -->	
+			<script src="/humanframe/globaltheme/assets/plugin/datetimepicker/build/jquery.datetimepicker.full.js"></script><!-- Konan Use js -->	
+			<link rel="stylesheet" href="/humanframe/globaltheme/assets/style/content/global-ui.css">	
+			<link rel="stylesheet" href="/humanframe/theme/res/assets/style/content-2022.css?ver=941.0">
+			<link rel="stylesheet" href="/humanframe/theme/res/assets/style/common.css?ver=941.0">
+		<!-- Global UI Script -->
+	<script src="/humanframe/globaltheme/assets/script/global-ui.js"></script>				
+	<!-- <script src="/humanframe/theme/search/assets/script/srchSite/srch.js"></script>	 -->	
+	<script src="/humanframe/globaltheme/assets/plugin/fullcalendar/moment.min.js"></script>
+	<script src="/humanframe/theme/res/assets/script/ui.js"></script>	
+	<title>
+		홈>공연/전시
+				> 온라인통합예약(통합회원)
+			</title>
+	<meta name="title" content="인천광역시 온라인통합예약" />
+	<meta name="keywords" content="인천광역시 온라인통합예약, 인천시 통합예약, 인천 예약, 강좌교육, 대관대여, 견학체험, 공연전시, 강좌/교육, 대관/대여, 견학/체험, 공연/전시" />
+	<meta name="description" content="인천광역시 온라인통합예약 사이트. 강좌/교육, 대관/대여, 견학/체험, 공연/전시 등 예약 안내" />
+
+	<!-- s:_head/head-global-script -->
+<script>
+
+var _svObjInfo = {};
+_svObjInfo.si = "cms8";
+_svObjInfo.bn = "1422";
+_svObjInfo.sr = "12840";
+
+function fn_meve(url){
+	var retUrl = document.location.href;
+	location.href = url + "?retUrl=" + encodeURIComponent(retUrl);
+}
+
+function fn_login(){
+	event.stopPropagation();	
+	commLib.fn_login();
+}
+
+function fn_artLogin(){
+	event.stopPropagation();
+	fn_meve("/art/ART030110");
+}
+
+ function fn_search(){
+	var kwd = "";
+	kwd = $('#global-search-keyword').val();
+	if(kwd == ""){
+		alert("검색어를 입력해주세요.");
+		return false;
+	}else{
+		$('#globalSearchForm').submit();
+	}
+}
+
+function srchFocus(){
+	$('#topKwd').focus();
+}
+function srchMobileFocus(){
+	$('#mobileKwd').focus();
+}
+
+//다국어페이지 이동
+function fn_go_language(lang){
+	if(lang != "" && lang != null){
+		window.open("about:blank").location.href = lang;
+	}
+}
+
+/*
+$(document).ready(function() {
+// 통합 검색 input box focus
+    $("#search").focus(function(){
+        $(this).prev().addClass('on');
+        $('.icon-key').css('opacity','1');
+    }).blur(function(){
+        if( !$('#search').val() ){
+            $(this).prev().removeClass('on');
+            $('.icon-key').css('opacity','0');
+        }
+    });
+
+});
+*/
+</script>
+<!--// e:_head/head-global-script --><!-- s:_head/head-global-end -->
+	<!-- Custom -->
+ 	<script src="/humanframe/admin/assets/javascripts/custom/human.custom.class.js"></script>
+ 	<script src="/humanframe/admin/assets/javascripts/custom/human.function.js"></script>
+
+	<!-- jQuery Validate -->
+	<script src="/humanframe/globaltheme/assets/plugin/jquery.validate/jquery.validate.min.js"></script>
+	<script src="/humanframe/globaltheme/assets/plugin/jquery.validate/localization/messages_ko.js"></script>		
+	<!-- Weblog -->
+ 	<script src="/humanframe/globaltheme/assets/js/xtractor_cookie.js"></script> 	
+ 	
+ 	<!-- 
+	<script src="//developers.kakao.com/sdk/js/kakao.min.js"></script>
+	<script  src="https://static.nid.naver.com/js/naveridlogin_js_sdk_2.0.0.js" ></script>
+	<script src="https://connect.facebook.net/ko_KR/sdk.js"></script>
+	<script src="https://platform.twitter.com/widgets.js"></script>
+	-->
+	
+	<!-- 콘텐츠타입메뉴일경우 콘텐츠명 -->
+<!-- 콘텐츠타입메뉴일경우 게시글 -->
+<script>
+
+
+function fn_sendSns(sns){
+	event.stopPropagation();
+
+ 	var txt = '공연/전시';
+	var url = document.location.href;
+
+    var o;
+    var _url = encodeURIComponent(url);
+    var _txt = encodeURIComponent(txt);
+    var _br  = encodeURIComponent('\r\n');
+
+    switch(sns){
+        case 'facebook':
+            o = {
+	                method	:'popup',
+	                url		:'http://www.facebook.com/sharer/sharer.php?u=' + _url
+	            };
+            break;
+
+        case 'twitter':
+            o = {
+	                method	:'popup',
+	                url		:'http://twitter.com/intent/tweet?text=' + _txt + '&url=' + _url
+	            };
+            break;
+
+        case 'naverblog':
+            o = {
+	                 method	:'popup',
+	                 url	:'https://share.naver.com/web/shareView.nhn?url=' + _url + '&title=' + _txt
+                 };
+             break;
+
+        case 'kakaostory':
+
+        	 Kakao.Story.share({
+        	        url: url,
+        	        text: txt
+        	      });
+        	 return;
+    		/* o = {
+	                method	:'popup',
+	                url		:'https://story.kakao.com/share?url=' + _url
+	            }; */
+            break;
+
+        case 'instagram':
+             break;
+
+        default:
+            alert('지원하지 않는 SNS입니다.');
+            return false;
+    }
+
+    switch(o.method)
+    {
+        case 'popup':
+            window.open(o.url, 'pop', 'width=500, height=500' );
+            break;
+
+       /*  case 'web2app':
+            if(navigator.userAgent.match(/android/i))
+            {
+                // Android
+                setTimeout(function(){ location.href = 'intent://' + o.param + '#Intent;' + o.g_proto + ';end'}, 100);
+            }
+            else if(navigator.userAgent.match(/(iphone)|(ipod)|(ipad)/i))
+            {
+                // Apple
+                setTimeout(function(){ location.href = o.a_store; }, 200);
+                setTimeout(function(){ location.href = o.a_proto + o.param }, 100);
+            }
+            else
+            {
+                alert('이 기능은 모바일에서만 사용할 수 있습니다.');
+            }
+            break; */
+    }
+}
+
+
+function fn_saveBookmark(siteNm, pageNm, pageUrl){
+	event.stopPropagation();
+
+	if(confirm("해당 페이지를 스크랩 하시겠습니까?")){
+		var data = { "siteNm": encodeURIComponent(siteNm), "pageNm": encodeURIComponent(pageNm), "pageUrl": encodeURIComponent(pageUrl) };
+
+		$.ajax({
+			type 		: "post",
+			url			: '/co/COScrap/action',
+			dataType	: 'text', //전송받을 데이터의 타입
+			data		: data,
+			contentType	: 'application/x-www-form-urlencoded; charset=UTF-8',
+			success		: function(data) {
+				if(data.indexOf('nologin') != -1){
+					if(confirm("회원만 이용가능합니다.\n가입된 회원아이디로 로그인 해주세요.")){
+						var retUrl = document.location.href;
+						location.href = "/login?retUrl=" + encodeURIComponent(retUrl);
+					}
+				}else if(data=="true"){
+					if(confirm("스크랩이 완료되었습니다.\n마이페이지 > 스크랩 메뉴로 이동하시겠습니까?")){
+						location.href = "/IC060501";
+					}
+				}else{
+					alert("저장이 실패하였습니다.");
+				}
+			},
+			error		: function(data, status, err) {
+				console.log('error forward : ' + data);
+			}
+		});
+	}
+}
+
+function fn_copyUrl(){
+	event.stopPropagation();
+
+	var _temp = $("<input>");
+	$("body").append(_temp);
+	_temp.val(document.location.href).select();
+	document.execCommand("copy");
+	_temp.remove();
+
+	alert(document.location.href + "\n 주소가 복사되었습니다.");
+	$('.btn-linkurl').focus();
+}
+</script>
+
+<script >
+	/**
+	 *	파일뷰어
+	 * @param {object} options
+	 *					- srvcId
+	 *					- fileNo
+	 *					- upperNo : upperNo or mediaNo
+	 *					- fileTy
+	 *					- fileExt
+	 *					- fileNm
+	 */
+	function fn_fileViewer( options ){
+		if( typeof options == "undefined" || options == null || options == "" ){
+			alert(" 오류가 발생했습니다.");
+			console.error("param error!!");
+
+			return false;
+		}
+
+		var fileNm = options.streFileNm;
+
+		if(fileNm != null && fileNm != ""){
+			fileNm = fileNm.split(".")[0];
+		}
+
+		var flpth = options.flpth;
+
+		if(flpth != null && flpth != ""){
+			flpth = flpth.split(fileNm)[0];
+		}
+		
+		// 미리보기 취약점 보완
+		flpth = flpth.replaceAll("../", "");
+
+		var formData 	= new FormData();
+		//var docId 		= options.srvcId + "_" + options.upperNo + "_" + options.fileNo + "_" + commLib.fn_generateUUID();
+		var docId 		= flpth + fileNm;
+		docId			= docId.replaceAll("//", "");
+		docId			= docId.replace("/", "");
+		docId			= docId.replace(/\//g, "_");
+		docId			= docId.replace(/(\s|\(|\)|\&|\n|\r|\.|\,|<|>|\!|@|#|\$|%|\^|\&|\*|-|=|\+|\/|\?|;|:|\'|\[|\]|\{|\})/g, "");
+
+		if( docId.length > 50 ){
+			docId = docId.substr(docId.length - 50);
+		}
+		/* var fileUrl 	= location.origin + "/comm/getFile?" +	"srvcId=" 	+ options.srvcId	+
+																"&upperNo="	+ options.upperNo 	+
+																"&fileTy="	+ options.fileTy 	+
+																"&fileNo="	+ options.fileNo; */
+		var fileUrl = '/data/deployments/humanframe.war' + options.flpth + "/" + options.streFileNm;  // /없을경우 붙여넣어주기
+		fileUrl		= fileUrl.replace(/(\/{2,}|\\{1,})/g,"/");
+
+		formData.append("mode"		, "url");
+		formData.append("nocache"	, "1");
+		formData.append("doc_id"	, docId);
+		formData.append("file_url"	, fileUrl);
+		formData.append("file_ext"	, options.fileExt);
+		formData.append("file_name"	, options.fileNm || "");
+
+		$.ajax({
+			  type			: "POST",
+			  url			: location.origin + "/fileviewer/api/upload",
+			  data			: formData,
+			  dataType		: 'json',
+			  cache			: false,
+			  contentType	: false,
+			  processData	: false,
+			  async			: true,
+			  beforeSend	: function(){
+				  $.LoadingOverlay("show", overlayPluginOpt);
+			  },
+			  success		: function (data) {
+				if ( data && data.error && data.error == -1 ){
+					setTimeout(window.open(data.url, "_blank"),'500');
+				} else {
+				  if ( data && data.message ) {
+					alert(data.message);
+				  }
+				}
+			  },
+			  error			: function (error) {
+				  alert("에러가 발생했습니다.\n관리자에게 문의하세요 (" + error.statusText + ")");
+			  },
+			  complete		: function (){
+				  $.LoadingOverlay("hide");
+			  }
+		});
+	}
+
+	/* function fn_fileViewer( options ){
+		 if( typeof options == "undefined" || options == null || options == "" ){
+		 alert(" 오류가 발생했습니다.");
+		 console.error("param error!!");
+
+		 return false;
+		 }
+
+		 var formData = new FormData();
+		 var docId = options.srvcId + "_" + options.upperNo + "_" + options.fileNo + "_" + commLib.fn_generateUUID();
+		 var fileUrl = location.origin + "/comm/getFile?" +	"srvcId=" + options.srvcId	+
+		 "&upperNo="	+ options.upperNo +
+		 "&fileTy="	+ options.fileTy +
+		 "&fileNo="	+ options.fileNo +
+		 "&flpth=" + options.flpth +
+		 "&streFileNm=" + options.streFileNm +
+		 "&fileExtsn=" + options.fileExtsn;
+
+		 var fileUrl2 = "flpth=" + options.flpth + "&streFileNm=" + options.streFileNm;
+
+		 var apiKey = "RPAC16BRZ90IKJC";
+		 var cc = "incheon";
+		 fileUrl = encodeURIComponent(fileUrl);
+		 //파일경로에서 추출 가능한 경우는 file_name 파라미터를 보내지 않아도 됩니다.
+		 var fileName = encodeURIComponent(options.fileNm);
+		 //window.open("http://viewer1.withsoft.kr/v1/cnview?key=" + apiKey + "&cc=" + cc + "&file_url=" + fileUrl + "&file_name=" + fileName , "viewstory", "width=700;height=600");
+
+		 window.open("http://viewer1.withsoft.kr/v1/cnview?key=" + apiKey + "&cc=" + cc + "&file_url=" + fileUrl + "&file_name=" + fileName , "viewstory", "width=700;height=600");
+	} */
+
+	/**
+	 *	파일뷰어 for url
+	 * @param {object} options
+	 *					- fileNm
+	 *					- url
+	 *					- fileExt
+	 */
+	function fn_fileViewerUrl( fileNm, url, fileExt ){
+		if( (typeof url == "undefined" || url == null || url == "") &&
+				(typeof fileNm == "undefined" || fileNm == null || fileNm == "") ){
+			alert(" 오류가 발생했습니다.");
+			console.error("param error!!");
+
+			return false;
+		}
+
+		var fileNmStr	= fileNm || "";
+		
+		var formData 	= new FormData();
+		var docId 		= commLib.fn_generateUUID();
+		var fileUrl 	= location.origin + url;
+		var ext			= fileExt || fileNmStr.substr(fileNmStr.lastIndexOf(".") + 1);
+
+		formData.append("mode"		, "url");
+		formData.append("nocache"	, "1");
+		formData.append("doc_id"	, docId);
+		formData.append("file_url"	, fileUrl);
+		formData.append("file_ext"	, ext);
+		formData.append("file_name"	, fileNm || "");
+
+		$.ajax({
+			  type			: "POST",
+			  url			: location.origin + ":9191/api/upload",
+			  data			: formData,
+			  dataType		: 'json',
+			  cache			: false,
+			  contentType	: false,
+			  processData	: false,
+			  async			: true,
+			  beforeSend	: function(){
+				  $.LoadingOverlay("show");
+			  },
+			  success		: function (data) {
+				if ( data && data.error && data.error == -1 ){
+					setTimeout(window.open(data.url, "_blank"),'500');
+				} else {
+				  if ( data && data.message ) {
+					alert(data.message);
+				  }
+				}
+			  },
+			  error			: function (error) {
+				  alert("에러가 발생했습니다.\n관리자에게 문의하세요 (" + error.statusText + ")");
+			  },
+			  complete		: function (){
+				  $.LoadingOverlay("hide");
+			  }
+		});
+	}
+
+/* 	 function fn_fileViewer( options ){
+			if( typeof options == "undefined" || options == null || options == "" ){
+				alert(" 오류가 발생했습니다.");
+				console.error("param error!!");
+
+				return false;
+			}
+
+		     var $form = $('<form></form>');
+		     $form.attr('action', '/comm/fileView');
+		     $form.attr('method', 'post');
+		     $form.attr('target', '_blank');
+		     $form.appendTo('body');
+
+		     $form.append($("<input type='hidden' name='srvcId' value='" + options.srvcId + "' />"));
+			 $form.append($("<input type='hidden' name='upperNo' value='" + options.upperNo + "' />"));
+			 $form.append($("<input type='hidden' name='fileTy' value='" + options.fileTy + "' />"));
+			 $form.append($("<input type='hidden' name='fileNo' value='" + options.fileNo + "' />"));
+
+		     $form.submit();
+		} */
+
+</script>
+<!--  로딩바 -->
+	<!-- <script src="/humanframe/globaltheme/assets/plugin/loadingoverlay/loadingoverlay.js"></script> -->
+	<script src="/humanframe/globaltheme/assets/plugin/loadingoverlay/loadingoverlay.min.js"></script>
+	
+	<!--[if lt IE 9]>
+	<script src="/humanframe/globaltheme/assets/plugin/html5shiv.min.js">
+	<script src="/humanframe/globaltheme/assets/plugin/respond.min.js">
+	<![endif]-->	
+	
+	<!-- 검색시 SNS 표출 -->
+	<script type="application/ld+json">
+	{
+		"@context": "http://schema.org",
+		"@type": "Organization",
+		"name": "인천광역시청",
+		"url": "https://www.incheon.go.kr",
+		"sameAs":[
+			"https://www.instagram.com/incheon_gov",
+			"https://www.facebook.com/incheon.gov",
+			"https://www.youtube.com/channel/UC960xfXepXPsJ8HHePGvAKw",
+			"https://x.com/incheon_gov",
+			"https://story.kakao.com/ch/incheoncity"
+		]
+	}
+	</script>
+	
+<!--// e:_head/head-global-end --></head>
+<body>
+	<div class="skip-nav">
+		<a href="#gnb">주메뉴 바로가기</a>
+		<a href="#content2024">본문 바로가기</a>
+	</div>
+
+	<div id="wrapper" class="wrapper res wide  ">
+
+		<script >
+$(document).ready(function(){
+	$("#btn_m_login").on("click", function(){
+		event.stopPropagation();
+		event.preventDefault();
+		fn_login();
+	});
+});
+</script>
+<!-- header -->
+<header id="header" class="header">
+
+	<script>
+var _svObjInfo = {};
+_svObjInfo.si = "cms8";
+_svObjInfo.bn = "1422";
+_svObjInfo.sr = "12840";
+
+function fn_meve(url){
+	var retUrl = document.location.href;
+	location.href = url + "?retUrl=" + encodeURIComponent(retUrl);
+}
+
+function fn_login(){
+	event.stopPropagation();
+	commLib.fn_login();
+}
+
+function fn_artLogin(){
+	event.stopPropagation();
+	fn_meve("/art/ART030110");
+}
+
+ function fn_search(){
+	var kwd = "";
+	kwd = $('#global-search-keyword').val();
+	if(kwd == ""){
+		alert("검색어를 입력해주세요.");
+		return false;
+	}else{
+		$('#globalSearchForm').submit();
+	}
+}
+
+function srchFocus(){
+	$('#topKwd').focus();
+}
+function srchMobileFocus(){
+	$('#mobileKwd').focus();
+}
+
+//다국어페이지 이동
+function fn_go_language(lang){
+	if(lang != "" && lang != null){
+		window.open("about:blank").location.href = lang;
+	}
+}
+
+function fn_anyidLogout(){
+		
+	$.ajax({
+		url: "/fnct/mber/ajax/markSelfLogout.json",
+		type: "POST",
+		async: false
+		});
+	anyidAdaptor.ssoLogout("/fnct/mber/logout");
+}
+
+function fn_anyidLogin(){
+	
+	var ret = location.pathname + location.search;
+	
+	if(location.pathname.indexOf('/login') === 0){
+		ret = new URLSearchParams(location.search).get("retUrl") || "/index";
+	}
+	
+	anyidAdaptor.ssoLoginPage(ret,'');
+	
+}
+
+
+
+$(document).ready(function() {
+	
+	// 통합 검색 input box focus
+    /* $("#search").focus(function(){
+        $(this).prev().addClass('on');
+        $('.icon-key').css('opacity','1');
+    }).blur(function(){
+        if( !$('#search').val() ){
+            $(this).prev().removeClass('on');
+            $('.icon-key').css('opacity','0');
+        }
+    }); */
+    
+    // 다국어 사이트 접속
+	$("#selectLanguage").on("change", function(){
+		fn_go_language(this.value);
+	});
+    
+	$(function() {
+		 $('a[href="#none"]').not('.pagination a').attr({
+		    tabindex: -1,
+		    'aria-hidden': true
+		  });
+		});
+});
+</script>
+
+ <!-- Any-ID script 시작(수정) -->
+<script type="module" src="/humanframe/theme/incheon/anyid/app/main.js"></script>
+<script src="/humanframe/theme/incheon/anyid/app/api/anyidAdaptor.js"></script>
+<script>let anyidAdaptor = new AnyidAdaptor({agencyContextPath:""});</script>
+ <!-- Any-ID script 끝(수정) -->
+
+<!-- header-global-wrap -->
+<!-- START : 20241120 -->
+<div class="top-guide">
+	<div class="inner">
+		<p><span class="wiw-a11y-flag-text">태극기</span>이 누리집은 대한민국 공식 전자정부 누리집입니다.</p>
+	</div>
+</div>
+<!--// END : 20241120 -->
+<div id="header-global-wrap" class="header-global-wrap">
+	<div class="header-global">
+		<!-- header-global-util-2023 -->
+		<div class="header-global-util-2023">
+			<ul>
+				<!-- <li class="weatherInfo"><a href="http://www.kma.go.kr/aboutkma/intro/metropolitan/index.jsp?pointCode=2820051000"target="_blank"title="기상청 인천지역 날씨 새창 이동"><span>날씨정보</span></a></li>-->
+				<li><a href="/res" target="_blank" title="온라인통합예약 새창 이동">온라인통합예약</a></li>
+				<li><a href="https://data.incheon.go.kr/" target="_blank" title="인천데이터포털 새창 이동"><span>인천데이터포털</span></a></li>
+				<li><a href="/open" target="_blank" title="정보공개포털 새창 이동"><span>정보공개포털</span></a></li>
+				<li><a href="/IC110001" title="OpenAPI 이동"><span>OpenAPI</span></a></li>
+			</ul>
+		</div>
+		<!-- //header-global-util-2023 -->
+
+		<!-- header-global-util-2023 -->
+		<div class="header-theme-util-2023">
+			<ul>
+				<!-- 						<li class="login"><a href="#" onclick="fn_login();">로그인</a></li> -->
+						<li class="login"><a href="#" onclick="fn_anyidLogin()">로그인</a></li>
+						<li><a href="/unityMberLoginCnter" class="btn-basic btn-go-register"><span>회원가입</span></a></li>
+					<!-- <li><a href="/unityMberLoginCnter" class="btn-basic btn-go-register"><span>회원가입</span></a></li> -->
+				<li>
+					<div class="header-language-group">
+<!-- 						<label for="selectLanguage" class="hidden">선택언어 사이트로 이동-새창</label> -->
+						<!-- <select class="select-language" id="selectLanguage" title="다국어 선택" onchange="javascript: fn_go_language(this.value);"> -->
+						<!-- <select class="select-language" id="selectLanguage" title="다국어 선택"> -->
+						<select class="select-language" title="언어 선택">
+							<option value="" class="df">Language</option>
+	                        <!-- <option value="/" class="kr">한국어</option> -->
+	                        <option value="/en" class="en">English</option>
+	                        <option value="/jp" class="jp">にほんご</option>
+	                        <option value="/cn" class="ch">简体中文</option>
+	                        <option value="/humanframe/theme/world/html/index_intro.html" class="go">WorldWide</option>
+						</select>
+						<button type="button" title="선택언어 사이트로 이동-새창" class="btn-go-language" id="selectLanguage" name="다국어 사이트로 이동">
+							<span>GO</span>
+						</button>
+					</div>
+				</li>
+			</ul>
+		</div>
+		<!-- //header-global-util-2023 -->
+	</div>
+</div>
+<!-- //header-global-wrap -->
+<!-- header-theme-wrap -->
+	<div class="header-theme-wrap">
+		<!-- header-theme-inner -->
+		<div class="header-theme">
+			<div class="header-theme-title-wrap">
+				<h1 class="header-theme-title">
+					<a href="/" class="header-theme-incheon">
+						<img src="/humanframe/globaltheme/assets/image/layout/logo-incheon.png" alt="인천광역시">
+					</a>
+				</h1>
+				
+				<a class="header-theme-site res" href="/res">
+					<strong>온라인통합예약</strong>
+						</a>
+			</div>
+			<!-- header-search-wrap -->
+			<!-- header-search-wrap -->
+<div class="header-search-wrap">
+<form action="/res/search" id="resSearchForm">
+	<fieldset id="topkwd-wrap">
+			<legend class="hidden">통합검색</legend>
+			<label for="topKwd" class="hidden">통합검색어 입력</label>
+			<input type="search" autocomplete="off" name="kwd" id="topKwd" class="search-keyword" value="" placeholder="무엇을 도와드릴까요?"  onkeydown="javascript:if(event.keyCode==13){srchKwd('resSearchForm'); return false;}">
+			<!-- <a href="javascript:VKI_show('topKwd')" title="가상키보드 입력" class="keyboardInputInitiator"><span>키보드</span></a> -->
+			<a href="javascript:srchKwd('resSearchForm');" class="btn-search"><span>검색</span></a>
+		</fieldset>
+		
+		<!-- 인천데이터포털 사이트만 적용 -->
+		</form>
+
+
+
+	<!-- 자동완성 -->
+	<div class="auto-search" id="topKeywordLst" style="display:none;">
+		<div class="konan-autocomplete-header" style="display: none;"></div>
+		<div class="column-left" >
+			<ul class="auto-lst ui-menu ui-widget ui-widget-content" id="ui-id-1" tabindex="0" >
+			</ul>
+		</div>
+		<div class="column-right">
+			<ul class="auto-url" style="margin-top: 3px; min-height: 40px;">
+			</ul>
+		</div>
+		<div class="column-bottom">
+			<a href="javascript:void(0);"  id="first_opt_top" >첫단어보기</a>
+			<a href="javascript:void(0);" id="last_opt_top">끝단어보기</a>
+		</div>
+	</div>
+	<!-- //자동완성 -->
+
+	<!-- 가상키보드 -->
+	<label for="eng_text"></label>
+	<input type="text" id="eng_text" readonly="" title="가상키보드입력" style="display:none">
+	<div id="keyboardWrap">
+	</div>
+	<!-- //가상키보드 -->
+
+</div>
+
+
+
+<script>
+function srchKwd( formid){
+	var kwd = "";
+	kwd = $('#topKwd').val();
+	if(kwd == ""){
+		alert("검색어를 입력해주세요.");
+		return false;
+	}else{
+		$('#'+formid).submit();
+	}
+}
+</script>
+
+
+<script>
+$(function(){
+	
+	var siteNo = "27";
+	
+	if(siteNo == "25"){
+		// DATA 인기검색어 호출
+		// 검색솔루션 관리자 > 사전관리 > 로그사전 > 인기검색어 > 자동목록 리스트표출
+		// 편집목록에 수동인기검색어 있을시 자동목록이 아닌 편집목록 데이터가 표출되므로 편집목록데이터 일괄삭제 후 호출할 것
+		$.ajax({
+			type : "GET",
+			url: "/srch/searchPopApi",
+			data : {
+				"domainNo" : "1",
+			},
+			dataType : 'json',
+			contentType: 'application/x-www-form-urlencoded; charset=UTF-8',
+			success : function (data){
+				
+				var result = data.popApiList;
+				//var result = [ ["test1","-"],["test2","-"],["test3","-"],["test4","-"],["test5","-"] ];
+				
+				for (var i=0; i<result.length; i++) {    
+			        for (var j=0; j<result[i].length; j++) {
+			        	// 상위 3개만 표출
+			        	if(i<5 && j==0){
+			        		//console.log(result[i][j]);
+			        		$(".p_search ul li a:eq("+ i +")").text(result[i][j]);
+			        		$(".p_search ul li a:eq("+ i +")").attr("href", "javascript:fn_popularSearch(\""+result[i][j]+"\");");
+			        		
+			        		// 마지막 데이터이후 li 영역 삭제처리 (빈값일 경우 대비)
+			        		if(result.length-1 == i){
+			        			$(".p_search ul li:gt("+ i*2 +")").remove();
+			        		}
+			        		
+			        	}
+		            }
+				}
+				
+			},
+			error: function (request, status, error) {
+				console.log("Ajax 통신(searchPopApi)에 실패하였습니다. 다시 시도해 주세요.");
+			}
+		});
+	}
+	
+})
+
+function fn_popularSearch(param){
+	
+	//공통메시지 지우기
+	$(".header-search-label").text("");
+	
+	//검색 값 넣기
+	$("#topKwd").val(param);
+	
+	//키워드로 검색
+	srchKwd('dataSearchForm');
+	
+}
+
+</script>
+<!-- //header-search-wrap -->
+
+			<div class="header-theme-util">
+				<ul>
+					<li><a href="/res/RE070101" class="btn-basic btn-go-mycart"><span>장바구니</span></a></li>
+					<li><a href="/res/RE080101" class="btn-basic btn-go-myreserve"><span>나의예약현황</span></a></li>
+				</ul>
+			</div>
+		</div>
+
+
+		<!-- header-gnb-wrap -->
+		<div class="header-gnb-wrap">
+			<div class="gnb-mobile-member">
+				<a href="#" id="btn_m_login" class="btn btn-basic btn-login"><span>로그인</span></a>
+						<a href="/unityMberLoginCnter" class="btn btn-basic btn-regist"><span>회원가입</span></a>
+					</div>
+			<!-- gnb-wrap -->
+			<div class="gnb-wrap">
+				<!-- gnb -->
+				<nav class="gnb" id="gnb">
+					<ul class="depth1">
+						<li>
+
+							<a href="/res/RE010101" >
+										<span>강좌/교육</span>
+									</a>
+								<!-- 다음메뉴와 레벨이 동일하고 마지막 메뉴가 아니라면 li만 닫음 -->
+									</li>
+								<li>
+
+							<a href="/res/RE020101" target="_self" >
+										<span>대관/대여</span>
+									</a>
+								<!-- 다음 메뉴가 서브메뉴라면 UL그룹을 새로 생성 -->
+									<div class="depth2-wrap">
+									<ul class="depth2">
+								<li>
+
+							<a href="/res/RE020101" >
+										<span>대관/대여</span>
+									</a>
+								<!-- 다음메뉴와 레벨이 동일하고 마지막 메뉴가 아니라면 li만 닫음 -->
+									</li>
+								<li>
+
+							<a href="/res/RE020102" >
+										<span>동호회신청</span>
+									</a>
+								<!-- 다음 메뉴가 상위메뉴라면 메뉴 레벨을 비교하여 차이값만큼 Close -->
+									</li>
+										</ul>
+
+										</div>
+										</li>
+								<li>
+
+							<a href="/res/RE030101" >
+										<span>견학/체험</span>
+									</a>
+								<!-- 다음메뉴와 레벨이 동일하고 마지막 메뉴가 아니라면 li만 닫음 -->
+									</li>
+								<li>
+
+							<a href="/res/RE050101" >
+										<span>공연/전시</span>
+									</a>
+								<!-- 다음메뉴와 레벨이 동일하고 마지막 메뉴가 아니라면 li만 닫음 -->
+									</li>
+								<li>
+
+							<a href="/res/RE100105" target="_self" >
+										<span>서비스안내</span>
+									</a>
+								<!-- 다음 메뉴가 서브메뉴라면 UL그룹을 새로 생성 -->
+									<div class="depth2-wrap">
+									<ul class="depth2">
+								<li>
+
+							<a href="/res/RE100105" >
+										<span>회원가입 안내</span>
+									</a>
+								<!-- 다음메뉴와 레벨이 동일하고 마지막 메뉴가 아니라면 li만 닫음 -->
+									</li>
+								<li>
+
+							<a href="/res/RE100106" >
+										<span>통합예약 안내</span>
+									</a>
+								<!-- 다음메뉴와 레벨이 동일하고 마지막 메뉴가 아니라면 li만 닫음 -->
+									</li>
+								<li>
+
+							<a href="/res/RE100107" >
+										<span>결제 안내</span>
+									</a>
+								<!-- 다음메뉴와 레벨이 동일하고 마지막 메뉴가 아니라면 li만 닫음 -->
+									</li>
+								<li>
+
+							<a href="/res/RE100108" >
+										<span>FAQ</span>
+									</a>
+								<!-- 이번이 마지막 메뉴이면 기본메뉴레벨(2)까지 close -->
+									</li>
+											</ul>
+										</div>
+										</li>
+								</ul>
+				</nav>
+				<!-- gnb -->
+			</div>
+			<!-- //gnb-wrap -->
+			<nav class="gnb-mobile-menu">
+				<button type="button" class="btn-view-menuall"><span>전체메뉴열기</span></button>
+				<button type="button" class="btn-view-search"><span>검색열기</span></button>
+			</nav>
+			<!-- //gnb-wrap -->
+			<nav class="gnb-mobile-language">
+				<a href="/" target="_blank" title="새창" class="btn-go go-site-korean"><span>한국어</span></a>
+				<ul class="foreign-language">
+					<li><a href="/en" target="_blank" title="새창" class="btn-go go-site-english"><span>English</span></a></li>
+					<li><a href="/jp" target="_blank" title="새창" class="btn-go go-site-japanese"><span>Japanese</span></a></li>
+					<li><a href="/cn" target="_blank" title="새창" class="btn-go go-site-chinese"><span>Chinese</span></a></li>
+					<li><a href="/humanframe/theme/world/html/index_intro.html" target="_blank" title="새창" class="btn-go go-site-google"><span>WorldWide</span></a></li>
+				</ul>
+			</nav>
+		</div>
+		<!-- //header-gnb-wrap -->
+	</div>
+	<!--// header-theme-wrap -->
+
+</header>
+<!-- //header --><!-- container -->
+		<div id="container" class="container">
+			<script type="text/javascript">
+function f_ClipUrl_new(pBaseUri, pUpperMenuNo){
+	
+	var pmenuUri = [];
+	var pmenuList = [
+		
+		       {
+		    	   "id" : "93"
+		    	   , "parent" :
+		    	   "#"
+		    	   , "menuUri"  : 
+		    		""
+		    		   
+		    	   , "text" : "Home"
+		    	   , "linkTrgt" : "_self"
+		       }
+		       ,
+		       {
+		    	   "id" : "3205"
+		    	   , "parent" :
+		    	   "93"
+		    	   , "menuUri"  : 
+		    		"RE010101"
+		    		   
+		    	   , "text" : "강좌/교육"
+		    	   , "linkTrgt" : "_self"
+		       }
+		       ,
+		       {
+		    	   "id" : "3470"
+		    	   , "parent" :
+		    	   "93"
+		    	   , "menuUri"  : 
+		    		"RE020101"
+		    		   
+		    	   , "text" : "대관/대여"
+		    	   , "linkTrgt" : "_self"
+		       }
+		       ,
+		       {
+		    	   "id" : "3206"
+		    	   , "parent" :
+		    	   "3470"
+		    	   , "menuUri"  : 
+		    		"RE020101"
+		    		   
+		    	   , "text" : "대관/대여"
+		    	   , "linkTrgt" : "_self"
+		       }
+		       ,
+		       {
+		    	   "id" : "3469"
+		    	   , "parent" :
+		    	   "3470"
+		    	   , "menuUri"  : 
+		    		"RE020102"
+		    		   
+		    	   , "text" : "동호회신청"
+		    	   , "linkTrgt" : "_self"
+		       }
+		       ,
+		       {
+		    	   "id" : "3207"
+		    	   , "parent" :
+		    	   "93"
+		    	   , "menuUri"  : 
+		    		"RE030101"
+		    		   
+		    	   , "text" : "견학/체험"
+		    	   , "linkTrgt" : "_self"
+		       }
+		       ,
+		       {
+		    	   "id" : "3209"
+		    	   , "parent" :
+		    	   "93"
+		    	   , "menuUri"  : 
+		    		"RE050101"
+		    		   
+		    	   , "text" : "공연/전시"
+		    	   , "linkTrgt" : "_self"
+		       }
+		       ,
+		       {
+		    	   "id" : "4418"
+		    	   , "parent" :
+		    	   "93"
+		    	   , "menuUri"  : 
+		    		"RE100105"
+		    		   
+		    	   , "text" : "서비스안내"
+		    	   , "linkTrgt" : "_self"
+		       }
+		       ,
+		       {
+		    	   "id" : "4422"
+		    	   , "parent" :
+		    	   "4418"
+		    	   , "menuUri"  : 
+		    		"RE100105"
+		    		   
+		    	   , "text" : "회원가입 안내"
+		    	   , "linkTrgt" : "_self"
+		       }
+		       ,
+		       {
+		    	   "id" : "4423"
+		    	   , "parent" :
+		    	   "4418"
+		    	   , "menuUri"  : 
+		    		"RE100106"
+		    		   
+		    	   , "text" : "통합예약 안내"
+		    	   , "linkTrgt" : "_self"
+		       }
+		       ,
+		       {
+		    	   "id" : "4424"
+		    	   , "parent" :
+		    	   "4418"
+		    	   , "menuUri"  : 
+		    		"RE100107"
+		    		   
+		    	   , "text" : "결제 안내"
+		    	   , "linkTrgt" : "_self"
+		       }
+		       ,
+		       {
+		    	   "id" : "4425"
+		    	   , "parent" :
+		    	   "4418"
+		    	   , "menuUri"  : 
+		    		"RE100108"
+		    		   
+		    	   , "text" : "FAQ"
+		    	   , "linkTrgt" : "_self"
+		       }
+		       ,
+   ];
+	
+// 	console.log(pmenuList);
+ 	var vTarget = '';
+ 	var vClass = 'class="item"';
+	for(var kk=0; kk<pmenuList.length; kk++) {
+		if(pmenuList[kk].parent == pUpperMenuNo) {
+			
+			vTarget = 'target="' + pmenuList[kk].linkTrgt + '"';
+			
+			if( pmenuList[kk].menuUri.startsWith("http") || pmenuList[kk].menuUri.startsWith("https") ){
+				pmenuUri += '<li><a href="' + pmenuList[kk].menuUri + '"' + vTarget + vClass + '>' + pmenuList[kk].text + '</a></li>';
+			}else{
+				pmenuUri += '<li><a href="' + pBaseUri + '/' + pmenuList[kk].menuUri + '"' + vTarget + vClass + '>' + pmenuList[kk].text + '</a></li>';	
+			}
+			//pmenuUri += '<li><a href="' + pBaseUri + '/' + pmenuList[kk].menuUri + '"' + vTarget + vClass + '>' + pmenuList[kk].text + '</a></li>';
+		}
+	}
+	
+// 	console.log(pmenuUri);
+	$("#lowerMenuPopupList").html(pmenuUri);
+	
+}
+
+$(function(){
+	$("[id*=menuPopup]").click(function () {
+		$('.mobile-nav-pop-wrap .item').removeClass('active');
+	    $('#mobileMnPopup').show();
+	    document.getElementsByTagName('body')[0].style.overflow = 'hidden';
+	    $(this).addClass('active');
+	});
+	$('#popupClose').click(function () {
+	    $('.mobile-nav-pop-wrap .item').removeClass('active');
+	    $('#mobileMnPopup').hide();
+	    document.getElementsByTagName('body')[0].style.overflow = 'scroll';
+	});
+});
+
+function fn_mobileMoveHome(){
+	$(".btn-view-menuall").click();
+}
+
+/* const user = navigator.userAgent;
+if ( user.indexOf("iPhone") > -1 || user.indexOf("Android") > -1 ) {
+	console.log("mobile버젼");
+    console.log(user);    
+}else{
+    console.log("pc버젼");
+    console.log(user);
+} */
+
+</script>
+
+<div id="content-location" class="content-location">
+	<div class="content-location-inner">
+	    <ul>
+			<li class="home">
+					<span>
+								<a href="/res/">
+											Home</a>
+									</span>
+						</li>
+			<li class="last">
+					<span>
+								<a href="/res/RE050101">
+											공연/전시</a>
+									</span>
+						</li>
+			</ul>
+	</div>
+</div>
+
+
+
+<div class="mobile-nav-pop-wrap">
+	<a href="javascript:void(0);" onclick="fn_mobileMoveHome();" class="title">메뉴<br>이동</a>
+    <ul class="inner">
+		<li class="home">
+				<span>
+							<a href="/res">Home</a>
+										</span>
+					</li>
+		<li class="last">
+				<span>
+							<a href="javascript:void(0);" onclick="f_ClipUrl_new('/res', '93');" target="_top" class="item depth" id="menuPopup2">공연/전시</a>
+								</span>
+					</li>
+		</ul>
+</div>
+
+<!-- 모바일메뉴 팝업 동적생성영역  -->
+<div id="mobileMnPopup" class="layer-popup-wrap">
+	<div class="popup-inner-wrap">
+		<button id="popupClose" role="button" title="Close" class="btn-close"></button>
+		<div class="popup-scroll-wrap">
+			<ul class="menu-list" id="lowerMenuPopupList">
+				<!-- 
+				<li><a href="javascript:void(0);" target="_top" class="item">메뉴1</a></li>
+				<li><a href="javascript:void(0);" target="_top" class="item">메뉴2</a></li> 
+				-->
+			</ul>
+		</div>
+	</div>
+</div>
+<div class="content-wrap">
+				<!-- content -->
+				<main class="content">
+
+					<!-- content-head-->
+				<div class="content-head">
+                    <!-- content-title -->
+					<div class="content-title-wrap ">
+							<h3 class="content-title" id="content2024">
+								공연/전시</h3>
+					</div>
+					<!-- //content-title -->
+
+					<!-- content-share -->
+					<div class="content-share-wrap">
+						<div class="btn-group">
+							<button type="button" class="btn-share"><span>공유레이어열기</span></button>
+							<div class="content-share-layer">
+								<div class="sns-list-wrap">
+									<ul class="sns-list">
+										<li><a href="#" class="btn-sns myscrap" onclick="fn_saveBookmark('온라인통합예약', '온라인통합예약>Home>공연/전시', '/res/RE050101');"><span>스크랩</span></a></li>
+										<li><a href="#"  title="페이스북 새창" class="btn-sns facebook" onclick="fn_sendSns('facebook');"><span>페이스북</span></a></li>
+<!-- 										<li><a href="#"  title="트위터 새창" class="btn-sns twitter" onclick="fn_sendSns('twitter');"><span>트위터</span></a></li> -->
+										<li><a href="#"  title="X 새창" class="btn-sns twitter" onclick="fn_sendSns('twitter');"><span>X</span></a></li>
+										<li><a href="#" title="네이버블로그 새창" class="btn-sns naverblog" onclick="fn_sendSns('naverblog');"><span>네이버블로그</span></a></li>
+										<li><a href="#"  title="카카오스토리" class="btn-sns kakaostory" onclick="fn_sendSns('kakaostory');" tabindex="-1"><span>카카오스토리</span></a></li>
+										<!-- <li><a target="_blank" title="새창" class="btn-sns instagram" onclick="fn_sendSns('instagram');"><span>인스타그램</span></a></li> -->
+										<li><a href="#" class="btn-linkurl" onclick="fn_copyUrl();"><span>주소복사</span></a></li>
+									</ul>
+									<button type="button" class="close-btn-share-layer"><span>공유레이어닫기</span></button>
+								</div>
+							</div>
+							<button type="button" class="btn-print"><span>인쇄</span></button>
+						</div>
+					</div>
+					<!-- //content-share -->
+				</div>
+				<!-- //content-head-->
+<!-- //content-sub-menu-->
+		
+		<!-- //content-sub-menu--><!-- content-body -->
+					<div class="content-body">
+						<script>
+window.onload = function(){
+	commLib.fn_setDatetimeInit();
+};
+
+$(function(){
+	$("#tab1 a").on("click", function(){
+		event.stopPropagation();
+		event.preventDefault();
+
+		$.LoadingOverlay("show", overlayPluginOpt);
+		$("form[name=searchFrm]").submit();
+	});
+
+	$("#tab2 a").on("click", function(){
+		event.stopPropagation();
+		event.preventDefault();
+
+		var $form = $("<form></form>");
+		$form.attr("action", "/res/RE050101/pblprfrDspyExtrlList");
+		$form.attr("method", "get");
+
+		$.LoadingOverlay("show", overlayPluginOpt);
+		$form.appendTo("body").submit();
+	});
+});
+</script>
+<form id="searchFrm" name="searchFrm" class="form-horizontal form-bordered mb-md" action="/res/RE050101/pblprfrDspyList" method="get"><input type="hidden" id="useAt" name="useAt" value="" />
+	<input type="hidden" id="resveProgrmSeCode" name="resveProgrmSeCode" value="" />
+	<input type="hidden" id="resveGroupSn" name="resveGroupSn" value="" />
+
+<div class="reservation-page reserve-rental">
+	<!-- search-top-wrap -->
+	<div class="search-top-wrap">
+		<div class="search-area">
+			<div class="board-search-wrap">
+				<!-- 기간선택 -->
+				<div class="form-input-group">
+					<dl>
+						<dt><label for="">기간선택</label></dt>
+						<dd class="form-cols cols6">
+							<div class="col">
+								<div class="radio-group">
+									<div class="form-radio">
+										<input type="radio" name="appTp" id="applicationType01" value="REQST" checked="">
+										<label for="applicationType01"><span>신청일</span></label>
+									</div>
+									<div class="form-radio">
+										<input type="radio" name="appTp" id="applicationType02" value="PBLPRFR" >
+										<label for="applicationType02"><span>공연일</span></label>
+									</div>
+								</div>
+							</div>
+							<div class="col colspan3">
+								<div class="input-period-wrap">
+									<span class="input-date-wrap">
+										<input type="text" id="beginDt" name="beginDt" class="setDatepicker from form-input input-date input-date-start" title="검색시작일자 입력 예시 yyyy.mm.dd" placeholder="yyyy.mm.dd" value="" >
+									</span>
+									<span class="split">~</span>
+									<span class="input-date-wrap">
+										<input type="text" id="endDt" name="endDt" class="setDatepicker to form-input input-date input-date-end"  title="검색종료일자 입력 예시 yyyy.mm.dd" placeholder="yyyy.mm.dd" value="">
+									</span>
+								</div>
+							</div>
+						</dd>
+					</dl>
+				</div>
+	            <!-- //기간선택 -->
+	            <!-- 지역 -->
+	            <div class="form-input-group new_form">
+					<dl>
+						<dt><label for="">지역선택</label></dt>
+						<dd>
+							<div class="form-radio">
+								<input type="radio" name="sortType" id="sortTypeAll" value="" checked="">
+								<label for="sortTypeAll"><span>전체</span></label>
+							</div>
+							<div class="form-radio">
+									<input type="radio" name="sortType" id="sortType1" value="1" >
+									<label for="sortType1"><span>강화군</span></label>
+								</div>
+							<div class="form-radio">
+									<input type="radio" name="sortType" id="sortType9" value="9" >
+									<label for="sortType9"><span>옹진군</span></label>
+								</div>
+							<div class="form-radio">
+									<input type="radio" name="sortType" id="sortType11" value="11" >
+									<label for="sortType11"><span>제물포구</span></label>
+								</div>
+							<div class="form-radio">
+									<input type="radio" name="sortType" id="sortType12" value="12" >
+									<label for="sortType12"><span>영종구</span></label>
+								</div>
+							<div class="form-radio">
+									<input type="radio" name="sortType" id="sortType3" value="3" >
+									<label for="sortType3"><span>미추홀구</span></label>
+								</div>
+							<div class="form-radio">
+									<input type="radio" name="sortType" id="sortType8" value="8" >
+									<label for="sortType8"><span>연수구</span></label>
+								</div>
+							<div class="form-radio">
+									<input type="radio" name="sortType" id="sortType4" value="4" >
+									<label for="sortType4"><span>남동구</span></label>
+								</div>
+							<div class="form-radio">
+									<input type="radio" name="sortType" id="sortType6" value="6" >
+									<label for="sortType6"><span>부평구</span></label>
+								</div>
+							<div class="form-radio">
+									<input type="radio" name="sortType" id="sortType2" value="2" >
+									<label for="sortType2"><span>계양구</span></label>
+								</div>
+							<div class="form-radio">
+									<input type="radio" name="sortType" id="sortType13" value="13" >
+									<label for="sortType13"><span>서해구</span></label>
+								</div>
+							<div class="form-radio">
+									<input type="radio" name="sortType" id="sortType14" value="14" >
+									<label for="sortType14"><span>검단구</span></label>
+								</div>
+							</dd>
+					</dl>
+				</div>
+				<!-- //지역 -->
+				<!-- //운영기관 -->
+				<div class="form-input-group">
+                    <dl>
+                        <dt><label for="">운영기관</label></dt>
+                        <dd class="form-cols cols7">
+                            <div class="col">
+								<select id="rdo_resveInsttCode" name="resveInsttCode" class="form-select" style="width:200px" title="운영기관 선택">
+									<option value="">전체</option>
+									<option value="17" >검단선사박물관</option>
+									<option value="21" >인천문화예술회관</option>
+									</select>
+							</div>
+                        </dd>
+                    </dl>
+				</div>
+				<!-- //운영기관 -->
+				<!-- 검색어 -->
+				<div class="form-input-group">
+					<dl>
+						<dt><label for="">검색어</label></dt>
+						<dd class="search-form-cols">
+							<div class="search-keyword-btn-wrap select-btn-group">
+								<label for="input-search-keyword" class="blind">검색어를 입력하세요</label>
+								<input type="search" id="srchKeyword" name="srchKeyword" placeholder="검색어를 입력하세요" title="검색어 입력" class="form-input input-search-keyword" value="">
+								<button type="submit"  class="btn btn-basic btn-search"><span>검색</span></button>
+							</div>
+						</dd>
+					</dl>
+				</div>
+				<!-- //검색어 -->
+			</div>
+			<!-- //board-search-wrap -->
+		</div>
+		<!-- //search-area -->
+	</div>
+	<!-- //search-top-wrap -->
+	<!-- 온라인, 외부기관 탭 -->
+	<div class="tab-nav tab-basic tab-flex tabs2 with-tab-contents">
+		<ul class="tab">
+			<li id="tab1" class="is-selected"><a href="#"><span>온라인통합예약(통합회원)</span> <em class="hidden">선택됨</em></a></li>
+			<li id="tab2"><a href="#"><span>외부기관 (별도 로그인이 필요합니다)</span></a></li>
+		</ul>
+	</div>
+	<!--// 온라인, 외부기관 탭 -->
+	<div class="tab-contents">
+		<!-- 온라인통합예약 -->
+		<section id="onlineSection" class="search-section tab-content">
+			<div class="search-section-head">
+				<h4 class="h4">온라인통합예약 <span>통합회원</span></h4>
+			</div>
+			<div class="search-section-body">
+				<div class="search-list-wrap">
+					<ul class="img-wrap-1117-p">
+						<li>
+								<a href="/res/RE050101/pblprfrDspyView?resveGroupSn=5&amp;resveProgrmSeCode=C&amp;progrmSn=11070&amp;curPage=1">
+									<div class="search-reservation-wrap">
+										<div class="figure-wrap" id="imgFileViewDiv1">
+														<figure class="figure">
+															<div class="img-wrap reserve-img-C">
+																<img src="/comm/getImage?srvcId=IRPblprfrDspy&amp;upperNo=11070&amp;fileTy=IMG&amp;fileNo=1&amp;thumbTy=L" alt="">
+															</div>
+															<figcaption>
+																		<span class="institution pink">
+																			인천문화예술회관</span>
+																	</figcaption>
+																</figure>
+													</div>
+													<div class="txt-wrap">
+											<strong class="reservation-name">인천시립청소년교향악단 제4회 정기연주회 <오르간>&nbsp;
+												</strong>
+											<div class="item-data-wrap">
+												<dl>
+													<dt>운영기관</dt>
+													<dd> 인천문화예술회관</dd>
+												</dl>
+												<dl>
+															<dt>장소</dt>
+															<dd>
+																회관공연
+
+																- 대공연장
+</dd>
+														</dl>
+													<dl>
+													<dt>일자</dt>
+													<dd>
+														<div class="item-data-group">
+															<span class="item">시간</span>
+															<span>
+																17:00</span>
+														</div>
+														<div class="item-data-group">
+															<span class="item">공연/전시</span>
+															<span>
+																2027-12-19
+																~
+																2027-12-19</span>
+														</div>
+													</dd>
+												</dl>
+												<dl>
+													<dt>문의처</dt>
+													<dd>032-420-2781</dd>
+												</dl>
+											</div>
+										</div>
+									</div>
+								</a>
+							</li>
+						<li>
+								<a href="/res/RE050101/pblprfrDspyView?resveGroupSn=5&amp;resveProgrmSeCode=C&amp;progrmSn=11056&amp;curPage=1">
+									<div class="search-reservation-wrap">
+										<div class="figure-wrap" id="imgFileViewDiv2">
+														<figure class="figure">
+															<div class="img-wrap reserve-img-C">
+																<img src="/comm/getImage?srvcId=IRPblprfrDspy&amp;upperNo=11056&amp;fileTy=IMG&amp;fileNo=1&amp;thumbTy=L" alt="">
+															</div>
+															<figcaption>
+																		<span class="institution pink">
+																			인천문화예술회관</span>
+																	</figcaption>
+																</figure>
+													</div>
+													<div class="txt-wrap">
+											<strong class="reservation-name">인천시립교향악단 제460회 정기연주회 IPO, Mahler Project Ⅶ <인천시향의 말러>&nbsp;
+												</strong>
+											<div class="item-data-wrap">
+												<dl>
+													<dt>운영기관</dt>
+													<dd> 인천문화예술회관</dd>
+												</dl>
+												<dl>
+															<dt>장소</dt>
+															<dd>
+																회관공연
+
+																- 그 외 공연장소
+</dd>
+														</dl>
+													<dl>
+													<dt>일자</dt>
+													<dd>
+														<div class="item-data-group">
+															<span class="item">시간</span>
+															<span>
+																19:30</span>
+														</div>
+														<div class="item-data-group">
+															<span class="item">공연/전시</span>
+															<span>
+																2027-12-10
+																~
+																2027-12-10</span>
+														</div>
+													</dd>
+												</dl>
+												<dl>
+													<dt>문의처</dt>
+													<dd>032-420-2000</dd>
+												</dl>
+											</div>
+										</div>
+									</div>
+								</a>
+							</li>
+						<li>
+								<a href="/res/RE050101/pblprfrDspyView?resveGroupSn=5&amp;resveProgrmSeCode=C&amp;progrmSn=11055&amp;curPage=1">
+									<div class="search-reservation-wrap">
+										<div class="figure-wrap" id="imgFileViewDiv3">
+														<figure class="figure">
+															<div class="img-wrap reserve-img-C">
+																<img src="/comm/getImage?srvcId=IRPblprfrDspy&amp;upperNo=11055&amp;fileTy=IMG&amp;fileNo=1&amp;thumbTy=L" alt="">
+															</div>
+															<figcaption>
+																		<span class="institution pink">
+																			인천문화예술회관</span>
+																	</figcaption>
+																</figure>
+													</div>
+													<div class="txt-wrap">
+											<strong class="reservation-name">인천시립교향악단 기획연주회 <과정음악회 Ⅳ>&nbsp;
+												</strong>
+											<div class="item-data-wrap">
+												<dl>
+													<dt>운영기관</dt>
+													<dd> 인천문화예술회관</dd>
+												</dl>
+												<dl>
+															<dt>장소</dt>
+															<dd>
+																회관공연
+
+																- 그 외 공연장소
+</dd>
+														</dl>
+													<dl>
+													<dt>일자</dt>
+													<dd>
+														<div class="item-data-group">
+															<span class="item">시간</span>
+															<span>
+																19:30</span>
+														</div>
+														<div class="item-data-group">
+															<span class="item">공연/전시</span>
+															<span>
+																2027-12-09
+																~
+																2027-12-09</span>
+														</div>
+													</dd>
+												</dl>
+												<dl>
+													<dt>문의처</dt>
+													<dd>032-420-2000</dd>
+												</dl>
+											</div>
+										</div>
+									</div>
+								</a>
+							</li>
+						<li>
+								<a href="/res/RE050101/pblprfrDspyView?resveGroupSn=5&amp;resveProgrmSeCode=C&amp;progrmSn=11054&amp;curPage=1">
+									<div class="search-reservation-wrap">
+										<div class="figure-wrap" id="imgFileViewDiv4">
+														<figure class="figure">
+															<div class="img-wrap reserve-img-C">
+																<img src="/comm/getImage?srvcId=IRPblprfrDspy&amp;upperNo=11054&amp;fileTy=IMG&amp;fileNo=1&amp;thumbTy=L" alt="">
+															</div>
+															<figcaption>
+																		<span class="institution pink">
+																			인천문화예술회관</span>
+																	</figcaption>
+																</figure>
+													</div>
+													<div class="txt-wrap">
+											<strong class="reservation-name">인천시립교향악단 제459회 정기연주회 <라흐마니노프와 차이콥스키> (IPO plays Tchaikovsky & Rachmaninov)&nbsp;
+												</strong>
+											<div class="item-data-wrap">
+												<dl>
+													<dt>운영기관</dt>
+													<dd> 인천문화예술회관</dd>
+												</dl>
+												<dl>
+															<dt>장소</dt>
+															<dd>
+																회관공연
+
+																- 그 외 공연장소
+</dd>
+														</dl>
+													<dl>
+													<dt>일자</dt>
+													<dd>
+														<div class="item-data-group">
+															<span class="item">시간</span>
+															<span>
+																19:30</span>
+														</div>
+														<div class="item-data-group">
+															<span class="item">공연/전시</span>
+															<span>
+																2027-11-18
+																~
+																2027-11-18</span>
+														</div>
+													</dd>
+												</dl>
+												<dl>
+													<dt>문의처</dt>
+													<dd>032-420-2000</dd>
+												</dl>
+											</div>
+										</div>
+									</div>
+								</a>
+							</li>
+						<li>
+								<a href="/res/RE050101/pblprfrDspyView?resveGroupSn=5&amp;resveProgrmSeCode=C&amp;progrmSn=11073&amp;curPage=1">
+									<div class="search-reservation-wrap">
+										<div class="figure-wrap" id="imgFileViewDiv5">
+														<figure class="figure">
+															<div class="img-wrap reserve-img-C">
+																<img src="/comm/getImage?srvcId=IRPblprfrDspy&amp;upperNo=11073&amp;fileTy=IMG&amp;fileNo=1&amp;thumbTy=L" alt="">
+															</div>
+															<figcaption>
+																		<span class="institution pink">
+																			인천문화예술회관</span>
+																	</figcaption>
+																</figure>
+													</div>
+													<div class="txt-wrap">
+											<strong class="reservation-name">인천시립교향악단 기획연주회 <실내악 콘서트>&nbsp;
+												</strong>
+											<div class="item-data-wrap">
+												<dl>
+													<dt>운영기관</dt>
+													<dd> 인천문화예술회관</dd>
+												</dl>
+												<dl>
+															<dt>장소</dt>
+															<dd>
+																회관공연
+
+																- 소공연장
+</dd>
+														</dl>
+													<dl>
+													<dt>일자</dt>
+													<dd>
+														<div class="item-data-group">
+															<span class="item">시간</span>
+															<span>
+																17:00</span>
+														</div>
+														<div class="item-data-group">
+															<span class="item">공연/전시</span>
+															<span>
+																2027-10-31
+																~
+																2027-10-31</span>
+														</div>
+													</dd>
+												</dl>
+												<dl>
+													<dt>문의처</dt>
+													<dd>032-420-2781</dd>
+												</dl>
+											</div>
+										</div>
+									</div>
+								</a>
+							</li>
+						<li>
+								<a href="/res/RE050101/pblprfrDspyView?resveGroupSn=5&amp;resveProgrmSeCode=C&amp;progrmSn=11053&amp;curPage=1">
+									<div class="search-reservation-wrap">
+										<div class="figure-wrap" id="imgFileViewDiv6">
+														<figure class="figure">
+															<div class="img-wrap reserve-img-C">
+																<img src="/comm/getImage?srvcId=IRPblprfrDspy&amp;upperNo=11053&amp;fileTy=IMG&amp;fileNo=1&amp;thumbTy=L" alt="">
+															</div>
+															<figcaption>
+																		<span class="institution pink">
+																			인천문화예술회관</span>
+																	</figcaption>
+																</figure>
+													</div>
+													<div class="txt-wrap">
+											<strong class="reservation-name">인천시립교향악단 제458회 정기연주회 Brahms in Autumn Ⅱ <인천시향의 브람스>&nbsp;
+												</strong>
+											<div class="item-data-wrap">
+												<dl>
+													<dt>운영기관</dt>
+													<dd> 인천문화예술회관</dd>
+												</dl>
+												<dl>
+															<dt>장소</dt>
+															<dd>
+																회관공연
+
+																- 그 외 공연장소
+</dd>
+														</dl>
+													<dl>
+													<dt>일자</dt>
+													<dd>
+														<div class="item-data-group">
+															<span class="item">시간</span>
+															<span>
+																19:30</span>
+														</div>
+														<div class="item-data-group">
+															<span class="item">공연/전시</span>
+															<span>
+																2027-10-22
+																~
+																2027-10-22</span>
+														</div>
+													</dd>
+												</dl>
+												<dl>
+													<dt>문의처</dt>
+													<dd>032-420-2000</dd>
+												</dl>
+											</div>
+										</div>
+									</div>
+								</a>
+							</li>
+						<li>
+								<a href="/res/RE050101/pblprfrDspyView?resveGroupSn=5&amp;resveProgrmSeCode=C&amp;progrmSn=11052&amp;curPage=1">
+									<div class="search-reservation-wrap">
+										<div class="figure-wrap" id="imgFileViewDiv7">
+														<figure class="figure">
+															<div class="img-wrap reserve-img-C">
+																<img src="/comm/getImage?srvcId=IRPblprfrDspy&amp;upperNo=11052&amp;fileTy=IMG&amp;fileNo=1&amp;thumbTy=L" alt="">
+															</div>
+															<figcaption>
+																		<span class="institution pink">
+																			인천문화예술회관</span>
+																	</figcaption>
+																</figure>
+													</div>
+													<div class="txt-wrap">
+											<strong class="reservation-name">인천시립교향악단 제457회 정기연주회 <시닛케와 림스키코르사코프>  (IPO plays Rimsky-Korsakov & Schnittke)&nbsp;
+												</strong>
+											<div class="item-data-wrap">
+												<dl>
+													<dt>운영기관</dt>
+													<dd> 인천문화예술회관</dd>
+												</dl>
+												<dl>
+															<dt>장소</dt>
+															<dd>
+																회관공연
+
+																- 그 외 공연장소
+</dd>
+														</dl>
+													<dl>
+													<dt>일자</dt>
+													<dd>
+														<div class="item-data-group">
+															<span class="item">시간</span>
+															<span>
+																19:30</span>
+														</div>
+														<div class="item-data-group">
+															<span class="item">공연/전시</span>
+															<span>
+																2027-09-03
+																~
+																2027-09-03</span>
+														</div>
+													</dd>
+												</dl>
+												<dl>
+													<dt>문의처</dt>
+													<dd>032-420-2000</dd>
+												</dl>
+											</div>
+										</div>
+									</div>
+								</a>
+							</li>
+						<li>
+								<a href="/res/RE050101/pblprfrDspyView?resveGroupSn=5&amp;resveProgrmSeCode=C&amp;progrmSn=11051&amp;curPage=1">
+									<div class="search-reservation-wrap">
+										<div class="figure-wrap" id="imgFileViewDiv8">
+														<figure class="figure">
+															<div class="img-wrap reserve-img-C">
+																<img src="/comm/getImage?srvcId=IRPblprfrDspy&amp;upperNo=11051&amp;fileTy=IMG&amp;fileNo=1&amp;thumbTy=L" alt="">
+															</div>
+															<figcaption>
+																		<span class="institution pink">
+																			인천문화예술회관</span>
+																	</figcaption>
+																</figure>
+													</div>
+													<div class="txt-wrap">
+											<strong class="reservation-name">인천시립교향악단 기획연주회 <과정음악회 Ⅲ>&nbsp;
+												</strong>
+											<div class="item-data-wrap">
+												<dl>
+													<dt>운영기관</dt>
+													<dd> 인천문화예술회관</dd>
+												</dl>
+												<dl>
+															<dt>장소</dt>
+															<dd>
+																회관공연
+
+																- 그 외 공연장소
+</dd>
+														</dl>
+													<dl>
+													<dt>일자</dt>
+													<dd>
+														<div class="item-data-group">
+															<span class="item">시간</span>
+															<span>
+																19:30</span>
+														</div>
+														<div class="item-data-group">
+															<span class="item">공연/전시</span>
+															<span>
+																2027-09-02
+																~
+																2027-09-02</span>
+														</div>
+													</dd>
+												</dl>
+												<dl>
+													<dt>문의처</dt>
+													<dd>032-420-2000</dd>
+												</dl>
+											</div>
+										</div>
+									</div>
+								</a>
+							</li>
+						<li>
+								<a href="/res/RE050101/pblprfrDspyView?resveGroupSn=5&amp;resveProgrmSeCode=C&amp;progrmSn=11069&amp;curPage=1">
+									<div class="search-reservation-wrap">
+										<div class="figure-wrap" id="imgFileViewDiv9">
+														<figure class="figure">
+															<div class="img-wrap reserve-img-C">
+																<img src="/comm/getImage?srvcId=IRPblprfrDspy&amp;upperNo=11069&amp;fileTy=IMG&amp;fileNo=1&amp;thumbTy=L" alt="">
+															</div>
+															<figcaption>
+																		<span class="institution pink">
+																			인천문화예술회관</span>
+																	</figcaption>
+																</figure>
+													</div>
+													<div class="txt-wrap">
+											<strong class="reservation-name">인천시립청소년교향악단 제3회 정기연주회 "Fantasy"&nbsp;
+												</strong>
+											<div class="item-data-wrap">
+												<dl>
+													<dt>운영기관</dt>
+													<dd> 인천문화예술회관</dd>
+												</dl>
+												<dl>
+															<dt>장소</dt>
+															<dd>
+																회관공연
+
+																- 그 외 공연장소
+</dd>
+														</dl>
+													<dl>
+													<dt>일자</dt>
+													<dd>
+														<div class="item-data-group">
+															<span class="item">시간</span>
+															<span>
+																17:00</span>
+														</div>
+														<div class="item-data-group">
+															<span class="item">공연/전시</span>
+															<span>
+																2027-07-31
+																~
+																2027-07-31</span>
+														</div>
+													</dd>
+												</dl>
+												<dl>
+													<dt>문의처</dt>
+													<dd>032-420-2781</dd>
+												</dl>
+											</div>
+										</div>
+									</div>
+								</a>
+							</li>
+						<li>
+								<a href="/res/RE050101/pblprfrDspyView?resveGroupSn=5&amp;resveProgrmSeCode=C&amp;progrmSn=11050&amp;curPage=1">
+									<div class="search-reservation-wrap">
+										<div class="figure-wrap" id="imgFileViewDiv10">
+														<figure class="figure">
+															<div class="img-wrap reserve-img-C">
+																<img src="/comm/getImage?srvcId=IRPblprfrDspy&amp;upperNo=11050&amp;fileTy=IMG&amp;fileNo=1&amp;thumbTy=L" alt="">
+															</div>
+															<figcaption>
+																		<span class="institution pink">
+																			인천문화예술회관</span>
+																	</figcaption>
+																</figure>
+													</div>
+													<div class="txt-wrap">
+											<strong class="reservation-name">인천시립교향악단 제456회 정기연주회 <드보르자크와 드뷔시> (IPO plays Debussy & Dvořák)&nbsp;
+												</strong>
+											<div class="item-data-wrap">
+												<dl>
+													<dt>운영기관</dt>
+													<dd> 인천문화예술회관</dd>
+												</dl>
+												<dl>
+															<dt>장소</dt>
+															<dd>
+																회관공연
+
+																- 그 외 공연장소
+</dd>
+														</dl>
+													<dl>
+													<dt>일자</dt>
+													<dd>
+														<div class="item-data-group">
+															<span class="item">시간</span>
+															<span>
+																19:30</span>
+														</div>
+														<div class="item-data-group">
+															<span class="item">공연/전시</span>
+															<span>
+																2027-07-23
+																~
+																2027-07-23</span>
+														</div>
+													</dd>
+												</dl>
+												<dl>
+													<dt>문의처</dt>
+													<dd>032-420-2000</dd>
+												</dl>
+											</div>
+										</div>
+									</div>
+								</a>
+							</li>
+						</ul>
+				</div>
+			</div>
+			<!-- paginate -->
+			<div class="paginate">
+				<div class="pagination">
+<a href="?curPage=1"   title="처음 페이지로 이동" class="com first">&lt;&lt;</a>
+<a href="#none"  aria-disabled="true"  title="이전 페이지로 이동" class="com prev">&lt;</a>
+<a href="#none"  aria-disabled="true"  title="이전 페이지로 이동" class="m-prev">&lt;</a>
+<a class="active" href="#none" title="현재 페이지" aria-current="page">1</a>
+<a href="?curPage=2"  	title="2 페이지로 이동" >2</a>
+<a href="?curPage=3"  	title="3 페이지로 이동" >3</a>
+<a href="?curPage=4"  	title="4 페이지로 이동" >4</a>
+<a href="?curPage=5"  	title="5 페이지로 이동" >5</a>
+<a href="?curPage=6"  	title="6 페이지로 이동" >6</a>
+<a href="?curPage=7"  	title="7 페이지로 이동" >7</a>
+ <span class="num-page-total"><em>7</em></span>
+<a href="?curPage=2"  title="다음 페이지로 이동"  class="m-next">&gt;</a>
+<a href="#none"  aria-disabled="true"  title="다음 페이지로 이동" class="com next">&gt;</a>
+<a href="?curPage=7"  	title="마지막 페이지로 이동"  class="com last">&gt;&gt;</a>
+</div>
+</div>
+			<!-- //paginate -->
+		</section>
+	</div>
+</div>
+</form><!-- end: page --></div>
+					<!-- //content-body -->
+
+					<!-- content-foot-->
+				<div class="content-foot">
+				<div class="content-qrcode-satisfaction">
+							<!-- content-satisfaction -->
+								<div class="content-satisfaction" id="stsfdgContainer">
+	<div class="question">
+		<p>이 페이지에서 제공하는 정보에 대하여 만족하십니까?</p>
+	</div>
+	<div class="radio-group">
+		<form id="stsfdgForm" name="stsfdgForm" method="post">
+			<input type="hidden" name="crud" value="">
+			<input type="hidden" name="siteNo" value="27" title="사이트번호">
+			<input type="hidden" name="menuNo" value="3209" title="메뉴번호">
+
+			<div class="form-radio">
+				<input type="radio" name="score" id="c1" value="1">
+				<label for="c1"><span>매우불만족</span></label>
+			</div>
+			<div class="form-radio">
+				<input type="radio" name="score" id="c2" value="2">
+				<label for="c2"><span>불만족</span></label>
+			</div>
+			<div class="form-radio">
+				<input type="radio" name="score" id="c3" value="3">
+				<label for="c3"><span>보통</span></label>
+			</div>
+			<div class="form-radio">
+				<input type="radio" name="score" id="c4" value="4">
+				<label for="c4"><span>만족</span></label>
+			</div>
+			<div class="form-radio">
+				<input type="radio" name="score" id="c5" value="5">
+				<label for="c5"><span>매우만족</span></label>
+			</div>
+			<button type="submit" title="평점주기" class="btn-vote">
+				<span>평점주기</span>
+			</button>
+		</form>
+	</div>
+</div>
+		<script>
+		$(function(){
+			
+					$(document).on('click', 'form[name="stsfdgForm"]', function(e){
+						e.preventDefault();
+						if(confirm("만족도 평가를 위해 로그인하시겠습니까?")){
+							fn_meve('/login');
+						}
+					});
+				
+		})
+		</script><!-- //content-satisfaction -->
+						</div>
+					<!-- content-comment -->
+					<!-- //content-comment -->
+				</div>
+				<!-- //content-foot-->
+</main>
+				<!-- //content --></div>
+			<!-- //content-wrap -->
+		</div>
+		<!-- //container -->
+
+		<!-- footer -->
+<footer id="footer" class="footer">
+	<div class="footer-related-site-wrap">
+	    <div class="footer-related-site" style="display:none;">
+	        <div class="related-site-group">
+	            <label for="relatedSel1" class="hidden"><span>패밀리사이트 분류</span></label>
+	            <select name="relatedSel1" id="relatedSel1" class="sel_link">
+	                <option value="">인천광역시 누리집</option>
+	                <option value="">--- 관련 누리집 ---</option>
+					<option value="/goodmorning">굿모닝인천</option>
+					<option value="/gosi">시험정보</option>
+					<option value="/res">온라인통합예약</option>
+					<option value="/moo">웹진 MOO</option>
+					<option value="/mayor_9">인천광역시장실</option>
+					<!-- <option value="https://data.incheon.go.kr/">인천데이터포털</option> -->
+					<option value="/citybrand">인천도시브랜드</option>
+					<!-- <option value="/forty">인천 독립 40년</option> -->
+					<option value="/wifi">인천와이파이</option>
+					<option value="/cool">인천은 소통이 가득</option>
+					<option value="/park">인천의 공원</option>
+					<option value="https://incheon.go.kr/jobs">일자리플랫폼</option>
+				<!-- 	<option value="/newdeal">인천형 뉴딜</option> -->
+					<option value="/119safe">인천국민안전체험관</option>
+					<!-- <option value="/youth">인천청년포털</option> -->
+					<option value="/recycle">자원순환 선도도시 인천</option>
+					<option value="/legal">자치법규정보</option>
+					<option value="/open">정보공개포털</option>
+					<option value="/budget">주민참여예산</option>
+					<option value="/campmarket">캠프마켓</option>
+					<option value="/incheon_rf">인천독서대전</option>
+					<option value="/icbenefit">맞춤형수혜서비스</option>
+					<option value="/housing">인천주거포털</option>
+					<option value="/1in">인천1인가구포털</option>
+					<option value="/ifei">인천귀어학교</option>
+					<option value="/welcomecenter">재외동포웰컴센터</option>
+					
+	                <option value="">--- 개별 누리집 ---</option>
+	                <option value="/contract">계약정보공개시스템</option>
+					<!-- <option value="http://library.incheon.go.kr">공공도서관협의회</option> -->
+					<option value="http://traffic.incheon.go.kr">교통행정 통합민원</option>
+					<option value="http://imap.incheon.go.kr/archive/main.do">도시경관 변천기록 아카이브</option>
+					<option value="http://parking.incheon.go.kr">미추홀 주차정보안내시스템</option>
+					<option value="http://klis.incheon.go.kr/sis/main.do">부동산정보조회시스템</option>
+					<option value="http://insehub.or.kr">사회적경제</option>
+					<option value="https://smart.incheon.go.kr">스마트인천</option>
+					<option value="http://no-driving.incheon.go.kr">승용차요일제</option>
+					<option value="http://edu.cyber.incheon.kr/">시민사이버교육센터</option>
+					<option value="https://imore.bccard.com/imore">아이모아카드</option>
+					<option value="http://www.aci.or.kr/">아트센터 인천</option>
+					<option value="http://www.icforum.or.kr/pc/main/main.php">인차이나포럼</option>
+<!-- 					<option value="http://onsight.incheon.go.kr">인천디지털시정</option> -->
+					<option value="http://iq.ifac.or.kr">인천문화포털IQ</option>
+					<option value="http://bus.incheon.go.kr/bis/main.view">인천버스정보</option>
+					<option value="http://ebookcontents.incheon.go.kr">인천통합전자도서관</option>
+					<option value="http://itour.incheon.go.kr">인천투어</option>
+					<option value="http://eais.incheon.go.kr">인터넷건축행정(세움터)</option>
+					<option value="http://tv.incheon.go.kr">인터넷방송</option>
+					<option value="http://enews.incheon.go.kr">인터넷신문</option>
+					<option value="https://ebook.incheon.go.kr/">전자책(e-book)</option>
+					<option value="http://etax.incheon.go.kr">전자고지납부시스템</option>
+					<option value="http://bizok.incheon.go.kr">중소기업 맞춤형 원스톱 지원</option>
+					<option value="http://imap.incheon.go.kr">지도포털</option>
+					<option value="http://renewal.incheon.go.kr">추정분담금정보시스템</option>
+					<option value="https://air.incheon.go.kr">환경정보공개시스템</option>					
+					<option value="http://parkingsms.incheon.go.kr">주정차단속알림서비스</option>					
+					<option value="http://jangbokmoa.incheon.go.kr">인천광역시 장애인복지 플랫폼</option>
+					<option value="https://intoll.incheon.go.kr">영종용유북도면 지역주민 카드등록시스템</option>					
+					<option value="https://onmaeul.incheon.go.kr">인천온마을</option>					
+	            </select>
+	            <button type="button" class="btn-go" title="선택 사이트로 이동-새창열림"><span>GO</span></button>
+	        </div>
+	        <div class="related-site-group">
+	            <label for="relatedSel2" class="hidden"><span>직속기관/사업소 등 분류선택</span></label>
+	            <select name="relatedSel2" id="relatedSel2" class="sel_link">
+	                <option value="">직속기관/사업소 등</option>
+					<option value="http://www.ifez.go.kr">경제자유구역청</option>
+					<option value="/gm">남촌농축산물도매시장관리사무소</option>
+					<option value="/agro">농업기술센터</option>
+					<option value="/iurail">도시철도건설본부</option>
+					<option value="/art">문화예술회관</option>
+					<option value="https://www.incheonlib.go.kr">인천도서관</option>
+					<option value="/ecopia">보건환경연구원</option>
+					<option value="/sm">삼산농산물도매시장관리사무소</option>
+					<option value="/water">상수도사업본부</option>
+					<option value="/wiw">서부여성회관</option>
+					<option value="/119">소방본부</option>
+					<option value="/ifa">소방학교</option>
+					<option value="/susan">수산기술지원센터</option>
+					<option value="/fish">수산자원연구소</option>
+					<option value="/cwc">아동복지관</option>
+					<option value="/wwc">여성복지관</option>
+					<option value="/wp">여성의광장</option>
+					<option value="http://hrd.incheon.go.kr">인재개발원</option>
+					<option value="/museum">인천광역시립박물관</option>
+					<option value="/police">인천자치경찰위원회</option>
+					<option value="/jonggeon">종합건설본부</option>
+					<option value="/IC040019">중앙협력본부</option>
+	            </select>
+
+	            <button type="button" class="btn-go" title="선택 사이트로 이동-새창열림"><span>GO</span></button>
+	        </div>
+	        <div class="related-site-group">
+	            <label for="relatedSel3" class="hidden"><span>자치군‧구 및 의회 누리집</span></label>
+	            <select name="relatedSel3" id="relatedSel3" class="sel_link">
+	                <option value="">자치군‧구 및 의회</option>
+					<option value="http://www.ganghwa.go.kr">강화군</option>
+					<option value="http://www.ongjin.go.kr">옹진군</option>
+					<option value="http://www.jemulpo.go.kr">제물포구</option>
+					<option value="http://www.yeongjong.go.kr">영종구</option>
+	                <!-- <option value="http://www.icjg.go.kr">중구</option> -->
+					<!-- <option value="http://www.icdonggu.go.kr">동구</option> -->
+					<option value="http://namgu.incheon.kr">미추홀구</option>
+					<option value="http://www.yeonsu.go.kr">연수구</option>
+					<option value="http://www.namdong.go.kr">남동구</option>
+					<option value="http://www.icbp.go.kr">부평구</option>
+					<option value="http://www.gyeyang.go.kr">계양구</option>
+					<!-- <option value="http://www.seo.incheon.kr">서구</option> -->
+					<option value="http://www.seohae.go.kr">서해구</option>
+					<option value="http://www.geomdan.go.kr">검단구</option>
+					<option value="http://council.ganghwa.go.kr">강화군의회</option>
+	                <option value="http://council.ongjin.go.kr">옹진군의회</option>
+	                <option value="http://www.icjg.go.kr/council/index">중구의회</option>
+	                <option value="http://council.icdonggu.go.kr">동구의회</option>
+	                <option value="http://www.michuhol.go.kr/council/index.asp">미추홀구의회</option>
+	                <option value="http://council.yeonsu.go.kr">연수구의회</option>
+	                <option value="http://council.namdong.go.kr">남동구의회</option>
+	                <option value="http://council.icbp.go.kr">부평구의회</option>
+	                <option value="http://council.gyeyang.go.kr">계양구의회</option>
+	                <option value="http://seo.incheon.kr/open_content/council">서구의회</option>
+	            </select>
+	            <button type="button" class="btn-go" title="선택 사이트로 이동-새창열림"><span>GO</span></button>
+	        </div>
+	    </div>
+    	
+    	
+    	<div class="new_relate_site">
+        <dl>
+          <dt><a href="#;" title="펼쳐보기">인천광역시 누리집</a></dt>
+          <dd>
+            <strong class="tit">인천광역시 누리집</strong>            
+            <div>
+				<!-- <strong>관련누리집</strong> -->
+				<ul>
+				  <li><a title="새창" target="_blank" href="/goodmorning">굿모닝인천</a></li>
+				  <li><a title="새창" target="_blank" href="/gosi">시험정보</a></li>
+				  <li><a title="새창" target="_blank" href="/res">온라인통합예약시스템</a></li>
+				  <li><a title="새창" target="_blank" href="/moo">웹진 MOO</a></li>
+				  <li><a title="새창" target="_blank" href="/mayor_9">인천광역시장실</a></li>
+				  <li><a title="새창" target="_blank" href="/cool">인천은 소통이 가득</a></li>				  
+				  <li><a title="새창" target="_blank" href="https://incheon.go.kr/jobs/">일자리플랫폼</a></li>
+				  <li><a title="새창" target="_blank" href="/legal">자치법규정보</a></li>
+				  <li><a title="새창" target="_blank" href="/open">정보공개포털</a></li>
+				  <li><a title="새창" target="_blank" href="/recycle">자원순환 선도도시 인천</a></li>				  
+				  <!-- <li><a title="새창" target="_blank" href="https://data.incheon.go.kr/">인천데이터포털</a></li> -->
+				  <li><a title="새창" target="_blank" href="/wifi">인천와이파이</a></li>
+				  <li><a title="새창" target="_blank" href="/budget">주민참여예산</a></li>
+				  <li><a title="새창" target="_blank" href="/119safe">인천국민안전체험관</a></li>
+				  <!-- <li><a title="새창" target="_blank" href="/youth">인천청년포털</a></li> -->
+				  <li><a title="새창" target="_blank" href="/campmarket">캠프마켓</a></li>
+				  <li><a title="새창" target="_blank" href="https://ebook.incheon.go.kr/">e-book</a></li>
+				  <li><a title="새창" target="_blank" href="/citybrand">인천도시브랜드</a></li>
+				  <li><a title="새창" target="_blank" href="/welcomecenter">재외동포웰컴센터</a></li>
+				  <li><a title="새창" target="_blank" href="/icbenefit">맞춤형수혜서비스</a></li>
+				  <li><a title="새창" target="_blank" href="/housing">인천주거포털</a></li>
+				  <li><a title="새창" target="_blank" href="/1in">인천1인가구포털</a></li>
+				  <li><a title="새창" target="_blank" href="/ifei">인천귀어학교</a></li>
+				  <li><a title="새창" target="_blank" href="/infohub">재외동포정보허브</a></li>
+				  <li><a title="새창" target="_blank" href="/incheon_rf">인천독서대전</a></li>
+				  <li><a title="새창" target="_blank" href="/intv"><span>인천 인터넷방송</span></a></li>
+				  <li><a title="새창" target="_blank" href="/disability"><span>장애인복지포털</span></a></li>
+				  <li><a title="새창" target="_blank" href="/animalwelfare"><span>반려동물복지플랫폼</span></a></li>
+				  <li><a title="새창" target="_blank" href="/contract"><span>계약정보공개시스템</span></a></li>
+				  <li><a title="새창" target="_blank" href="/watercontract"><span>상수도 계약정보공개시스템</span></a></li>
+				  <li><a title="새창" target="_blank" href="/its"><span>트렌드 스토리지</span></a></li>
+				  <li><a title="새창" target="_blank" href="https://www.incheon.go.kr/051201"><span>기타(개별 누리집)</span></a></li>
+				</ul>
+            </div>            
+          </dd>
+
+          <dt><a href="#;" title="펼쳐보기">직속기관/사업소 등</a></dt>
+          <dd>
+            <strong class="tit">직속기관/사업소 등</strong>
+            <div>
+              <ul>
+                <li><a  title="새창" target="_blank" href="/hrd">인재개발원</a></li>
+				<li><a  title="새창" target="_blank" href="/ecopia">보건환경연구원</a></li>
+				<li><a  title="새창" target="_blank" href="/agro">농업기술센터</a></li>
+				<li><a  title="새창" target="_blank" href="/119">소방본부</a></li>
+                <li><a  title="새창" target="_blank" href="/ifa">소방학교</a></li>
+				<li><a  title="새창" target="_blank" href="http://www.ifez.go.kr">경제자유구역청</a></li>
+				<li><a  title="새창" target="_blank" href="/water">상수도사업본부</a></li>
+				<li><a  title="새창" target="_blank" href="/iurail">도시철도건설본부</a></li>
+				<li><a  title="새창" target="_blank" href="/jonggeon">종합건설본부</a></li>
+				<li><a  title="새창" target="_blank" href="/art">문화예술회관</a></li>
+				<li><a  title="새창" target="_blank" href="https://www.incheonlib.go.kr">인천도서관</a></li>
+				<li><a  title="새창" target="_blank" href="/museum">시립박물관</a></li>
+				<li><a  title="새창" target="_blank" href="/wwc">여성복지관</a></li>
+                <li><a  title="새창" target="_blank" href="/wp">여성의광장</a></li>
+				<li><a  title="새창" target="_blank" href="/wiw">서부여성회관</a></li>
+				<li><a  title="새창" target="_blank" href="/cwc">아동복지관</a></li>
+				<li><a  title="새창" target="_blank" href="/park">공원사업소(인천의 공원)</a></li>
+                <li><a  title="새창" target="_blank" href="/gm">남촌농축산물도매시장관리사무소</a></li>
+                <li><a  title="새창" target="_blank" href="/sm">삼산농산물도매시장관리사무소</a></li>
+                <li><a  title="새창" target="_blank" href="/fish">수산자원연구소</a></li>
+                <li><a  title="새창" target="_blank" href="/susan">수산기술지원센터</a></li>
+                <li><a  title="새창" target="_blank" href="/IC040019">중앙협력본부</a></li>
+                <li><a  title="새창" target="_blank" href="/police">인천자치경찰위원회</a></li>
+              </ul>
+            </div>
+          </dd>
+          
+          <dt><a href="#;" title="펼쳐보기">자치군‧구</a></dt>
+          <dd>
+            <strong class="tit">자치군‧구</strong>
+            <div>
+              <ul>
+                <li><a  title="새창" target="_blank" href="http://www.ganghwa.go.kr">강화군</a></li>
+                <li><a  title="새창" target="_blank" href="http://www.ongjin.go.kr">옹진군</a></li>
+                <li><a  title="새창" target="_blank" href="http://www.jemulpo.go.kr">제물포구</a></li>
+                <li><a  title="새창" target="_blank" href="http://www.yeongjong.go.kr">영종구</a></li>
+                <!-- <li><a  title="새창" target="_blank" href="http://www.icjg.go.kr">중구</a></li> -->
+                <!-- <li><a  title="새창" target="_blank" href="http://www.icdonggu.go.kr">동구</a></li> -->
+                <li><a  title="새창" target="_blank" href="http://namgu.incheon.kr">미추홀구</a></li>
+                <li><a  title="새창" target="_blank" href="http://www.yeonsu.go.kr">연수구</a></li>
+                <li><a  title="새창" target="_blank" href="http://www.namdong.go.kr">남동구</a></li>
+                <li><a  title="새창" target="_blank" href="http://www.icbp.go.kr">부평구</a></li>
+                <li><a  title="새창" target="_blank" href="http://www.gyeyang.go.kr">계양구</a></li>
+                <!-- <li><a  title="새창" target="_blank" href="http://www.seo.incheon.kr">서구</a></li> -->
+                <li><a  title="새창" target="_blank" href="http://www.seohae.go.kr">서해구</a></li>
+                <li><a  title="새창" target="_blank" href="http://www.geomdan.go.kr">검단구</a></li>
+              </ul>
+            </div>
+          </dd>
+          
+          <dt><a href="#;" title="펼쳐보기">의회</a></dt>
+          <dd>
+            <strong class="tit">의회</strong>
+            <div>
+              <ul>
+                <li><a  title="새창" target="_blank" href="https://www.icouncil.go.kr">인천광역시의회</a></li>
+                <li><a  title="새창" target="_blank" href="http://council.ganghwa.go.kr">강화군의회</a></li>
+                <li><a  title="새창" target="_blank" href="http://council.ongjin.go.kr">옹진군의회</a></li>
+                <li><a  title="새창" target="_blank" href="https://council.jemulpo.go.kr/council/kr/main.do">제물포구의회</a></li>
+                <li><a  title="새창" target="_blank" href="https://www.yeongjong.go.kr/council/main.do">영종구의회</a></li>
+                <li><a  title="새창" target="_blank" href="http://www.michuhol.go.kr/council/index.asp">미추홀구의회</a></li>
+                <li><a  title="새창" target="_blank" href="http://council.yeonsu.go.kr">연수구의회</a></li>
+                <li><a  title="새창" target="_blank" href="http://council.namdong.go.kr">남동구의회</a></li>
+                <li><a  title="새창" target="_blank" href="http://council.icbp.go.kr">부평구의회</a></li>
+                <li><a  title="새창" target="_blank" href="http://council.gyeyang.go.kr">계양구의회</a></li>
+                <li><a  title="새창" target="_blank" href="https://www.seohae.go.kr/open_content/council/">서해구의회</a></li>
+                <li><a  title="새창" target="_blank" href="https://council.geomdan.go.kr/">검단구의회</a></li>
+              </ul>
+            </div>
+          </dd>
+          
+		  <dt><a href="#;" title="펼쳐보기">공사공단/출자출연</a></dt>
+          <dd>
+            <strong class="tit">공사공단/출자출연</strong>
+            <div>
+              <ul>
+                <li><a  title="새창" target="_blank" href="https://www.ictr.or.kr">인천교통공사</a></li>
+                <li><a  title="새창" target="_blank" href="https://www.ih.co.kr">인천도시공사</a></li>
+                <li><a  title="새창" target="_blank" href="https://www.ito.or.kr">인천관광공사</a></li>
+                <li><a  title="새창" target="_blank" href="https://www.insiseol.or.kr">인천시설공단</a></li>
+                <li><a  title="새창" target="_blank" href="https://www.eco-i.or.kr">인천환경공단</a></li>
+                <li><a  title="새창" target="_blank" href="https://www.igc.or.kr">인천글로벌캠퍼스</a></li>
+                <li><a  title="새창" target="_blank" href="https://ifac.or.kr">인천문화재단</a></li>
+                <li><a  title="새창" target="_blank" href="https://incheon.pass.or.kr">인천광역시사회서비스원</a></li>
+                <li><a  title="새창" target="_blank" href="https://www.ismartcity.co.kr">인천스마트시티</a></li>
+                <li><a  title="새창" target="_blank" href="https://www.icsinbo.or.kr">인천신용보증재단</a></li>
+				<li><a  title="새창" target="_blank" href="https://www.ifwf.or.kr">인천여성가족재단</a></li>
+				<li><a  title="새창" target="_blank" href="https://www.ii.re.kr">인천연구원</a></li>
+				<li><a  title="새창" target="_blank" href="https://www.icmc.or.kr">인천광역시의료원</a></li>
+				<li><a  title="새창" target="_blank" href="https://itle.or.kr">(재)인천인재평생교육진흥원</a></li>
+				<li><a  title="새창" target="_blank" href="https://www.e-inteco.co.kr">인천종합에너지주식회사</a></li>
+				<li><a  title="새창" target="_blank" href="https://itp.or.kr">인천테크노파크</a></li>
+              </ul>
+            </div>
+          </dd>
+		  <dt><a href="#;" title="펼쳐보기">정부/지자체</a></dt>
+          <dd>
+            <strong class="tit">정부/지자체</strong>
+            <div>
+              <ul>
+                <li><a  title="새창" target="_blank" href="https://www.gov.kr/portal/orgInfo">중앙행정기관</a></li>
+                <li><a  title="새창" target="_blank" href="https://www.gaok.or.kr">대한민국시도지사협의회</a></li>
+                <li><a  title="새창" target="_blank" href="https://www.seoul.go.kr">서울특별시</a></li>
+                <li><a  title="새창" target="_blank" href="https://www.busan.go.kr">부산광역시</a></li>
+                <li><a  title="새창" target="_blank" href="https://www.daegu.go.kr">대구광역시</a></li>
+                <!-- <li><a  title="새창" target="_blank" href="https://www.gwangju.go.kr">광주광역시</a></li> -->
+                <li><a  title="새창" target="_blank" href="https://www.daejeon.go.kr">대전광역시</a></li>
+                <li><a  title="새창" target="_blank" href="https://www.ulsan.go.kr">울산광역시</a></li>
+                <li><a  title="새창" target="_blank" href="https://www.sejong.go.kr">세종특별자치시</a></li>
+                <li><a  title="새창" target="_blank" href="https://www.gg.go.kr">경기도</a></li>
+				<li><a  title="새창" target="_blank" href="https://state.gwd.go.kr/portal">강원특별자치도</a></li>
+				<li><a  title="새창" target="_blank" href="https://www.chungbuk.go.kr">충청북도</a></li>
+				<li><a  title="새창" target="_blank" href="http://www.chungnam.go.kr">충청남도</a></li>
+				<li><a  title="새창" target="_blank" href="https://www.jeonbuk.go.kr">전북특별자치도</a></li>
+				<li><a  title="새창" target="_blank" href="https://www.jeonnam-gwangju.go.kr">전남광주통합특별시</a></li>
+				<!-- <li><a  title="새창" target="_blank" href="https://www.jeonnam.go.kr">전라남도</a></li> -->
+				<li><a  title="새창" target="_blank" href="https://www.gb.go.kr">경상북도</a></li>
+				<li><a  title="새창" target="_blank" href="https://www.gyeongnam.go.kr">경상남도</a></li>
+				<li><a  title="새창" target="_blank" href="https://www.jeju.go.kr">제주특별자치도</a></li>
+              </ul>
+            </div>
+          </dd>
+          <!--<dt class="new_site"><a href="https://www.gov.kr/portal/orgInfo?Mcode=11180" target="_blank" title="새창">정부/지자체</a></dt>
+          <dd class="hidden">
+            하위 메뉴 없음
+          </dd>-->
+        </dl>
+      </div>
+    </div>
+    
+    
+    <script>
+      $(function(){
+       $(".new_relate_site > dl dt a").click(function(){
+        target = $(this);
+        relateE( target );
+       });
+
+       function relateE( target ){
+        if( !target.closest("dt").hasClass("active") ){
+          $(".new_relate_site > dl dd").slideUp(200);
+          $(".new_relate_site > dl dt").removeClass("active");
+          target.closest("dt").addClass("active").next().slideDown(200);
+          
+          $(".new_relate_site > dl dt a").attr("title", "펼쳐보기");
+     	  target.attr("title", "접기");
+        }else{
+          $(".new_relate_site > dl dt").removeClass("active");
+          $(".new_relate_site > dl dd").slideUp(200);
+          
+          $(".new_relate_site > dl dt a").attr("title", "펼쳐보기");
+        }
+       }
+      });
+    </script>
+				<!--<li><a  title="새창" target="_blank" href="http://www.seo.incheon.kr">충청남도</a></li>--><div class="footer-wrap">
+		<div class="footer-inner">
+			<div class="footer-logo"><a href="/"><span>인천광역시</span></a></div>
+			<nav class="footer-nav">
+				<ul>
+					<li>
+						<a href="/IC050201" target="_blank" title="새창"><span>사이트 이용 안내</span></a>
+					</li>
+					<li>
+						<a href="/IC050301" target="_blank" title="새창"><span>이용약관</span></a>
+					</li>
+					<li>
+						<a href="/IC050401" target="_blank" title="새창"><span><strong>개인정보처리방침</strong></span></a>
+					</li>
+					<li>
+						<a href="/IC050601" target="_blank" title="새창"><span>저작권보호정책</span></a>
+					</li>
+					<li>
+						<a href="/IC050701" target="_blank" title="새창"><span>이메일수집거부</span></a>
+					</li>
+				</ul>
+			</nav>
+			<nav class="footer-mark">
+				<ul>
+					<li class="mark-callcenter"><a href="/IC030601" target="_blank" title="새창"><span>120 궁금할 땐 언제나~ 미추홀콜센터</span></a></li>
+					<li class="mark-webaccessibility"><a href="/IC051001" target="_blank" title="새창"><span>웹접근성 품질인증 마크</span></a></li>	
+					<!-- <li class="mark-certification"><a href="/IC051001" target="_blank" title="새창"><span>웹접근성인증마크</span></a></li>	 -->
+				</ul>
+			</nav>
+		</div>
+		<address class="footer-address">
+			<p class="address">21554 인천광역시 남동구 정각로 29(구월동) TEL:(032)120 (유료)</p>
+			<p class="copyright">Copyright © Incheon Metropolitan City. All rights reserved.</p>
+		</address>
+	</div>
+</footer>
+<!-- //footer --></div>
+	<!-- //wrapper -->
+	
+	<script src="/humanframe/global/assets/script/common.js"></script>
+<script>
+comm_lib.prototype.fn_imgFileCheck = function(obj) {
+	event.stopPropagation();
+
+	if(obj.value != ""){
+		/* 첨부파일 확장자 체크*/
+		var atchLmttArr = new Array();
+		atchLmttArr.push("jpg");
+		atchLmttArr.push("png");
+		atchLmttArr.push("gif");
+		atchLmttArr.push("bmp");
+
+		var file 		= obj.value;
+		var fileExt 	= file.substring(file.lastIndexOf('.') + 1, file.length).toLowerCase();
+		var isFileExt	= false;
+
+		for ( var i = 0; i < atchLmttArr.length; i++ ) {
+			if (atchLmttArr[i] == fileExt) {
+				isFileExt = true;
+
+				break;
+			}
+		}
+
+		if ( !isFileExt ) {
+			alert("허가되지 않은 파일형식입니다.\n확장자가 " + atchLmttArr + "인 파일만 첨부가능합니다.");
+			obj.value = "";
+
+			return false;
+		}
+		/* 첨부파일 확장자 체크*/
+
+		/* 첨부파일 사이즈 체크*/
+		var uploadFileSize = 0;
+		var limitSize = 10;
+
+		if( $.browser.msie ){
+			var objFSO 		= new ActiveXObject("Scripting.FileSystemObject");
+			var sPath 		= obj.value;
+			var objFile 	= objFSO.getFile(sPath);
+			uploadFileSize 	= objFile.size/1024;
+		}else {
+			uploadFileSize = (obj.files[0].size/1024);
+		}
+
+		//메가바이트(MB)단위 변환
+		uploadFileSize = (Math.round((uploadFileSize/1024)*100)/100);
+
+		if( limitSize != 0 && uploadFileSize > limitSize ){
+			alert("파일 제한 사이즈를 초과하였습니다.\n첨부파일 사이즈 : " + uploadFileSize + "MB\n첨부파일 허용 사이즈 : " + limitSize + "MB");
+			obj.value = "";
+
+			return false;
+		}
+		/* 첨부파일 사이즈 체크*/
+
+		$(obj).parents(".row").find("[name^=imgFileDc]").show();
+	} else {
+		/* $(obj).parents(".row").find("[name^=imgFileDc]").hide(); */
+	}
+}
+
+comm_lib.prototype.fn_imgFileCheckFront = function(obj) {
+	event.stopPropagation();
+
+	if(obj.value != ""){
+		/* 첨부파일 확장자 체크*/
+		var atchLmttArr = new Array();
+		atchLmttArr.push("jpg");
+		atchLmttArr.push("png");
+		atchLmttArr.push("gif");
+		atchLmttArr.push("bmp");
+
+		var file 		= obj.value;
+		var fileExt 	= file.substring(file.lastIndexOf('.') + 1, file.length).toLowerCase();
+		var isFileExt	= false;
+
+		for ( var i = 0; i < atchLmttArr.length; i++ ) {
+			if (atchLmttArr[i] == fileExt) {
+				isFileExt = true;
+
+				break;
+			}
+		}
+
+		if ( !isFileExt ) {
+			alert("허가되지 않은 파일형식입니다.\n확장자가 " + atchLmttArr + "인 파일만 첨부가능합니다.");
+			obj.value = "";
+
+			return false;
+		}
+		/* 첨부파일 확장자 체크*/
+
+		/* 첨부파일 사이즈 체크*/
+		var uploadFileSize = 0;
+		var limitSize = 10;
+
+		if( $.browser.msie ){
+			var objFSO 		= new ActiveXObject("Scripting.FileSystemObject");
+			var sPath 		= obj.value;
+			var objFile 	= objFSO.getFile(sPath);
+			uploadFileSize 	= objFile.size/1024;
+		}else {
+			uploadFileSize = (obj.files[0].size/1024);
+		}
+
+		//메가바이트(MB)단위 변환
+		uploadFileSize = (Math.round((uploadFileSize/1024)*100)/100);
+
+		if( limitSize != 0 && uploadFileSize > limitSize ){
+			$(obj).siblings("input[type=text]").val("");
+			alert("파일 제한 사이즈를 초과하였습니다.\n첨부파일 사이즈 : " + uploadFileSize + "MB\n첨부파일 허용 사이즈 : " + limitSize + "MB");
+			obj.value = "";
+			return false;
+		}
+		/* 첨부파일 사이즈 체크*/
+
+		$(obj).siblings("input[type=text]").val($(obj).val());
+
+		$(obj).parents(".row").find("[name^=imgFileDc]").show();
+	} else {
+		/* $(obj).parents(".row").find("[name^=imgFileDc]").hide(); */
+	}
+}
+
+//$.browser.msie 에러 해결 (버전문제)
+//The $.browser method has been removed as of jQuery 1.9.
+jQuery.browser = {};
+(function () {
+    jQuery.browser.msie = false;
+    jQuery.browser.version = 0;
+    if (navigator.userAgent.match(/MSIE ([0-9]+)\./)) {
+        jQuery.browser.msie = true;
+        jQuery.browser.version = RegExp.$1;
+    }
+})();
+
+comm_lib.prototype.fn_attachFileCheck = function(obj) {
+	event.stopPropagation();
+
+	if( obj.value != "" ){
+		/* 첨부파일 확장자 체크*/
+		var atchLmttArr = new Array();
+		atchLmttArr.push("exe");
+		atchLmttArr.push("bat");
+		atchLmttArr.push("sh");
+		atchLmttArr.push("js");
+		atchLmttArr.push("jsp");
+		atchLmttArr.push("class");
+		atchLmttArr.push("jar");
+		atchLmttArr.push("php");
+		atchLmttArr.push("py");
+		//atchLmttArr.push("hwpx");
+
+		var file 		= obj.value;
+		var fileExt 	= file.substring(file.lastIndexOf('.') + 1, file.length).toLowerCase();
+		var isFileExt	= false;
+		
+		for ( var i = 0; i < atchLmttArr.length; i++ ) {
+			if (atchLmttArr[i] == fileExt) {
+				isFileExt = true;
+
+				break;
+			}
+		}
+
+		if ( isFileExt ) {
+			alert("해당 파일은 업로드 할 수없습니다.( " + fileExt + " )");
+			obj.value = "";
+
+			return false;
+		}
+		/* 첨부파일 확장자 체크*/
+
+		/* 첨부파일 사이즈 체크*/
+		var uploadFileSize 	= 0;
+		var limitSize 		= 10;
+		
+		if( $.browser.msie ){
+			var objFSO 		= new ActiveXObject("Scripting.FileSystemObject");
+			var sPath 		= obj.value;
+			var objFile 	= objFSO.getFile(sPath);
+
+			uploadFileSize 	= objFile.size/1024;
+		}else {
+			uploadFileSize 	= (obj.files[0].size/1024);
+		}
+
+		//메가바이트(MB)단위 변환
+		uploadFileSize = (Math.round((uploadFileSize/1024)*100)/100);
+
+		if( limitSize != 0 && uploadFileSize > limitSize ){
+			alert("파일 제한 사이즈를 초과하였습니다.\n첨부파일 사이즈 : " + uploadFileSize + "MB\n첨부파일 허용 사이즈 : " + limitSize + "MB");
+			obj.value = "";
+
+			return false;
+		}
+		/* 첨부파일 사이즈 체크*/
+		$(obj).parents(".row").find("[name^=imgFileDc]").show();
+		$(obj).attr('title', file.split('\\')[2]);
+	} else {
+		/* $(obj).parents(".row").find("[name^=imgFileDc]").hide(); */
+	}
+}
+
+comm_lib.prototype.fn_attachFileCheckTemp = function(obj) {
+	event.stopPropagation();
+
+	if( obj.value != "" ){
+		/* 첨부파일 확장자 체크*/
+		var atchLmttArr = new Array();
+		atchLmttArr.push("exe");
+		atchLmttArr.push("bat");
+		atchLmttArr.push("sh");
+		atchLmttArr.push("js");
+		atchLmttArr.push("jsp");
+		atchLmttArr.push("class");
+		atchLmttArr.push("jar");
+		atchLmttArr.push("php");
+		atchLmttArr.push("py");
+		
+		var file 		= obj.value;
+		var fileExt 	= file.substring(file.lastIndexOf('.') + 1, file.length).toLowerCase();
+		var isFileExt	= false;
+
+		for ( var i = 0; i < atchLmttArr.length; i++ ) {
+			if (atchLmttArr[i] == fileExt) {
+				isFileExt = true;
+
+				break;
+			}
+		}
+
+		if ( isFileExt ) {
+			alert("해당 파일은 업로드 할 수없습니다.( " + fileExt + " )");
+			obj.value = "";
+
+			return false;
+		}
+		/* 첨부파일 확장자 체크*/
+
+		/* 첨부파일 사이즈 체크*/
+		var uploadFileSize 	= 0;
+		var limitSize 		= 10;
+
+		if( $.browser.msie ){
+			var objFSO 		= new ActiveXObject("Scripting.FileSystemObject");
+			var sPath 		= obj.value;
+			var objFile 	= objFSO.getFile(sPath);
+
+			uploadFileSize 	= objFile.size/1024;
+		}else {
+			uploadFileSize 	= (obj.files[0].size/1024);
+		}
+
+		//메가바이트(MB)단위 변환
+		uploadFileSize = (Math.round((uploadFileSize/1024)*100)/100);
+
+		if( limitSize != 0 && uploadFileSize > limitSize ){
+			alert("파일 제한 사이즈를 초과하였습니다.\n첨부파일 사이즈 : " + uploadFileSize + "MB\n첨부파일 허용 사이즈 : " + limitSize + "MB");
+			obj.value = "";
+
+			return false;
+		}
+		/* 첨부파일 사이즈 체크*/
+		$(obj).parents(".row").find("[name^=imgFileDc]").show();
+	} else {
+		/* $(obj).parents(".row").find("[name^=imgFileDc]").hide(); */
+	}
+}
+
+comm_lib.prototype.fn_attachFileCheckFront = function(obj) {
+	event.stopPropagation();
+
+	if( obj.value != "" ){
+		/* 첨부파일 확장자 체크*/
+		var atchLmttArr = new Array();
+		atchLmttArr.push("exe");
+		atchLmttArr.push("bat");
+		atchLmttArr.push("sh");
+		atchLmttArr.push("js");
+		atchLmttArr.push("jsp");
+		atchLmttArr.push("class");
+		atchLmttArr.push("jar");
+		atchLmttArr.push("php");
+		atchLmttArr.push("py");
+
+		var file 		= obj.value;
+		var fileExt 	= file.substring(file.lastIndexOf('.') + 1, file.length).toLowerCase();
+		var isFileExt	= false;
+
+		for ( var i = 0; i < atchLmttArr.length; i++ ) {
+			if (atchLmttArr[i] == fileExt) {
+				isFileExt = true;
+
+				break;
+			}
+		}
+
+		if ( isFileExt ) {
+			alert("해당 파일은 업로드 할 수없습니다.( " + fileExt + " )");
+			obj.value = "";
+
+			return false;
+		}
+		/* 첨부파일 확장자 체크*/
+
+		/* 첨부파일 사이즈 체크*/
+		var uploadFileSize 	= 0;
+		var limitSize 		= 10;
+		
+		//msie typeerror로 인한 대체코드삽입
+		jQuery.browser = {};
+		(function () {
+		    jQuery.browser.msie = false;
+		    jQuery.browser.version = 0;
+		    if (navigator.userAgent.match(/MSIE ([0-9]+)\./)) {
+		        jQuery.browser.msie = true;
+		        jQuery.browser.version = RegExp.$1;
+		    }
+		})();
+
+		if( $.browser.msie ){
+			var objFSO 		= new ActiveXObject("Scripting.FileSystemObject");
+			var sPath 		= obj.value;
+			var objFile 	= objFSO.getFile(sPath);
+
+			uploadFileSize 	= objFile.size/1024;
+		}else {
+			uploadFileSize 	= (obj.files[0].size/1024);
+		}
+
+		//메가바이트(MB)단위 변환
+		uploadFileSize = (Math.round((uploadFileSize/1024)*100)/100);
+
+		if( limitSize != 0 && uploadFileSize > limitSize ){
+			alert("파일 제한 사이즈를 초과하였습니다.\n첨부파일 사이즈 : " + uploadFileSize + "MB\n첨부파일 허용 사이즈 : " + limitSize + "MB");
+			obj.value = "";
+			$(obj).siblings("input[type=text]").val("");
+
+			return false;
+		}
+
+		$(obj).siblings("input[type=text]").val($(obj).val());
+		/* 첨부파일 사이즈 체크*/
+		$(obj).parents(".row").find("[name^=imgFileDc]").show();
+	} else {
+		/* $(obj).parents(".row").find("[name^=imgFileDc]").hide(); */
+	}
+}
+</script>
+<!-- <script src="/humanframe/global/assets/script/9patch.js"></script> --><!-- Google Analytics -->
+	<script>
+	  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+	  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+	  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+	  })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+	
+	  ga('create', 'UA-45697558-4', 'auto');
+	  ga('send', 'pageview');
+	</script>
+</body>
+</html>

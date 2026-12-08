@@ -131,6 +131,21 @@ sources:
     survey: done-2026-12-08
     notes: "자동 수집(2026-12-08, collector/sources/ifac_events.py). robots.txt 없음(404). 진행중·진행예정 목록과 상세의 정해진 칸(기간·시간·장소·주소·관람연령·가격)을 읽음. 지역은 장소 주소의 시군구로 정하고 주소가 없으면 넣지 않음. 읽은 상세는 tmp/ifac_cache.json 에 두어 다음 날 다시 열지 않음."
 
+  - id: incheon-reserve
+    group: 시청
+    org: "인천광역시"
+    name: "온라인통합예약 (강좌·체험·공연전시)"
+    url: https://www.incheon.go.kr/res/index
+    url_checked: true
+    path: [crawl, manual]
+    path_now: crawl
+    cadence: "매일 1회"
+    env: pc
+    automate_at: later
+    robots_status: allowed
+    survey: done-2026-12-08
+    notes: "자동 수집(2026-12-08, collector/sources/incheon_reserve.py). robots.txt 없음(404). 로그인 없이 열리는 목록만 읽음(요청 약 15건). 주소가 없어 지역은 기관·장소에 구·군 이름이 있거나 기관이 장소 사전에 있을 때만 구·군으로, 아니면 인천(광역)으로 둠."
+
   - id: api-central-welfare
     group: 공공 API
     org: "한국사회보장정보원"
