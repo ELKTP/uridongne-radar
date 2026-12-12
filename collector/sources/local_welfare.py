@@ -22,7 +22,7 @@ from collector.sources import _normalize as n
 
 SOURCE_ID = "api-local-welfare"
 URL = "https://apis.data.go.kr/B554287/LocalGovernmentWelfareInformations/LcgvWelfarelist"
-PAGE = 500
+PAGE = 100          # 2026-12-12 확인: 500을 청해도 한 쪽에 100건만 준다. 100으로 청해야 쪽 번호가 어긋나지 않는다.
 METRO = ("서울특별시", "경기도", "인천광역시")
 INTEREST_BY_THEME = {"일자리": "일자리", "교육": "교육", "보육": "육아", "임신·출산": "육아", "입양·위탁": "육아",
                      "신체건강": "건강", "정신건강": "건강", "문화·여가": "문화"}
@@ -31,7 +31,7 @@ INTEREST_BY_THEME = {"일자리": "일자리", "교육": "교육", "보육": "�
 def fetch(fetcher: Fetcher) -> list[dict]:
     key = unquote(config.require("DATA_GO_KR_KEY"))
     rows, page, total = [], 1, None
-    while total is None or (page - 1) * PAGE < total:
+    while total is None or len(rows) < total:      # 받은 건수로 센다 (한 쪽 건수가 청한 것보다 적을 수 있다)
         root = ET.fromstring(fetcher.get(URL, {"serviceKey": key, "pageNo": page, "numOfRows": PAGE}, kind="api").text)
         if root.findtext("resultCode") != "0":
             raise RuntimeError(f"지자체복지: 예상과 다른 응답 {root.findtext('resultCode')} {root.findtext('resultMessage')}")
