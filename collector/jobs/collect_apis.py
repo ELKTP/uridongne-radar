@@ -38,10 +38,10 @@ def main() -> int:
     failed = 0
 
     only = {x for x in args.only.split(",") if x}
-    for module in SOURCES:
+    queue = [m for m in SOURCES if not only or m.SOURCE_ID in only]
+    retried: set[str] = set()
+    for module in queue:                      # 실패한 출처는 맨 뒤에 다시 넣어 한 번만 더 시도한다
         sid = module.SOURCE_ID
-        if only and sid not in only:
-            continue
         try:
             cache_file = CACHE_DIR / f"{sid}.json"
             if args.cache:
@@ -91,6 +91,13 @@ def main() -> int:
                 from collector.pipeline import store
                 print("   ", store.save_drafts(sid, drafts))
         except Exception as e:  # 한 출처가 실패해도 나머지는 수집한다
+            # 응답 지연·연결 끊김은 다른 출처를 다 돈 뒤 한 번 더 시도한다. 차단 응답(403·429)은 다시 시도하지 않는다.
+            blocked = any(word in str(e) for word in ("403", "429", "차단", "Blocked"))
+            if sid not in retried and not blocked and not args.cache:
+                retried.add(sid)
+                queue.append(module)
+                print(f"[{sid}] 받지 못함, 끝에 한 번 더 시도: {type(e).__name__}")
+                continue
             failed += 1
             print(f"[{sid}] 실패: {type(e).__name__}: {e}")
 

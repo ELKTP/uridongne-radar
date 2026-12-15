@@ -47,15 +47,17 @@ jobs:
       - name: 판정 시험과 수집기 시험
         run: python -m pytest -q
       - name: 공공 API 수집
+        id: apis
         run: python -m collector.jobs.collect_apis
       # 유료. 저장소 Secrets 에 ANTHROPIC_API_KEY 가 있을 때만 돈다.
       # 기관 누리집(go.kr 등)은 여기서 열지 않고 사람 확인 과제로 보낸다.
+      # 공공 API 한 종이 응답하지 않아 앞 단계가 실패로 끝나도 탐색은 이어 간다 (시험이 실패해 앞 단계가 건너뛰어졌을 때는 돌지 않는다).
       - name: 웹 검색 탐색
-        if: ${{ env.ANTHROPIC_API_KEY != '' }}
+        if: ${{ !cancelled() && steps.apis.conclusion != 'skipped' && env.ANTHROPIC_API_KEY != '' }}
         # 한 번에 30곳까지 (제한 시간 안에 끝나게). 남은 곳은 같은 날의 다음 실행이 이어 간다.
         run: python -m collector.jobs.discover_web --max-spots 30
       - name: 새 지역의 첫 조사
-        if: ${{ env.ANTHROPIC_API_KEY != '' }}
+        if: ${{ !cancelled() && steps.apis.conclusion != 'skipped' && env.ANTHROPIC_API_KEY != '' }}
         run: python -m collector.jobs.onboard_regions
       - name: 대조와 판정
         if: ${{ always() }}
