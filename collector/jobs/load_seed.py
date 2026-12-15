@@ -71,7 +71,7 @@ def promote_targets(promotes: list[dict], existing: list[dict]) -> tuple[list[tu
         by_name.setdefault((s["region_id"], s["name"]), []).append(s["id"])
     found, missing = [], []
     for p in promotes:
-        ids = sorted(by_name.get((p["region"], p["name"]), []), key=lambda i: (i.startswith(("kc-", "ta-")), i))
+        ids = sorted(by_name.get((p["region"], p["name"]), []), key=lambda i: (i.startswith(("kc-", "ta-", "pl-")), i))
         if ids:
             found.append((ids[0], p["grade"]))
         else:

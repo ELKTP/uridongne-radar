@@ -119,7 +119,7 @@ def main() -> int:
         texts = [r["place_text"] or "" for r in rows]
         # 문화시설 목록에서 온 spot(kc-)이 이 지역에 있으면 그 가운데 지금 행사가 많은 곳을 쓴다(수도권 어디서나 된다).
         local = db.select_all("spot", "id,name", region_id=rid, status="active")
-        busy = busy_spots([s for s in local if s["id"].startswith(("kc-", "ta-"))], texts)
+        busy = busy_spots([s for s in local if s["id"].startswith(("kc-", "ta-", "pl-"))], texts)
         made = [area_spot(region)] + ([] if busy else facility_spots(region, facilities, texts))
         spots = made + busy
         print(f"[{region['name']}] spot {len(spots)}곳: {[s['name'] for s in spots]} "

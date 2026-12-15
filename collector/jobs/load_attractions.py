@@ -63,6 +63,7 @@ def attraction(row: dict) -> tuple[dict, dict] | None:
 def plan(rows: list[dict], spots: list[dict]) -> tuple[list[tuple[dict, dict]], Counter]:
     """(넣을 것, 넣지 않은 까닭별 건수). spots 는 지금 있는 관심 장소(합쳐진 것 포함)."""
     taken = {(s["region_id"], core(n)) for s in spots for n in [s["name"], *(s.get("aliases") or [])]}
+    have = {s["id"] for s in spots}
     out, skipped = [], Counter()
     for row in rows:
         made = attraction(row)
@@ -70,7 +71,10 @@ def plan(rows: list[dict], spots: list[dict]) -> tuple[list[tuple[dict, dict]], 
             skipped["지역·좌표 없음"] += 1
             continue
         place, spot = made
-        if (spot["region_id"], core(spot["name"])) in taken and not any(s["id"] == spot["id"] for s in spots):
+        if spot["id"] in have:                      # 이미 넣은 곳은 다시 쓰지 않는다 (올린 등급·합침 표시를 지키려고)
+            skipped["이미 넣음"] += 1
+            continue
+        if (spot["region_id"], core(spot["name"])) in taken:
             skipped["같은 이름의 관심 장소가 있음"] += 1
             continue
         taken.add((spot["region_id"], core(spot["name"])))

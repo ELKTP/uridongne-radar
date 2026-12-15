@@ -444,6 +444,14 @@ def test_promote_places_links_halls_and_makes_new_spots():
     assert [(p["id"], s["id"]) for p, s in link] == [("a", "s1")]                 # 세부 공간은 있던 관심 장소에 잇는다
     assert [(p["id"], s["name"], s["grade"]) for p, s in make] == [("b", "서울청년센터 서초", "하")]
     assert pp.spot_name("○○공원 관리사무소 앞") is None and pp.spot_type("마포아트센터") == "공연장"
+    # 건물 단위 이름, 세 글자 관심 장소('운현궁')는 첫 낱말이 같을 때만 잇는다
+    assert pp.spot_name("서울공예박물관 전시3동 1층 교육실") == "서울공예박물관"
+    assert pp.building_name("운현궁 일원") == "운현궁" and pp.building_name("서울숲 스튜디오301") == "서울숲 스튜디오301"
+    palace = [{"id": "w", "name": "운현궁", "region_id": "seoul-seocho", "type": "역사명소"}]
+    assert pp.parent_spot("운현궁 노락당", palace)["id"] == "w" and pp.parent_spot("운현궁앞 카페", palace) is None
+    link, make = pp.plan([place("f", "서울공예박물관 전시3동 1층 교육실"), place("g", "서울공예박물관 직물관")],
+                         [], Counter({"f": 2, "g": 1}), 1)
+    assert [s["name"] for _, s in make] == ["서울공예박물관"] and [(p["id"], s["id"]) for p, s in link] == [("g", "pl-f")]
 
 
 def test_merge_spots_plan_merges_clear_parents_and_asks_about_the_rest():
@@ -510,3 +518,6 @@ def test_tour_attraction_becomes_a_spot_and_skips_existing_names():
     existing = [{"id": "gwanak-x", "region_id": "seoul-gwanak", "name": "자운암", "aliases": []}]
     made, skipped = m.plan([row, {**row, "contentid": "2", "title": "낙성대 공원"}], existing)
     assert [s["name"] for _, s in made] == ["낙성대 공원"] and skipped["같은 이름의 관심 장소가 있음"] == 1
+    mine = [{"id": "ta-126508", "region_id": "seoul-gwanak", "name": "자운암", "aliases": [], "grade": "중"}]
+    made, skipped = m.plan([row], mine)                                # 다시 돌려도 올린 등급을 덮어쓰지 않는다
+    assert made == [] and skipped["이미 넣음"] == 1

@@ -34,7 +34,7 @@ class SearchCapReached(Exception):
 
 
 QUERY_WORDS = ("행사", "팝업 플리마켓", "축제 공연 전시")     # 검색어의 종류. 성과 기록의 이름으로도 쓴다
-BULK = ("kc-", "ta-")                                       # 공공 목록에서 한꺼번에 넣은 spot 의 id 앞머리
+BULK = ("kc-", "ta-", "pl-")                                # 공공 목록·행사 장소에서 한꺼번에 넣은 spot 의 id 앞머리
 GRADE_DAYS = {"상": 1, "중": 2, "하": 7}                    # 등급별 탐색 주기: 매일, 주 3회쯤, 주 1회
 EMPTY_STREAK, REST_DAYS = 3, 7                              # 3번 연속 새 주소가 없던 검색어는 7일에 한 번만
 
@@ -46,7 +46,7 @@ def queries(spot_name: str, today: date) -> list[str]:
 
 
 def explored(spot: dict) -> bool:
-    """정기 탐색 대상인가. 공공 목록에서 온 곳(문화시설 kc-, 관광지 ta-)은 수천 곳이라, 관심 장소로 고른 사람이 있거나
+    """정기 탐색 대상인가. 한꺼번에 넣은 곳(문화시설 kc-, 관광지 ta-, 행사 장소 pl-)은 수천 곳이라, 관심 장소로 고른 사람이 있거나
     운영자가 등급을 올린 곳(상·중)만 탐색한다. 그 밖의 spot 은 모두 탐색한다."""
     return (not spot["id"].startswith(BULK) or (spot.get("registrant_count") or 0) > 0
             or spot.get("grade") in ("상", "중"))
