@@ -167,6 +167,8 @@ def test_문화시설_목록의_장소는_고른_사람이_있거나_등급을_�
     assert not explored({"id": "kc-1", "grade": "하", "registrant_count": 0})
     assert explored({"id": "kc-1", "grade": "하", "registrant_count": 2})
     assert explored({"id": "kc-1", "grade": "중", "registrant_count": 0})
+    assert not explored({"id": "ta-1", "grade": "하", "registrant_count": 0})   # 관광지 목록도 같다
+    assert explored({"id": "ta-1", "grade": "중", "registrant_count": 0})
 
 
 def test_등급_올림은_같은_지역의_같은_이름을_찾고_운영자가_만든_곳을_먼저_고른다():

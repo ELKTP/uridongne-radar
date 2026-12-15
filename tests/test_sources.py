@@ -494,3 +494,19 @@ def test_local_welfare_row_becomes_a_benefit():
     assert m.region_of(rows[1]) is None                       # 수도권 밖
     same = [{"region_id": "gyeonggi-hwaseong", "source_id": "api-gov-benefit", "title": d["title"]}]
     assert m.prepare([d], [], same) == [] and m.prepare([d], [], []) == [d]
+
+
+def test_tour_attraction_becomes_a_spot_and_skips_existing_names():
+    from collector.jobs import load_attractions as m
+    row = {"contentid": "126508", "title": "자운암(서울)", "addr1": "서울특별시 관악구 관악로 1 (신림동)",
+           "mapx": "126.953853", "mapy": "37.449017", "lclsSystm1": "HS"}
+    place, spot = m.attraction(row)
+    assert spot["id"] == place["id"] == place["spot_id"] == "ta-126508"
+    assert spot["region_id"] == "seoul-gwanak" and spot["name"] == "자운암" and spot["aliases"] == ["자운암(서울)"]
+    assert spot["type"] == "역사명소" and spot["grade"] == "하"
+    assert (place["lat"], place["lng"]) == (37.449017, 126.953853)
+    assert m.attraction({**row, "addr1": ""}) is None                 # 지역을 짐작하지 않는다
+    assert m.attraction({**row, "mapx": ""}) is None
+    existing = [{"id": "gwanak-x", "region_id": "seoul-gwanak", "name": "자운암", "aliases": []}]
+    made, skipped = m.plan([row, {**row, "contentid": "2", "title": "낙성대 공원"}], existing)
+    assert [s["name"] for _, s in made] == ["낙성대 공원"] and skipped["같은 이름의 관심 장소가 있음"] == 1
