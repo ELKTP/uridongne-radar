@@ -521,3 +521,35 @@ def test_tour_attraction_becomes_a_spot_and_skips_existing_names():
     mine = [{"id": "ta-126508", "region_id": "seoul-gwanak", "name": "자운암", "aliases": [], "grade": "중"}]
     made, skipped = m.plan([row], mine)                                # 다시 돌려도 올린 등급을 덮어쓰지 않는다
     assert made == [] and skipped["이미 넣음"] == 1
+
+
+def test_collect_apis_alerts_only_when_a_failed_source_is_stale(monkeypatch):
+    """해외 서버에서 하루 이틀 연결이 안 되는 것은 알리지 않고, 48시간 넘게 못 받은 출처가 있을 때만 실패로 끝낸다."""
+    import sys
+    import types
+    from collector.jobs import collect_apis as m
+    calls = {"ok": 0, "down": 0}
+
+    def source(sid, fails):
+        def fetch(fetcher):
+            calls[sid] += 1
+            if fails:
+                raise RuntimeError("요청 실패 (ConnectTimeout)")
+            return []
+        return types.SimpleNamespace(SOURCE_ID=sid, fetch=fetch, normalize=lambda r, today=None: None)
+
+    class Fake:
+        def close(self):
+            pass
+    monkeypatch.setattr(m, "SOURCES", [source("ok", False), source("down", True)])
+    monkeypatch.setattr(m, "api_fetcher", lambda sid: Fake())
+    monkeypatch.setattr(m.config, "load_env", lambda: None)
+    monkeypatch.setattr(m.config, "run_env", lambda: "actions")
+    import collector.pipeline.store as store
+    monkeypatch.setattr(store, "expire", lambda today: 0)
+    monkeypatch.setattr(store, "save_drafts", lambda sid, drafts: {})
+    monkeypatch.setattr(sys, "argv", ["collect_apis"])
+    monkeypatch.setattr(m, "hours_since_success", lambda ids: {i: 30.0 for i in ids})
+    assert m.main() == 0 and calls["down"] == 2                 # 한 번 더 시도했고, 30시간 전에는 받았으므로 알리지 않음
+    monkeypatch.setattr(m, "hours_since_success", lambda ids: {i: 60.0 for i in ids})
+    assert m.main() == 1                                         # 48시간 넘게 못 받음

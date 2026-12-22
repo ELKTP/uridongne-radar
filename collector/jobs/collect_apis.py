@@ -3,9 +3,13 @@
 실행: python -m collector.jobs.collect_apis            전체 (요청 약 100건 + 처음 보는 행사의 상세, 5~25분)
       python -m collector.jobs.collect_apis --dry-run   DB 에 쓰지 않고 건수만 본다
       python -m collector.jobs.collect_apis --cache     받아 둔 응답(tmp/api_cache)으로 실행 (개발용)
+      python -m collector.jobs.collect_apis --stale-hours 20   마지막 성공이 20시간보다 오래된 출처만 (PC 하루 작업)
 
 API 는 전체 목록을 주므로, 매일의 수집과 최초 구축(2025-07 이후의 과거분)이 같은 작업이다.
 기관 누리집에 접속하지 않으므로 GitHub Actions 에서 돈다.
+GitHub 의 해외 서버에서는 공공기관 서버에 연결이 안 되는 날이 잦다(2026-12-17~22 ConnectTimeout).
+그래서 PC 하루 작업이 --stale-hours 로 못 받은 출처만 국내 회선에서 다시 받는다.
+끝 코드: 못 받은 출처가 있어도 마지막 성공이 STALE_ALERT_HOURS 안이면 0 (일시적 실패로 실패 알림을 보내지 않는다).
 """
 
 from __future__ import annotations
@@ -24,6 +28,17 @@ from collector.sources._fetch import api_fetcher
 SOURCES = [seoul_culture, seoul_reservation, sejong_perform, tour_festival, kcisa_culture, gg_culture,
            *std_data.SOURCES, gov_benefit, local_welfare]
 CACHE_DIR = config.ROOT / "tmp" / "api_cache"
+STALE_ALERT_HOURS = 48
+
+
+def hours_since_success(ids: list[str]) -> dict[str, float | None]:
+    """출처별 마지막 성공에서 지난 시간. 성공한 적이 없으면 None."""
+    from datetime import datetime, timezone
+    from collector.common import db
+    now = datetime.now(timezone.utc)
+    rows = db.client().table("source").select("id,last_success_at").in_("id", ids).execute().data
+    got = {r["id"]: r["last_success_at"] for r in rows}
+    return {i: (now - datetime.fromisoformat(got[i])).total_seconds() / 3600 if got.get(i) else None for i in ids}
 
 
 def main() -> int:
@@ -31,6 +46,7 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--cache", action="store_true")
     ap.add_argument("--only", default="", help="이 출처만 (쉼표로 여러 개). 예: api-tourapi")
+    ap.add_argument("--stale-hours", type=float, default=0, help="마지막 성공이 이 시간보다 오래된 출처만")
     args = ap.parse_args()
 
     config.load_env()
@@ -39,6 +55,11 @@ def main() -> int:
 
     only = {x for x in args.only.split(",") if x}
     queue = [m for m in SOURCES if not only or m.SOURCE_ID in only]
+    if args.stale_hours:
+        age = hours_since_success([m.SOURCE_ID for m in queue])
+        queue = [m for m in queue if age[m.SOURCE_ID] is None or age[m.SOURCE_ID] > args.stale_hours]
+        print(f"마지막 성공이 {args.stale_hours:g}시간보다 오래된 출처 {len(queue)}곳: {[m.SOURCE_ID for m in queue]}")
+    failed_ids: list[str] = []
     retried: set[str] = set()
     for module in queue:                      # 실패한 출처는 맨 뒤에 다시 넣어 한 번만 더 시도한다
         sid = module.SOURCE_ID
@@ -99,12 +120,22 @@ def main() -> int:
                 print(f"[{sid}] 받지 못함, 끝에 한 번 더 시도: {type(e).__name__}")
                 continue
             failed += 1
+            failed_ids.append(sid)
             print(f"[{sid}] 실패: {type(e).__name__}: {e}")
 
     if not args.dry_run:
         from collector.pipeline import store
         print(f"만료 처리 {store.expire(today)}건")
-    return 1 if failed else 0
+    if not failed_ids or args.dry_run or args.cache:
+        return 1 if failed else 0
+    # 일시적 실패는 알리지 않는다. 마지막 성공이 오래된 출처가 있을 때만 실패로 끝낸다(GitHub 이 실패 메일을 보냄).
+    age = hours_since_success(failed_ids)
+    stale = [i for i in failed_ids if age[i] is None or age[i] > STALE_ALERT_HOURS]
+    for i in failed_ids:
+        print(f"    {i}: 마지막 성공 {'없음' if age[i] is None else f'{age[i]:.0f}시간 전'}")
+    if stale:
+        print(f"{STALE_ALERT_HOURS}시간 넘게 받지 못한 출처: {stale}")
+    return 1 if stale else 0
 
 
 if __name__ == "__main__":
