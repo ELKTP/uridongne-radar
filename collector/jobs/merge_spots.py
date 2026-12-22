@@ -8,6 +8,8 @@
   ② 다른 관심 장소의 이름으로 시작하고 300m 안에 있다 ('갤러리현대 신관' → '갤러리현대').
 - 사람이 정하는 것: 도로명주소는 같은데 이름이 서로 다른 묶음 ('서울광장', '서울도서관').
   운영 화면의 과제(종류 merge_approval)로 올리고, '끝냄'으로 닫힌 묶음만 다음 실행에서 합친다. '건너뜀'은 합치지 않는다.
+  행사가 열렸거나 고른 사람이 있는 관심 장소가 둘 이상인 묶음만 묻는다. 아닌 묶음의 과제는 보류(건너뜀 + deferred)로 닫아 두고,
+  나중에 그런 관심 장소가 둘 이상이 되면 다시 연다.
 - 합쳐지는 쪽: 이름은 대표의 '다른 이름'으로 남기고, 장소·항목·후보·제안·고른 사람을 대표로 옮긴 뒤
   상태를 merged 로 바꾼다(지우지 않는다). 등급은 높은 쪽을 따른다.
 - 0007_spot_merge.sql 이 적용되어 있어야 한다. 아니면 아무것도 바꾸지 않고 멈춘다.
@@ -141,8 +143,13 @@ def main() -> int:
     for p in db.select_all("place", "id,spot_id,address,lat,lng"):
         if p["spot_id"] in by_id and (p["id"] == p["spot_id"] or p["spot_id"] not in homes):
             homes[p["spot_id"]] = p
-    events = Counter(r["spot_id"] for r in db.select_all("item", "spot_id,state,category")
-                     if r["spot_id"] and r["state"] == "active" and r["category"] != "benefit")
+    rows_ = [r for r in db.select_all("item", "spot_id,state,category") if r["spot_id"] and r["category"] != "benefit"]
+    events = Counter(r["spot_id"] for r in rows_ if r["state"] == "active")
+    ever = Counter(r["spot_id"] for r in rows_ if r["state"] != "hidden")
+
+    def matters(ids: list[str]) -> bool:
+        """사람에게 물을 만한 묶음인가: 행사가 열렸거나 고른 사람이 있는 관심 장소가 둘 이상."""
+        return sum(1 for i in ids if i in by_id and (ever[i] or by_id[i].get("registrant_count"))) >= 2
     auto, ask = plan(spots, homes)
 
     tasks = {t["target_id"]: t for t in db.select_all("review_task", "id,target_id,status,result", kind="merge_approval")
@@ -153,10 +160,15 @@ def main() -> int:
         if t["status"] == "done" and len(ids) > 1:
             top = pick_parent(ids, by_id, events)
             approved.update({i: top for i in ids if i != top})
-    new_tasks = [ids for ids in ask if group_key(ids) not in tasks]
+    new_tasks = [ids for ids in ask if group_key(ids) not in tasks and matters(ids)]
+    group_of = lambda t: [i for i in (t.get("result") or {}).get("spots", []) if i in by_id]
+    defer = [t for t in tasks.values() if t["status"] == "open" and not matters(group_of(t))]
+    reopen = [t for t in tasks.values() if t["status"] == "skipped" and (t.get("result") or {}).get("deferred")
+              and matters(group_of(t))]
 
     print(f"바로 합치는 관심 장소 {len(auto)}곳 (대표 {len(set(auto.values()))}곳), "
-          f"승인되어 합치는 것 {len(approved)}곳, 새로 묻는 묶음 {len(new_tasks)}개")
+          f"승인되어 합치는 것 {len(approved)}곳, 새로 묻는 묶음 {len(new_tasks)}개, "
+          f"보류하는 과제 {len(defer)}개, 다시 여는 과제 {len(reopen)}개")
     for child, top in list(auto.items())[:40]:
         print(f"    {by_id[child]['name']} → {by_id[top]['name']}")
     if args.dry_run:
@@ -174,7 +186,15 @@ def main() -> int:
              "result": {"spots": ids, "region": by_id[ids[0]]["region_id"]}} for ids in new_tasks]
     for part in db.chunks(rows, 100):
         db.client().table("review_task").insert(part).execute()
-    print(f"합친 관심 장소 {len(auto) + len(approved)}곳, 운영 화면에 올린 묶음 {len(rows)}개")
+    from collector.pipeline import manual
+    for t in defer:
+        manual.close_task(t, "skipped", None, {"deferred": True,
+                                               "note": "행사가 열렸거나 고른 사람이 있는 관심 장소가 둘 이상이 되면 다시 묻는다"})
+    for t in reopen:
+        db.client().table("review_task").update({"status": "open", "done_at": None,
+                                                 "result": {**t["result"], "deferred": False}}).eq("id", t["id"]).execute()
+    print(f"합친 관심 장소 {len(auto) + len(approved)}곳, 운영 화면에 올린 묶음 {len(rows)}개, "
+          f"보류한 과제 {len(defer)}개, 다시 연 과제 {len(reopen)}개")
     return 0
 
 
