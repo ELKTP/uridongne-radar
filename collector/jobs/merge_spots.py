@@ -7,9 +7,10 @@
   ① 도로명주소가 같고, 이름이 모두 가장 짧은 이름으로 시작한다 ('세종문화회관', '세종문화회관 미술관').
   ② 다른 관심 장소의 이름으로 시작하고 300m 안에 있다 ('갤러리현대 신관' → '갤러리현대').
 - 사람이 정하는 것: 도로명주소는 같은데 이름이 서로 다른 묶음 ('서울광장', '서울도서관').
-  운영 화면의 과제(종류 merge_approval)로 올리고, '끝냄'으로 닫힌 묶음만 다음 실행에서 합친다. '건너뜀'은 합치지 않는다.
+  운영 화면의 과제(종류 merge_approval)로 올리고, '끝냄'으로 닫힌 묶음만 다음 실행에서 합친다. '건너뜀'은 따로 둔다는 뜻이다.
   행사가 열렸거나 고른 사람이 있는 관심 장소가 둘 이상인 묶음만 묻는다. 아닌 묶음의 과제는 보류(건너뜀 + deferred)로 닫아 두고,
-  나중에 그런 관심 장소가 둘 이상이 되면 다시 연다.
+  나중에 그런 관심 장소가 둘 이상이 되면 다시 연다. '따로'로 정한 짝은 묶음에 관심 장소가 새로 들어와도 다시 묻지 않는다.
+  (2026-12-24 사용자 결정: 주소가 같아도 이름이 다른 시설은 따로 둔다. 그날 물은 20개 묶음을 모두 '따로'로 닫았다.)
 - 합쳐지는 쪽: 이름은 대표의 '다른 이름'으로 남기고, 장소·항목·후보·제안·고른 사람을 대표로 옮긴 뒤
   상태를 merged 로 바꾼다(지우지 않는다). 등급은 높은 쪽을 따른다.
 - 0007_spot_merge.sql 이 적용되어 있어야 한다. 아니면 아무것도 바꾸지 않고 멈춘다.
@@ -102,6 +103,23 @@ def group_key(ids: list[str]) -> str:
     return hashlib.sha1("|".join(sorted(ids)).encode()).hexdigest()[:16]
 
 
+def apart_pairs(tasks) -> set[frozenset]:
+    """'따로'로 닫은 과제(보류가 아닌 건너뜀) 안의 관심 장소 짝. 묶음에 새 관심 장소가 들어와도 이 짝은 다시 묻지 않는다."""
+    out: set[frozenset] = set()
+    for t in tasks:
+        r = t.get("result") or {}
+        if t["status"] == "skipped" and not r.get("deferred"):
+            ids = sorted(set(r.get("spots") or []))
+            out |= {frozenset((a, b)) for k, a in enumerate(ids) for b in ids[k + 1:]}
+    return out
+
+
+def worth_asking(ids: list[str], live: set[str], apart: set[frozenset]) -> bool:
+    """사람에게 물을 만한 묶음인가: 행사가 열렸거나 고른 사람이 있는 관심 장소(live) 가운데 아직 정하지 않은 짝이 있다."""
+    xs = sorted({i for i in ids if i in live})
+    return any(frozenset((a, b)) not in apart for k, a in enumerate(xs) for b in xs[k + 1:])
+
+
 def pick_parent(ids: list[str], by_id: dict[str, dict], events: Counter) -> str:
     """사람이 합치기로 한 묶음의 대표: 행사가 많은 곳, 고른 사람이 많은 곳, 이름이 짧은 곳 순."""
     return min(ids, key=lambda i: (-events[i], -(by_id[i].get("registrant_count") or 0), len(by_id[i]["name"]), i))
@@ -147,13 +165,13 @@ def main() -> int:
     events = Counter(r["spot_id"] for r in rows_ if r["state"] == "active")
     ever = Counter(r["spot_id"] for r in rows_ if r["state"] != "hidden")
 
-    def matters(ids: list[str]) -> bool:
-        """사람에게 물을 만한 묶음인가: 행사가 열렸거나 고른 사람이 있는 관심 장소가 둘 이상."""
-        return sum(1 for i in ids if i in by_id and (ever[i] or by_id[i].get("registrant_count"))) >= 2
+    live = {i for i in by_id if ever[i] or by_id[i].get("registrant_count")}
     auto, ask = plan(spots, homes)
 
     tasks = {t["target_id"]: t for t in db.select_all("review_task", "id,target_id,status,result", kind="merge_approval")
              if t.get("target_id")}
+    apart = apart_pairs(tasks.values())
+    matters = lambda ids: worth_asking(ids, live, apart)
     approved = {}
     for t in tasks.values():
         ids = [i for i in (t.get("result") or {}).get("spots", []) if i in by_id and i not in auto]

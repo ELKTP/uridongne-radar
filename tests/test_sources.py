@@ -473,6 +473,21 @@ def test_merge_spots_plan_merges_clear_parents_and_asks_about_the_rest():
     assert ms.building("서울 종로구 대학로10길 5 지하1층") == ("대학로10길", "5")
 
 
+def test_merge_spots_does_not_ask_again_about_pairs_kept_apart():
+    from collector.jobs import merge_spots as ms
+
+    tasks = [{"status": "skipped", "result": {"spots": ["e", "f"], "deferred": False}},      # 사람이 '따로'로 정함
+             {"status": "skipped", "result": {"spots": ["g", "h"], "deferred": True}},       # 보류일 뿐 정하지 않음
+             {"status": "done", "result": {"spots": ["i", "j"]}}]
+    apart = ms.apart_pairs(tasks)
+    assert apart == {frozenset(("e", "f"))}
+    live = {"e", "f", "g", "h", "k"}
+    assert not ms.worth_asking(["e", "f"], live, apart)              # 이미 정한 짝
+    assert not ms.worth_asking(["e", "f", "x"], live, apart)         # 새로 들어온 곳에 행사가 없으면 묻지 않는다
+    assert ms.worth_asking(["e", "f", "k"], live, apart)             # 행사가 있는 곳이 새로 들어오면 그 짝만 새로 묻는다
+    assert ms.worth_asking(["g", "h"], live, apart) and not ms.worth_asking(["g"], live, apart)
+
+
 def test_std_data_event_row_becomes_a_draft():
     import json
     from datetime import date
